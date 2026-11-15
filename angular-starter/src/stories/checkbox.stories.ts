@@ -18,7 +18,7 @@ const meta: Meta<Args> = {
   args: { "Checked": "Off", "State": "Default", "Label": "Label" },
   render: (args) => {
     const a: any = args;
-    return { props: { label: a.Label, checked: a.Checked === 'On', indeterminate: a.Checked === 'Mixed', disabled: a.State === 'Disabled', error: a.State === 'Error' }, template: "<div style=\"display:flex;align-items:center;gap:var(--spacing-stack-sm)\"><input kendoCheckBox type=\"checkbox\" id=\"f\" [checked]=\"checked\" [indeterminate]=\"indeterminate\" [disabled]=\"disabled\" [attr.aria-invalid]=\"error ? true : null\" /><label for=\"f\" style=\"color:var(--color-text-default)\">{{ label }}</label></div>" };
+    return { props: { label: a.Label, checked: a.Checked === 'On', indeterminate: a.Checked === 'Mixed', disabled: a.State === 'Disabled', error: a.State === 'Error' }, template: "<div style=\"display:flex;align-items:center;gap:var(--spacing-stack-md)\"><input kendoCheckBox type=\"checkbox\" id=\"f\" [checked]=\"checked\" [indeterminate]=\"indeterminate\" [disabled]=\"disabled\" [attr.aria-invalid]=\"error ? true : null\" /><label for=\"f\" style=\"color:var(--color-text-default)\">{{ label }}</label></div>" };
   },
 };
 export default meta;

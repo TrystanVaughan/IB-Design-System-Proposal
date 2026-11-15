@@ -50,3 +50,59 @@ body { background: var(--color-bg-default); color: var(--color-text-default); fo
 .k-button:not(.k-icon-button) { padding-block: 0; padding-inline: var(--spacing-inset-md); gap: var(--spacing-inset-sm); align-items: center; justify-content: center;
   font-family: var(--type-label-family); font-weight: var(--type-label-weight); font-size: var(--type-label-size); line-height: var(--type-label-leading); letter-spacing: var(--type-label-tracking); }
 .k-button-sm:not(.k-icon-button) { font-family: var(--type-label-sm-family); font-weight: var(--type-label-sm-weight); font-size: var(--type-label-sm-size); line-height: var(--type-label-sm-leading); letter-spacing: var(--type-label-sm-tracking); }
+
+/* Pagination from the Figma Page item and Page link: Kendo's pager cannot pin the first and last page, show the summary or draw the Document blocks, so these are plain token-styled elements. */
+.ds-pagination { display: flex; align-items: center; gap: var(--spacing-inset-sm); width: 100%; }
+.ds-pagination__summary { flex: 1 1 auto; margin: 0; font: var(--type-body-sm-weight) var(--type-body-sm-size)/var(--type-body-sm-leading) var(--type-body-sm-family); color: var(--color-text-subtle); }
+.ds-pagination__spacer { flex: 1 1 auto; }
+.ds-page-nav.k-button { width: var(--spacing-control-sm); min-width: var(--spacing-control-sm); padding: 0; }
+.ds-page-item { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: var(--spacing-control-sm); height: var(--spacing-control-sm); padding: 0; cursor: pointer;
+  background: var(--color-bg-default); color: var(--color-text-default); border: 1px solid var(--color-border-interactive); border-radius: var(--radius-control);
+  font: var(--type-label-weight) var(--type-label-size)/var(--type-label-leading) var(--type-label-family); }
+.ds-page-item:hover { background: var(--color-bg-hover); }
+.ds-page-item[aria-current="page"] { background: var(--color-bg-selected); border: 2px solid var(--color-border-selected); }
+.ds-page-ellipsis { display: inline-flex; align-items: center; justify-content: center; width: var(--spacing-control-sm); height: var(--spacing-control-sm); color: var(--color-text-subtle); font: var(--type-label-weight) var(--type-label-size)/var(--type-label-leading) var(--type-label-family); }
+.ds-pagination--document { align-items: stretch; gap: var(--spacing-stack-lg); }
+.ds-page-link { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--spacing-inset-xs); flex: 0 1 22.5rem; padding: var(--spacing-inset-md); text-decoration: none;
+  background: var(--color-bg-default); border: 1px solid var(--color-border-interactive); border-radius: var(--radius-control); }
+.ds-page-link--next { align-items: flex-end; margin-left: auto; text-align: right; }
+.ds-page-link:hover { background: var(--color-bg-hover); }
+.ds-page-link__dir { display: inline-flex; align-items: center; gap: var(--spacing-inset-xs); color: var(--color-text-subtle); font: var(--type-label-sm-weight) var(--type-label-sm-size)/var(--type-label-sm-leading) var(--type-label-sm-family); }
+.ds-page-link__title { color: var(--color-text-link); text-decoration: underline; font: var(--type-label-weight) var(--type-body-size)/var(--type-body-leading) var(--type-label-family); text-decoration: underline; }
+.ds-page-link:hover .ds-page-link__title { color: var(--color-text-link-hover); }
+.ds-page-item:focus-visible, .ds-page-link:focus-visible, .ds-page-nav:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+
+/* Form, icon-button and switch anatomy (matches Figma) */
+.k-button:has(> .k-button-text > ds-icon:only-child) { padding: 0; width: var(--spacing-control-md); }
+.k-button-sm:has(> .k-button-text > ds-icon:only-child) { width: var(--spacing-control-sm); }
+.k-button-lg:has(> .k-button-text > ds-icon:only-child) { width: var(--spacing-control-lg); }
+.ds-field { display: flex; flex-direction: column; gap: var(--spacing-stack-xs); width: 20rem; }
+.ds-field__label-row { display: flex; align-items: baseline; gap: var(--spacing-stack-xs); }
+.ds-field__label { font: var(--type-label-weight) var(--type-label-size)/var(--type-label-leading) var(--type-label-family); color: var(--color-text-default); }
+.ds-field__optional { font: var(--type-body-sm-weight) var(--type-body-sm-size)/var(--type-body-sm-leading) var(--type-body-sm-family); color: var(--color-text-subtle); }
+.ds-field__help, .ds-field__error { margin: 0; font: var(--type-caption-weight) var(--type-caption-size)/var(--type-caption-leading) var(--type-caption-family); }
+.ds-field__help { color: var(--color-text-subtle); }
+.ds-field__error { display: flex; align-items: flex-start; gap: var(--spacing-stack-xs); color: var(--color-text-error); }
+.ds-field__error ds-icon { flex: none; margin-top: 2px; }
+input.k-input, .k-input-inner { padding-block: 0; padding-inline: var(--spacing-inset-md); }
+input.k-input { min-height: var(--spacing-control-md); }
+textarea.k-textarea { padding: var(--spacing-inset-sm) var(--spacing-inset-md); min-height: 6rem; }
+.k-checkbox, .k-radio { width: var(--spacing-icon-md); height: var(--spacing-icon-md); }
+.k-switch { width: 40px; height: 24px; }
+.k-switch .k-switch-track { width: 40px; height: 24px; border: 0; border-radius: 9999px; background: var(--color-border-interactive); }
+.k-switch-on .k-switch-track { background: var(--color-action-primary-bg); }
+.k-switch-label-on, .k-switch-label-off { display: none; }
+.k-switch .k-switch-thumb { width: 16px; height: 16px; border: 0; background: var(--color-bg-default); }
+.k-switch-on .k-switch-thumb { background: var(--color-text-on-action); }
+
+/* Card, dialog, modal anatomy (matches Figma) */
+.k-card { padding: 0; border-radius: var(--radius-control); border: 1px solid var(--color-border-interactive); background: var(--color-bg-default); }
+.k-card-body { padding: var(--spacing-inset-lg); }
+.k-card-header, .k-card-footer { padding: var(--spacing-inset-lg); }
+.k-dialog { border-radius: 12px; box-shadow: var(--shadow-4); }
+.k-window { border-radius: 12px; box-shadow: var(--shadow-4); }
+.k-dialog-titlebar, .k-window-titlebar { padding: var(--spacing-inset-lg) var(--spacing-inset-lg) var(--spacing-inset-sm); }
+.k-dialog-content { padding: 0 var(--spacing-inset-lg) var(--spacing-inset-lg); }
+.k-dialog-actions { padding: var(--spacing-inset-md) var(--spacing-inset-lg) var(--spacing-inset-lg); gap: var(--spacing-inset-sm); }
+.k-notification { padding: var(--spacing-inset-md); gap: var(--spacing-stack-md); min-width: 0; }
+.k-notification { max-width: 560px; }

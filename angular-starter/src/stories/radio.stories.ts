@@ -18,7 +18,7 @@ const meta: Meta<Args> = {
   args: { "Selected": "Off", "State": "Default", "Label": "Label" },
   render: (args) => {
     const a: any = args;
-    return { props: { label: a.Label, checked: a.Selected === 'On', disabled: a.State === 'Disabled', error: a.State === 'Error' }, template: "<div style=\"display:flex;align-items:center;gap:var(--spacing-stack-sm)\"><input kendoRadioButton type=\"radio\" name=\"r\" id=\"f\" [checked]=\"checked\" [disabled]=\"disabled\" [attr.aria-invalid]=\"error ? true : null\" /><label for=\"f\" style=\"color:var(--color-text-default)\">{{ label }}</label></div>" };
+    return { props: { label: a.Label, checked: a.Selected === 'On', disabled: a.State === 'Disabled', error: a.State === 'Error' }, template: "<div style=\"display:flex;align-items:center;gap:var(--spacing-stack-md)\"><input kendoRadioButton type=\"radio\" name=\"r\" id=\"f\" [checked]=\"checked\" [disabled]=\"disabled\" [attr.aria-invalid]=\"error ? true : null\" /><label for=\"f\" style=\"color:var(--color-text-default)\">{{ label }}</label></div>" };
   },
 };
 export default meta;

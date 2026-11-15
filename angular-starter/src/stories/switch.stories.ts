@@ -18,7 +18,7 @@ const meta: Meta<Args> = {
   args: { "On": "Off", "State": "Default", "Label": "Label" },
   render: (args) => {
     const a: any = args;
-    return { props: { label: a.Label, on: a.On === 'On', disabled: a.State === 'Disabled' }, template: "<div style=\"display:flex;align-items:center;gap:var(--spacing-stack-sm)\"><kendo-switch [attr.aria-label]=\"label\" [checked]=\"on\" [disabled]=\"disabled\" /><span style=\"color:var(--color-text-default)\">{{ label }}</span></div>" };
+    return { props: { label: a.Label, on: a.On === 'On', disabled: a.State === 'Disabled' }, template: "<div style=\"display:flex;align-items:center;gap:var(--spacing-stack-md)\"><kendo-switch [attr.aria-label]=\"label\" [checked]=\"on\" [disabled]=\"disabled\" /><span style=\"color:var(--color-text-default)\">{{ label }}</span></div>" };
   },
 };
 export default meta;

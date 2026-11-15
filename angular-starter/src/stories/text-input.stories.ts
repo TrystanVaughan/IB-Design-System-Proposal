@@ -2,6 +2,7 @@
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { NgIf } from '@angular/common';
 import { TextBoxDirective } from '@progress/kendo-angular-inputs';
+import { IconComponent } from '../app/icon';
 
 
 
@@ -9,7 +10,7 @@ type Args = Record<string, any>;
 const meta: Meta<Args> = {
   title: 'Forms/Text input',
   tags: ['autodocs'],
-  decorators: [moduleMetadata({ imports: [NgIf, TextBoxDirective] })],
+  decorators: [moduleMetadata({ imports: [NgIf, TextBoxDirective, IconComponent] })],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=79-253' },
     docs: { description: { component: "A single line of free text. Always show a visible label; placeholder is a hint, never the label. Accessibility: Error shown in text and with an icon, not only a red border. Label programmatically associated. Tailwind: h-control-md data-[size=sm]:h-control-sm rounded-control border-interactive. Kendo: kendo-textbox." } },
@@ -18,7 +19,7 @@ const meta: Meta<Args> = {
   args: { "Label": "Label", "Help text": "Help text", "Error message": "Error message", "Show optional": false, "Value": "Empty", "State": "Default", "Size": "Default" },
   render: (args) => {
     const a: any = args;
-    return { props: { label: a.Label, helpText: a['Help text'], errorMessage: a['Error message'], showOptional: a['Show optional'], value: a.Value === 'Filled' ? 'Maple Grove' : '', disabled: a.State === 'Disabled', readonly: a.State === 'Read-only', error: a.State === 'Error' }, template: "<div style=\"display:flex;flex-direction:column;gap:var(--spacing-stack-xs);width:18rem\">\n      <label for=\"f\" style=\"font:var(--type-label-sm-weight) var(--type-label-sm-size)/var(--type-label-sm-leading) var(--type-label-sm-family);color:var(--color-text-default)\">{{ label }}<span *ngIf=\"showOptional\" style=\"color:var(--color-text-subtle)\"> (optional)</span></label>\n      <input kendoTextBox id=\"f\" aria-describedby=\"d\" [value]=\"value\" [disabled]=\"disabled\" [readonly]=\"readonly\" [attr.aria-invalid]=\"error ? true : null\" />\n      <p id=\"d\" style=\"margin:0;font:var(--type-label-sm-weight) var(--type-label-sm-size)/var(--type-label-sm-leading) var(--type-label-sm-family);color:var(--color-text-subtle)\" [style.color]=\"error ? 'var(--color-text-error)' : 'var(--color-text-subtle)'\">{{ error ? errorMessage : helpText }}</p>\n    </div>" };
+    return { props: { label: a.Label, helpText: a['Help text'], errorMessage: a['Error message'], showOptional: a['Show optional'], value: a.Value === 'Filled' ? 'Maple Grove' : '', disabled: a.State === 'Disabled', readonly: a.State === 'Read-only', error: a.State === 'Error' }, template: "<div class=\"ds-field\">\n      <div class=\"ds-field__label-row\"><label class=\"ds-field__label\" for=\"f\">{{ label }}</label><span *ngIf=\"showOptional\" class=\"ds-field__optional\">(optional)</span></div>\n      <input kendoTextBox id=\"f\" aria-describedby=\"d\" [value]=\"value\" [disabled]=\"disabled\" [readonly]=\"readonly\" [attr.aria-invalid]=\"error ? true : null\" />\n      <p *ngIf=\"!error\" id=\"d\" class=\"ds-field__help\">{{ helpText }}</p>\n      <p *ngIf=\"error\" id=\"d\" class=\"ds-field__error\"><ds-icon name=\"info\" size=\"sm\" />{{ errorMessage }}</p>\n    </div>" };
   },
 };
 export default meta;
