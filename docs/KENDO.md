@@ -167,6 +167,7 @@ Verified by building `angular-starter/` (a Resource library page) and running 20
 - Escape inside `<input type="search">` clears the text instead of closing the Dialog. Handle `keydown.escape` on the input.
 - Dialog actions stretch full width by default: use `layout="end"` to match the system.
 - A custom `cssClass` on a menu item is not styled by the theme: the destructive Delete item needs `color: var(--color-text-error)`.
+- A disabled Button keeps its enabled colours at 0.6 opacity, so it does not match the Figma Disabled state. Override `.k-button.k-disabled` with `--color-action-disabled-bg`, `-text` and `-border` (done in the starter; found by the Storybook Button story).
 - The Grid stripes alternate rows, uses a regular-weight header and a different hover; the starter overrides these (no stripes, Label/Small header, `bg-hover`).
 - The Grid has no accessible name for an empty column heading: give the actions column `title="Actions"` and visually hide it (`headerClass` plus an sr-only style). axe reports an empty table header otherwise.
 - axe reports `aria-required-children` (critical) on the Grid root: Kendo 26.0.0 puts a focusable div inside `role="grid"`. This is Kendo's own markup; test with a screen reader before relying on the Grid for complex data.

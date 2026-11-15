@@ -26,3 +26,4 @@ body { background: var(--color-bg-default); color: var(--color-text-default); fo
 
 /* The actions column has no visible heading but needs an accessible name (empty-table-header). */
 .ds-actions-head .k-column-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.k-button.k-disabled, .k-button:disabled { background-color: var(--color-action-disabled-bg); color: var(--color-action-disabled-text); border-color: var(--color-action-disabled-border); opacity: 1; } /* Kendo dims the enabled colours; the system has disabled tokens */

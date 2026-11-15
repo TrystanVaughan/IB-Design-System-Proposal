@@ -7,7 +7,9 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "sync-ds": "node scripts/sync-design-system.mjs"
+    "sync-ds": "node scripts/sync-design-system.mjs",
+    "storybook": "ng run angular-starter:storybook",
+    "build-storybook": "ng run angular-starter:build-storybook"
   },
   "private": true,
   "packageManager": "npm@10.9.9",
@@ -42,10 +44,18 @@
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@angular-devkit/build-angular": "^22.2.7",
     "@angular/build": "^22.2.7",
     "@angular/cli": "^22.2.7",
     "@angular/compiler-cli": "^22.2.0",
+    "@angular/platform-browser-dynamic": "^22.2.6",
+    "@storybook/addon-a11y": "^10.6.7",
+    "@storybook/addon-designs": "^12.0.0",
+    "@storybook/addon-docs": "^10.6.7",
+    "@storybook/angular": "^10.6.7",
     "prettier": "^3.8.1",
-    "typescript": "~6.0.2"
+    "storybook": "^10.6.7",
+    "typescript": "~6.0.2",
+    "zone.js": "^0.16.3"
   }
 }
