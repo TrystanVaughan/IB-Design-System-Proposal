@@ -1,6 +1,6 @@
 # Planning artefacts: IA maps and journey maps
 
-Every multi-step build (more than one page, or any flow with more than one touchpoint) ships with an information architecture (IA) map and a journey map, generated from one JSON spec before any screens are built.
+Every multi-step build (more than one page, or a flow that moves a person through more than one page or screen; a single page whose states are only overlays, such as a modal, menu or dialog, does not need them) ships with an information architecture (IA) map and a journey map, generated from one JSON spec before any screens are built.
 
 ```
 python3 scripts/planmaps.py plan.json out/

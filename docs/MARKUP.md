@@ -141,8 +141,8 @@ Tabs are navigation: no underline on the label, a bar under the selected tab. Ar
 ```html
 <table class="w-full border border-default rounded-surface">
   <thead><tr class="bg-muted">
-    <th scope="col" class="px-inset-md py-inset-sm text-start type-label text-default">Name</th>
-    <th scope="col" class="px-inset-md py-inset-sm text-end type-label text-default">Mark</th>
+    <th scope="col" class="px-inset-md py-inset-sm text-start type-label-sm text-default">Name</th>
+    <th scope="col" class="px-inset-md py-inset-sm text-end type-label-sm text-default">Mark</th>
   </tr></thead>
   <tbody>
     <tr class="border-b border-soft hover:bg-hover">
@@ -433,7 +433,7 @@ Use the Toolbar once per table, directly above it. Disabled controls use `disabl
 </section>
 
 <!-- Modal: native dialog. Scrolling is locked with overflow-hidden on html; scrollbar-gutter keeps the page still -->
-<dialog id="edit" aria-labelledby="edit-h" class="m-auto w-full max-w-[560px] rounded-overlay bg-default text-default shadow-4 p-0 backdrop:bg-overlay">
+<dialog id="edit" aria-labelledby="edit-h" class="m-auto max-sm:m-0 max-sm:mt-auto w-full max-w-[560px] max-sm:max-w-none rounded-overlay max-sm:rounded-b-none bg-default text-default shadow-4 p-0 backdrop:bg-overlay">
   <div class="flex items-center gap-stack-md px-inset-lg py-inset-md"><h2 id="edit-h" class="type-heading-4 text-default flex-1">Edit your details</h2>
     <button type="button" class="size-control-md rounded-control" aria-label="Close" data-close></button></div>
   <div class="flex flex-col gap-stack-md px-inset-lg py-inset-md"><!-- body --></div>
@@ -442,9 +442,9 @@ Use the Toolbar once per table, directly above it. Disabled controls use `disabl
     <button type="submit" class="min-h-control-md px-inset-md rounded-control type-label bg-action-primary text-on-primary">Save changes</button></div>
 </dialog>
 
-<!-- Search modal: same dialog, with a search field and grouped results -->
+<!-- Search modal: same dialog, with a search field and grouped results. Use open:flex, never plain flex, on a <dialog>: a display utility overrides the closed dialog's display:none and leaves it visible. -->
 <!-- Height rule: results are the point, so give the list the room. Fixed 36rem tall on desktop, never taller than the viewport minus a small top offset, results scroll inside; full-height sheet on mobile; hide the key-hint footer on short viewports (max-height 560px). -->
-<dialog aria-label="Search" class="m-auto sm:mt-[clamp(0.5rem,6dvh,4rem)] sm:h-[36rem] sm:max-h-[calc(100dvh-clamp(0.5rem,6dvh,4rem)-0.5rem)] max-sm:h-dvh max-sm:max-h-none max-sm:rounded-none flex flex-col overflow-hidden w-full max-w-[640px] rounded-overlay bg-default shadow-4 p-0 backdrop:bg-overlay">
+<dialog aria-label="Search" class="m-auto sm:mt-[clamp(0.5rem,6dvh,4rem)] sm:h-[36rem] sm:max-h-[calc(100dvh-clamp(0.5rem,6dvh,4rem)-0.5rem)] max-sm:h-dvh max-sm:max-h-none max-sm:rounded-none open:flex open:flex-col overflow-hidden w-full max-w-[640px] rounded-overlay bg-default shadow-4 p-0 backdrop:bg-overlay">
   <form role="search" class="flex items-center gap-stack-sm border-b border-subtle px-inset-lg py-inset-md">
     <label class="sr-only" for="q">Search</label><input id="q" type="search" class="flex-1 min-h-control-md px-inset-md rounded-control border border-interactive bg-default type-body text-default">
     <button type="button" data-close class="min-h-control-md px-inset-md rounded-control type-label text-default hover:bg-hover">Close</button></form>
@@ -452,6 +452,7 @@ Use the Toolbar once per table, directly above it. Disabled controls use `disabl
     <section aria-labelledby="g1"><h2 id="g1" class="type-overline text-subtle px-inset-md">Courses</h2>
       <ul><li><a href="#" class="flex items-center gap-stack-md px-inset-md py-inset-sm rounded-control text-default hover:bg-hover">Marking with confidence</a></li></ul></section>
     <p role="status" class="sr-only">2 results</p></div>
+  <p class="hidden sm:block [@media(max-height:560px)]:!hidden bg-subtle border-t border-subtle px-inset-lg py-inset-sm type-caption text-subtle">Enter to open · Arrow keys to move · Esc to close</p>
 </dialog>
 ```
 
@@ -496,7 +497,7 @@ These are compositions of existing components. Do not add new tokens or classes 
   </div>
 </div>
 
-<!-- Responsive data table: horizontal scroll inside a focusable region on narrow screens; the caption names it. -->
+<!-- Responsive data table, no popups in the rows: horizontal scroll inside a focusable region on narrow screens; the caption names it. If rows hold a Menu or Select, do not scroll sideways (the popup would be clipped): below 640px swap the table for Record cards (one card per row, a label/value list, the row actions at the foot) and keep the real table for wider screens. -->
 <div role="region" aria-labelledby="t1" tabindex="0" class="overflow-x-auto rounded-surface border border-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
   <table class="w-full min-w-[40rem]"><caption id="t1" class="sr-only">Cohort progress</caption><!-- thead, tbody as the Table component --></table>
 </div>
@@ -523,7 +524,7 @@ Icons above 32px, images and video: set `aspect-ratio` on the container and keep
 
 ```html
 <!-- Resource preview in a Modal (LG): the image is the first page, generated on the server -->
-<dialog aria-labelledby="rp-title" class="m-auto w-full max-w-[720px] rounded-overlay bg-default shadow-4 p-0 backdrop:bg-overlay">
+<dialog aria-labelledby="rp-title" class="m-auto max-sm:m-0 max-sm:mt-auto w-full max-w-[720px] max-sm:max-w-none rounded-overlay max-sm:rounded-b-none bg-default shadow-4 p-0 backdrop:bg-overlay">
   <div class="flex items-center justify-between gap-stack-md px-inset-lg py-inset-md"><h2 id="rp-title" class="type-heading-4 text-default">Marking with confidence</h2><button type="button" aria-label="Close" data-close class="size-control-md grid place-items-center rounded-control hover:bg-hover"><svg class="size-5 text-icon-default" aria-hidden="true"></svg></button></div>
   <figure class="flex flex-col gap-stack-md px-inset-lg py-inset-md">
     <div class="grid place-items-center rounded-surface border border-default bg-subtle p-inset-lg">
@@ -565,3 +566,39 @@ Working, tested reference with the keyboard behaviour: `docs/examples/menu-selec
 ```
 
 Limit the list height with `max-h-80` and let it scroll; do not let a popup run off the viewport. Close on outside click and Escape, and return focus to the trigger.
+
+Placement and behaviour notes:
+- A Menu in the last column opens towards the page: use `end-0` (not `left-0`) so it cannot run off the right edge. Open Menus and Selects at their lowest and rightmost position when testing.
+- Only one popup is open at a time: opening one closes the others.
+- Escape: in `<input type="search">` Chromium clears the text on the first Escape and does not close the modal. Handle Escape on the dialog yourself (close, then return focus to the trigger).
+- `max-h-80` fits seven options and scrolls beyond that; a half-visible last row is the scroll cue. For a short list (seven or fewer) it does not scroll.
+- One trigger attribute per job: do not use the same `data-open` hook for both a popup trigger and its menu items, or the handler binds twice and focus is lost.
+
+## Toolbar, row actions and destructive Dialog
+
+```html
+<!-- Toolbar with labelled controls: label to the left from sm, stacked above on mobile -->
+<div class="flex flex-col sm:flex-row sm:items-center gap-stack-md rounded-surface border border-default bg-subtle p-inset-md">
+  <div class="flex flex-col sm:flex-row sm:items-center gap-stack-xs sm:gap-stack-sm">
+    <span id="subject-l" class="type-label text-default">Subject</span><!-- Select: see above, aria-labelledby="subject-l subject-v" --></div>
+  <div class="flex flex-col sm:flex-row sm:items-center gap-stack-xs sm:gap-stack-sm">
+    <span id="sort-l" class="type-label text-default">Sort by</span><!-- Select --></div>
+  <p class="type-body-sm text-subtle sm:ms-auto" role="status">10 resources</p>
+</div>
+
+<!-- Row actions cell: a Preview/secondary button and an icon-only Menu trigger. Name each trigger with its row. -->
+<td class="px-inset-md py-inset-sm text-end"><div class="relative inline-flex items-center gap-stack-sm">
+  <button type="button" class="inline-flex items-center gap-stack-xs min-h-control-sm px-inset-sm rounded-control border border-interactive type-label-sm text-default hover:bg-hover" aria-label="Preview Fractions and ratios: teacher guide">Preview</button>
+  <button type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for Fractions and ratios: teacher guide" class="grid place-items-center size-control-sm rounded-control hover:bg-hover"></button>
+  <!-- Menu popup: role=menu, class="absolute end-0 top-full z-popover ..." -->
+</div></td>
+
+<!-- Dialog (Destructive): a yes/no decision. The destructive button is last and named for the action; focus starts on Cancel. -->
+<dialog aria-labelledby="del-h" aria-describedby="del-d" class="m-auto max-sm:m-0 max-sm:mt-auto w-full max-w-[440px] max-sm:max-w-none rounded-overlay max-sm:rounded-b-none bg-default shadow-4 p-0 backdrop:bg-overlay">
+  <div class="flex flex-col gap-stack-sm px-inset-lg py-inset-lg"><h2 id="del-h" class="type-heading-4 text-default">Delete this resource?</h2>
+    <p id="del-d" class="type-body text-default">You cannot undo this. The resource is removed for everyone who can see it.</p></div>
+  <div class="flex justify-end gap-stack-sm border-t border-subtle px-inset-lg py-inset-md">
+    <button type="button" autofocus data-close class="min-h-control-md px-inset-md rounded-control border border-interactive type-label text-default">Cancel</button>
+    <button type="button" class="min-h-control-md px-inset-md rounded-control type-label bg-action-destructive text-on-action">Delete resource</button></div>
+</dialog>
+```
