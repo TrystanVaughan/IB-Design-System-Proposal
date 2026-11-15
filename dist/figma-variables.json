@@ -1,0 +1,2107 @@
+{
+  "collections": [
+    {
+      "name": "_Primitives (hidden)",
+      "modes": [
+        "Value"
+      ],
+      "variables": [
+        {
+          "name": "gray/10",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FAFAFA"
+          }
+        },
+        {
+          "name": "gray/20",
+          "type": "COLOR",
+          "values": {
+            "Value": "#F2F2F2"
+          }
+        },
+        {
+          "name": "gray/30",
+          "type": "COLOR",
+          "values": {
+            "Value": "#E0E0E0"
+          }
+        },
+        {
+          "name": "gray/40",
+          "type": "COLOR",
+          "values": {
+            "Value": "#C7C7C7"
+          }
+        },
+        {
+          "name": "gray/50",
+          "type": "COLOR",
+          "values": {
+            "Value": "#808080"
+          }
+        },
+        {
+          "name": "gray/60",
+          "type": "COLOR",
+          "values": {
+            "Value": "#515151"
+          }
+        },
+        {
+          "name": "gray/70",
+          "type": "COLOR",
+          "values": {
+            "Value": "#424242"
+          }
+        },
+        {
+          "name": "gray/80",
+          "type": "COLOR",
+          "values": {
+            "Value": "#333333"
+          }
+        },
+        {
+          "name": "gray/100",
+          "type": "COLOR",
+          "values": {
+            "Value": "#171717"
+          }
+        },
+        {
+          "name": "blue/10",
+          "type": "COLOR",
+          "values": {
+            "Value": "#F3FBFE"
+          }
+        },
+        {
+          "name": "blue/20",
+          "type": "COLOR",
+          "values": {
+            "Value": "#D0F0FB"
+          }
+        },
+        {
+          "name": "blue/40",
+          "type": "COLOR",
+          "values": {
+            "Value": "#A1E2F7"
+          }
+        },
+        {
+          "name": "blue/60",
+          "type": "COLOR",
+          "values": {
+            "Value": "#2ED1FF"
+          }
+        },
+        {
+          "name": "blue/70",
+          "type": "COLOR",
+          "values": {
+            "Value": "#4F91F2"
+          }
+        },
+        {
+          "name": "blue/80",
+          "type": "COLOR",
+          "values": {
+            "Value": "#0158A9"
+          }
+        },
+        {
+          "name": "blue/100",
+          "type": "COLOR",
+          "values": {
+            "Value": "#004A8D"
+          }
+        },
+        {
+          "name": "blue/110",
+          "type": "COLOR",
+          "values": {
+            "Value": "#02205F"
+          }
+        },
+        {
+          "name": "blue/dark",
+          "type": "COLOR",
+          "values": {
+            "Value": "#010E2B"
+          }
+        },
+        {
+          "name": "red/10",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFDEDE"
+          }
+        },
+        {
+          "name": "red/20",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FBBFBF"
+          }
+        },
+        {
+          "name": "red/40",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FF8A8A"
+          }
+        },
+        {
+          "name": "red/60",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FA5A5A"
+          }
+        },
+        {
+          "name": "red/80",
+          "type": "COLOR",
+          "values": {
+            "Value": "#E93333"
+          }
+        },
+        {
+          "name": "red/100",
+          "type": "COLOR",
+          "values": {
+            "Value": "#B40808"
+          }
+        },
+        {
+          "name": "red/110",
+          "type": "COLOR",
+          "values": {
+            "Value": "#911212"
+          }
+        },
+        {
+          "name": "red/120",
+          "type": "COLOR",
+          "values": {
+            "Value": "#650707"
+          }
+        },
+        {
+          "name": "red/dark",
+          "type": "COLOR",
+          "values": {
+            "Value": "#3D0000"
+          }
+        },
+        {
+          "name": "green/10",
+          "type": "COLOR",
+          "values": {
+            "Value": "#E9F2D8"
+          }
+        },
+        {
+          "name": "green/20",
+          "type": "COLOR",
+          "values": {
+            "Value": "#E3EDCE"
+          }
+        },
+        {
+          "name": "green/40",
+          "type": "COLOR",
+          "values": {
+            "Value": "#D4E5B4"
+          }
+        },
+        {
+          "name": "green/60",
+          "type": "COLOR",
+          "values": {
+            "Value": "#BED690"
+          }
+        },
+        {
+          "name": "green/80",
+          "type": "COLOR",
+          "values": {
+            "Value": "#A3C06B"
+          }
+        },
+        {
+          "name": "green/100",
+          "type": "COLOR",
+          "values": {
+            "Value": "#90AE57"
+          }
+        },
+        {
+          "name": "green/110",
+          "type": "COLOR",
+          "values": {
+            "Value": "#454D35"
+          }
+        },
+        {
+          "name": "green/120",
+          "type": "COLOR",
+          "values": {
+            "Value": "#1B2E1B"
+          }
+        },
+        {
+          "name": "green/dark",
+          "type": "COLOR",
+          "values": {
+            "Value": "#243108"
+          }
+        },
+        {
+          "name": "amber/mid",
+          "type": "COLOR",
+          "values": {
+            "Value": "#B6770B"
+          }
+        },
+        {
+          "name": "amber/10",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFF9EE"
+          }
+        },
+        {
+          "name": "amber/20",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFF5D4"
+          }
+        },
+        {
+          "name": "amber/40",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FDD8A0"
+          }
+        },
+        {
+          "name": "amber/60",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FCC066"
+          }
+        },
+        {
+          "name": "amber/80",
+          "type": "COLOR",
+          "values": {
+            "Value": "#F7B550"
+          }
+        },
+        {
+          "name": "amber/100",
+          "type": "COLOR",
+          "values": {
+            "Value": "#EDA63B"
+          }
+        },
+        {
+          "name": "amber/110",
+          "type": "COLOR",
+          "values": {
+            "Value": "#764906"
+          }
+        },
+        {
+          "name": "amber/dark",
+          "type": "COLOR",
+          "values": {
+            "Value": "#4C2E00"
+          }
+        },
+        {
+          "name": "azure/10",
+          "type": "COLOR",
+          "values": {
+            "Value": "#F3F6FC"
+          }
+        },
+        {
+          "name": "azure/20",
+          "type": "COLOR",
+          "values": {
+            "Value": "#E6ECFA"
+          }
+        },
+        {
+          "name": "azure/50",
+          "type": "COLOR",
+          "values": {
+            "Value": "#82A1E5"
+          }
+        },
+        {
+          "name": "brand-tint/20",
+          "type": "COLOR",
+          "values": {
+            "Value": "#CCDBE8"
+          }
+        },
+        {
+          "name": "brand-tint/40",
+          "type": "COLOR",
+          "values": {
+            "Value": "#99B7D1"
+          }
+        },
+        {
+          "name": "brand-tint/60",
+          "type": "COLOR",
+          "values": {
+            "Value": "#6692BB"
+          }
+        },
+        {
+          "name": "brand-tint/80",
+          "type": "COLOR",
+          "values": {
+            "Value": "#336EA4"
+          }
+        },
+        {
+          "name": "data-blue/1",
+          "type": "COLOR",
+          "values": {
+            "Value": "#DBF3FF"
+          }
+        },
+        {
+          "name": "data-blue/2",
+          "type": "COLOR",
+          "values": {
+            "Value": "#9ADBFE"
+          }
+        },
+        {
+          "name": "data-blue/3",
+          "type": "COLOR",
+          "values": {
+            "Value": "#4EC0FF"
+          }
+        },
+        {
+          "name": "data-blue/4",
+          "type": "COLOR",
+          "values": {
+            "Value": "#089BE5"
+          }
+        },
+        {
+          "name": "data-blue/5",
+          "type": "COLOR",
+          "values": {
+            "Value": "#0177BC"
+          }
+        },
+        {
+          "name": "data-blue/6",
+          "type": "COLOR",
+          "values": {
+            "Value": "#1F5587"
+          }
+        },
+        {
+          "name": "data-blue/7",
+          "type": "COLOR",
+          "values": {
+            "Value": "#283648"
+          }
+        },
+        {
+          "name": "data-blue/8",
+          "type": "COLOR",
+          "values": {
+            "Value": "#121B28"
+          }
+        },
+        {
+          "name": "base/black",
+          "type": "COLOR",
+          "values": {
+            "Value": "#000000"
+          }
+        },
+        {
+          "name": "base/white",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFFFFF"
+          }
+        },
+        {
+          "name": "link/base",
+          "type": "COLOR",
+          "values": {
+            "Value": "#0543CB"
+          }
+        },
+        {
+          "name": "pyp/base",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFD200"
+          }
+        },
+        {
+          "name": "pyp/light",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFF3BC"
+          }
+        },
+        {
+          "name": "pyp/dark",
+          "type": "COLOR",
+          "values": {
+            "Value": "#3C3202"
+          }
+        },
+        {
+          "name": "myp/base",
+          "type": "COLOR",
+          "values": {
+            "Value": "#F05133"
+          }
+        },
+        {
+          "name": "myp/light",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFE1DA"
+          }
+        },
+        {
+          "name": "myp/dark",
+          "type": "COLOR",
+          "values": {
+            "Value": "#500D00"
+          }
+        },
+        {
+          "name": "cp/base",
+          "type": "COLOR",
+          "values": {
+            "Value": "#652D89"
+          }
+        },
+        {
+          "name": "cp/light",
+          "type": "COLOR",
+          "values": {
+            "Value": "#F0DEF9"
+          }
+        },
+        {
+          "name": "cp/mid",
+          "type": "COLOR",
+          "values": {
+            "Value": "#A36BCB"
+          }
+        },
+        {
+          "name": "cp/dark",
+          "type": "COLOR",
+          "values": {
+            "Value": "#26003E"
+          }
+        },
+        {
+          "name": "dp/base",
+          "type": "COLOR",
+          "values": {
+            "Value": "#00B5CC"
+          }
+        },
+        {
+          "name": "dp/light",
+          "type": "COLOR",
+          "values": {
+            "Value": "#D6FAFF"
+          }
+        },
+        {
+          "name": "dp/mid",
+          "type": "COLOR",
+          "values": {
+            "Value": "#0092A5"
+          }
+        },
+        {
+          "name": "dp/dark",
+          "type": "COLOR",
+          "values": {
+            "Value": "#003137"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Semantic",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "variables": [
+        {
+          "name": "bg/default",
+          "type": "COLOR",
+          "description": "Page / app canvas.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/base/white"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/base/black"
+            }
+          }
+        },
+        {
+          "name": "bg/subtle",
+          "type": "COLOR",
+          "description": "Secondary surface: cards, panels, table stripes.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/10"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/100"
+            }
+          }
+        },
+        {
+          "name": "bg/muted",
+          "type": "COLOR",
+          "description": "Tertiary surface: wells, sidebars, grouped areas.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/20"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/80"
+            }
+          }
+        },
+        {
+          "name": "bg/inverse",
+          "type": "COLOR",
+          "description": "Inverted surface for small overlays such as tooltips. Pair with text.inverse.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/base/white"
+            }
+          }
+        },
+        {
+          "name": "border/soft",
+          "type": "COLOR",
+          "description": "Dividers and card edges that should be quiet. Decorative: controls still use border/interactive.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/30"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/70"
+            }
+          }
+        },
+        {
+          "name": "bg/action-faint",
+          "type": "COLOR",
+          "description": "Hover surface for cards and rows that are links.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/azure/10"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/dark"
+            }
+          }
+        },
+        {
+          "name": "bg/action-subtle",
+          "type": "COLOR",
+          "description": "Selected or pressed surface for cards and rows that are links.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/azure/20"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/110"
+            }
+          }
+        },
+        {
+          "name": "border/action-soft",
+          "type": "COLOR",
+          "description": "Hover edge of a card or row that is a link. Decorative; the surface change and shadow carry the state.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/azure/50"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/link/base"
+            }
+          }
+        },
+        {
+          "name": "bg/warm",
+          "type": "COLOR",
+          "description": "Warm panel surface for notes and grouped lists. Pair with text/default.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/amber/10"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/amber/dark"
+            }
+          }
+        },
+        {
+          "name": "level/1",
+          "type": "COLOR",
+          "description": "Level 1 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/brand-tint/20"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/data-blue/7"
+            }
+          }
+        },
+        {
+          "name": "level/2",
+          "type": "COLOR",
+          "description": "Level 2 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/brand-tint/40"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/data-blue/6"
+            }
+          }
+        },
+        {
+          "name": "level/3",
+          "type": "COLOR",
+          "description": "Level 3 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/brand-tint/60"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/data-blue/5"
+            }
+          }
+        },
+        {
+          "name": "level/4",
+          "type": "COLOR",
+          "description": "Level 4 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/brand-tint/80"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/data-blue/4"
+            }
+          }
+        },
+        {
+          "name": "level/5",
+          "type": "COLOR",
+          "description": "Level 5 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/60"
+            }
+          }
+        },
+        {
+          "name": "text/default",
+          "type": "COLOR",
+          "description": "Body copy and headings on any bg.*.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/base/white"
+            }
+          }
+        },
+        {
+          "name": "text/subtle",
+          "type": "COLOR",
+          "description": "Secondary copy, captions, helper text on any bg.*.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/60"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/40"
+            }
+          }
+        },
+        {
+          "name": "text/disabled",
+          "type": "COLOR",
+          "description": "Text in disabled controls. Deliberately lighter than text.subtle so disabled reads as disabled; still 3:1+ so it stays legible (inactive controls are exempt from WCAG 1.4.3).",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/50"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/50"
+            }
+          }
+        },
+        {
+          "name": "text/inverse",
+          "type": "COLOR",
+          "description": "Text on an inverted (opposite-mode) surface.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/base/white"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/100"
+            }
+          }
+        },
+        {
+          "name": "text/on-action",
+          "type": "COLOR",
+          "description": "Label on action.primary.* and action.destructive.* fills.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/base/white"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/base/white"
+            }
+          }
+        },
+        {
+          "name": "text/link",
+          "type": "COLOR",
+          "description": "Inline links, link-style buttons.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/link/base"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/40"
+            }
+          }
+        },
+        {
+          "name": "text/link-hover",
+          "type": "COLOR",
+          "description": "Link hover.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/20"
+            }
+          }
+        },
+        {
+          "name": "text/link-pressed",
+          "type": "COLOR",
+          "description": "Link active/pressed.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/20"
+            }
+          }
+        },
+        {
+          "name": "text/error",
+          "type": "COLOR",
+          "description": "Error message text on neutral surfaces (the page, a card, a panel), for example under a field. On feedback.error.bg use feedback.error.text. Always pair with an icon or a prefix, never colour alone.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/red/110"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/red/20"
+            }
+          }
+        },
+        {
+          "name": "text/brand",
+          "type": "COLOR",
+          "description": "Brand-coloured text and icons on any bg.*.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/60"
+            }
+          }
+        },
+        {
+          "name": "border/subtle",
+          "type": "COLOR",
+          "description": "Dividers and decorative separators (no contrast requirement).",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/20"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/80"
+            }
+          }
+        },
+        {
+          "name": "border/default",
+          "type": "COLOR",
+          "description": "Card and container outlines (decorative; below 3:1, not for inputs).",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/40"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/60"
+            }
+          }
+        },
+        {
+          "name": "border/interactive",
+          "type": "COLOR",
+          "description": "Boundaries of inputs, checkboxes, selects: meets 3:1 non-text contrast.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/60"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/40"
+            }
+          }
+        },
+        {
+          "name": "border/disabled",
+          "type": "COLOR",
+          "description": "Outline of disabled controls.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/40"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/60"
+            }
+          }
+        },
+        {
+          "name": "border/focus",
+          "type": "COLOR",
+          "description": "Focus ring (2px+ outline with offset).",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/link/base"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/60"
+            }
+          }
+        },
+        {
+          "name": "action/primary/bg",
+          "type": "COLOR",
+          "description": "Primary button fill. Dark uses a light blue so the button stands out from the black page (3:1+) and takes a dark label.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/link/base"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/40"
+            }
+          }
+        },
+        {
+          "name": "action/primary/bg-hover",
+          "type": "COLOR",
+          "description": "Primary button hover (Dark goes lighter).",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/20"
+            }
+          }
+        },
+        {
+          "name": "action/primary/bg-pressed",
+          "type": "COLOR",
+          "description": "Primary button active/pressed.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/110"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/60"
+            }
+          }
+        },
+        {
+          "name": "action/primary/border-pressed",
+          "type": "COLOR",
+          "description": "Primary pressed outline (separates the pressed fill from the surface).",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/20"
+            }
+          }
+        },
+        {
+          "name": "text/on-primary",
+          "type": "COLOR",
+          "description": "Label on action.primary.* fills. White in Light, dark navy in Dark (the Dark fills are light). Destructive buttons still use text.on-action.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/base/white"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/dark"
+            }
+          }
+        },
+        {
+          "name": "action/destructive/bg",
+          "type": "COLOR",
+          "description": "Destructive button fill.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/red/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/red/100"
+            }
+          }
+        },
+        {
+          "name": "action/destructive/bg-hover",
+          "type": "COLOR",
+          "description": "Destructive hover.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/red/110"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/red/110"
+            }
+          }
+        },
+        {
+          "name": "action/destructive/bg-pressed",
+          "type": "COLOR",
+          "description": "Destructive active/pressed.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/red/120"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/red/120"
+            }
+          }
+        },
+        {
+          "name": "action/disabled/bg",
+          "type": "COLOR",
+          "description": "Disabled button fill (any variant).",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/20"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/80"
+            }
+          }
+        },
+        {
+          "name": "action/disabled/text",
+          "type": "COLOR",
+          "description": "Disabled button label and icon. 3:1+ on action.disabled.bg; lighter than enabled text on purpose.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/50"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/50"
+            }
+          }
+        },
+        {
+          "name": "action/disabled/border",
+          "type": "COLOR",
+          "description": "Disabled button outline.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/40"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/60"
+            }
+          }
+        },
+        {
+          "name": "feedback/error/bg",
+          "type": "COLOR",
+          "description": "Error messages, invalid fields. Surface.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/red/10"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/red/dark"
+            }
+          }
+        },
+        {
+          "name": "feedback/error/text",
+          "type": "COLOR",
+          "description": "Text and icon on feedback.error.bg.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/red/110"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/red/10"
+            }
+          }
+        },
+        {
+          "name": "feedback/error/border",
+          "type": "COLOR",
+          "description": "Outline of feedback.error surfaces.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/red/110"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/red/100"
+            }
+          }
+        },
+        {
+          "name": "feedback/success/bg",
+          "type": "COLOR",
+          "description": "Success confirmations. Surface.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/green/10"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/green/120"
+            }
+          }
+        },
+        {
+          "name": "feedback/success/text",
+          "type": "COLOR",
+          "description": "Text and icon on feedback.success.bg.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/green/110"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/green/10"
+            }
+          }
+        },
+        {
+          "name": "feedback/success/border",
+          "type": "COLOR",
+          "description": "Outline of feedback.success surfaces.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/green/110"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/green/100"
+            }
+          }
+        },
+        {
+          "name": "feedback/warning/bg",
+          "type": "COLOR",
+          "description": "Warnings and cautions. Surface.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/amber/20"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/amber/dark"
+            }
+          }
+        },
+        {
+          "name": "feedback/warning/text",
+          "type": "COLOR",
+          "description": "Text and icon on feedback.warning.bg.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/amber/110"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/amber/10"
+            }
+          }
+        },
+        {
+          "name": "feedback/warning/border",
+          "type": "COLOR",
+          "description": "Outline of feedback.warning surfaces.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/amber/110"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/amber/100"
+            }
+          }
+        },
+        {
+          "name": "feedback/info/bg",
+          "type": "COLOR",
+          "description": "Neutral information. Surface.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/10"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/dark"
+            }
+          }
+        },
+        {
+          "name": "feedback/info/text",
+          "type": "COLOR",
+          "description": "Text and icon on feedback.info.bg.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/40"
+            }
+          }
+        },
+        {
+          "name": "feedback/info/border",
+          "type": "COLOR",
+          "description": "Outline of feedback.info surfaces.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/60"
+            }
+          }
+        },
+        {
+          "name": "icon/default",
+          "type": "COLOR",
+          "description": "Standalone icons and icons beside body text.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/60"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/40"
+            }
+          }
+        },
+        {
+          "name": "icon/brand",
+          "type": "COLOR",
+          "description": "Brand-coloured icons.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/60"
+            }
+          }
+        },
+        {
+          "name": "icon/success",
+          "type": "COLOR",
+          "description": "Success icons. Always pair with a label or shape, never colour alone.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/green/110"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/green/100"
+            }
+          }
+        },
+        {
+          "name": "icon/error",
+          "type": "COLOR",
+          "description": "Error icons. Always pair with a label or shape, never colour alone.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/red/110"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/red/40"
+            }
+          }
+        },
+        {
+          "name": "icon/warning",
+          "type": "COLOR",
+          "description": "Warning icons. Always pair with a label or shape, never colour alone.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/amber/110"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/amber/100"
+            }
+          }
+        },
+        {
+          "name": "icon/info",
+          "type": "COLOR",
+          "description": "Info icons. Always pair with a label or shape, never colour alone.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/60"
+            }
+          }
+        },
+        {
+          "name": "icon/on-action",
+          "type": "COLOR",
+          "description": "Icon on action.destructive.* fills.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/base/white"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/base/white"
+            }
+          }
+        },
+        {
+          "name": "icon/on-primary",
+          "type": "COLOR",
+          "description": "Icon on action.primary.* fills.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/base/white"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/dark"
+            }
+          }
+        },
+        {
+          "name": "icon/disabled",
+          "type": "COLOR",
+          "description": "Disabled icon. Same value as text.disabled and action.disabled.text.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/50"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/50"
+            }
+          }
+        },
+        {
+          "name": "text/body",
+          "type": "COLOR",
+          "description": "Long-form body copy. Off-white in dark mode to reduce glare on thin strokes (CJK, Arabic, Devanagari).",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/10"
+            }
+          }
+        },
+        {
+          "name": "bg/hover",
+          "type": "COLOR",
+          "description": "Row and list-item hover.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/20"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/80"
+            }
+          }
+        },
+        {
+          "name": "bg/selected",
+          "type": "COLOR",
+          "description": "Selected row, item or cell.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/10"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/dark"
+            }
+          }
+        },
+        {
+          "name": "border/selected",
+          "type": "COLOR",
+          "description": "Outline or edge marker of a selected item.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/60"
+            }
+          }
+        },
+        {
+          "name": "border/strong",
+          "type": "COLOR",
+          "description": "Meaningful non-text lines (3:1+ on every surface): chart axes, separators that carry structure.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/50"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/50"
+            }
+          }
+        },
+        {
+          "name": "bg/highlight",
+          "type": "COLOR",
+          "description": "Highlighted / marked text in running copy.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/amber/20"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/amber/dark"
+            }
+          }
+        },
+        {
+          "name": "bg/code",
+          "type": "COLOR",
+          "description": "Code and maths blocks, inline code.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/20"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/80"
+            }
+          }
+        },
+        {
+          "name": "data/axis",
+          "type": "COLOR",
+          "description": "Chart axes and baselines.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/50"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/50"
+            }
+          }
+        },
+        {
+          "name": "data/gridline",
+          "type": "COLOR",
+          "description": "Chart gridlines (decorative).",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/20"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/80"
+            }
+          }
+        },
+        {
+          "name": "data/label",
+          "type": "COLOR",
+          "description": "Axis labels, legends, data labels.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/60"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/40"
+            }
+          }
+        },
+        {
+          "name": "data/outline",
+          "type": "COLOR",
+          "description": "Outline for every chart mark (bars, areas, points, legend swatches), 1px. One colour for all series so marks stay consistent and each mark meets 3:1 against the surface even when its fill does not (e.g. PYP yellow).",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/60"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/40"
+            }
+          }
+        },
+        {
+          "name": "data/status/positive",
+          "type": "COLOR",
+          "description": "Positive / on-track marks. Blue, not green, so it stays distinct from negative for colour-blind users.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/80"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/70"
+            }
+          }
+        },
+        {
+          "name": "data/status/negative",
+          "type": "COLOR",
+          "description": "Negative / at-risk marks.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/red/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/red/40"
+            }
+          }
+        },
+        {
+          "name": "data/status/warning",
+          "type": "COLOR",
+          "description": "Warning marks.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/amber/mid"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/amber/60"
+            }
+          }
+        },
+        {
+          "name": "data/status/neutral",
+          "type": "COLOR",
+          "description": "Neutral or no-change marks.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/50"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/50"
+            }
+          }
+        },
+        {
+          "name": "data/category/1",
+          "type": "COLOR",
+          "description": "Categorical series 1. Use in order; pair with direct labels or patterns.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/80"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/70"
+            }
+          }
+        },
+        {
+          "name": "data/category/2",
+          "type": "COLOR",
+          "description": "Categorical series 2. Use in order; pair with direct labels or patterns.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/myp/base"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/myp/base"
+            }
+          }
+        },
+        {
+          "name": "data/category/3",
+          "type": "COLOR",
+          "description": "Categorical series 3. Use in order; pair with direct labels or patterns.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/cp/base"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/cp/mid"
+            }
+          }
+        },
+        {
+          "name": "data/category/4",
+          "type": "COLOR",
+          "description": "Categorical series 4. Use in order; pair with direct labels or patterns.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/dp/mid"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/dp/base"
+            }
+          }
+        },
+        {
+          "name": "data/category/5",
+          "type": "COLOR",
+          "description": "Categorical series 5. Use in order; pair with direct labels or patterns.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/pyp/base"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/pyp/base"
+            }
+          }
+        },
+        {
+          "name": "data/category/6",
+          "type": "COLOR",
+          "description": "Categorical series 6. Use in order; pair with direct labels or patterns.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/50"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/gray/50"
+            }
+          }
+        },
+        {
+          "name": "data/programme/pyp",
+          "type": "COLOR",
+          "description": "PYP series in charts.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/pyp/base"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/pyp/base"
+            }
+          }
+        },
+        {
+          "name": "data/programme/myp",
+          "type": "COLOR",
+          "description": "MYP series in charts.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/myp/base"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/myp/base"
+            }
+          }
+        },
+        {
+          "name": "data/programme/dp",
+          "type": "COLOR",
+          "description": "DP series in charts.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/dp/mid"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/dp/base"
+            }
+          }
+        },
+        {
+          "name": "data/programme/cp",
+          "type": "COLOR",
+          "description": "CP series in charts.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/cp/base"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/cp/mid"
+            }
+          }
+        },
+        {
+          "name": "data/seq/1",
+          "type": "COLOR",
+          "description": "Sequential scale step 1 of 8 (low to high). Reverses in dark mode so high values stay prominent.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/data-blue/1"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/data-blue/8"
+            }
+          }
+        },
+        {
+          "name": "data/seq/2",
+          "type": "COLOR",
+          "description": "Sequential scale step 2 of 8 (low to high). Reverses in dark mode so high values stay prominent.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/data-blue/2"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/data-blue/7"
+            }
+          }
+        },
+        {
+          "name": "data/seq/3",
+          "type": "COLOR",
+          "description": "Sequential scale step 3 of 8 (low to high). Reverses in dark mode so high values stay prominent.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/data-blue/3"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/data-blue/6"
+            }
+          }
+        },
+        {
+          "name": "data/seq/4",
+          "type": "COLOR",
+          "description": "Sequential scale step 4 of 8 (low to high). Reverses in dark mode so high values stay prominent.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/data-blue/4"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/data-blue/5"
+            }
+          }
+        },
+        {
+          "name": "data/seq/5",
+          "type": "COLOR",
+          "description": "Sequential scale step 5 of 8 (low to high). Reverses in dark mode so high values stay prominent.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/data-blue/5"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/data-blue/4"
+            }
+          }
+        },
+        {
+          "name": "data/seq/6",
+          "type": "COLOR",
+          "description": "Sequential scale step 6 of 8 (low to high). Reverses in dark mode so high values stay prominent.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/data-blue/6"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/data-blue/3"
+            }
+          }
+        },
+        {
+          "name": "data/seq/7",
+          "type": "COLOR",
+          "description": "Sequential scale step 7 of 8 (low to high). Reverses in dark mode so high values stay prominent.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/data-blue/7"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/data-blue/2"
+            }
+          }
+        },
+        {
+          "name": "data/seq/8",
+          "type": "COLOR",
+          "description": "Sequential scale step 8 of 8 (low to high). Reverses in dark mode so high values stay prominent.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/data-blue/8"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/data-blue/1"
+            }
+          }
+        },
+        {
+          "name": "brand/bg-strong",
+          "type": "COLOR",
+          "description": "Strongest brand fill: headers, hero bands.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/100"
+            }
+          }
+        },
+        {
+          "name": "brand/bg",
+          "type": "COLOR",
+          "description": "Standard brand fill.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/80"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/80"
+            }
+          }
+        },
+        {
+          "name": "brand/bg-subtle",
+          "type": "COLOR",
+          "description": "Tinted brand surface.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/20"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/110"
+            }
+          }
+        },
+        {
+          "name": "brand/bg-faint",
+          "type": "COLOR",
+          "description": "Faintest brand surface. With brand/text-on-subtle, brand/border and brand/accent, the org-wide equivalent of programme/*.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/10"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/dark"
+            }
+          }
+        },
+        {
+          "name": "brand/border",
+          "type": "COLOR",
+          "description": "Outline of brand surfaces (decorative). Org-wide equivalent of programme/*/border.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/100"
+            }
+          }
+        },
+        {
+          "name": "brand/accent",
+          "type": "COLOR",
+          "description": "Brand identity colour for decorative use: rules, stripes, quote bars. Org-wide equivalent of programme/*/accent.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/blue/60"
+            }
+          }
+        },
+        {
+          "name": "brand/text-on-strong",
+          "type": "COLOR",
+          "description": "Text on brand.bg-strong and brand.bg.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/base/white"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/base/white"
+            }
+          }
+        },
+        {
+          "name": "brand/border-focus",
+          "type": "COLOR",
+          "description": "Focus ring on brand.bg-strong, where border/focus is under 2:1 in Light (1.1:1). Use on the Utility bar and any control on a brand strip.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/base/white"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/base/white"
+            }
+          }
+        },
+        {
+          "name": "brand/text-on-subtle",
+          "type": "COLOR",
+          "description": "Text on brand.bg-subtle and brand.bg-faint.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/blue/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/base/white"
+            }
+          }
+        },
+        {
+          "name": "programme/pyp/bg",
+          "type": "COLOR",
+          "description": "Primary Years Programme surface: tags, badges, section bands.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/pyp/light"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/pyp/dark"
+            }
+          }
+        },
+        {
+          "name": "programme/pyp/text",
+          "type": "COLOR",
+          "description": "Text on programme.pyp.bg.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/base/white"
+            }
+          }
+        },
+        {
+          "name": "programme/pyp/border",
+          "type": "COLOR",
+          "description": "Outline of programme.pyp surfaces (decorative).",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/pyp/base"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/pyp/base"
+            }
+          }
+        },
+        {
+          "name": "programme/pyp/accent",
+          "type": "COLOR",
+          "description": "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/pyp/base"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/pyp/base"
+            }
+          }
+        },
+        {
+          "name": "programme/myp/bg",
+          "type": "COLOR",
+          "description": "Middle Years Programme surface: tags, badges, section bands.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/myp/light"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/myp/dark"
+            }
+          }
+        },
+        {
+          "name": "programme/myp/text",
+          "type": "COLOR",
+          "description": "Text on programme.myp.bg.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/base/white"
+            }
+          }
+        },
+        {
+          "name": "programme/myp/border",
+          "type": "COLOR",
+          "description": "Outline of programme.myp surfaces (decorative).",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/myp/base"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/myp/base"
+            }
+          }
+        },
+        {
+          "name": "programme/myp/accent",
+          "type": "COLOR",
+          "description": "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/myp/base"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/myp/base"
+            }
+          }
+        },
+        {
+          "name": "programme/dp/bg",
+          "type": "COLOR",
+          "description": "Diploma Programme surface: tags, badges, section bands.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/dp/light"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/dp/dark"
+            }
+          }
+        },
+        {
+          "name": "programme/dp/text",
+          "type": "COLOR",
+          "description": "Text on programme.dp.bg.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/base/white"
+            }
+          }
+        },
+        {
+          "name": "programme/dp/border",
+          "type": "COLOR",
+          "description": "Outline of programme.dp surfaces (decorative).",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/dp/base"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/dp/base"
+            }
+          }
+        },
+        {
+          "name": "programme/dp/accent",
+          "type": "COLOR",
+          "description": "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/dp/base"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/dp/base"
+            }
+          }
+        },
+        {
+          "name": "programme/cp/bg",
+          "type": "COLOR",
+          "description": "Career-related Programme surface: tags, badges, section bands.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/cp/light"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/cp/dark"
+            }
+          }
+        },
+        {
+          "name": "programme/cp/text",
+          "type": "COLOR",
+          "description": "Text on programme.cp.bg.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/gray/100"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/base/white"
+            }
+          }
+        },
+        {
+          "name": "programme/cp/border",
+          "type": "COLOR",
+          "description": "Outline of programme.cp surfaces (decorative).",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/cp/base"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/cp/base"
+            }
+          }
+        },
+        {
+          "name": "programme/cp/accent",
+          "type": "COLOR",
+          "description": "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons.",
+          "values": {
+            "light": {
+              "alias": "_Primitives (hidden)/cp/base"
+            },
+            "dark": {
+              "alias": "_Primitives (hidden)/cp/base"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

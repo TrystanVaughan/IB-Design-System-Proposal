@@ -1,0 +1,151 @@
+{
+  "categories": [
+    {
+      "label": "Overview",
+      "icon": "graduation-cap",
+      "href": "#",
+      "panel": {
+        "lists": [
+          [
+            {
+              "label": "Introduction",
+              "href": "#",
+              "level": "heading"
+            },
+            {
+              "label": "Planning",
+              "href": "#",
+              "level": "heading"
+            },
+            {
+              "label": "Core ideas",
+              "href": "#",
+              "level": "heading"
+            },
+            {
+              "label": "Wellbeing",
+              "href": "#",
+              "level": "heading"
+            }
+          ],
+          [
+            {
+              "label": "Programme guidance",
+              "href": "#",
+              "level": "heading"
+            },
+            {
+              "label": "Approaches",
+              "href": "#",
+              "level": "item"
+            },
+            {
+              "label": "Inquiry",
+              "href": "#",
+              "level": "item"
+            },
+            {
+              "label": "Contexts",
+              "href": "#",
+              "level": "item"
+            },
+            {
+              "label": "Concepts",
+              "href": "#",
+              "level": "item"
+            },
+            {
+              "label": "Community",
+              "href": "#",
+              "level": "item"
+            },
+            {
+              "label": "Barriers",
+              "href": "#",
+              "level": "item"
+            },
+            {
+              "label": "Collaboration",
+              "href": "#",
+              "level": "item"
+            },
+            {
+              "label": "Assessment",
+              "href": "#",
+              "level": "item"
+            }
+          ],
+          [
+            {
+              "label": "Policies",
+              "href": "#",
+              "level": "heading"
+            },
+            {
+              "label": "Integrity",
+              "href": "#",
+              "level": "item"
+            },
+            {
+              "label": "Access",
+              "href": "#",
+              "level": "item"
+            },
+            {
+              "label": "Assessment",
+              "href": "#",
+              "level": "item"
+            },
+            {
+              "label": "Inclusion",
+              "href": "#",
+              "level": "item"
+            },
+            {
+              "label": "Language",
+              "href": "#",
+              "level": "item"
+            }
+          ]
+        ],
+        "topResources": {
+          "title": "Top resources",
+          "links": [
+            {
+              "label": "Getting started guide",
+              "href": "#"
+            },
+            {
+              "label": "Glossary of terms",
+              "href": "#"
+            },
+            {
+              "label": "Programme overview",
+              "href": "#"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Teaching",
+      "icon": "award",
+      "href": "#"
+    },
+    {
+      "label": "Assessment",
+      "icon": "list",
+      "href": "#"
+    },
+    {
+      "label": "Support",
+      "icon": "user",
+      "href": "#"
+    },
+    {
+      "label": "Training",
+      "icon": "users",
+      "href": "#"
+    }
+  ]
+}

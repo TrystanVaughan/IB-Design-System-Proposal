@@ -1,0 +1,51 @@
+PASS first run redirects to welcome
+PASS onboarding step 1: empty name gives error summary with focus
+PASS onboarding moves to step 2 of 3
+PASS onboarding step 2: needs a subject
+PASS onboarding ends on dashboard, focus on h1
+PASS catalogue empty state when nothing matches
+PASS subject + level filters narrow the results
+PASS search finds Writing fair assessment tasks
+PASS bookmark toggles
+PASS course detail shows Enrol
+PASS after enrol the button becomes Start course and a toast confirms
+PASS lesson player opens on lesson 1
+PASS mark complete updates lesson progress
+PASS dashboard shows the same progress (Continue learning)
+PASS progress table shows the same progress
+PASS notes persist per lesson after reload
+PASS all six lessons complete
+PASS next after the last lesson is the assessment
+PASS empty submit: error summary focused with 5 linked errors
+PASS inline errors are linked to fields
+PASS error link moves focus to the field
+PASS impossible date is rejected with a named error
+PASS fail: results page says not passed with 1 out of 5
+PASS quiz result announced in a live region
+PASS per question feedback listed
+PASS no certificate before passing
+PASS retry returns to a blank quiz
+PASS pass: 5 out of 5, You passed
+PASS certificate toast shown
+PASS certificate shows name and course
+PASS print stylesheet hides header, footer and controls
+PASS after reload dashboard counts 2 certificates
+PASS progress table marks the course Completed
+PASS progress table sorts both ways with aria-sort
+PASS empty reply is rejected inline
+PASS reply persists after reload
+PASS switching role opens the Course lead area with its sidebar
+PASS create step 1 validates
+PASS syllabus builder adds and reorders lessons
+PASS syllabus builder removes a lesson
+PASS review step shows a Summary list and the attached file row
+PASS published course appears in the catalogue
+PASS analytics shows 4 stat cards and a learner table
+PASS Theme control sets data-theme=dark and it survives reload
+PASS System removes the attribute
+PASS unknown route shows the not found Empty state
+PASS unknown course id shows an error state
+PASS no console errors during the journey
+PASS no external network requests
+
+49 of 49 checks passed

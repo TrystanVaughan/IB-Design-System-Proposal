@@ -1,0 +1,80 @@
+PASS first Tab stop is the skip link, visible
+PASS skip link moves focus to the h1
+PASS Tab from the heading reaches the search field
+PASS typing filters live and focus stays in the field
+PASS result count is announced in the live region
+PASS Tab reaches the Subject select; arrow key changes it
+PASS subject filter applied by keyboard, focus kept
+PASS Tab enters the Level radio group on the checked radio
+PASS arrow key selects Introductory, focus kept after re-render
+PASS Space ticks the first Format checkbox
+PASS Tab reaches the Free switch
+PASS Space turns the switch on (aria-checked) and focus stays
+PASS next stop is Clear filters, now enabled
+PASS Enter clears the filters and returns focus to search
+PASS Tab reaches the sort select
+PASS sort changed to Title A to Z by keyboard
+PASS each result offers its title link then its Save button
+PASS Enter bookmarks the course; focus stays on the button
+PASS Tab reaches page 2 in the pagination
+PASS Enter loads page 2 and focus moves to the results heading
+PASS Shift+Tab walks back to the account button
+PASS Enter opens the account menu and focuses the first item
+PASS arrow keys and End move within the menu
+PASS Escape closes the menu and returns focus to the trigger
+PASS Tab into results and open a course with Enter
+PASS Enter on a title link opens the course and focus lands on its h1
+PASS educator 1280px #/dashboard: 37 Tab stops, all with a visible 2px focus ring
+PASS educator 1280px #/dashboard: all block-level targets are at least 24 by 24px
+PASS educator 1280px #/catalogue: 44 Tab stops, all with a visible 2px focus ring
+PASS educator 1280px #/catalogue: all block-level targets are at least 24 by 24px
+PASS educator 1280px #/course/c1: 36 Tab stops, all with a visible 2px focus ring
+PASS educator 1280px #/course/c1: all block-level targets are at least 24 by 24px
+PASS educator 1280px #/course/c1/lesson/c1-l5: 38 Tab stops, all with a visible 2px focus ring
+PASS educator 1280px #/course/c1/lesson/c1-l5: all block-level targets are at least 24 by 24px
+PASS educator 1280px #/course/c1/quiz: 37 Tab stops, all with a visible 2px focus ring
+PASS educator 1280px #/course/c1/quiz: all block-level targets are at least 24 by 24px
+PASS educator 1280px #/progress: 34 Tab stops, all with a visible 2px focus ring
+PASS educator 1280px #/progress: all block-level targets are at least 24 by 24px
+PASS educator 1280px #/certificate/c8: 26 Tab stops, all with a visible 2px focus ring
+PASS educator 1280px #/certificate/c8: all block-level targets are at least 24 by 24px
+PASS educator 1280px #/community/c1: 30 Tab stops, all with a visible 2px focus ring
+PASS educator 1280px #/community/c1: all block-level targets are at least 24 by 24px
+PASS educator 1280px #/community/thread/t1: 28 Tab stops, all with a visible 2px focus ring
+PASS educator 1280px #/community/thread/t1: all block-level targets are at least 24 by 24px
+PASS educator 1280px #/settings: 37 Tab stops, all with a visible 2px focus ring
+PASS educator 1280px #/settings: all block-level targets are at least 24 by 24px
+PASS educator 375px #/dashboard: 31 Tab stops, all with a visible 2px focus ring
+PASS educator 375px #/dashboard: all block-level targets are at least 24 by 24px
+PASS educator 375px #/catalogue: 33 Tab stops, all with a visible 2px focus ring
+PASS educator 375px #/catalogue: all block-level targets are at least 24 by 24px
+PASS educator 375px #/course/c1: 30 Tab stops, all with a visible 2px focus ring
+PASS educator 375px #/course/c1: all block-level targets are at least 24 by 24px
+PASS educator 375px #/course/c1/lesson/c1-l5: 27 Tab stops, all with a visible 2px focus ring
+PASS educator 375px #/course/c1/lesson/c1-l5: all block-level targets are at least 24 by 24px
+PASS educator 375px #/course/c1/quiz: 31 Tab stops, all with a visible 2px focus ring
+PASS educator 375px #/course/c1/quiz: all block-level targets are at least 24 by 24px
+PASS educator 375px #/progress: 24 Tab stops, all with a visible 2px focus ring
+PASS educator 375px #/progress: all block-level targets are at least 24 by 24px
+PASS educator 375px #/certificate/c8: 20 Tab stops, all with a visible 2px focus ring
+PASS educator 375px #/certificate/c8: all block-level targets are at least 24 by 24px
+PASS educator 375px #/community/c1: 24 Tab stops, all with a visible 2px focus ring
+PASS educator 375px #/community/c1: all block-level targets are at least 24 by 24px
+PASS educator 375px #/community/thread/t1: 22 Tab stops, all with a visible 2px focus ring
+PASS educator 375px #/community/thread/t1: all block-level targets are at least 24 by 24px
+PASS educator 375px #/settings: 31 Tab stops, all with a visible 2px focus ring
+PASS educator 375px #/settings: all block-level targets are at least 24 by 24px
+PASS lead 1280px #/lead/courses: 62 Tab stops, all with a visible 2px focus ring
+PASS lead 1280px #/lead/courses: all block-level targets are at least 24 by 24px
+PASS lead 1280px #/lead/create: 40 Tab stops, all with a visible 2px focus ring
+PASS lead 1280px #/lead/create: all block-level targets are at least 24 by 24px
+PASS lead 1280px #/lead/analytics: 35 Tab stops, all with a visible 2px focus ring
+PASS lead 1280px #/lead/analytics: all block-level targets are at least 24 by 24px
+PASS lead 375px #/lead/courses: 48 Tab stops, all with a visible 2px focus ring
+PASS lead 375px #/lead/courses: all block-level targets are at least 24 by 24px
+PASS lead 375px #/lead/create: 29 Tab stops, all with a visible 2px focus ring
+PASS lead 375px #/lead/create: all block-level targets are at least 24 by 24px
+PASS lead 375px #/lead/analytics: 20 Tab stops, all with a visible 2px focus ring
+PASS lead 375px #/lead/analytics: all block-level targets are at least 24 by 24px
+
+78 of 78 checks passed

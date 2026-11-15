@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="KENDO">
+<link rel="stylesheet" href="TOKENS">
+<link rel="stylesheet" href="FOUND">
+BRIDGE
+<style>body{margin:0;padding:24px;background:var(--color-bg-default);color:var(--color-text-default);font-family:var(--font-sans)}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:20px}h3{margin:16px 0 8px;font-size:14px}
+.pop{position:relative;height:150px;width:240px}</style></head><body>
+<h3>Buttons</h3><div class="row">
+<button class="k-button k-button-md k-rounded-md k-button-solid k-button-primary"><span class="k-button-text">Primary</span></button>
+<button class="k-button k-button-md k-rounded-md k-button-solid k-button-base"><span class="k-button-text">Base</span></button>
+<button class="k-button k-button-md k-rounded-md k-button-solid k-button-error"><span class="k-button-text">Destructive</span></button>
+<button class="k-button k-button-md k-rounded-md k-button-outline k-button-primary"><span class="k-button-text">Outline</span></button>
+<button class="k-button k-button-md k-rounded-md k-button-flat k-button-primary"><span class="k-button-text">Flat</span></button>
+<button class="k-button k-button-md k-rounded-md k-button-solid k-button-base" disabled><span class="k-button-text">Disabled</span></button>
+<button class="k-button k-button-md k-rounded-md k-button-solid k-button-info"><span class="k-button-text">Info</span></button>
+<button class="k-button k-button-md k-rounded-md k-button-solid k-button-success"><span class="k-button-text">Success</span></button>
+<button class="k-button k-button-md k-rounded-md k-button-solid k-button-warning"><span class="k-button-text">Warning</span></button>
+<button class="k-button k-button-md k-rounded-md k-button-solid k-button-secondary"><span class="k-button-text">Secondary</span></button>
+<button class="k-button k-button-md k-rounded-md k-button-solid k-button-tertiary"><span class="k-button-text">Tertiary</span></button>
+<button class="k-button k-button-md k-rounded-md k-button-solid k-button-inverse"><span class="k-button-text">Inverse</span></button>
+</div>
+<h3>Inputs</h3><div class="row">
+<span class="k-input k-input-md k-rounded-md k-input-solid"><input class="k-input-inner" placeholder="Text input" value="Value"></span>
+<span class="k-input k-input-md k-rounded-md k-input-solid k-invalid"><input class="k-input-inner" value="Invalid"></span>
+<span class="k-input k-input-md k-rounded-md k-input-solid k-disabled"><input class="k-input-inner" disabled value="Disabled"></span>
+<span class="k-picker k-dropdownlist k-picker-md k-rounded-md k-picker-solid"><span class="k-input-inner"><span class="k-input-value-text">Dropdown</span></span><button class="k-input-button k-button k-icon-button k-button-md k-button-solid k-button-base"><span class="k-button-icon k-icon">v</span></button></span>
+<input type="checkbox" class="k-checkbox k-checkbox-md k-rounded-md" checked><input type="checkbox" class="k-checkbox k-checkbox-md k-rounded-md">
+<input type="radio" class="k-radio k-radio-md" checked>
+<span class="k-switch k-switch-md k-switch-on k-rounded-full"><span class="k-switch-track k-rounded-full"><span class="k-switch-label-on">On</span><span class="k-switch-label-off">Off</span></span><span class="k-switch-thumb-wrap"><span class="k-switch-thumb k-rounded-full"></span></span></span>
+</div>
+<h3>Chips, notifications, tooltip, popup, dialog</h3><div class="row">
+<span class="k-chip k-chip-md k-rounded-md k-chip-solid k-chip-base"><span class="k-chip-label">Chip</span></span>
+<span class="k-chip k-chip-md k-rounded-md k-chip-solid k-chip-primary"><span class="k-chip-label">Primary</span></span>
+<span class="k-chip k-chip-md k-rounded-md k-chip-outline k-chip-error"><span class="k-chip-label">Error</span></span>
+<div class="k-notification k-notification-success"><span class="k-notification-content">Success</span></div>
+<div class="k-notification k-notification-error"><span class="k-notification-content">Error</span></div>
+<div class="k-notification k-notification-warning"><span class="k-notification-content">Warning</span></div>
+<div class="k-notification k-notification-info"><span class="k-notification-content">Info</span></div>
+<div class="k-tooltip" style="position:static">Tooltip</div>
+</div>
+<div class="row" style="align-items:flex-start">
+<div class="pop"><div class="k-animation-container k-animation-container-shown" style="position:absolute;top:0"><div class="k-popup k-dropdown-popup"><ul class="k-list k-list-md"><li class="k-list-item"><span class="k-list-item-text">Item one</span></li><li class="k-list-item k-hover"><span class="k-list-item-text">Hovered</span></li><li class="k-list-item k-selected"><span class="k-list-item-text">Selected</span></li><li class="k-list-item k-focus"><span class="k-list-item-text">Focused</span></li></ul></div></div></div>
+<div class="k-window k-dialog" style="position:static;width:300px"><div class="k-window-titlebar k-dialog-titlebar"><span class="k-window-title k-dialog-title">Dialog</span></div><div class="k-window-content k-dialog-content">Body text</div><div class="k-actions k-dialog-actions"><button class="k-button k-button-md k-button-solid k-button-primary"><span class="k-button-text">OK</span></button></div></div>
+</div>
+<h3>Tabs and grid</h3>
+<div class="k-tabstrip k-tabstrip-top"><div class="k-tabstrip-items-wrapper"><ul class="k-tabstrip-items k-reset"><li class="k-item k-active k-tabstrip-item"><span class="k-link">Active</span></li><li class="k-item k-tabstrip-item"><span class="k-link">Other</span></li></ul></div><div class="k-tabstrip-content k-content k-active">Content</div></div>
+<div class="k-grid" style="margin-top:12px"><table class="k-grid-table"><thead class="k-grid-header"><tr><th class="k-table-th">Name</th><th class="k-table-th">Status</th></tr></thead>
+<tbody><tr class="k-table-row"><td class="k-table-td">Row one</td><td class="k-table-td">Open</td></tr><tr class="k-table-row k-alt"><td class="k-table-td">Row two</td><td class="k-table-td">Closed</td></tr><tr class="k-table-row k-selected"><td class="k-table-td">Selected</td><td class="k-table-td">Open</td></tr></tbody></table></div>
+</body></html>

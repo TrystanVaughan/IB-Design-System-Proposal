@@ -1,0 +1,24 @@
+@import "/tmp/cold/out/build/node_modules/tailwindcss/index.css";
+@import "./tailwind.css";
+@source "./index.html";
+@source "./src";
+
+/* Additions built from system tokens only (see LOG.md section 5). */
+@layer base {
+  html { background-color: var(--color-bg-default); color: var(--color-text-default); font-family: var(--font-sans); }
+  summary::-webkit-details-marker { display: none; }
+  dialog { color: var(--color-text-default); }
+}
+
+/* Print: used by the certificate page. Colours and widths are system tokens. */
+@media print {
+  #site-header, #site-footer, #lead-sidebar, #toasts, #skip { display: none !important; }
+  #main { padding: 0 !important; max-width: none !important; }
+  .certificate {
+    border: var(--border-width-thick) solid var(--color-brand-accent);
+    background: var(--color-bg-default);
+    color: var(--color-text-default);
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

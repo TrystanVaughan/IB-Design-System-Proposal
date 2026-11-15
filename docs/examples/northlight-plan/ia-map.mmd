@@ -1,0 +1,46 @@
+flowchart TD
+  welcome["Welcome and onboarding<br/>#/welcome"]
+  learn(["Learn"])
+  dash["Dashboard<br/>#/dashboard"]
+  cat["Catalogue<br/>#/catalogue"]
+  search{{"Search"}}
+  course["Course detail<br/>#/course/:id"]
+  lesson["Lesson player<br/>#/course/:id/lesson/:n"]
+  quiz["Assessment<br/>#/course/:id/assessment"]
+  result["Assessment results"]
+  moodle[/"Practice activity"/]
+  prog["My progress<br/>#/progress"]
+  cert["Certificate<br/>#/certificate/:id"]
+  comm["Community<br/>#/community"]
+  thread["Discussion thread<br/>#/community/thread/:id"]
+  lead(["Course lead"])
+  courses["Course management<br/>#/lead/courses"]
+  create["Create course (3 steps)<br/>#/lead/create"]
+  analytics["Cohort analytics<br/>#/lead/analytics"]
+  settings["Settings<br/>#/settings"]
+  info["Help and information pages<br/>#/page/:slug"]
+  learn --> dash
+  learn --> cat
+  cat --> search
+  cat --> course
+  course --> lesson
+  course --> quiz
+  quiz --> result
+  course --> moodle
+  learn --> prog
+  prog --> cert
+  learn --> comm
+  comm --> thread
+  lead --> courses
+  courses --> create
+  lead --> analytics
+  cat -.-> search
+  search -.-> course
+  course -.-> lesson
+  lesson -.-> moodle
+  moodle -.-> quiz
+  quiz -.-> result
+  result -.-> cert
+  courses -.-> create
+  create -.-> courses
+  courses -.-> analytics

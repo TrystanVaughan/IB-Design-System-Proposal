@@ -1,0 +1,356 @@
+{
+  "$schema": "./programme-menus.schema.json",
+  "current": "myp",
+  "programmes": [
+    {
+      "id": "pyp",
+      "name": "Primary Years Programme",
+      "href": "#"
+    },
+    {
+      "id": "myp",
+      "name": "Middle Years Programme",
+      "href": "#",
+      "tabs": [
+        {
+          "label": "Curriculum resources",
+          "href": "#"
+        },
+        {
+          "label": "Professional learning",
+          "href": "#"
+        },
+        {
+          "label": "Support",
+          "href": "#"
+        }
+      ],
+      "menu": {
+        "categories": [
+          {
+            "label": "Overview",
+            "icon": "graduation-cap",
+            "href": "#",
+            "panel": {
+              "lists": [
+                [
+                  {
+                    "label": "Introduction",
+                    "href": "#",
+                    "level": "heading"
+                  },
+                  {
+                    "label": "Planning",
+                    "href": "#",
+                    "level": "heading"
+                  },
+                  {
+                    "label": "Core ideas",
+                    "href": "#",
+                    "level": "heading"
+                  },
+                  {
+                    "label": "Wellbeing",
+                    "href": "#",
+                    "level": "heading"
+                  }
+                ],
+                [
+                  {
+                    "label": "Programme guidance",
+                    "href": "#",
+                    "level": "heading"
+                  },
+                  {
+                    "label": "Approaches",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Inquiry",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Contexts",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Concepts",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Community",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Barriers",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Collaboration",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Assessment",
+                    "href": "#",
+                    "level": "item"
+                  }
+                ],
+                [
+                  {
+                    "label": "Policies",
+                    "href": "#",
+                    "level": "heading"
+                  },
+                  {
+                    "label": "Integrity",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Access",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Assessment",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Inclusion",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Language",
+                    "href": "#",
+                    "level": "item"
+                  }
+                ]
+              ],
+              "topResources": {
+                "title": "Top resources",
+                "links": [
+                  {
+                    "label": "Getting started guide",
+                    "href": "#"
+                  },
+                  {
+                    "label": "Glossary of terms",
+                    "href": "#"
+                  },
+                  {
+                    "label": "Programme overview",
+                    "href": "#"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "label": "Teaching",
+            "icon": "award",
+            "href": "#"
+          },
+          {
+            "label": "Assessment",
+            "icon": "list",
+            "href": "#"
+          },
+          {
+            "label": "Support",
+            "icon": "user",
+            "href": "#"
+          },
+          {
+            "label": "Training",
+            "icon": "users",
+            "href": "#"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dp",
+      "name": "Diploma Programme",
+      "href": "#",
+      "tabs": [
+        {
+          "label": "Curriculum resources",
+          "href": "#"
+        },
+        {
+          "label": "Professional learning",
+          "href": "#"
+        },
+        {
+          "label": "Support",
+          "href": "#"
+        }
+      ],
+      "menu": {
+        "categories": [
+          {
+            "label": "Overview",
+            "icon": "graduation-cap",
+            "href": "#",
+            "panel": {
+              "lists": [
+                [
+                  {
+                    "label": "Introduction",
+                    "href": "#",
+                    "level": "heading"
+                  },
+                  {
+                    "label": "Planning",
+                    "href": "#",
+                    "level": "heading"
+                  },
+                  {
+                    "label": "Subject groups",
+                    "href": "#",
+                    "level": "heading"
+                  },
+                  {
+                    "label": "Wellbeing",
+                    "href": "#",
+                    "level": "heading"
+                  }
+                ],
+                [
+                  {
+                    "label": "Core requirements",
+                    "href": "#",
+                    "level": "heading"
+                  },
+                  {
+                    "label": "Extended essay",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Theory of knowledge",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Creativity, activity, service",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Reflection",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Supervision",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Timelines",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Examples",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Assessment",
+                    "href": "#",
+                    "level": "item"
+                  }
+                ],
+                [
+                  {
+                    "label": "Candidates",
+                    "href": "#",
+                    "level": "heading"
+                  },
+                  {
+                    "label": "Entries",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Access",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Conduct",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Appeals",
+                    "href": "#",
+                    "level": "item"
+                  },
+                  {
+                    "label": "Language",
+                    "href": "#",
+                    "level": "item"
+                  }
+                ]
+              ],
+              "topResources": {
+                "title": "Top resources",
+                "links": [
+                  {
+                    "label": "Subject briefs",
+                    "href": "#"
+                  },
+                  {
+                    "label": "Past papers",
+                    "href": "#"
+                  },
+                  {
+                    "label": "Coordinator handbook",
+                    "href": "#"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "label": "Core",
+            "icon": "award",
+            "href": "#"
+          },
+          {
+            "label": "Subjects",
+            "icon": "list",
+            "href": "#"
+          },
+          {
+            "label": "Assessment",
+            "icon": "user",
+            "href": "#"
+          },
+          {
+            "label": "Support",
+            "icon": "users",
+            "href": "#"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cp",
+      "name": "Career-related Programme",
+      "href": "#"
+    }
+  ]
+}

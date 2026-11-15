@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mega menu content",
+  "description": "Content for one Mega menu per category. Maps to the Figma Mega menu: Category list (Count, Current), up to three Link lists, Top resources. Use generic text in examples; real content comes from the site's information architecture.",
+  "type": "object",
+  "required": [
+    "categories"
+  ],
+  "properties": {
+    "categories": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 7,
+      "description": "Category list rows. Count in Figma is the array length.",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "href"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string",
+            "description": "Icon name from dist/system.json icons"
+          },
+          "href": {
+            "type": "string"
+          },
+          "panel": {
+            "type": "object",
+            "description": "What opens for this category. Omit when the row is a plain link.",
+            "properties": {
+              "lists": {
+                "type": "array",
+                "maxItems": 3,
+                "description": "Link lists, left to right (Show list 1 to 3). Omit a list to hide it.",
+                "items": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 10,
+                  "description": "Rows of one Link list (Rows 1 to 10).",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "label",
+                      "href",
+                      "level"
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "level": {
+                        "enum": [
+                          "heading",
+                          "item"
+                        ],
+                        "description": "heading = Menu link Strong; item = Menu link Standard (indented with a rule). Any row can be either; a list of all headings is a plain column."
+                      }
+                    }
+                  }
+                }
+              },
+              "topResources": {
+                "type": "object",
+                "description": "Top resources panel. Omit to hide it (Show top resources off).",
+                "required": [
+                  "title",
+                  "links"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "links": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "label",
+                        "href"
+                      ],
+                      "properties": {
+                        "label": {
+                          "type": "string"
+                        },
+                        "href": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

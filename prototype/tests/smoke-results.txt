@@ -1,0 +1,1 @@
+SMOKE OK: no console errors, one h1 per view, focus on h1, no horizontal overflow

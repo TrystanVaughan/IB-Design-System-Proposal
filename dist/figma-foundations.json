@@ -1,0 +1,576 @@
+{
+  "collection_names": {
+    "primitives": "_Primitives (hidden)",
+    "colour": "Colour",
+    "scale": "_Scale (hidden)",
+    "foundations": "Foundations"
+  },
+  "collections": {
+    "scale": {
+      "font_family": {
+        "sans": "Source Sans 3",
+        "mono": "IBM Plex Mono"
+      },
+      "font_style": {
+        "normal": "Regular",
+        "semibold": "SemiBold",
+        "bold": "Bold"
+      },
+      "font_size": {
+        "xs": 12,
+        "sm": 14,
+        "base": 16,
+        "lg": 18,
+        "xl": 20,
+        "2xl": 24,
+        "3xl": 30,
+        "4xl": 36,
+        "5xl": 48
+      },
+      "font_weight": {
+        "normal": 400,
+        "semibold": 600,
+        "bold": 700
+      },
+      "space": {
+        "0": 0.0,
+        "1": 4.0,
+        "2": 8.0,
+        "3": 12.0,
+        "4": 16.0,
+        "5": 20.0,
+        "6": 24.0,
+        "8": 32.0,
+        "10": 40.0,
+        "11": 44.0,
+        "12": 48.0,
+        "16": 64.0,
+        "20": 80.0,
+        "24": 96.0
+      },
+      "radius": {
+        "none": 0,
+        "xs": 2,
+        "sm": 4,
+        "md": 8,
+        "lg": 12,
+        "xl": 16,
+        "full": 9999
+      },
+      "border_width": {
+        "none": 0,
+        "thin": 1,
+        "medium": 2,
+        "thick": 4
+      }
+    },
+    "semantic": {
+      "inset": {
+        "xs": "space/1",
+        "sm": "space/2",
+        "md": "space/4",
+        "lg": "space/6",
+        "xl": "space/8"
+      },
+      "stack": {
+        "xs": "space/1",
+        "sm": "space/2",
+        "md": "space/3",
+        "lg": "space/4",
+        "xl": "space/6"
+      },
+      "section": {
+        "sm": "space/8",
+        "md": "space/12",
+        "lg": "space/16"
+      },
+      "control": {
+        "sm": "space/8",
+        "md": "space/10",
+        "lg": "space/12"
+      },
+      "icon": {
+        "xs": "space/3",
+        "sm": "space/4",
+        "md": "space/5",
+        "lg": "space/6",
+        "xl": "space/8"
+      },
+      "target": {
+        "min": "space/6",
+        "comfortable": "space/11"
+      },
+      "layout": {
+        "columns": {
+          "sm": 4,
+          "md": 8,
+          "lg": 12
+        },
+        "gutter": {
+          "sm": "space/4",
+          "lg": "space/6"
+        },
+        "margin": {
+          "sm": "space/4",
+          "md": "space/6",
+          "lg": "space/8"
+        },
+        "size": {
+          "header-height": 64,
+          "toolbar-height": 56,
+          "sidebar-width": 280,
+          "content-max-width": 1280,
+          "toc-width": 200,
+          "article-width": 640,
+          "related-width": 240
+        }
+      },
+      "radius": {
+        "control": "radius/sm",
+        "surface": "radius/md",
+        "overlay": "radius/lg",
+        "pill": "radius/full"
+      },
+      "border_width": {
+        "default": "border-width/thin",
+        "strong": "border-width/medium"
+      },
+      "focus": {
+        "ring-width": "border-width/medium",
+        "ring-offset": "border-width/medium"
+      }
+    }
+  },
+  "text_styles": [
+    {
+      "name": "Display",
+      "role": "display",
+      "size": "5xl",
+      "size_px": 48,
+      "weight": "bold",
+      "family": "sans",
+      "leading": "60",
+      "leading_ratio": 1.25,
+      "tracking_em": -0.01,
+      "use": "Large numerals and page-level headlines, e.g. a result or score.",
+      "leading_px": 60,
+      "tracking_px": -0.48,
+      "decoration": null,
+      "text_case": null
+    },
+    {
+      "name": "Heading/1",
+      "role": "heading-1",
+      "size": "4xl",
+      "size_px": 36,
+      "weight": "bold",
+      "family": "sans",
+      "leading": "44",
+      "leading_ratio": 1.222,
+      "tracking_em": -0.01,
+      "use": "Page title.",
+      "leading_px": 44,
+      "tracking_px": -0.36,
+      "decoration": null,
+      "text_case": null
+    },
+    {
+      "name": "Heading/2",
+      "role": "heading-2",
+      "size": "3xl",
+      "size_px": 30,
+      "weight": "semibold",
+      "family": "sans",
+      "leading": "40",
+      "leading_ratio": 1.333,
+      "tracking_em": -0.01,
+      "use": "Major section title.",
+      "leading_px": 40,
+      "tracking_px": -0.3,
+      "decoration": null,
+      "text_case": null
+    },
+    {
+      "name": "Heading/3",
+      "role": "heading-3",
+      "size": "2xl",
+      "size_px": 24,
+      "weight": "semibold",
+      "family": "sans",
+      "leading": "32",
+      "leading_ratio": 1.333,
+      "tracking_em": 0,
+      "use": "Subsection title.",
+      "leading_px": 32,
+      "tracking_px": 0,
+      "decoration": null,
+      "text_case": null
+    },
+    {
+      "name": "Heading/4",
+      "role": "heading-4",
+      "size": "xl",
+      "size_px": 20,
+      "weight": "semibold",
+      "family": "sans",
+      "leading": "28",
+      "leading_ratio": 1.4,
+      "tracking_em": 0,
+      "use": "Card and panel title.",
+      "leading_px": 28,
+      "tracking_px": 0,
+      "decoration": null,
+      "text_case": null
+    },
+    {
+      "name": "Heading/5",
+      "role": "heading-5",
+      "size": "lg",
+      "size_px": 18,
+      "weight": "semibold",
+      "family": "sans",
+      "leading": "24",
+      "leading_ratio": 1.333,
+      "tracking_em": 0,
+      "use": "Minor heading inside a panel.",
+      "leading_px": 24,
+      "tracking_px": 0,
+      "decoration": null,
+      "text_case": null
+    },
+    {
+      "name": "Body/Large",
+      "role": "body-lg",
+      "size": "lg",
+      "size_px": 18,
+      "weight": "normal",
+      "family": "sans",
+      "leading": "28",
+      "leading_ratio": 1.556,
+      "tracking_em": 0,
+      "use": "Long-form reading: question stems, passages, instructions.",
+      "leading_px": 28,
+      "tracking_px": 0,
+      "decoration": null,
+      "text_case": null
+    },
+    {
+      "name": "Body/Default",
+      "role": "body",
+      "size": "base",
+      "size_px": 16,
+      "weight": "normal",
+      "family": "sans",
+      "leading": "24",
+      "leading_ratio": 1.5,
+      "tracking_em": 0,
+      "use": "Default text.",
+      "leading_px": 24,
+      "tracking_px": 0,
+      "decoration": null,
+      "text_case": null
+    },
+    {
+      "name": "Body/Small",
+      "role": "body-sm",
+      "size": "sm",
+      "size_px": 14,
+      "weight": "normal",
+      "family": "sans",
+      "leading": "20",
+      "leading_ratio": 1.429,
+      "tracking_em": 0,
+      "use": "Secondary text and dense tables.",
+      "leading_px": 20,
+      "tracking_px": 0,
+      "decoration": null,
+      "text_case": null
+    },
+    {
+      "name": "List/Bulleted",
+      "role": "list",
+      "size": "base",
+      "size_px": 16,
+      "weight": "normal",
+      "family": "sans",
+      "leading": "24",
+      "leading_ratio": 1.5,
+      "tracking_em": 0,
+      "use": "Bulleted list items. Body metrics with the marker inside the text column (not hanging) and 8px (space/stack/sm) between items.",
+      "leading_px": 24,
+      "tracking_px": 0,
+      "decoration": null,
+      "text_case": null
+    },
+    {
+      "name": "List/Numbered",
+      "role": "list-numbered",
+      "size": "base",
+      "size_px": 16,
+      "weight": "normal",
+      "family": "sans",
+      "leading": "24",
+      "leading_ratio": 1.5,
+      "tracking_em": 0,
+      "use": "Numbered list items for steps in order or ranked items; use List/Bulleted when order does not matter. Same metrics as list; the number replaces the bullet and is set in text/default. One idea per item, and nest at most one level.",
+      "leading_px": 24,
+      "tracking_px": 0,
+      "decoration": null,
+      "text_case": null
+    },
+    {
+      "name": "Caption",
+      "role": "caption",
+      "size": "xs",
+      "size_px": 12,
+      "weight": "normal",
+      "family": "sans",
+      "leading": "20",
+      "leading_ratio": 1.667,
+      "tracking_em": 0.02,
+      "use": "Footnotes, timestamps, helper text. Smallest size in the system.",
+      "leading_px": 20,
+      "tracking_px": 0.24,
+      "decoration": null,
+      "text_case": null
+    },
+    {
+      "name": "Label/Default",
+      "role": "label",
+      "size": "sm",
+      "size_px": 14,
+      "weight": "semibold",
+      "family": "sans",
+      "leading": "20",
+      "leading_ratio": 1.429,
+      "tracking_em": 0,
+      "use": "Buttons, form labels, tabs, menu items.",
+      "leading_px": 20,
+      "tracking_px": 0,
+      "decoration": null,
+      "text_case": null
+    },
+    {
+      "name": "Label/Small",
+      "role": "label-sm",
+      "size": "xs",
+      "size_px": 12,
+      "weight": "semibold",
+      "family": "sans",
+      "leading": "16",
+      "leading_ratio": 1.333,
+      "tracking_em": 0.02,
+      "use": "Badges, chips and table column headings.",
+      "leading_px": 16,
+      "tracking_px": 0.24,
+      "decoration": null,
+      "text_case": null
+    },
+    {
+      "name": "Code",
+      "role": "code",
+      "size": "sm",
+      "size_px": 14,
+      "weight": "normal",
+      "family": "mono",
+      "leading": "20",
+      "leading_ratio": 1.429,
+      "tracking_em": 0,
+      "use": "Code, identifiers, fixed-width data.",
+      "leading_px": 20,
+      "tracking_px": 0,
+      "decoration": null,
+      "text_case": null
+    },
+    {
+      "name": "Link/Default",
+      "role": "link",
+      "size": "base",
+      "size_px": 16,
+      "weight": "normal",
+      "family": "sans",
+      "leading": "24",
+      "leading_ratio": 1.5,
+      "tracking_em": 0,
+      "use": "Text links in body copy and standalone. Always underlined (colour alone is not enough, WCAG 1.4.1). Colour with text/link.",
+      "leading_px": 24,
+      "tracking_px": 0,
+      "decoration": "underline",
+      "text_case": null
+    },
+    {
+      "name": "Link/Small",
+      "role": "link-sm",
+      "size": "sm",
+      "size_px": 14,
+      "weight": "normal",
+      "family": "sans",
+      "leading": "20",
+      "leading_ratio": 1.429,
+      "tracking_em": 0,
+      "use": "Text links inside dense UI such as tables and helper text. Always underlined. Colour with text/link.",
+      "leading_px": 20,
+      "tracking_px": 0,
+      "decoration": "underline",
+      "text_case": null
+    },
+    {
+      "name": "Overline",
+      "role": "overline",
+      "size": "xs",
+      "size_px": 12,
+      "weight": "semibold",
+      "family": "sans",
+      "leading": "16",
+      "leading_ratio": 1.333,
+      "tracking_em": 0.06,
+      "use": "Short uppercase eyebrow above a heading or group. A few words only; never for sentences or for scripts without letter case.",
+      "leading_px": 16,
+      "tracking_px": 0.72,
+      "decoration": null,
+      "text_case": "uppercase"
+    }
+  ],
+  "emphasis_styles": [
+    {
+      "name": "Emphasis/Strong/Default",
+      "based_on": "Body/Default",
+      "font_style": "SemiBold",
+      "variable": "type/emphasis/strong"
+    },
+    {
+      "name": "Emphasis/Strong/Large",
+      "based_on": "Body/Large",
+      "font_style": "SemiBold",
+      "variable": "type/emphasis/strong"
+    },
+    {
+      "name": "Emphasis/Strong/Small",
+      "based_on": "Body/Small",
+      "font_style": "SemiBold",
+      "variable": "type/emphasis/strong"
+    },
+    {
+      "name": "Emphasis/Italic/Default",
+      "based_on": "Body/Default",
+      "font_style": "Italic",
+      "variable": "type/emphasis/italic"
+    },
+    {
+      "name": "Emphasis/Italic/Large",
+      "based_on": "Body/Large",
+      "font_style": "Italic",
+      "variable": "type/emphasis/italic"
+    },
+    {
+      "name": "Emphasis/Italic/Small",
+      "based_on": "Body/Small",
+      "font_style": "Italic",
+      "variable": "type/emphasis/italic"
+    },
+    {
+      "name": "Emphasis/Strong italic/Default",
+      "based_on": "Body/Default",
+      "font_style": "SemiBold Italic",
+      "variable": "type/emphasis/strong-italic"
+    },
+    {
+      "name": "Emphasis/Strong italic/Large",
+      "based_on": "Body/Large",
+      "font_style": "SemiBold Italic",
+      "variable": "type/emphasis/strong-italic"
+    },
+    {
+      "name": "Emphasis/Strong italic/Small",
+      "based_on": "Body/Small",
+      "font_style": "SemiBold Italic",
+      "variable": "type/emphasis/strong-italic"
+    }
+  ],
+  "link_underline": {
+    "offset_px": 2,
+    "thickness_px": 1
+  },
+  "effect_styles": [
+    {
+      "name": "Elevation/1",
+      "use": "Cards and raised panels.",
+      "layers": [
+        {
+          "x": 0,
+          "y": 1,
+          "blur": 2,
+          "spread": 0,
+          "colour": "shadow/key"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "blur": 1,
+          "spread": 0,
+          "colour": "shadow/ambient"
+        }
+      ]
+    },
+    {
+      "name": "Elevation/2",
+      "use": "Menus, dropdowns, popovers.",
+      "layers": [
+        {
+          "x": 0,
+          "y": 2,
+          "blur": 6,
+          "spread": 0,
+          "colour": "shadow/key"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "blur": 2,
+          "spread": 0,
+          "colour": "shadow/ambient"
+        }
+      ]
+    },
+    {
+      "name": "Elevation/3",
+      "use": "Drawers and side panels.",
+      "layers": [
+        {
+          "x": 0,
+          "y": 6,
+          "blur": 16,
+          "spread": 0,
+          "colour": "shadow/key"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "blur": 3,
+          "spread": 0,
+          "colour": "shadow/ambient"
+        }
+      ]
+    },
+    {
+      "name": "Elevation/4",
+      "use": "Dialogs and toasts.",
+      "layers": [
+        {
+          "x": 0,
+          "y": 12,
+          "blur": 32,
+          "spread": 0,
+          "colour": "shadow/key"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "blur": 4,
+          "spread": 0,
+          "colour": "shadow/ambient"
+        }
+      ]
+    }
+  ]
+}

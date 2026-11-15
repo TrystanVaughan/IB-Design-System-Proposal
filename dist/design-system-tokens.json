@@ -1,0 +1,1371 @@
+[
+  {
+    "name": "gray-10",
+    "value": "#FAFAFA",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "gray-20",
+    "value": "#F2F2F2",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "gray-30",
+    "value": "#E0E0E0",
+    "usage": "Primitive (EXTENDED, not yet in foundations). Soft divider and card edge: between gray/20 and gray/40. Decorative only. Do not use directly in components."
+  },
+  {
+    "name": "gray-40",
+    "value": "#C7C7C7",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "gray-50",
+    "value": "#808080",
+    "usage": "Primitive.Mid gray: 3:1+ against every surface in both modes. Do not use directly in components."
+  },
+  {
+    "name": "gray-60",
+    "value": "#515151",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "gray-70",
+    "value": "#424242",
+    "usage": "Primitive (EXTENDED, not yet in foundations). Dark-mode soft divider, between gray/80 and gray/60. Do not use directly in components."
+  },
+  {
+    "name": "gray-80",
+    "value": "#333333",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "gray-100",
+    "value": "#171717",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "blue-10",
+    "value": "#F3FBFE",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "blue-20",
+    "value": "#D0F0FB",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "blue-40",
+    "value": "#A1E2F7",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "blue-60",
+    "value": "#2ED1FF",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "blue-70",
+    "value": "#4F91F2",
+    "usage": "Primitive.Dark-mode brand category colour for charts. Do not use directly in components."
+  },
+  {
+    "name": "blue-80",
+    "value": "#0158A9",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "blue-100",
+    "value": "#004A8D",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "blue-110",
+    "value": "#02205F",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "blue-dark",
+    "value": "#010E2B",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "red-10",
+    "value": "#FFDEDE",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "red-20",
+    "value": "#FBBFBF",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "red-40",
+    "value": "#FF8A8A",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "red-60",
+    "value": "#FA5A5A",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "red-80",
+    "value": "#E93333",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "red-100",
+    "value": "#B40808",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "red-110",
+    "value": "#911212",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "red-120",
+    "value": "#650707",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "red-dark",
+    "value": "#3D0000",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "green-10",
+    "value": "#E9F2D8",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "green-20",
+    "value": "#E3EDCE",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "green-40",
+    "value": "#D4E5B4",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "green-60",
+    "value": "#BED690",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "green-80",
+    "value": "#A3C06B",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "green-100",
+    "value": "#90AE57",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "green-110",
+    "value": "#454D35",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "green-120",
+    "value": "#1B2E1B",
+    "usage": "Primitive.Dark-mode success surface: a cooler green so success does not read olive on black. Do not use directly in components."
+  },
+  {
+    "name": "green-dark",
+    "value": "#243108",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "amber-mid",
+    "value": "#B6770B",
+    "usage": "Primitive.Warning chart mark on light surfaces (3:1+); separates from red under colour-blindness. Do not use directly in components."
+  },
+  {
+    "name": "amber-10",
+    "value": "#FFF9EE",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "amber-20",
+    "value": "#FFF5D4",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "amber-40",
+    "value": "#FDD8A0",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "amber-60",
+    "value": "#FCC066",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "amber-80",
+    "value": "#F7B550",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "amber-100",
+    "value": "#EDA63B",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "amber-110",
+    "value": "#764906",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "amber-dark",
+    "value": "#4C2E00",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "azure-10",
+    "value": "#F3F6FC",
+    "usage": "Primitive (EXTENDED, not yet in foundations). Action blue at 5% on white: hover surface. Do not use directly in components."
+  },
+  {
+    "name": "azure-20",
+    "value": "#E6ECFA",
+    "usage": "Primitive (EXTENDED, not yet in foundations). Action blue at 10% on white: selected and pressed surface. Do not use directly in components."
+  },
+  {
+    "name": "azure-50",
+    "value": "#82A1E5",
+    "usage": "Primitive (EXTENDED, not yet in foundations). Action blue at 50% on white: soft hover edge. Decorative only. Do not use directly in components."
+  },
+  {
+    "name": "brand-tint-20",
+    "value": "#CCDBE8",
+    "usage": "Primitive (EXTENDED, not yet in foundations). Brand blue (blue/100) at 20/40/60/80% on white: the level ramp. Do not use directly in components."
+  },
+  {
+    "name": "brand-tint-40",
+    "value": "#99B7D1",
+    "usage": "Primitive (EXTENDED, not yet in foundations). Brand blue (blue/100) at 20/40/60/80% on white: the level ramp. Do not use directly in components."
+  },
+  {
+    "name": "brand-tint-60",
+    "value": "#6692BB",
+    "usage": "Primitive (EXTENDED, not yet in foundations). Brand blue (blue/100) at 20/40/60/80% on white: the level ramp. Do not use directly in components."
+  },
+  {
+    "name": "brand-tint-80",
+    "value": "#336EA4",
+    "usage": "Primitive (EXTENDED, not yet in foundations). Brand blue (blue/100) at 20/40/60/80% on white: the level ramp. Do not use directly in components."
+  },
+  {
+    "name": "data-blue-1",
+    "value": "#DBF3FF",
+    "usage": "Primitive.Sequential data ramp, even lightness steps (OKLCH). Do not use directly in components."
+  },
+  {
+    "name": "data-blue-2",
+    "value": "#9ADBFE",
+    "usage": "Primitive.Sequential data ramp, even lightness steps (OKLCH). Do not use directly in components."
+  },
+  {
+    "name": "data-blue-3",
+    "value": "#4EC0FF",
+    "usage": "Primitive.Sequential data ramp, even lightness steps (OKLCH). Do not use directly in components."
+  },
+  {
+    "name": "data-blue-4",
+    "value": "#089BE5",
+    "usage": "Primitive.Sequential data ramp, even lightness steps (OKLCH). Do not use directly in components."
+  },
+  {
+    "name": "data-blue-5",
+    "value": "#0177BC",
+    "usage": "Primitive.Sequential data ramp, even lightness steps (OKLCH). Do not use directly in components."
+  },
+  {
+    "name": "data-blue-6",
+    "value": "#1F5587",
+    "usage": "Primitive.Sequential data ramp, even lightness steps (OKLCH). Do not use directly in components."
+  },
+  {
+    "name": "data-blue-7",
+    "value": "#283648",
+    "usage": "Primitive.Sequential data ramp, even lightness steps (OKLCH). Do not use directly in components."
+  },
+  {
+    "name": "data-blue-8",
+    "value": "#121B28",
+    "usage": "Primitive.Sequential data ramp, even lightness steps (OKLCH). Do not use directly in components."
+  },
+  {
+    "name": "base-black",
+    "value": "#000000",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "base-white",
+    "value": "#FFFFFF",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "link-base",
+    "value": "#0543CB",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "pyp-base",
+    "value": "#FFD200",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "pyp-light",
+    "value": "#FFF3BC",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "pyp-dark",
+    "value": "#3C3202",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "myp-base",
+    "value": "#F05133",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "myp-light",
+    "value": "#FFE1DA",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "myp-dark",
+    "value": "#500D00",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "cp-base",
+    "value": "#652D89",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "cp-light",
+    "value": "#F0DEF9",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "cp-mid",
+    "value": "#A36BCB",
+    "usage": "Primitive.Chart mark on dark surfaces (3:1+). Same hue as cp/base. Do not use directly in components."
+  },
+  {
+    "name": "cp-dark",
+    "value": "#26003E",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "dp-base",
+    "value": "#00B5CC",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "dp-light",
+    "value": "#D6FAFF",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "dp-mid",
+    "value": "#0092A5",
+    "usage": "Primitive.Chart mark on light surfaces (3:1+). Same hue as dp/base. Do not use directly in components."
+  },
+  {
+    "name": "dp-dark",
+    "value": "#003137",
+    "usage": "Primitive. Do not use directly in components."
+  },
+  {
+    "name": "bg-default",
+    "value": {
+      "light": "{base-white}",
+      "dark": "{base-black}"
+    },
+    "usage": "Page / app canvas. CSS: var(--color-bg-default)."
+  },
+  {
+    "name": "bg-subtle",
+    "value": {
+      "light": "{gray-10}",
+      "dark": "{gray-100}"
+    },
+    "usage": "Secondary surface: cards, panels, table stripes. CSS: var(--color-bg-subtle)."
+  },
+  {
+    "name": "bg-muted",
+    "value": {
+      "light": "{gray-20}",
+      "dark": "{gray-80}"
+    },
+    "usage": "Tertiary surface: wells, sidebars, grouped areas. CSS: var(--color-bg-muted)."
+  },
+  {
+    "name": "bg-overlay",
+    "value": {
+      "light": "rgba(0, 0, 0, 0.6)",
+      "dark": "rgba(0, 0, 0, 0.8)"
+    },
+    "usage": "Scrim behind modals and drawers. CSS: var(--color-bg-overlay)."
+  },
+  {
+    "name": "bg-inverse",
+    "value": {
+      "light": "{gray-100}",
+      "dark": "{base-white}"
+    },
+    "usage": "Inverted surface for small overlays such as tooltips. Pair with text.inverse. CSS: var(--color-bg-inverse)."
+  },
+  {
+    "name": "shadow-key",
+    "value": {
+      "light": "rgba(0, 0, 0, 0.16)",
+      "dark": "rgba(0, 0, 0, 0.8)"
+    },
+    "usage": "Main (offset) layer of elevation shadows. Used by the elevation tokens, not directly. CSS: var(--color-shadow-key)."
+  },
+  {
+    "name": "shadow-edge",
+    "value": {
+      "light": "rgba(0, 0, 0, 0)",
+      "dark": "{gray-50}"
+    },
+    "usage": "1px outline layer of elevation shadows. Invisible in Light, where the shadow does the work; a visible edge in Dark, where black shadows cannot be seen. Used by the elevation tokens, not directly. CSS: var(--color-shadow-edge)."
+  },
+  {
+    "name": "shadow-ambient",
+    "value": {
+      "light": "rgba(0, 0, 0, 0.08)",
+      "dark": "rgba(0, 0, 0, 0.6)"
+    },
+    "usage": "Soft ambient layer of elevation shadows. Used by the elevation tokens, not directly. CSS: var(--color-shadow-ambient)."
+  },
+  {
+    "name": "border-soft",
+    "value": {
+      "light": "{gray-30}",
+      "dark": "{gray-70}"
+    },
+    "usage": "PROPOSED. Dividers and card edges that should be quiet. Decorative: controls still use border/interactive. CSS: var(--color-border-soft)."
+  },
+  {
+    "name": "bg-action-faint",
+    "value": {
+      "light": "{azure-10}",
+      "dark": "{blue-dark}"
+    },
+    "usage": "PROPOSED. Hover surface for cards and rows that are links. CSS: var(--color-bg-action-faint)."
+  },
+  {
+    "name": "bg-action-subtle",
+    "value": {
+      "light": "{azure-20}",
+      "dark": "{blue-110}"
+    },
+    "usage": "PROPOSED. Selected or pressed surface for cards and rows that are links. CSS: var(--color-bg-action-subtle)."
+  },
+  {
+    "name": "border-action-soft",
+    "value": {
+      "light": "{azure-50}",
+      "dark": "{link-base}"
+    },
+    "usage": "PROPOSED. Hover edge of a card or row that is a link. Decorative; the surface change and shadow carry the state. CSS: var(--color-border-action-soft)."
+  },
+  {
+    "name": "bg-warm",
+    "value": {
+      "light": "{amber-10}",
+      "dark": "{amber-dark}"
+    },
+    "usage": "PROPOSED. Warm panel surface for notes and grouped lists. Pair with text/default. CSS: var(--color-bg-warm)."
+  },
+  {
+    "name": "level-1",
+    "value": {
+      "light": "{brand-tint-20}",
+      "dark": "{data-blue-7}"
+    },
+    "usage": "PROPOSED. Level 1 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text. CSS: var(--color-level-1)."
+  },
+  {
+    "name": "level-2",
+    "value": {
+      "light": "{brand-tint-40}",
+      "dark": "{data-blue-6}"
+    },
+    "usage": "PROPOSED. Level 2 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text. CSS: var(--color-level-2)."
+  },
+  {
+    "name": "level-3",
+    "value": {
+      "light": "{brand-tint-60}",
+      "dark": "{data-blue-5}"
+    },
+    "usage": "PROPOSED. Level 3 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text. CSS: var(--color-level-3)."
+  },
+  {
+    "name": "level-4",
+    "value": {
+      "light": "{brand-tint-80}",
+      "dark": "{data-blue-4}"
+    },
+    "usage": "PROPOSED. Level 4 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text. CSS: var(--color-level-4)."
+  },
+  {
+    "name": "level-5",
+    "value": {
+      "light": "{blue-100}",
+      "dark": "{blue-60}"
+    },
+    "usage": "PROPOSED. Level 5 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text. CSS: var(--color-level-5)."
+  },
+  {
+    "name": "text-default",
+    "value": {
+      "light": "{gray-100}",
+      "dark": "{base-white}"
+    },
+    "usage": "Body copy and headings on any bg.*. CSS: var(--color-text-default)."
+  },
+  {
+    "name": "text-subtle",
+    "value": {
+      "light": "{gray-60}",
+      "dark": "{gray-40}"
+    },
+    "usage": "Secondary copy, captions, helper text on any bg.*. CSS: var(--color-text-subtle)."
+  },
+  {
+    "name": "text-disabled",
+    "value": {
+      "light": "{gray-50}",
+      "dark": "{gray-50}"
+    },
+    "usage": "Text in disabled controls. Deliberately lighter than text.subtle so disabled reads as disabled; still 3:1+ so it stays legible (inactive controls are exempt from WCAG 1.4.3). CSS: var(--color-text-disabled)."
+  },
+  {
+    "name": "text-inverse",
+    "value": {
+      "light": "{base-white}",
+      "dark": "{gray-100}"
+    },
+    "usage": "Text on an inverted (opposite-mode) surface. CSS: var(--color-text-inverse)."
+  },
+  {
+    "name": "text-on-action",
+    "value": {
+      "light": "{base-white}",
+      "dark": "{base-white}"
+    },
+    "usage": "Label on action.primary.* and action.destructive.* fills. CSS: var(--color-text-on-action)."
+  },
+  {
+    "name": "text-link",
+    "value": {
+      "light": "{link-base}",
+      "dark": "{blue-40}"
+    },
+    "usage": "Inline links, link-style buttons. CSS: var(--color-text-link)."
+  },
+  {
+    "name": "text-link-hover",
+    "value": {
+      "light": "{blue-100}",
+      "dark": "{blue-20}"
+    },
+    "usage": "Link hover. CSS: var(--color-text-link-hover)."
+  },
+  {
+    "name": "text-link-pressed",
+    "value": {
+      "light": "{blue-100}",
+      "dark": "{blue-20}"
+    },
+    "usage": "Link active/pressed. CSS: var(--color-text-link-pressed)."
+  },
+  {
+    "name": "text-error",
+    "value": {
+      "light": "{red-110}",
+      "dark": "{red-20}"
+    },
+    "usage": "Error message text on neutral surfaces (the page, a card, a panel), for example under a field. On feedback.error.bg use feedback.error.text. Always pair with an icon or a prefix, never colour alone. CSS: var(--color-text-error)."
+  },
+  {
+    "name": "text-brand",
+    "value": {
+      "light": "{blue-100}",
+      "dark": "{blue-60}"
+    },
+    "usage": "Brand-coloured text and icons on any bg.*. CSS: var(--color-text-brand)."
+  },
+  {
+    "name": "border-subtle",
+    "value": {
+      "light": "{gray-20}",
+      "dark": "{gray-80}"
+    },
+    "usage": "Dividers and decorative separators (no contrast requirement). CSS: var(--color-border-subtle)."
+  },
+  {
+    "name": "border-default",
+    "value": {
+      "light": "{gray-40}",
+      "dark": "{gray-60}"
+    },
+    "usage": "Card and container outlines (decorative; below 3:1, not for inputs). CSS: var(--color-border-default)."
+  },
+  {
+    "name": "border-interactive",
+    "value": {
+      "light": "{gray-60}",
+      "dark": "{gray-40}"
+    },
+    "usage": "Boundaries of inputs, checkboxes, selects: meets 3:1 non-text contrast. CSS: var(--color-border-interactive)."
+  },
+  {
+    "name": "border-disabled",
+    "value": {
+      "light": "{gray-40}",
+      "dark": "{gray-60}"
+    },
+    "usage": "Outline of disabled controls. CSS: var(--color-border-disabled)."
+  },
+  {
+    "name": "border-focus",
+    "value": {
+      "light": "{link-base}",
+      "dark": "{blue-60}"
+    },
+    "usage": "Focus ring (2px+ outline with offset). CSS: var(--color-border-focus)."
+  },
+  {
+    "name": "action-primary-bg",
+    "value": {
+      "light": "{link-base}",
+      "dark": "{blue-40}"
+    },
+    "usage": "Primary button fill. Dark uses a light blue so the button stands out from the black page (3:1+) and takes a dark label. CSS: var(--color-action-primary-bg)."
+  },
+  {
+    "name": "action-primary-bg-hover",
+    "value": {
+      "light": "{blue-100}",
+      "dark": "{blue-20}"
+    },
+    "usage": "Primary button hover (Dark goes lighter). CSS: var(--color-action-primary-bg-hover)."
+  },
+  {
+    "name": "action-primary-bg-pressed",
+    "value": {
+      "light": "{blue-110}",
+      "dark": "{blue-60}"
+    },
+    "usage": "Primary button active/pressed. CSS: var(--color-action-primary-bg-pressed)."
+  },
+  {
+    "name": "action-primary-border-pressed",
+    "value": {
+      "light": "{blue-100}",
+      "dark": "{blue-20}"
+    },
+    "usage": "Primary pressed outline (separates the pressed fill from the surface). CSS: var(--color-action-primary-border-pressed)."
+  },
+  {
+    "name": "text-on-primary",
+    "value": {
+      "light": "{base-white}",
+      "dark": "{blue-dark}"
+    },
+    "usage": "Label on action.primary.* fills. White in Light, dark navy in Dark (the Dark fills are light). Destructive buttons still use text.on-action. CSS: var(--color-text-on-primary)."
+  },
+  {
+    "name": "action-destructive-bg",
+    "value": {
+      "light": "{red-100}",
+      "dark": "{red-100}"
+    },
+    "usage": "Destructive button fill. CSS: var(--color-action-destructive-bg)."
+  },
+  {
+    "name": "action-destructive-bg-hover",
+    "value": {
+      "light": "{red-110}",
+      "dark": "{red-110}"
+    },
+    "usage": "Destructive hover. CSS: var(--color-action-destructive-bg-hover)."
+  },
+  {
+    "name": "action-destructive-bg-pressed",
+    "value": {
+      "light": "{red-120}",
+      "dark": "{red-120}"
+    },
+    "usage": "Destructive active/pressed. CSS: var(--color-action-destructive-bg-pressed)."
+  },
+  {
+    "name": "action-disabled-bg",
+    "value": {
+      "light": "{gray-20}",
+      "dark": "{gray-80}"
+    },
+    "usage": "Disabled button fill (any variant). CSS: var(--color-action-disabled-bg)."
+  },
+  {
+    "name": "action-disabled-text",
+    "value": {
+      "light": "{gray-50}",
+      "dark": "{gray-50}"
+    },
+    "usage": "Disabled button label and icon. 3:1+ on action.disabled.bg; lighter than enabled text on purpose. CSS: var(--color-action-disabled-text)."
+  },
+  {
+    "name": "action-disabled-border",
+    "value": {
+      "light": "{gray-40}",
+      "dark": "{gray-60}"
+    },
+    "usage": "Disabled button outline. CSS: var(--color-action-disabled-border)."
+  },
+  {
+    "name": "feedback-error-bg",
+    "value": {
+      "light": "{red-10}",
+      "dark": "{red-dark}"
+    },
+    "usage": "Error messages, invalid fields. Surface. CSS: var(--color-feedback-error-bg)."
+  },
+  {
+    "name": "feedback-error-text",
+    "value": {
+      "light": "{red-110}",
+      "dark": "{red-10}"
+    },
+    "usage": "Text and icon on feedback.error.bg. CSS: var(--color-feedback-error-text)."
+  },
+  {
+    "name": "feedback-error-border",
+    "value": {
+      "light": "{red-110}",
+      "dark": "{red-100}"
+    },
+    "usage": "Outline of feedback.error surfaces. CSS: var(--color-feedback-error-border)."
+  },
+  {
+    "name": "feedback-success-bg",
+    "value": {
+      "light": "{green-10}",
+      "dark": "{green-120}"
+    },
+    "usage": "Success confirmations. Surface. CSS: var(--color-feedback-success-bg)."
+  },
+  {
+    "name": "feedback-success-text",
+    "value": {
+      "light": "{green-110}",
+      "dark": "{green-10}"
+    },
+    "usage": "Text and icon on feedback.success.bg. CSS: var(--color-feedback-success-text)."
+  },
+  {
+    "name": "feedback-success-border",
+    "value": {
+      "light": "{green-110}",
+      "dark": "{green-100}"
+    },
+    "usage": "Outline of feedback.success surfaces. CSS: var(--color-feedback-success-border)."
+  },
+  {
+    "name": "feedback-warning-bg",
+    "value": {
+      "light": "{amber-20}",
+      "dark": "{amber-dark}"
+    },
+    "usage": "Warnings and cautions. Surface. CSS: var(--color-feedback-warning-bg)."
+  },
+  {
+    "name": "feedback-warning-text",
+    "value": {
+      "light": "{amber-110}",
+      "dark": "{amber-10}"
+    },
+    "usage": "Text and icon on feedback.warning.bg. CSS: var(--color-feedback-warning-text)."
+  },
+  {
+    "name": "feedback-warning-border",
+    "value": {
+      "light": "{amber-110}",
+      "dark": "{amber-100}"
+    },
+    "usage": "Outline of feedback.warning surfaces. CSS: var(--color-feedback-warning-border)."
+  },
+  {
+    "name": "feedback-info-bg",
+    "value": {
+      "light": "{blue-10}",
+      "dark": "{blue-dark}"
+    },
+    "usage": "Neutral information. Surface. CSS: var(--color-feedback-info-bg)."
+  },
+  {
+    "name": "feedback-info-text",
+    "value": {
+      "light": "{blue-100}",
+      "dark": "{blue-40}"
+    },
+    "usage": "Text and icon on feedback.info.bg. CSS: var(--color-feedback-info-text)."
+  },
+  {
+    "name": "feedback-info-border",
+    "value": {
+      "light": "{blue-100}",
+      "dark": "{blue-60}"
+    },
+    "usage": "Outline of feedback.info surfaces. CSS: var(--color-feedback-info-border)."
+  },
+  {
+    "name": "icon-default",
+    "value": {
+      "light": "{gray-60}",
+      "dark": "{gray-40}"
+    },
+    "usage": "Standalone icons and icons beside body text. CSS: var(--color-icon-default)."
+  },
+  {
+    "name": "icon-brand",
+    "value": {
+      "light": "{blue-100}",
+      "dark": "{blue-60}"
+    },
+    "usage": "Brand-coloured icons. CSS: var(--color-icon-brand)."
+  },
+  {
+    "name": "icon-success",
+    "value": {
+      "light": "{green-110}",
+      "dark": "{green-100}"
+    },
+    "usage": "Success icons. Always pair with a label or shape, never colour alone. CSS: var(--color-icon-success)."
+  },
+  {
+    "name": "icon-error",
+    "value": {
+      "light": "{red-110}",
+      "dark": "{red-40}"
+    },
+    "usage": "Error icons. Always pair with a label or shape, never colour alone. CSS: var(--color-icon-error)."
+  },
+  {
+    "name": "icon-warning",
+    "value": {
+      "light": "{amber-110}",
+      "dark": "{amber-100}"
+    },
+    "usage": "Warning icons. Always pair with a label or shape, never colour alone. CSS: var(--color-icon-warning)."
+  },
+  {
+    "name": "icon-info",
+    "value": {
+      "light": "{blue-100}",
+      "dark": "{blue-60}"
+    },
+    "usage": "Info icons. Always pair with a label or shape, never colour alone. CSS: var(--color-icon-info)."
+  },
+  {
+    "name": "icon-on-action",
+    "value": {
+      "light": "{base-white}",
+      "dark": "{base-white}"
+    },
+    "usage": "Icon on action.destructive.* fills. CSS: var(--color-icon-on-action)."
+  },
+  {
+    "name": "icon-on-primary",
+    "value": {
+      "light": "{base-white}",
+      "dark": "{blue-dark}"
+    },
+    "usage": "Icon on action.primary.* fills. CSS: var(--color-icon-on-primary)."
+  },
+  {
+    "name": "icon-disabled",
+    "value": {
+      "light": "{gray-50}",
+      "dark": "{gray-50}"
+    },
+    "usage": "Disabled icon. Same value as text.disabled and action.disabled.text. CSS: var(--color-icon-disabled)."
+  },
+  {
+    "name": "text-body",
+    "value": {
+      "light": "{gray-100}",
+      "dark": "{gray-10}"
+    },
+    "usage": "Long-form body copy. Off-white in dark mode to reduce glare on thin strokes (CJK, Arabic, Devanagari). CSS: var(--color-text-body)."
+  },
+  {
+    "name": "bg-hover",
+    "value": {
+      "light": "{gray-20}",
+      "dark": "{gray-80}"
+    },
+    "usage": "Row and list-item hover. CSS: var(--color-bg-hover)."
+  },
+  {
+    "name": "bg-selected",
+    "value": {
+      "light": "{blue-10}",
+      "dark": "{blue-dark}"
+    },
+    "usage": "Selected row, item or cell. CSS: var(--color-bg-selected)."
+  },
+  {
+    "name": "border-selected",
+    "value": {
+      "light": "{blue-100}",
+      "dark": "{blue-60}"
+    },
+    "usage": "Outline or edge marker of a selected item. CSS: var(--color-border-selected)."
+  },
+  {
+    "name": "border-strong",
+    "value": {
+      "light": "{gray-50}",
+      "dark": "{gray-50}"
+    },
+    "usage": "Meaningful non-text lines (3:1+ on every surface): chart axes, separators that carry structure. CSS: var(--color-border-strong)."
+  },
+  {
+    "name": "bg-highlight",
+    "value": {
+      "light": "{amber-20}",
+      "dark": "{amber-dark}"
+    },
+    "usage": "Highlighted / marked text in running copy. CSS: var(--color-bg-highlight)."
+  },
+  {
+    "name": "bg-code",
+    "value": {
+      "light": "{gray-20}",
+      "dark": "{gray-80}"
+    },
+    "usage": "Code and maths blocks, inline code. CSS: var(--color-bg-code)."
+  },
+  {
+    "name": "data-axis",
+    "value": {
+      "light": "{gray-50}",
+      "dark": "{gray-50}"
+    },
+    "usage": "Chart axes and baselines. CSS: var(--color-data-axis)."
+  },
+  {
+    "name": "data-gridline",
+    "value": {
+      "light": "{gray-20}",
+      "dark": "{gray-80}"
+    },
+    "usage": "Chart gridlines (decorative). CSS: var(--color-data-gridline)."
+  },
+  {
+    "name": "data-label",
+    "value": {
+      "light": "{gray-60}",
+      "dark": "{gray-40}"
+    },
+    "usage": "Axis labels, legends, data labels. CSS: var(--color-data-label)."
+  },
+  {
+    "name": "data-outline",
+    "value": {
+      "light": "{gray-60}",
+      "dark": "{gray-40}"
+    },
+    "usage": "Outline for every chart mark (bars, areas, points, legend swatches), 1px. One colour for all series so marks stay consistent and each mark meets 3:1 against the surface even when its fill does not (e.g. PYP yellow). CSS: var(--color-data-outline)."
+  },
+  {
+    "name": "data-status-positive",
+    "value": {
+      "light": "{blue-80}",
+      "dark": "{blue-70}"
+    },
+    "usage": "Positive / on-track marks. Blue, not green, so it stays distinct from negative for colour-blind users. CSS: var(--color-data-status-positive)."
+  },
+  {
+    "name": "data-status-negative",
+    "value": {
+      "light": "{red-100}",
+      "dark": "{red-40}"
+    },
+    "usage": "Negative / at-risk marks. CSS: var(--color-data-status-negative)."
+  },
+  {
+    "name": "data-status-warning",
+    "value": {
+      "light": "{amber-mid}",
+      "dark": "{amber-60}"
+    },
+    "usage": "Warning marks. CSS: var(--color-data-status-warning)."
+  },
+  {
+    "name": "data-status-neutral",
+    "value": {
+      "light": "{gray-50}",
+      "dark": "{gray-50}"
+    },
+    "usage": "Neutral or no-change marks. CSS: var(--color-data-status-neutral)."
+  },
+  {
+    "name": "data-category-1",
+    "value": {
+      "light": "{blue-80}",
+      "dark": "{blue-70}"
+    },
+    "usage": "Categorical series 1. Use in order; pair with direct labels or patterns. CSS: var(--color-data-category-1)."
+  },
+  {
+    "name": "data-category-2",
+    "value": {
+      "light": "{myp-base}",
+      "dark": "{myp-base}"
+    },
+    "usage": "Categorical series 2. Use in order; pair with direct labels or patterns. CSS: var(--color-data-category-2)."
+  },
+  {
+    "name": "data-category-3",
+    "value": {
+      "light": "{cp-base}",
+      "dark": "{cp-mid}"
+    },
+    "usage": "Categorical series 3. Use in order; pair with direct labels or patterns. CSS: var(--color-data-category-3)."
+  },
+  {
+    "name": "data-category-4",
+    "value": {
+      "light": "{dp-mid}",
+      "dark": "{dp-base}"
+    },
+    "usage": "Categorical series 4. Use in order; pair with direct labels or patterns. CSS: var(--color-data-category-4)."
+  },
+  {
+    "name": "data-category-5",
+    "value": {
+      "light": "{pyp-base}",
+      "dark": "{pyp-base}"
+    },
+    "usage": "Categorical series 5. Use in order; pair with direct labels or patterns. CSS: var(--color-data-category-5)."
+  },
+  {
+    "name": "data-category-6",
+    "value": {
+      "light": "{gray-50}",
+      "dark": "{gray-50}"
+    },
+    "usage": "Categorical series 6. Use in order; pair with direct labels or patterns. CSS: var(--color-data-category-6)."
+  },
+  {
+    "name": "data-programme-pyp",
+    "value": {
+      "light": "{pyp-base}",
+      "dark": "{pyp-base}"
+    },
+    "usage": "PYP series in charts. CSS: var(--color-data-programme-pyp)."
+  },
+  {
+    "name": "data-programme-myp",
+    "value": {
+      "light": "{myp-base}",
+      "dark": "{myp-base}"
+    },
+    "usage": "MYP series in charts. CSS: var(--color-data-programme-myp)."
+  },
+  {
+    "name": "data-programme-dp",
+    "value": {
+      "light": "{dp-mid}",
+      "dark": "{dp-base}"
+    },
+    "usage": "DP series in charts. CSS: var(--color-data-programme-dp)."
+  },
+  {
+    "name": "data-programme-cp",
+    "value": {
+      "light": "{cp-base}",
+      "dark": "{cp-mid}"
+    },
+    "usage": "CP series in charts. CSS: var(--color-data-programme-cp)."
+  },
+  {
+    "name": "data-seq-1",
+    "value": {
+      "light": "{data-blue-1}",
+      "dark": "{data-blue-8}"
+    },
+    "usage": "Sequential scale step 1 of 8 (low to high). Reverses in dark mode so high values stay prominent. CSS: var(--color-data-seq-1)."
+  },
+  {
+    "name": "data-seq-2",
+    "value": {
+      "light": "{data-blue-2}",
+      "dark": "{data-blue-7}"
+    },
+    "usage": "Sequential scale step 2 of 8 (low to high). Reverses in dark mode so high values stay prominent. CSS: var(--color-data-seq-2)."
+  },
+  {
+    "name": "data-seq-3",
+    "value": {
+      "light": "{data-blue-3}",
+      "dark": "{data-blue-6}"
+    },
+    "usage": "Sequential scale step 3 of 8 (low to high). Reverses in dark mode so high values stay prominent. CSS: var(--color-data-seq-3)."
+  },
+  {
+    "name": "data-seq-4",
+    "value": {
+      "light": "{data-blue-4}",
+      "dark": "{data-blue-5}"
+    },
+    "usage": "Sequential scale step 4 of 8 (low to high). Reverses in dark mode so high values stay prominent. CSS: var(--color-data-seq-4)."
+  },
+  {
+    "name": "data-seq-5",
+    "value": {
+      "light": "{data-blue-5}",
+      "dark": "{data-blue-4}"
+    },
+    "usage": "Sequential scale step 5 of 8 (low to high). Reverses in dark mode so high values stay prominent. CSS: var(--color-data-seq-5)."
+  },
+  {
+    "name": "data-seq-6",
+    "value": {
+      "light": "{data-blue-6}",
+      "dark": "{data-blue-3}"
+    },
+    "usage": "Sequential scale step 6 of 8 (low to high). Reverses in dark mode so high values stay prominent. CSS: var(--color-data-seq-6)."
+  },
+  {
+    "name": "data-seq-7",
+    "value": {
+      "light": "{data-blue-7}",
+      "dark": "{data-blue-2}"
+    },
+    "usage": "Sequential scale step 7 of 8 (low to high). Reverses in dark mode so high values stay prominent. CSS: var(--color-data-seq-7)."
+  },
+  {
+    "name": "data-seq-8",
+    "value": {
+      "light": "{data-blue-8}",
+      "dark": "{data-blue-1}"
+    },
+    "usage": "Sequential scale step 8 of 8 (low to high). Reverses in dark mode so high values stay prominent. CSS: var(--color-data-seq-8)."
+  },
+  {
+    "name": "brand-bg-strong",
+    "value": {
+      "light": "{blue-100}",
+      "dark": "{blue-100}"
+    },
+    "usage": "Strongest brand fill: headers, hero bands. CSS: var(--color-brand-bg-strong)."
+  },
+  {
+    "name": "brand-bg",
+    "value": {
+      "light": "{blue-80}",
+      "dark": "{blue-80}"
+    },
+    "usage": "Standard brand fill. CSS: var(--color-brand-bg)."
+  },
+  {
+    "name": "brand-bg-subtle",
+    "value": {
+      "light": "{blue-20}",
+      "dark": "{blue-110}"
+    },
+    "usage": "Tinted brand surface. CSS: var(--color-brand-bg-subtle)."
+  },
+  {
+    "name": "brand-bg-faint",
+    "value": {
+      "light": "{blue-10}",
+      "dark": "{blue-dark}"
+    },
+    "usage": "Faintest brand surface. With brand/text-on-subtle, brand/border and brand/accent, the org-wide equivalent of programme/*. CSS: var(--color-brand-bg-faint)."
+  },
+  {
+    "name": "brand-border",
+    "value": {
+      "light": "{blue-100}",
+      "dark": "{blue-100}"
+    },
+    "usage": "Outline of brand surfaces (decorative). Org-wide equivalent of programme/*/border. CSS: var(--color-brand-border)."
+  },
+  {
+    "name": "brand-accent",
+    "value": {
+      "light": "{blue-100}",
+      "dark": "{blue-60}"
+    },
+    "usage": "Brand identity colour for decorative use: rules, stripes, quote bars. Org-wide equivalent of programme/*/accent. CSS: var(--color-brand-accent)."
+  },
+  {
+    "name": "brand-text-on-strong",
+    "value": {
+      "light": "{base-white}",
+      "dark": "{base-white}"
+    },
+    "usage": "Text on brand.bg-strong and brand.bg. CSS: var(--color-brand-text-on-strong)."
+  },
+  {
+    "name": "brand-border-focus",
+    "value": {
+      "light": "{base-white}",
+      "dark": "{base-white}"
+    },
+    "usage": "Focus ring on brand.bg-strong, where border/focus is under 2:1 in Light (1.1:1). Use on the Utility bar and any control on a brand strip. CSS: var(--color-brand-border-focus)."
+  },
+  {
+    "name": "brand-text-on-subtle",
+    "value": {
+      "light": "{blue-100}",
+      "dark": "{base-white}"
+    },
+    "usage": "Text on brand.bg-subtle and brand.bg-faint. CSS: var(--color-brand-text-on-subtle)."
+  },
+  {
+    "name": "programme-pyp-bg",
+    "value": {
+      "light": "{pyp-light}",
+      "dark": "{pyp-dark}"
+    },
+    "usage": "Primary Years Programme surface: tags, badges, section bands. CSS: var(--color-programme-pyp-bg)."
+  },
+  {
+    "name": "programme-pyp-text",
+    "value": {
+      "light": "{gray-100}",
+      "dark": "{base-white}"
+    },
+    "usage": "Text on programme.pyp.bg. CSS: var(--color-programme-pyp-text)."
+  },
+  {
+    "name": "programme-pyp-border",
+    "value": {
+      "light": "{pyp-base}",
+      "dark": "{pyp-base}"
+    },
+    "usage": "Outline of programme.pyp surfaces (decorative). CSS: var(--color-programme-pyp-border)."
+  },
+  {
+    "name": "programme-pyp-accent",
+    "value": {
+      "light": "{pyp-base}",
+      "dark": "{pyp-base}"
+    },
+    "usage": "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons. CSS: var(--color-programme-pyp-accent)."
+  },
+  {
+    "name": "programme-myp-bg",
+    "value": {
+      "light": "{myp-light}",
+      "dark": "{myp-dark}"
+    },
+    "usage": "Middle Years Programme surface: tags, badges, section bands. CSS: var(--color-programme-myp-bg)."
+  },
+  {
+    "name": "programme-myp-text",
+    "value": {
+      "light": "{gray-100}",
+      "dark": "{base-white}"
+    },
+    "usage": "Text on programme.myp.bg. CSS: var(--color-programme-myp-text)."
+  },
+  {
+    "name": "programme-myp-border",
+    "value": {
+      "light": "{myp-base}",
+      "dark": "{myp-base}"
+    },
+    "usage": "Outline of programme.myp surfaces (decorative). CSS: var(--color-programme-myp-border)."
+  },
+  {
+    "name": "programme-myp-accent",
+    "value": {
+      "light": "{myp-base}",
+      "dark": "{myp-base}"
+    },
+    "usage": "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons. CSS: var(--color-programme-myp-accent)."
+  },
+  {
+    "name": "programme-dp-bg",
+    "value": {
+      "light": "{dp-light}",
+      "dark": "{dp-dark}"
+    },
+    "usage": "Diploma Programme surface: tags, badges, section bands. CSS: var(--color-programme-dp-bg)."
+  },
+  {
+    "name": "programme-dp-text",
+    "value": {
+      "light": "{gray-100}",
+      "dark": "{base-white}"
+    },
+    "usage": "Text on programme.dp.bg. CSS: var(--color-programme-dp-text)."
+  },
+  {
+    "name": "programme-dp-border",
+    "value": {
+      "light": "{dp-base}",
+      "dark": "{dp-base}"
+    },
+    "usage": "Outline of programme.dp surfaces (decorative). CSS: var(--color-programme-dp-border)."
+  },
+  {
+    "name": "programme-dp-accent",
+    "value": {
+      "light": "{dp-base}",
+      "dark": "{dp-base}"
+    },
+    "usage": "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons. CSS: var(--color-programme-dp-accent)."
+  },
+  {
+    "name": "programme-cp-bg",
+    "value": {
+      "light": "{cp-light}",
+      "dark": "{cp-dark}"
+    },
+    "usage": "Career-related Programme surface: tags, badges, section bands. CSS: var(--color-programme-cp-bg)."
+  },
+  {
+    "name": "programme-cp-text",
+    "value": {
+      "light": "{gray-100}",
+      "dark": "{base-white}"
+    },
+    "usage": "Text on programme.cp.bg. CSS: var(--color-programme-cp-text)."
+  },
+  {
+    "name": "programme-cp-border",
+    "value": {
+      "light": "{cp-base}",
+      "dark": "{cp-base}"
+    },
+    "usage": "Outline of programme.cp surfaces (decorative). CSS: var(--color-programme-cp-border)."
+  },
+  {
+    "name": "programme-cp-accent",
+    "value": {
+      "light": "{cp-base}",
+      "dark": "{cp-base}"
+    },
+    "usage": "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons. CSS: var(--color-programme-cp-accent)."
+  }
+]

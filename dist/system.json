@@ -1,0 +1,6139 @@
+{
+ "version": "0.5-draft",
+ "products": [
+  {
+   "name": "Educator sites",
+   "about": "A network of sites where educators find teaching, professional learning and school resources. Content-led: long reading, many languages, programme branding (PYP, MYP, DP, CP)."
+  },
+  {
+   "name": "Assessment OS",
+   "about": "An assessment operating system for schools and assessment teams to manage assessment and grading. Data-dense: tables, forms, statuses, long sessions, candidate-facing and staff-facing screens."
+  }
+ ],
+ "naming": "Figma names use slashes, CSS uses dashes, Tailwind classes name the token without repeating the property.",
+ "rules": [
+  "Use semantic tokens only. Never a hex value, never a primitive.",
+  "Choose by role (what it is for), not by how it looks.",
+  "Use the pairings on page 02. A text token is verified only against the surfaces listed for it.",
+  "Never rely on colour alone. Status needs words or an icon; in-text links are always underlined (navigation menus are the exception).",
+  "Use a text style, not a raw size. Uppercase is the Overline style only.",
+  "Space sits on a 4px grid: inset inside a container, stack between related items, section between page sections.",
+  "Targets are at least 24px; use 44px on touch screens and candidate-facing controls.",
+  "Keep the focus ring visible: 2px, 2px offset, border/focus.",
+  "Support Light and Dark by switching the mode, never by restyling a screen.",
+  "Leave room for other scripts: do not fix line heights in screens, and test with Arabic, Hindi and CJK content."
+ ],
+ "colour": [
+  {
+   "figma": "bg/default",
+   "css": "var(--color-bg-default)",
+   "tailwind": [
+    "bg-default"
+   ],
+   "light": "#FFFFFF",
+   "dark": "#000000",
+   "usage": "Page / app canvas."
+  },
+  {
+   "figma": "bg/subtle",
+   "css": "var(--color-bg-subtle)",
+   "tailwind": [
+    "bg-subtle"
+   ],
+   "light": "#FAFAFA",
+   "dark": "#171717",
+   "usage": "Secondary surface: cards, panels, table stripes."
+  },
+  {
+   "figma": "bg/muted",
+   "css": "var(--color-bg-muted)",
+   "tailwind": [
+    "bg-muted"
+   ],
+   "light": "#F2F2F2",
+   "dark": "#333333",
+   "usage": "Tertiary surface: wells, sidebars, grouped areas."
+  },
+  {
+   "figma": "bg/overlay",
+   "css": "var(--color-bg-overlay)",
+   "tailwind": [
+    "bg-overlay"
+   ],
+   "light": "rgba(0, 0, 0, 0.6)",
+   "dark": "rgba(0, 0, 0, 0.8)",
+   "usage": "Scrim behind modals and drawers."
+  },
+  {
+   "figma": "bg/inverse",
+   "css": "var(--color-bg-inverse)",
+   "tailwind": [
+    "bg-inverse"
+   ],
+   "light": "#171717",
+   "dark": "#FFFFFF",
+   "usage": "Inverted surface for small overlays such as tooltips. Pair with text.inverse."
+  },
+  {
+   "figma": "shadow/key",
+   "css": "var(--color-shadow-key)",
+   "tailwind": [],
+   "light": "rgba(0, 0, 0, 0.16)",
+   "dark": "rgba(0, 0, 0, 0.8)",
+   "usage": "Main (offset) layer of elevation shadows. Used by the elevation tokens, not directly."
+  },
+  {
+   "figma": "shadow/edge",
+   "css": "var(--color-shadow-edge)",
+   "tailwind": [],
+   "light": "rgba(0, 0, 0, 0)",
+   "dark": "#808080",
+   "usage": "1px outline layer of elevation shadows. Invisible in Light, where the shadow does the work; a visible edge in Dark, where black shadows cannot be seen. Used by the elevation tokens, not directly."
+  },
+  {
+   "figma": "shadow/ambient",
+   "css": "var(--color-shadow-ambient)",
+   "tailwind": [],
+   "light": "rgba(0, 0, 0, 0.08)",
+   "dark": "rgba(0, 0, 0, 0.6)",
+   "usage": "Soft ambient layer of elevation shadows. Used by the elevation tokens, not directly."
+  },
+  {
+   "figma": "border/soft",
+   "css": "var(--color-border-soft)",
+   "tailwind": [
+    "border-soft"
+   ],
+   "light": "#E0E0E0",
+   "dark": "#424242",
+   "usage": "Dividers and card edges that should be quiet. Decorative: controls still use border/interactive."
+  },
+  {
+   "figma": "bg/action-faint",
+   "css": "var(--color-bg-action-faint)",
+   "tailwind": [
+    "bg-action-faint"
+   ],
+   "light": "#F3F6FC",
+   "dark": "#010E2B",
+   "usage": "Hover surface for cards and rows that are links."
+  },
+  {
+   "figma": "bg/action-subtle",
+   "css": "var(--color-bg-action-subtle)",
+   "tailwind": [
+    "bg-action-subtle"
+   ],
+   "light": "#E6ECFA",
+   "dark": "#02205F",
+   "usage": "Selected or pressed surface for cards and rows that are links."
+  },
+  {
+   "figma": "border/action-soft",
+   "css": "var(--color-border-action-soft)",
+   "tailwind": [
+    "border-action-soft"
+   ],
+   "light": "#82A1E5",
+   "dark": "#0543CB",
+   "usage": "Hover edge of a card or row that is a link. Decorative; the surface change and shadow carry the state."
+  },
+  {
+   "figma": "bg/warm",
+   "css": "var(--color-bg-warm)",
+   "tailwind": [
+    "bg-warm"
+   ],
+   "light": "#FFF9EE",
+   "dark": "#4C2E00",
+   "usage": "Warm panel surface for notes and grouped lists. Pair with text/default."
+  },
+  {
+   "figma": "level/1",
+   "css": "var(--color-level-1)",
+   "tailwind": [],
+   "light": "#CCDBE8",
+   "dark": "#283648",
+   "usage": "Level 1 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text."
+  },
+  {
+   "figma": "level/2",
+   "css": "var(--color-level-2)",
+   "tailwind": [],
+   "light": "#99B7D1",
+   "dark": "#1F5587",
+   "usage": "Level 2 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text."
+  },
+  {
+   "figma": "level/3",
+   "css": "var(--color-level-3)",
+   "tailwind": [],
+   "light": "#6692BB",
+   "dark": "#0177BC",
+   "usage": "Level 3 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text."
+  },
+  {
+   "figma": "level/4",
+   "css": "var(--color-level-4)",
+   "tailwind": [],
+   "light": "#336EA4",
+   "dark": "#089BE5",
+   "usage": "Level 4 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text."
+  },
+  {
+   "figma": "level/5",
+   "css": "var(--color-level-5)",
+   "tailwind": [],
+   "light": "#004A8D",
+   "dark": "#2ED1FF",
+   "usage": "Level 5 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text."
+  },
+  {
+   "figma": "text/default",
+   "css": "var(--color-text-default)",
+   "tailwind": [
+    "text-default"
+   ],
+   "light": "#171717",
+   "dark": "#FFFFFF",
+   "usage": "Body copy and headings on any bg.*."
+  },
+  {
+   "figma": "text/subtle",
+   "css": "var(--color-text-subtle)",
+   "tailwind": [
+    "text-subtle"
+   ],
+   "light": "#515151",
+   "dark": "#C7C7C7",
+   "usage": "Secondary copy, captions, helper text on any bg.*."
+  },
+  {
+   "figma": "text/disabled",
+   "css": "var(--color-text-disabled)",
+   "tailwind": [
+    "text-disabled"
+   ],
+   "light": "#808080",
+   "dark": "#808080",
+   "usage": "Text in disabled controls. Deliberately lighter than text.subtle so disabled reads as disabled; still 3:1+ so it stays legible (inactive controls are exempt from WCAG 1.4.3)."
+  },
+  {
+   "figma": "text/inverse",
+   "css": "var(--color-text-inverse)",
+   "tailwind": [
+    "text-inverse"
+   ],
+   "light": "#FFFFFF",
+   "dark": "#171717",
+   "usage": "Text on an inverted (opposite-mode) surface."
+  },
+  {
+   "figma": "text/on-action",
+   "css": "var(--color-text-on-action)",
+   "tailwind": [
+    "text-on-action"
+   ],
+   "light": "#FFFFFF",
+   "dark": "#FFFFFF",
+   "usage": "Label on action.primary.* and action.destructive.* fills."
+  },
+  {
+   "figma": "text/link",
+   "css": "var(--color-text-link)",
+   "tailwind": [
+    "text-link"
+   ],
+   "light": "#0543CB",
+   "dark": "#A1E2F7",
+   "usage": "Inline links, link-style buttons."
+  },
+  {
+   "figma": "text/link-hover",
+   "css": "var(--color-text-link-hover)",
+   "tailwind": [
+    "text-link-hover"
+   ],
+   "light": "#004A8D",
+   "dark": "#D0F0FB",
+   "usage": "Link hover."
+  },
+  {
+   "figma": "text/link-pressed",
+   "css": "var(--color-text-link-pressed)",
+   "tailwind": [
+    "text-link-pressed"
+   ],
+   "light": "#004A8D",
+   "dark": "#D0F0FB",
+   "usage": "Link active/pressed."
+  },
+  {
+   "figma": "text/error",
+   "css": "var(--color-text-error)",
+   "tailwind": [
+    "text-error"
+   ],
+   "light": "#911212",
+   "dark": "#FBBFBF",
+   "usage": "Error message text on neutral surfaces (the page, a card, a panel), for example under a field. On feedback.error.bg use feedback.error.text. Always pair with an icon or a prefix, never colour alone."
+  },
+  {
+   "figma": "text/brand",
+   "css": "var(--color-text-brand)",
+   "tailwind": [
+    "text-brand"
+   ],
+   "light": "#004A8D",
+   "dark": "#2ED1FF",
+   "usage": "Brand-coloured text and icons on any bg.*."
+  },
+  {
+   "figma": "border/subtle",
+   "css": "var(--color-border-subtle)",
+   "tailwind": [
+    "border-subtle"
+   ],
+   "light": "#F2F2F2",
+   "dark": "#333333",
+   "usage": "Dividers and decorative separators (no contrast requirement)."
+  },
+  {
+   "figma": "border/default",
+   "css": "var(--color-border-default)",
+   "tailwind": [
+    "border-default"
+   ],
+   "light": "#C7C7C7",
+   "dark": "#515151",
+   "usage": "Card and container outlines (decorative; below 3:1, not for inputs)."
+  },
+  {
+   "figma": "border/interactive",
+   "css": "var(--color-border-interactive)",
+   "tailwind": [
+    "border-interactive"
+   ],
+   "light": "#515151",
+   "dark": "#C7C7C7",
+   "usage": "Boundaries of inputs, checkboxes, selects: meets 3:1 non-text contrast."
+  },
+  {
+   "figma": "border/disabled",
+   "css": "var(--color-border-disabled)",
+   "tailwind": [
+    "border-disabled"
+   ],
+   "light": "#C7C7C7",
+   "dark": "#515151",
+   "usage": "Outline of disabled controls."
+  },
+  {
+   "figma": "border/focus",
+   "css": "var(--color-border-focus)",
+   "tailwind": [
+    "border-focus"
+   ],
+   "light": "#0543CB",
+   "dark": "#2ED1FF",
+   "usage": "Focus ring (2px+ outline with offset)."
+  },
+  {
+   "figma": "action/primary/bg",
+   "css": "var(--color-action-primary-bg)",
+   "tailwind": [
+    "bg-action-primary",
+    "border-action-primary"
+   ],
+   "light": "#0543CB",
+   "dark": "#A1E2F7",
+   "usage": "Primary button fill. Dark uses a light blue so the button stands out from the black page (3:1+) and takes a dark label."
+  },
+  {
+   "figma": "action/primary/bg-hover",
+   "css": "var(--color-action-primary-bg-hover)",
+   "tailwind": [
+    "bg-action-primary-hover"
+   ],
+   "light": "#004A8D",
+   "dark": "#D0F0FB",
+   "usage": "Primary button hover (Dark goes lighter)."
+  },
+  {
+   "figma": "action/primary/bg-pressed",
+   "css": "var(--color-action-primary-bg-pressed)",
+   "tailwind": [
+    "bg-action-primary-pressed"
+   ],
+   "light": "#02205F",
+   "dark": "#2ED1FF",
+   "usage": "Primary button active/pressed."
+  },
+  {
+   "figma": "action/primary/border-pressed",
+   "css": "var(--color-action-primary-border-pressed)",
+   "tailwind": [
+    "border-action-primary-pressed"
+   ],
+   "light": "#004A8D",
+   "dark": "#D0F0FB",
+   "usage": "Primary pressed outline (separates the pressed fill from the surface)."
+  },
+  {
+   "figma": "text/on-primary",
+   "css": "var(--color-text-on-primary)",
+   "tailwind": [
+    "text-on-primary"
+   ],
+   "light": "#FFFFFF",
+   "dark": "#010E2B",
+   "usage": "Label on action.primary.* fills. White in Light, dark navy in Dark (the Dark fills are light). Destructive buttons still use text.on-action."
+  },
+  {
+   "figma": "action/destructive/bg",
+   "css": "var(--color-action-destructive-bg)",
+   "tailwind": [
+    "bg-action-destructive",
+    "border-action-destructive"
+   ],
+   "light": "#B40808",
+   "dark": "#B40808",
+   "usage": "Destructive button fill."
+  },
+  {
+   "figma": "action/destructive/bg-hover",
+   "css": "var(--color-action-destructive-bg-hover)",
+   "tailwind": [
+    "bg-action-destructive-hover"
+   ],
+   "light": "#911212",
+   "dark": "#911212",
+   "usage": "Destructive hover."
+  },
+  {
+   "figma": "action/destructive/bg-pressed",
+   "css": "var(--color-action-destructive-bg-pressed)",
+   "tailwind": [
+    "bg-action-destructive-pressed"
+   ],
+   "light": "#650707",
+   "dark": "#650707",
+   "usage": "Destructive active/pressed."
+  },
+  {
+   "figma": "action/disabled/bg",
+   "css": "var(--color-action-disabled-bg)",
+   "tailwind": [
+    "bg-action-disabled"
+   ],
+   "light": "#F2F2F2",
+   "dark": "#333333",
+   "usage": "Disabled button fill (any variant)."
+  },
+  {
+   "figma": "action/disabled/text",
+   "css": "var(--color-action-disabled-text)",
+   "tailwind": [
+    "text-action-disabled"
+   ],
+   "light": "#808080",
+   "dark": "#808080",
+   "usage": "Disabled button label and icon. 3:1+ on action.disabled.bg; lighter than enabled text on purpose."
+  },
+  {
+   "figma": "action/disabled/border",
+   "css": "var(--color-action-disabled-border)",
+   "tailwind": [
+    "border-action-disabled"
+   ],
+   "light": "#C7C7C7",
+   "dark": "#515151",
+   "usage": "Disabled button outline."
+  },
+  {
+   "figma": "feedback/error/bg",
+   "css": "var(--color-feedback-error-bg)",
+   "tailwind": [
+    "bg-feedback-error"
+   ],
+   "light": "#FFDEDE",
+   "dark": "#3D0000",
+   "usage": "Error messages, invalid fields. Surface."
+  },
+  {
+   "figma": "feedback/error/text",
+   "css": "var(--color-feedback-error-text)",
+   "tailwind": [
+    "text-feedback-error"
+   ],
+   "light": "#911212",
+   "dark": "#FFDEDE",
+   "usage": "Text and icon on feedback.error.bg."
+  },
+  {
+   "figma": "feedback/error/border",
+   "css": "var(--color-feedback-error-border)",
+   "tailwind": [
+    "border-feedback-error"
+   ],
+   "light": "#911212",
+   "dark": "#B40808",
+   "usage": "Outline of feedback.error surfaces."
+  },
+  {
+   "figma": "feedback/success/bg",
+   "css": "var(--color-feedback-success-bg)",
+   "tailwind": [
+    "bg-feedback-success"
+   ],
+   "light": "#E9F2D8",
+   "dark": "#1B2E1B",
+   "usage": "Success confirmations. Surface."
+  },
+  {
+   "figma": "feedback/success/text",
+   "css": "var(--color-feedback-success-text)",
+   "tailwind": [
+    "text-feedback-success"
+   ],
+   "light": "#454D35",
+   "dark": "#E9F2D8",
+   "usage": "Text and icon on feedback.success.bg."
+  },
+  {
+   "figma": "feedback/success/border",
+   "css": "var(--color-feedback-success-border)",
+   "tailwind": [
+    "border-feedback-success"
+   ],
+   "light": "#454D35",
+   "dark": "#90AE57",
+   "usage": "Outline of feedback.success surfaces."
+  },
+  {
+   "figma": "feedback/warning/bg",
+   "css": "var(--color-feedback-warning-bg)",
+   "tailwind": [
+    "bg-feedback-warning"
+   ],
+   "light": "#FFF5D4",
+   "dark": "#4C2E00",
+   "usage": "Warnings and cautions. Surface."
+  },
+  {
+   "figma": "feedback/warning/text",
+   "css": "var(--color-feedback-warning-text)",
+   "tailwind": [
+    "text-feedback-warning"
+   ],
+   "light": "#764906",
+   "dark": "#FFF9EE",
+   "usage": "Text and icon on feedback.warning.bg."
+  },
+  {
+   "figma": "feedback/warning/border",
+   "css": "var(--color-feedback-warning-border)",
+   "tailwind": [
+    "border-feedback-warning"
+   ],
+   "light": "#764906",
+   "dark": "#EDA63B",
+   "usage": "Outline of feedback.warning surfaces."
+  },
+  {
+   "figma": "feedback/info/bg",
+   "css": "var(--color-feedback-info-bg)",
+   "tailwind": [
+    "bg-feedback-info"
+   ],
+   "light": "#F3FBFE",
+   "dark": "#010E2B",
+   "usage": "Neutral information. Surface."
+  },
+  {
+   "figma": "feedback/info/text",
+   "css": "var(--color-feedback-info-text)",
+   "tailwind": [
+    "text-feedback-info"
+   ],
+   "light": "#004A8D",
+   "dark": "#A1E2F7",
+   "usage": "Text and icon on feedback.info.bg."
+  },
+  {
+   "figma": "feedback/info/border",
+   "css": "var(--color-feedback-info-border)",
+   "tailwind": [
+    "border-feedback-info"
+   ],
+   "light": "#004A8D",
+   "dark": "#2ED1FF",
+   "usage": "Outline of feedback.info surfaces."
+  },
+  {
+   "figma": "icon/default",
+   "css": "var(--color-icon-default)",
+   "tailwind": [
+    "text-icon-default"
+   ],
+   "light": "#515151",
+   "dark": "#C7C7C7",
+   "usage": "Standalone icons and icons beside body text."
+  },
+  {
+   "figma": "icon/brand",
+   "css": "var(--color-icon-brand)",
+   "tailwind": [
+    "text-icon-brand"
+   ],
+   "light": "#004A8D",
+   "dark": "#2ED1FF",
+   "usage": "Brand-coloured icons."
+  },
+  {
+   "figma": "icon/success",
+   "css": "var(--color-icon-success)",
+   "tailwind": [
+    "text-icon-success"
+   ],
+   "light": "#454D35",
+   "dark": "#90AE57",
+   "usage": "Success icons. Always pair with a label or shape, never colour alone."
+  },
+  {
+   "figma": "icon/error",
+   "css": "var(--color-icon-error)",
+   "tailwind": [
+    "text-icon-error"
+   ],
+   "light": "#911212",
+   "dark": "#FF8A8A",
+   "usage": "Error icons. Always pair with a label or shape, never colour alone."
+  },
+  {
+   "figma": "icon/warning",
+   "css": "var(--color-icon-warning)",
+   "tailwind": [
+    "text-icon-warning"
+   ],
+   "light": "#764906",
+   "dark": "#EDA63B",
+   "usage": "Warning icons. Always pair with a label or shape, never colour alone."
+  },
+  {
+   "figma": "icon/info",
+   "css": "var(--color-icon-info)",
+   "tailwind": [
+    "text-icon-info"
+   ],
+   "light": "#004A8D",
+   "dark": "#2ED1FF",
+   "usage": "Info icons. Always pair with a label or shape, never colour alone."
+  },
+  {
+   "figma": "icon/on-action",
+   "css": "var(--color-icon-on-action)",
+   "tailwind": [
+    "text-icon-on-action"
+   ],
+   "light": "#FFFFFF",
+   "dark": "#FFFFFF",
+   "usage": "Icon on action.destructive.* fills."
+  },
+  {
+   "figma": "icon/on-primary",
+   "css": "var(--color-icon-on-primary)",
+   "tailwind": [
+    "text-icon-on-primary"
+   ],
+   "light": "#FFFFFF",
+   "dark": "#010E2B",
+   "usage": "Icon on action.primary.* fills."
+  },
+  {
+   "figma": "icon/disabled",
+   "css": "var(--color-icon-disabled)",
+   "tailwind": [
+    "text-icon-disabled"
+   ],
+   "light": "#808080",
+   "dark": "#808080",
+   "usage": "Disabled icon. Same value as text.disabled and action.disabled.text."
+  },
+  {
+   "figma": "text/body",
+   "css": "var(--color-text-body)",
+   "tailwind": [
+    "text-body"
+   ],
+   "light": "#171717",
+   "dark": "#FAFAFA",
+   "usage": "Long-form body copy. Off-white in dark mode to reduce glare on thin strokes (CJK, Arabic, Devanagari)."
+  },
+  {
+   "figma": "bg/hover",
+   "css": "var(--color-bg-hover)",
+   "tailwind": [
+    "bg-hover"
+   ],
+   "light": "#F2F2F2",
+   "dark": "#333333",
+   "usage": "Row and list-item hover."
+  },
+  {
+   "figma": "bg/selected",
+   "css": "var(--color-bg-selected)",
+   "tailwind": [
+    "bg-selected"
+   ],
+   "light": "#F3FBFE",
+   "dark": "#010E2B",
+   "usage": "Selected row, item or cell."
+  },
+  {
+   "figma": "border/selected",
+   "css": "var(--color-border-selected)",
+   "tailwind": [
+    "border-selected"
+   ],
+   "light": "#004A8D",
+   "dark": "#2ED1FF",
+   "usage": "Outline or edge marker of a selected item."
+  },
+  {
+   "figma": "border/strong",
+   "css": "var(--color-border-strong)",
+   "tailwind": [
+    "border-strong"
+   ],
+   "light": "#808080",
+   "dark": "#808080",
+   "usage": "Meaningful non-text lines (3:1+ on every surface): chart axes, separators that carry structure."
+  },
+  {
+   "figma": "bg/highlight",
+   "css": "var(--color-bg-highlight)",
+   "tailwind": [
+    "bg-highlight"
+   ],
+   "light": "#FFF5D4",
+   "dark": "#4C2E00",
+   "usage": "Highlighted / marked text in running copy."
+  },
+  {
+   "figma": "bg/code",
+   "css": "var(--color-bg-code)",
+   "tailwind": [
+    "bg-code"
+   ],
+   "light": "#F2F2F2",
+   "dark": "#333333",
+   "usage": "Code and maths blocks, inline code."
+  },
+  {
+   "figma": "data/axis",
+   "css": "var(--color-data-axis)",
+   "tailwind": [
+    "bg-data-axis",
+    "text-data-axis",
+    "border-data-axis"
+   ],
+   "light": "#808080",
+   "dark": "#808080",
+   "usage": "Chart axes and baselines."
+  },
+  {
+   "figma": "data/gridline",
+   "css": "var(--color-data-gridline)",
+   "tailwind": [
+    "bg-data-gridline",
+    "text-data-gridline",
+    "border-data-gridline"
+   ],
+   "light": "#F2F2F2",
+   "dark": "#333333",
+   "usage": "Chart gridlines (decorative)."
+  },
+  {
+   "figma": "data/label",
+   "css": "var(--color-data-label)",
+   "tailwind": [
+    "bg-data-label",
+    "text-data-label",
+    "border-data-label"
+   ],
+   "light": "#515151",
+   "dark": "#C7C7C7",
+   "usage": "Axis labels, legends, data labels."
+  },
+  {
+   "figma": "data/outline",
+   "css": "var(--color-data-outline)",
+   "tailwind": [
+    "bg-data-outline",
+    "text-data-outline",
+    "border-data-outline"
+   ],
+   "light": "#515151",
+   "dark": "#C7C7C7",
+   "usage": "Outline for every chart mark (bars, areas, points, legend swatches), 1px. One colour for all series so marks stay consistent and each mark meets 3:1 against the surface even when its fill does not (e.g. PYP yellow)."
+  },
+  {
+   "figma": "data/status/positive",
+   "css": "var(--color-data-status-positive)",
+   "tailwind": [
+    "bg-data-status-positive",
+    "text-data-status-positive",
+    "border-data-status-positive"
+   ],
+   "light": "#0158A9",
+   "dark": "#4F91F2",
+   "usage": "Positive / on-track marks. Blue, not green, so it stays distinct from negative for colour-blind users."
+  },
+  {
+   "figma": "data/status/negative",
+   "css": "var(--color-data-status-negative)",
+   "tailwind": [
+    "bg-data-status-negative",
+    "text-data-status-negative",
+    "border-data-status-negative"
+   ],
+   "light": "#B40808",
+   "dark": "#FF8A8A",
+   "usage": "Negative / at-risk marks."
+  },
+  {
+   "figma": "data/status/warning",
+   "css": "var(--color-data-status-warning)",
+   "tailwind": [
+    "bg-data-status-warning",
+    "text-data-status-warning",
+    "border-data-status-warning"
+   ],
+   "light": "#B6770B",
+   "dark": "#FCC066",
+   "usage": "Warning marks."
+  },
+  {
+   "figma": "data/status/neutral",
+   "css": "var(--color-data-status-neutral)",
+   "tailwind": [
+    "bg-data-status-neutral",
+    "text-data-status-neutral",
+    "border-data-status-neutral"
+   ],
+   "light": "#808080",
+   "dark": "#808080",
+   "usage": "Neutral or no-change marks."
+  },
+  {
+   "figma": "data/category/1",
+   "css": "var(--color-data-category-1)",
+   "tailwind": [
+    "bg-data-category-1",
+    "text-data-category-1",
+    "border-data-category-1"
+   ],
+   "light": "#0158A9",
+   "dark": "#4F91F2",
+   "usage": "Categorical series 1. Use in order; pair with direct labels or patterns."
+  },
+  {
+   "figma": "data/category/2",
+   "css": "var(--color-data-category-2)",
+   "tailwind": [
+    "bg-data-category-2",
+    "text-data-category-2",
+    "border-data-category-2"
+   ],
+   "light": "#F05133",
+   "dark": "#F05133",
+   "usage": "Categorical series 2. Use in order; pair with direct labels or patterns."
+  },
+  {
+   "figma": "data/category/3",
+   "css": "var(--color-data-category-3)",
+   "tailwind": [
+    "bg-data-category-3",
+    "text-data-category-3",
+    "border-data-category-3"
+   ],
+   "light": "#652D89",
+   "dark": "#A36BCB",
+   "usage": "Categorical series 3. Use in order; pair with direct labels or patterns."
+  },
+  {
+   "figma": "data/category/4",
+   "css": "var(--color-data-category-4)",
+   "tailwind": [
+    "bg-data-category-4",
+    "text-data-category-4",
+    "border-data-category-4"
+   ],
+   "light": "#0092A5",
+   "dark": "#00B5CC",
+   "usage": "Categorical series 4. Use in order; pair with direct labels or patterns."
+  },
+  {
+   "figma": "data/category/5",
+   "css": "var(--color-data-category-5)",
+   "tailwind": [
+    "bg-data-category-5",
+    "text-data-category-5",
+    "border-data-category-5"
+   ],
+   "light": "#FFD200",
+   "dark": "#FFD200",
+   "usage": "Categorical series 5. Use in order; pair with direct labels or patterns."
+  },
+  {
+   "figma": "data/category/6",
+   "css": "var(--color-data-category-6)",
+   "tailwind": [
+    "bg-data-category-6",
+    "text-data-category-6",
+    "border-data-category-6"
+   ],
+   "light": "#808080",
+   "dark": "#808080",
+   "usage": "Categorical series 6. Use in order; pair with direct labels or patterns."
+  },
+  {
+   "figma": "data/programme/pyp",
+   "css": "var(--color-data-programme-pyp)",
+   "tailwind": [
+    "bg-data-programme-pyp",
+    "text-data-programme-pyp",
+    "border-data-programme-pyp"
+   ],
+   "light": "#FFD200",
+   "dark": "#FFD200",
+   "usage": "PYP series in charts."
+  },
+  {
+   "figma": "data/programme/myp",
+   "css": "var(--color-data-programme-myp)",
+   "tailwind": [
+    "bg-data-programme-myp",
+    "text-data-programme-myp",
+    "border-data-programme-myp"
+   ],
+   "light": "#F05133",
+   "dark": "#F05133",
+   "usage": "MYP series in charts."
+  },
+  {
+   "figma": "data/programme/dp",
+   "css": "var(--color-data-programme-dp)",
+   "tailwind": [
+    "bg-data-programme-dp",
+    "text-data-programme-dp",
+    "border-data-programme-dp"
+   ],
+   "light": "#0092A5",
+   "dark": "#00B5CC",
+   "usage": "DP series in charts."
+  },
+  {
+   "figma": "data/programme/cp",
+   "css": "var(--color-data-programme-cp)",
+   "tailwind": [
+    "bg-data-programme-cp",
+    "text-data-programme-cp",
+    "border-data-programme-cp"
+   ],
+   "light": "#652D89",
+   "dark": "#A36BCB",
+   "usage": "CP series in charts."
+  },
+  {
+   "figma": "data/seq/1",
+   "css": "var(--color-data-seq-1)",
+   "tailwind": [
+    "bg-data-seq-1",
+    "text-data-seq-1",
+    "border-data-seq-1"
+   ],
+   "light": "#DBF3FF",
+   "dark": "#121B28",
+   "usage": "Sequential scale step 1 of 8 (low to high). Reverses in dark mode so high values stay prominent."
+  },
+  {
+   "figma": "data/seq/2",
+   "css": "var(--color-data-seq-2)",
+   "tailwind": [
+    "bg-data-seq-2",
+    "text-data-seq-2",
+    "border-data-seq-2"
+   ],
+   "light": "#9ADBFE",
+   "dark": "#283648",
+   "usage": "Sequential scale step 2 of 8 (low to high). Reverses in dark mode so high values stay prominent."
+  },
+  {
+   "figma": "data/seq/3",
+   "css": "var(--color-data-seq-3)",
+   "tailwind": [
+    "bg-data-seq-3",
+    "text-data-seq-3",
+    "border-data-seq-3"
+   ],
+   "light": "#4EC0FF",
+   "dark": "#1F5587",
+   "usage": "Sequential scale step 3 of 8 (low to high). Reverses in dark mode so high values stay prominent."
+  },
+  {
+   "figma": "data/seq/4",
+   "css": "var(--color-data-seq-4)",
+   "tailwind": [
+    "bg-data-seq-4",
+    "text-data-seq-4",
+    "border-data-seq-4"
+   ],
+   "light": "#089BE5",
+   "dark": "#0177BC",
+   "usage": "Sequential scale step 4 of 8 (low to high). Reverses in dark mode so high values stay prominent."
+  },
+  {
+   "figma": "data/seq/5",
+   "css": "var(--color-data-seq-5)",
+   "tailwind": [
+    "bg-data-seq-5",
+    "text-data-seq-5",
+    "border-data-seq-5"
+   ],
+   "light": "#0177BC",
+   "dark": "#089BE5",
+   "usage": "Sequential scale step 5 of 8 (low to high). Reverses in dark mode so high values stay prominent."
+  },
+  {
+   "figma": "data/seq/6",
+   "css": "var(--color-data-seq-6)",
+   "tailwind": [
+    "bg-data-seq-6",
+    "text-data-seq-6",
+    "border-data-seq-6"
+   ],
+   "light": "#1F5587",
+   "dark": "#4EC0FF",
+   "usage": "Sequential scale step 6 of 8 (low to high). Reverses in dark mode so high values stay prominent."
+  },
+  {
+   "figma": "data/seq/7",
+   "css": "var(--color-data-seq-7)",
+   "tailwind": [
+    "bg-data-seq-7",
+    "text-data-seq-7",
+    "border-data-seq-7"
+   ],
+   "light": "#283648",
+   "dark": "#9ADBFE",
+   "usage": "Sequential scale step 7 of 8 (low to high). Reverses in dark mode so high values stay prominent."
+  },
+  {
+   "figma": "data/seq/8",
+   "css": "var(--color-data-seq-8)",
+   "tailwind": [
+    "bg-data-seq-8",
+    "text-data-seq-8",
+    "border-data-seq-8"
+   ],
+   "light": "#121B28",
+   "dark": "#DBF3FF",
+   "usage": "Sequential scale step 8 of 8 (low to high). Reverses in dark mode so high values stay prominent."
+  },
+  {
+   "figma": "brand/bg-strong",
+   "css": "var(--color-brand-bg-strong)",
+   "tailwind": [
+    "bg-brand-strong"
+   ],
+   "light": "#004A8D",
+   "dark": "#004A8D",
+   "usage": "Strongest brand fill: headers, hero bands."
+  },
+  {
+   "figma": "brand/bg",
+   "css": "var(--color-brand-bg)",
+   "tailwind": [
+    "bg-brand"
+   ],
+   "light": "#0158A9",
+   "dark": "#0158A9",
+   "usage": "Standard brand fill."
+  },
+  {
+   "figma": "brand/bg-subtle",
+   "css": "var(--color-brand-bg-subtle)",
+   "tailwind": [
+    "bg-brand-subtle"
+   ],
+   "light": "#D0F0FB",
+   "dark": "#02205F",
+   "usage": "Tinted brand surface."
+  },
+  {
+   "figma": "brand/bg-faint",
+   "css": "var(--color-brand-bg-faint)",
+   "tailwind": [
+    "bg-brand-faint"
+   ],
+   "light": "#F3FBFE",
+   "dark": "#010E2B",
+   "usage": "Faintest brand surface. With brand/text-on-subtle, brand/border and brand/accent, the org-wide equivalent of programme/*."
+  },
+  {
+   "figma": "brand/border",
+   "css": "var(--color-brand-border)",
+   "tailwind": [
+    "border-brand"
+   ],
+   "light": "#004A8D",
+   "dark": "#004A8D",
+   "usage": "Outline of brand surfaces (decorative). Org-wide equivalent of programme/*/border."
+  },
+  {
+   "figma": "brand/accent",
+   "css": "var(--color-brand-accent)",
+   "tailwind": [
+    "bg-brand-accent",
+    "border-brand-accent"
+   ],
+   "light": "#004A8D",
+   "dark": "#2ED1FF",
+   "usage": "Brand identity colour for decorative use: rules, stripes, quote bars. Org-wide equivalent of programme/*/accent."
+  },
+  {
+   "figma": "brand/text-on-strong",
+   "css": "var(--color-brand-text-on-strong)",
+   "tailwind": [
+    "text-brand-on-strong"
+   ],
+   "light": "#FFFFFF",
+   "dark": "#FFFFFF",
+   "usage": "Text on brand.bg-strong and brand.bg."
+  },
+  {
+   "figma": "brand/border-focus",
+   "css": "var(--color-brand-border-focus)",
+   "tailwind": [
+    "border-brand-focus"
+   ],
+   "light": "#FFFFFF",
+   "dark": "#FFFFFF",
+   "usage": "Focus ring on brand.bg-strong, where border/focus is under 2:1 in Light (1.1:1). Use on the Utility bar and any control on a brand strip."
+  },
+  {
+   "figma": "brand/text-on-subtle",
+   "css": "var(--color-brand-text-on-subtle)",
+   "tailwind": [
+    "text-brand-on-subtle"
+   ],
+   "light": "#004A8D",
+   "dark": "#FFFFFF",
+   "usage": "Text on brand.bg-subtle and brand.bg-faint."
+  },
+  {
+   "figma": "programme/pyp/bg",
+   "css": "var(--color-programme-pyp-bg)",
+   "tailwind": [
+    "bg-programme-pyp"
+   ],
+   "light": "#FFF3BC",
+   "dark": "#3C3202",
+   "usage": "Primary Years Programme surface: tags, badges, section bands."
+  },
+  {
+   "figma": "programme/pyp/text",
+   "css": "var(--color-programme-pyp-text)",
+   "tailwind": [
+    "text-programme-pyp"
+   ],
+   "light": "#171717",
+   "dark": "#FFFFFF",
+   "usage": "Text on programme.pyp.bg."
+  },
+  {
+   "figma": "programme/pyp/border",
+   "css": "var(--color-programme-pyp-border)",
+   "tailwind": [
+    "border-programme-pyp"
+   ],
+   "light": "#FFD200",
+   "dark": "#FFD200",
+   "usage": "Outline of programme.pyp surfaces (decorative)."
+  },
+  {
+   "figma": "programme/pyp/accent",
+   "css": "var(--color-programme-pyp-accent)",
+   "tailwind": [
+    "bg-programme-pyp-accent",
+    "border-programme-pyp-accent"
+   ],
+   "light": "#FFD200",
+   "dark": "#FFD200",
+   "usage": "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons."
+  },
+  {
+   "figma": "programme/myp/bg",
+   "css": "var(--color-programme-myp-bg)",
+   "tailwind": [
+    "bg-programme-myp"
+   ],
+   "light": "#FFE1DA",
+   "dark": "#500D00",
+   "usage": "Middle Years Programme surface: tags, badges, section bands."
+  },
+  {
+   "figma": "programme/myp/text",
+   "css": "var(--color-programme-myp-text)",
+   "tailwind": [
+    "text-programme-myp"
+   ],
+   "light": "#171717",
+   "dark": "#FFFFFF",
+   "usage": "Text on programme.myp.bg."
+  },
+  {
+   "figma": "programme/myp/border",
+   "css": "var(--color-programme-myp-border)",
+   "tailwind": [
+    "border-programme-myp"
+   ],
+   "light": "#F05133",
+   "dark": "#F05133",
+   "usage": "Outline of programme.myp surfaces (decorative)."
+  },
+  {
+   "figma": "programme/myp/accent",
+   "css": "var(--color-programme-myp-accent)",
+   "tailwind": [
+    "bg-programme-myp-accent",
+    "border-programme-myp-accent"
+   ],
+   "light": "#F05133",
+   "dark": "#F05133",
+   "usage": "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons."
+  },
+  {
+   "figma": "programme/dp/bg",
+   "css": "var(--color-programme-dp-bg)",
+   "tailwind": [
+    "bg-programme-dp"
+   ],
+   "light": "#D6FAFF",
+   "dark": "#003137",
+   "usage": "Diploma Programme surface: tags, badges, section bands."
+  },
+  {
+   "figma": "programme/dp/text",
+   "css": "var(--color-programme-dp-text)",
+   "tailwind": [
+    "text-programme-dp"
+   ],
+   "light": "#171717",
+   "dark": "#FFFFFF",
+   "usage": "Text on programme.dp.bg."
+  },
+  {
+   "figma": "programme/dp/border",
+   "css": "var(--color-programme-dp-border)",
+   "tailwind": [
+    "border-programme-dp"
+   ],
+   "light": "#00B5CC",
+   "dark": "#00B5CC",
+   "usage": "Outline of programme.dp surfaces (decorative)."
+  },
+  {
+   "figma": "programme/dp/accent",
+   "css": "var(--color-programme-dp-accent)",
+   "tailwind": [
+    "bg-programme-dp-accent",
+    "border-programme-dp-accent"
+   ],
+   "light": "#00B5CC",
+   "dark": "#00B5CC",
+   "usage": "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons."
+  },
+  {
+   "figma": "programme/cp/bg",
+   "css": "var(--color-programme-cp-bg)",
+   "tailwind": [
+    "bg-programme-cp"
+   ],
+   "light": "#F0DEF9",
+   "dark": "#26003E",
+   "usage": "Career-related Programme surface: tags, badges, section bands."
+  },
+  {
+   "figma": "programme/cp/text",
+   "css": "var(--color-programme-cp-text)",
+   "tailwind": [
+    "text-programme-cp"
+   ],
+   "light": "#171717",
+   "dark": "#FFFFFF",
+   "usage": "Text on programme.cp.bg."
+  },
+  {
+   "figma": "programme/cp/border",
+   "css": "var(--color-programme-cp-border)",
+   "tailwind": [
+    "border-programme-cp"
+   ],
+   "light": "#652D89",
+   "dark": "#652D89",
+   "usage": "Outline of programme.cp surfaces (decorative)."
+  },
+  {
+   "figma": "programme/cp/accent",
+   "css": "var(--color-programme-cp-accent)",
+   "tailwind": [
+    "bg-programme-cp-accent",
+    "border-programme-cp-accent"
+   ],
+   "light": "#652D89",
+   "dark": "#652D89",
+   "usage": "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons."
+  }
+ ],
+ "type": [
+  {
+   "style": "Display",
+   "class": "type-display",
+   "size_px": 48,
+   "line_height_px": 60,
+   "weight": 700,
+   "tracking_em": -0.01,
+   "use": "Large numerals and page-level headlines, e.g. a result or score."
+  },
+  {
+   "style": "Heading/1",
+   "class": "type-heading-1",
+   "size_px": 36,
+   "line_height_px": 44,
+   "weight": 700,
+   "tracking_em": -0.01,
+   "use": "Page title."
+  },
+  {
+   "style": "Heading/2",
+   "class": "type-heading-2",
+   "size_px": 30,
+   "line_height_px": 40,
+   "weight": 600,
+   "tracking_em": -0.01,
+   "use": "Major section title."
+  },
+  {
+   "style": "Heading/3",
+   "class": "type-heading-3",
+   "size_px": 24,
+   "line_height_px": 32,
+   "weight": 600,
+   "tracking_em": 0,
+   "use": "Subsection title."
+  },
+  {
+   "style": "Heading/4",
+   "class": "type-heading-4",
+   "size_px": 20,
+   "line_height_px": 28,
+   "weight": 600,
+   "tracking_em": 0,
+   "use": "Card and panel title."
+  },
+  {
+   "style": "Heading/5",
+   "class": "type-heading-5",
+   "size_px": 18,
+   "line_height_px": 24,
+   "weight": 600,
+   "tracking_em": 0,
+   "use": "Minor heading inside a panel."
+  },
+  {
+   "style": "Body/Large",
+   "class": "type-body-lg",
+   "size_px": 18,
+   "line_height_px": 28,
+   "weight": 400,
+   "tracking_em": 0,
+   "use": "Long-form reading: question stems, passages, instructions."
+  },
+  {
+   "style": "Body/Default",
+   "class": "type-body",
+   "size_px": 16,
+   "line_height_px": 24,
+   "weight": 400,
+   "tracking_em": 0,
+   "use": "Default text."
+  },
+  {
+   "style": "Body/Small",
+   "class": "type-body-sm",
+   "size_px": 14,
+   "line_height_px": 20,
+   "weight": 400,
+   "tracking_em": 0,
+   "use": "Secondary text and dense tables."
+  },
+  {
+   "style": "List/Bulleted",
+   "class": "type-list",
+   "size_px": 16,
+   "line_height_px": 24,
+   "weight": 400,
+   "tracking_em": 0,
+   "use": "Bulleted list items. Body metrics with the marker inside the text column (not hanging) and 8px (space/stack/sm) between items."
+  },
+  {
+   "style": "List/Numbered",
+   "class": "type-list-numbered",
+   "size_px": 16,
+   "line_height_px": 24,
+   "weight": 400,
+   "tracking_em": 0,
+   "use": "Numbered list items for steps in order or ranked items; use List/Bulleted when order does not matter. Same metrics as list; the number replaces the bullet and is set in text/default. One idea per item, and nest at most one level."
+  },
+  {
+   "style": "Caption",
+   "class": "type-caption",
+   "size_px": 12,
+   "line_height_px": 20,
+   "weight": 400,
+   "tracking_em": 0.02,
+   "use": "Footnotes, timestamps, helper text. Smallest size in the system."
+  },
+  {
+   "style": "Label/Default",
+   "class": "type-label",
+   "size_px": 14,
+   "line_height_px": 20,
+   "weight": 600,
+   "tracking_em": 0,
+   "use": "Buttons, form labels, tabs, menu items."
+  },
+  {
+   "style": "Label/Small",
+   "class": "type-label-sm",
+   "size_px": 12,
+   "line_height_px": 16,
+   "weight": 600,
+   "tracking_em": 0.02,
+   "use": "Badges, chips and table column headings."
+  },
+  {
+   "style": "Code",
+   "class": "type-code",
+   "size_px": 14,
+   "line_height_px": 20,
+   "weight": 400,
+   "tracking_em": 0,
+   "use": "Code, identifiers, fixed-width data."
+  },
+  {
+   "style": "Link/Default",
+   "class": "type-link",
+   "size_px": 16,
+   "line_height_px": 24,
+   "weight": 400,
+   "tracking_em": 0,
+   "use": "Text links in body copy and standalone. Always underlined (colour alone is not enough, WCAG 1.4.1). Colour with text/link."
+  },
+  {
+   "style": "Link/Small",
+   "class": "type-link-sm",
+   "size_px": 14,
+   "line_height_px": 20,
+   "weight": 400,
+   "tracking_em": 0,
+   "use": "Text links inside dense UI such as tables and helper text. Always underlined. Colour with text/link."
+  },
+  {
+   "style": "Overline",
+   "class": "type-overline",
+   "size_px": 12,
+   "line_height_px": 16,
+   "weight": 600,
+   "tracking_em": 0.06,
+   "use": "Short uppercase eyebrow above a heading or group. A few words only; never for sentences or for scripts without letter case."
+  }
+ ],
+ "space": {
+  "base_px": 4,
+  "inset": {
+   "xs": 4,
+   "sm": 8,
+   "md": 16,
+   "lg": 24,
+   "xl": 32
+  },
+  "stack": {
+   "xs": 4,
+   "sm": 8,
+   "md": 12,
+   "lg": 16,
+   "xl": 24
+  },
+  "section": {
+   "sm": 32,
+   "md": 48,
+   "lg": 64
+  },
+  "control_height": {
+   "sm": 32,
+   "md": 40,
+   "lg": 48
+  },
+  "icon": {
+   "xs": 12,
+   "sm": 16,
+   "md": 20,
+   "lg": 24,
+   "xl": 32
+  },
+  "target": {
+   "min": 24,
+   "comfortable": 44
+  }
+ },
+ "layout": {
+  "columns": {
+   "sm": 4,
+   "md": 8,
+   "lg": 12
+  },
+  "gutter": {
+   "sm": 16,
+   "lg": 24
+  },
+  "margin": {
+   "sm": 16,
+   "md": 24,
+   "lg": 32
+  },
+  "size": {
+   "header-height": 64,
+   "toolbar-height": 56,
+   "sidebar-width": 280,
+   "content-max-width": 1280,
+   "toc-width": 200,
+   "article-width": 640,
+   "related-width": 240
+  }
+ },
+ "radius": {
+  "control": 4,
+  "surface": 8,
+  "overlay": 12,
+  "pill": 9999
+ },
+ "border_width": {
+  "default": 1,
+  "strong": 2
+ },
+ "emphasis": [
+  {
+   "style": "Emphasis/Strong/Default",
+   "font_style": "SemiBold",
+   "based_on": "Body/Default",
+   "note": "Inline: same size and line height as the base style; only weight or slant changes."
+  },
+  {
+   "style": "Emphasis/Strong/Large",
+   "font_style": "SemiBold",
+   "based_on": "Body/Large",
+   "note": "Inline: same size and line height as the base style; only weight or slant changes."
+  },
+  {
+   "style": "Emphasis/Strong/Small",
+   "font_style": "SemiBold",
+   "based_on": "Body/Small",
+   "note": "Inline: same size and line height as the base style; only weight or slant changes."
+  },
+  {
+   "style": "Emphasis/Italic/Default",
+   "font_style": "Italic",
+   "based_on": "Body/Default",
+   "note": "Inline: same size and line height as the base style; only weight or slant changes."
+  },
+  {
+   "style": "Emphasis/Italic/Large",
+   "font_style": "Italic",
+   "based_on": "Body/Large",
+   "note": "Inline: same size and line height as the base style; only weight or slant changes."
+  },
+  {
+   "style": "Emphasis/Italic/Small",
+   "font_style": "Italic",
+   "based_on": "Body/Small",
+   "note": "Inline: same size and line height as the base style; only weight or slant changes."
+  },
+  {
+   "style": "Emphasis/Strong italic/Default",
+   "font_style": "SemiBold Italic",
+   "based_on": "Body/Default",
+   "note": "Inline: same size and line height as the base style; only weight or slant changes."
+  },
+  {
+   "style": "Emphasis/Strong italic/Large",
+   "font_style": "SemiBold Italic",
+   "based_on": "Body/Large",
+   "note": "Inline: same size and line height as the base style; only weight or slant changes."
+  },
+  {
+   "style": "Emphasis/Strong italic/Small",
+   "font_style": "SemiBold Italic",
+   "based_on": "Body/Small",
+   "note": "Inline: same size and line height as the base style; only weight or slant changes."
+  }
+ ],
+ "icons": {
+  "set": "Lucide, curated",
+  "size_px": 24,
+  "stroke_px": 2,
+  "naming": "Icon/<name>",
+  "names": [
+   "menu",
+   "house",
+   "chevron-right",
+   "chevron-left",
+   "chevron-down",
+   "chevron-up",
+   "arrow-left",
+   "arrow-right",
+   "arrow-up-right",
+   "external-link",
+   "search",
+   "ellipsis",
+   "panel-left",
+   "layout-dashboard",
+   "list",
+   "grip-vertical",
+   "plus",
+   "minus",
+   "x",
+   "check",
+   "pencil",
+   "trash-2",
+   "copy",
+   "download",
+   "upload",
+   "share-2",
+   "funnel",
+   "arrow-up-down",
+   "refresh-cw",
+   "save",
+   "printer",
+   "settings",
+   "log-out",
+   "log-in",
+   "info",
+   "circle-alert",
+   "triangle-alert",
+   "circle-check",
+   "circle-x",
+   "circle-help",
+   "bell",
+   "lock",
+   "eye",
+   "eye-off",
+   "clock",
+   "loader-circle",
+   "file-text",
+   "files",
+   "folder",
+   "image",
+   "link",
+   "paperclip",
+   "book-open",
+   "bookmark",
+   "calendar",
+   "message-square",
+   "mail",
+   "tag",
+   "languages",
+   "globe",
+   "clipboard-check",
+   "clipboard-list",
+   "list-checks",
+   "graduation-cap",
+   "award",
+   "pen-line",
+   "spell-check",
+   "calculator",
+   "chart-column",
+   "chart-line",
+   "flag",
+   "users",
+   "user",
+   "school",
+   "library",
+   "timer",
+   "sigma",
+   "scale",
+   "play",
+   "video",
+   "captions"
+  ],
+  "use": "Place with an instance swap property; never one variant per icon."
+ },
+ "elevation": {
+  "1": "Cards and raised panels.",
+  "2": "Menus, dropdowns, popovers.",
+  "3": "Drawers and side panels.",
+  "4": "Dialogs and toasts."
+ },
+ "motion": {
+  "duration_ms": {
+   "fast": 100,
+   "base": 200,
+   "slow": 300,
+   "slower": 500
+  },
+  "z_index": {
+   "base": 0,
+   "sticky": 1020,
+   "dropdown": 1030,
+   "overlay": 1040,
+   "modal": 1050,
+   "popover": 1060,
+   "tooltip": 1070,
+   "toast": 1080
+  },
+  "breakpoint_px": {
+   "sm": 640,
+   "md": 768,
+   "lg": 1024,
+   "xl": 1280,
+   "2xl": 1536
+  },
+  "measure": {
+   "narrow": "45ch",
+   "default": "66ch",
+   "wide": "75ch"
+  }
+ },
+ "components": [
+  {
+   "name": "Button",
+   "group": "Actions",
+   "figma_node": "78:365",
+   "variants": 60,
+   "purpose": "Trigger an action. One Primary per surface (a page, a dialog or a form panel); Secondary for other actions; Tertiary for low-emphasis actions; Destructive only for deleting or discarding, and always confirm.",
+   "props": {
+    "Variant": {
+     "type": "VARIANT",
+     "options": [
+      "Primary",
+      "Secondary",
+      "Tertiary",
+      "Destructive"
+     ],
+     "default": "Primary"
+    },
+    "Size": {
+     "type": "VARIANT",
+     "options": [
+      "SM",
+      "MD",
+      "LG"
+     ],
+     "default": "SM"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Pressed",
+      "Focus",
+      "Disabled"
+     ],
+     "default": "Default"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Button"
+    },
+    "Leading icon": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "Icon/plus"
+    },
+    "Trailing icon": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Trailing glyph": {
+     "type": "INSTANCE_SWAP",
+     "default": "Icon/chevron-right"
+    }
+   },
+   "sizes_px": {
+    "SM": 32,
+    "MD": 40,
+    "LG": 48
+   },
+   "tokens": [
+    "action/primary/bg",
+    "action/primary/bg-hover",
+    "action/primary/bg-pressed",
+    "action/destructive/bg",
+    "action/destructive/bg-hover",
+    "action/destructive/bg-pressed",
+    "action/disabled/bg",
+    "action/disabled/border",
+    "action/disabled/text",
+    "bg/hover",
+    "bg/selected",
+    "border/focus",
+    "border/interactive",
+    "radius/control",
+    "size/control/sm",
+    "size/control/md",
+    "size/control/lg",
+    "space/inset/md",
+    "space/stack/sm",
+    "text/default",
+    "text/on-action",
+    "text/on-primary"
+   ],
+   "text_styles": [
+    "Label/Default",
+    "Label/Small"
+   ],
+   "tailwind": "bg-action-primary text-on-primary h-control-md px-inset-md rounded-control",
+   "kendo": "kendo-button, with an icon on either side",
+   "a11y": "Visible focus ring (border/focus, 2px, offset 2px). Icon-only buttons need an accessible name: use Icon button.",
+   "text_layers": [],
+   "notes": "Figma default Size is SM only because it is the first variant. MD is the standard size; use SM for dense toolbars and tables. On touch screens use MD or LG (SM is below 44px)."
+  },
+  {
+   "name": "Icon button",
+   "group": "Actions",
+   "figma_node": "78:595",
+   "variants": 45,
+   "purpose": "A button with only an icon, for universal actions such as close, more and search.",
+   "props": {
+    "Variant": {
+     "type": "VARIANT",
+     "options": [
+      "Primary",
+      "Secondary",
+      "Tertiary"
+     ],
+     "default": "Primary"
+    },
+    "Size": {
+     "type": "VARIANT",
+     "options": [
+      "SM",
+      "MD",
+      "LG"
+     ],
+     "default": "SM"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Pressed",
+      "Focus",
+      "Disabled"
+     ],
+     "default": "Default"
+    },
+    "Icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "Icon/ellipsis"
+    }
+   },
+   "sizes_px": {
+    "SM": 32,
+    "MD": 40,
+    "LG": 48
+   },
+   "tokens": [
+    "action/primary/bg",
+    "action/primary/bg-hover",
+    "action/primary/bg-pressed",
+    "action/disabled/bg",
+    "action/disabled/border",
+    "bg/hover",
+    "bg/selected",
+    "border/focus",
+    "border/interactive",
+    "radius/control",
+    "size/control/sm",
+    "size/control/md",
+    "size/control/lg",
+    "icon/on-action",
+    "icon/disabled",
+    "icon/default"
+   ],
+   "text_styles": [],
+   "tailwind": "h-control-md w-control-md rounded-control",
+   "kendo": "kendo-button with an icon",
+   "a11y": "Must have an accessible name (aria-label) and a tooltip where the meaning is not obvious.",
+   "text_layers": []
+  },
+  {
+   "name": "Link",
+   "group": "Actions",
+   "figma_node": "78:616",
+   "variants": 10,
+   "purpose": "Inline and standalone links, for navigation. Use a Button for actions. Focus draws the standard 2px focus ring, 4px outside the link.",
+   "props": {
+    "Size": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Small"
+     ],
+     "default": "Default"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Pressed",
+      "Focus",
+      "Disabled"
+     ],
+     "default": "Default"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Read the marking guidance"
+    },
+    "Trailing icon": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Trailing glyph": {
+     "type": "INSTANCE_SWAP",
+     "default": "Icon/external-link"
+    }
+   },
+   "tokens": [
+    "text/link",
+    "text/link-hover",
+    "text/link-pressed",
+    "border/focus",
+    "action/disabled/text",
+    "size/icon/sm",
+    "size/icon/xs",
+    "space/stack/xs"
+   ],
+   "text_styles": [
+    "Link/Default",
+    "Link/Small"
+   ],
+   "tailwind": "underline decoration-1 hover:decoration-2 active:decoration-1 text-link",
+   "kendo": "native anchor",
+   "a11y": "Always underlined (1px), so colour is never the only cue (WCAG 1.4.1). Hover thickens to 2px; pressed returns to 1px and darkens. For an external link turn Trailing icon on (glyph external-link) and make the link text or an accessible label say it opens in a new tab.",
+   "text_layers": []
+  },
+  {
+   "name": "Text input",
+   "group": "Forms",
+   "figma_node": "79:253",
+   "variants": 22,
+   "purpose": "A single line of free text. Always show a visible label; placeholder is a hint, never the label.",
+   "props": {
+    "Label": {
+     "type": "TEXT",
+     "default": "Label"
+    },
+    "Help text": {
+     "type": "TEXT",
+     "default": "Help text"
+    },
+    "Error message": {
+     "type": "TEXT",
+     "default": "Error message"
+    },
+    "Show optional": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Value": {
+     "type": "VARIANT",
+     "options": [
+      "Empty",
+      "Filled"
+     ],
+     "default": "Empty"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus",
+      "Error",
+      "Disabled",
+      "Read-only"
+     ],
+     "default": "Default"
+    },
+    "Size": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Small"
+     ],
+     "default": "Default"
+    },
+    "Show leading icon": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Leading icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "Icon/search"
+    },
+    "Show trailing icon": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Trailing icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "Icon/x"
+    }
+   },
+   "sizes_px": {
+    "Default": 40,
+    "Small": 32
+   },
+   "tokens": [
+    "bg/default",
+    "bg/muted",
+    "border/disabled",
+    "border/focus",
+    "border/interactive",
+    "border/strong",
+    "feedback/error/border",
+    "text/error",
+    "bg/subtle",
+    "border/soft",
+    "radius/control",
+    "radius/surface",
+    "space/inset/md",
+    "space/stack/sm",
+    "space/stack/xs",
+    "text/default",
+    "text/disabled",
+    "text/subtle",
+    "size/control/md",
+    "size/control/sm",
+    "size/icon/md",
+    "icon/error"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Body/Small",
+    "Caption",
+    "Label/Default"
+   ],
+   "tailwind": "h-control-md data-[size=sm]:h-control-sm rounded-control border-interactive",
+   "kendo": "kendo-textbox",
+   "a11y": "Error shown in text and with an icon, not only a red border. Label programmatically associated.",
+   "text_layers": []
+  },
+  {
+   "name": "Textarea",
+   "group": "Forms",
+   "figma_node": "79:368",
+   "variants": 11,
+   "purpose": "Multi-line text such as extended responses and comments. Match visible height to expected length and allow resizing.",
+   "props": {
+    "Label": {
+     "type": "TEXT",
+     "default": "Label"
+    },
+    "Help text": {
+     "type": "TEXT",
+     "default": "Help text"
+    },
+    "Error message": {
+     "type": "TEXT",
+     "default": "Error message"
+    },
+    "Show optional": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Value": {
+     "type": "VARIANT",
+     "options": [
+      "Empty",
+      "Filled"
+     ],
+     "default": "Empty"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus",
+      "Error",
+      "Disabled",
+      "Read-only"
+     ],
+     "default": "Default"
+    }
+   },
+   "tokens": [
+    "bg/default",
+    "bg/muted",
+    "border/disabled",
+    "border/focus",
+    "border/interactive",
+    "border/strong",
+    "feedback/error/border",
+    "text/error",
+    "bg/subtle",
+    "border/soft",
+    "radius/control",
+    "radius/surface",
+    "space/inset/md",
+    "space/stack/sm",
+    "space/stack/xs",
+    "text/default",
+    "text/disabled",
+    "text/subtle",
+    "space/inset/sm",
+    "icon/error"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Caption",
+    "Label/Default"
+   ],
+   "tailwind": "rounded-control border-interactive",
+   "kendo": "kendo-textarea",
+   "a11y": "As Text input.",
+   "text_layers": []
+  },
+  {
+   "name": "Select",
+   "group": "Forms",
+   "figma_node": "79:503",
+   "variants": 26,
+   "purpose": "Choose one option from a list. Use radios for up to five options; use Select for more, or for filters where space is tight.",
+   "props": {
+    "Label": {
+     "type": "TEXT",
+     "default": "Label"
+    },
+    "Help text": {
+     "type": "TEXT",
+     "default": "Help text"
+    },
+    "Error message": {
+     "type": "TEXT",
+     "default": "Error message"
+    },
+    "Show optional": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Value": {
+     "type": "VARIANT",
+     "options": [
+      "Empty",
+      "Filled"
+     ],
+     "default": "Empty"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus",
+      "Error",
+      "Disabled",
+      "Read-only",
+      "Open"
+     ],
+     "default": "Default"
+    },
+    "Show label": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show help text": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Size": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Small"
+     ],
+     "default": "Default"
+    }
+   },
+   "sizes_px": {
+    "Default": 40,
+    "Small": 32
+   },
+   "tokens": [
+    "bg/default",
+    "bg/muted",
+    "border/disabled",
+    "border/focus",
+    "border/interactive",
+    "border/strong",
+    "feedback/error/border",
+    "text/error",
+    "bg/subtle",
+    "border/soft",
+    "radius/control",
+    "radius/surface",
+    "space/inset/md",
+    "space/stack/sm",
+    "space/stack/xs",
+    "text/default",
+    "text/disabled",
+    "text/subtle",
+    "size/control/md",
+    "size/control/sm",
+    "icon/error",
+    "icon/disabled"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Caption",
+    "Label/Default"
+   ],
+   "tailwind": "h-control-md rounded-control border-interactive",
+   "kendo": "kendo-dropdownlist (open list sits at z-popover; see kendo-bridge-layers.css)",
+   "a11y": "As Text input; the open list is Option list (below). Role combobox with aria-expanded and aria-controls; Value=Filled shows the chosen option's text.",
+   "text_layers": [
+    "Value"
+   ],
+   "notes": "Value is a text layer: the placeholder or the chosen option, and is separate from the Value variant (Empty or Filled). Help text and Error message are component properties that set the Help text and Error text layers; do not override those layers directly. State Open shows the list is expanded with the chevron up; place Option list below it."
+  },
+  {
+   "name": "Checkbox",
+   "group": "Forms",
+   "figma_node": "79:573",
+   "variants": 15,
+   "purpose": "Select any number of options, or one yes/no choice saved on submit. Mixed is for a parent whose children are partly selected.",
+   "props": {
+    "Checked": {
+     "type": "VARIANT",
+     "options": [
+      "Off",
+      "On",
+      "Mixed"
+     ],
+     "default": "Off"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus",
+      "Disabled",
+      "Error"
+     ],
+     "default": "Default"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Label"
+    }
+   },
+   "tokens": [
+    "action/primary/bg",
+    "action/primary/bg-hover",
+    "action/disabled/bg",
+    "bg/default",
+    "bg/hover",
+    "bg/muted",
+    "border/disabled",
+    "border/focus",
+    "border/interactive",
+    "border/strong",
+    "feedback/error/border",
+    "radius/control",
+    "size/icon/md",
+    "space/stack/md",
+    "text/default",
+    "text/disabled",
+    "icon/on-action",
+    "icon/disabled"
+   ],
+   "text_styles": [
+    "Body/Default"
+   ],
+   "tailwind": "rounded-control",
+   "kendo": "kendo-checkbox",
+   "a11y": "Label to the right; the whole row is the target.",
+   "text_layers": []
+  },
+  {
+   "name": "Checkbox group",
+   "group": "Forms",
+   "figma_node": "274:3414",
+   "variants": 2,
+   "purpose": "Several related Checkboxes under one legend, with an optional hint. The Error state adds a message in text and an error border on each box.",
+   "props": {
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Error"
+     ],
+     "default": "Default"
+    }
+   },
+   "tokens": [
+    "text/error",
+    "space/stack/sm",
+    "text/default",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Body/Small",
+    "Label/Default"
+   ],
+   "tailwind": "flex flex-col gap-stack-sm",
+   "kendo": "kendo-checkbox in a fieldset",
+   "a11y": "A fieldset with a legend, never a heading. The error message is linked with aria-describedby.",
+   "text_layers": []
+  },
+  {
+   "name": "Error summary",
+   "group": "Forms",
+   "figma_node": "284:10297",
+   "variants": 3,
+   "purpose": "Lists every problem after a failed submit, at the top of the form. Each message is a link to its field. An error icon leads the box and the title and the links are body text colour (text/default); the links are always underlined, because blue on the red tint is hard to read. Links = 1, 2 or 3 sets the list length; duplicate a link for more.",
+   "props": {
+    "Links": {
+     "type": "VARIANT",
+     "options": [
+      "1",
+      "2",
+      "3"
+     ],
+     "default": "1"
+    }
+   },
+   "tokens": [
+    "feedback/error/bg",
+    "feedback/error/border",
+    "icon/error",
+    "text/default",
+    "radius/surface",
+    "space/inset/md",
+    "space/stack/sm"
+   ],
+   "text_styles": [
+    "Heading/5"
+   ],
+   "tailwind": "bg-feedback-error border border-feedback-error text-default rounded-surface p-inset-md gap-stack-sm",
+   "kendo": "none; plain markup",
+   "a11y": "Focus moves to the summary on load (role=alert or tabindex -1). Links are underlined, text/default, and go to the field with the problem.",
+   "text_layers": []
+  },
+  {
+   "name": "Form panel",
+   "group": "Forms",
+   "figma_node": "274:3415",
+   "variants": 1,
+   "purpose": "A bordered panel that groups the fields of one form with its Save and Cancel actions. Save is the one Primary Button of the panel.",
+   "props": {
+    "Title": {
+     "type": "TEXT",
+     "default": "Edit details"
+    },
+    "Fields": {
+     "type": "TEXT",
+     "default": "Slot: drop any form fields here"
+    }
+   },
+   "tokens": [
+    "bg/default",
+    "border/default",
+    "radius/surface",
+    "space/inset/lg",
+    "space/stack/lg"
+   ],
+   "text_styles": [
+    "Heading/4"
+   ],
+   "tailwind": "bg-default border border-default rounded-surface p-inset-lg flex flex-col gap-stack-lg",
+   "kendo": "a form in a bordered container",
+   "a11y": "One form per panel, with its own heading and its own Save.",
+   "text_layers": []
+  },
+  {
+   "name": "Page header",
+   "group": "Layout",
+   "figma_node": "274:3476",
+   "variants": 1,
+   "purpose": "The top of a content page: breadcrumb, title (with an optional status tag), intro and last reviewed, all inside the 640px reading column, with up to two actions beside it. Turn off what a page does not need (Show actions removes the whole action area). The title wraps and the block shrinks with its container, up to 640px. On narrow screens the Table of contents follows the Last reviewed line.",
+   "props": {
+    "Show breadcrumb": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show status tag": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Show last reviewed": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show intro": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show secondary action": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Show action": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show actions": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Page title"
+    },
+    "Intro": {
+     "type": "TEXT",
+     "default": "One or two sentences that say what this page is for and who it is written for."
+    }
+   },
+   "tokens": [
+    "space/stack/md",
+    "text/default",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Body/Large",
+    "Caption",
+    "Heading/1"
+   ],
+   "tailwind": "max-w-article flex flex-col gap-stack-md",
+   "kendo": "none; plain markup",
+   "a11y": "The only h1 on the page. The action, when present, is the page's Primary Button.",
+   "text_layers": []
+  },
+  {
+   "name": "Radio",
+   "group": "Forms",
+   "figma_node": "79:613",
+   "variants": 10,
+   "purpose": "Choose exactly one option from a short list (up to five). Show all options at once.",
+   "props": {
+    "Selected": {
+     "type": "VARIANT",
+     "options": [
+      "Off",
+      "On"
+     ],
+     "default": "Off"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus",
+      "Disabled",
+      "Error"
+     ],
+     "default": "Default"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Label"
+    }
+   },
+   "tokens": [
+    "action/primary/bg",
+    "action/primary/bg-hover",
+    "action/disabled/text",
+    "bg/default",
+    "bg/hover",
+    "bg/muted",
+    "border/disabled",
+    "border/focus",
+    "border/interactive",
+    "border/strong",
+    "feedback/error/border",
+    "radius/pill",
+    "size/icon/md",
+    "space/stack/md",
+    "text/default",
+    "text/disabled"
+   ],
+   "text_styles": [
+    "Body/Default"
+   ],
+   "tailwind": "rounded-pill",
+   "kendo": "kendo-radiobutton",
+   "a11y": "Group with a fieldset and legend.",
+   "text_layers": []
+  },
+  {
+   "name": "Switch",
+   "group": "Forms",
+   "figma_node": "79:650",
+   "variants": 8,
+   "purpose": "Turn a setting on or off with immediate effect. Use a Checkbox when the choice is saved with a form.",
+   "props": {
+    "On": {
+     "type": "VARIANT",
+     "options": [
+      "Off",
+      "On"
+     ],
+     "default": "Off"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus",
+      "Disabled"
+     ],
+     "default": "Default"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Label"
+    }
+   },
+   "tokens": [
+    "action/primary/bg",
+    "action/primary/bg-hover",
+    "action/disabled/bg",
+    "action/disabled/text",
+    "bg/default",
+    "bg/muted",
+    "border/focus",
+    "border/interactive",
+    "border/strong",
+    "radius/pill",
+    "size/control/md",
+    "size/icon/sm",
+    "size/target/min",
+    "space/inset/xs",
+    "space/stack/md",
+    "text/default",
+    "text/disabled",
+    "text/on-action"
+   ],
+   "text_styles": [
+    "Body/Default"
+   ],
+   "tailwind": "rounded-pill",
+   "kendo": "kendo-switch",
+   "a11y": "Label states what is controlled, not the action. State is not conveyed by colour alone (On/Off text or position).",
+   "text_layers": []
+  },
+  {
+   "name": "Tab",
+   "group": "Navigation",
+   "figma_node": "81:199",
+   "variants": 8,
+   "purpose": "Switch between views of the same content, one at a time. At most six, short labels. Use links to go to another page. Has menu shows a chevron to say the tab opens a Mega menu rather than switching content; swap Menu icon to chevron-up while it is open.",
+   "props": {
+    "Selected": {
+     "type": "VARIANT",
+     "options": [
+      "Off",
+      "On"
+     ],
+     "default": "Off"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus",
+      "Disabled"
+     ],
+     "default": "Default"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Tab"
+    },
+    "Has menu": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Menu icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "Icon/chevron-down"
+    }
+   },
+   "tokens": [
+    "action/primary/bg",
+    "bg/hover",
+    "border/disabled",
+    "border/focus",
+    "border/subtle",
+    "radius/surface",
+    "space/inset/md",
+    "space/inset/sm",
+    "space/stack/xs",
+    "text/default",
+    "text/disabled",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Label/Default"
+   ],
+   "tailwind": "",
+   "kendo": "kendo-tabstrip",
+   "a11y": "Arrow keys move between tabs. The selected tab has a 4px bar in action/primary/bg plus text/default, not colour alone; unselected tabs have a 1px bottom border (border/subtle). The selected tab's bottom padding is 5px (not 8px) so the label does not move between states.",
+   "text_layers": [],
+   "notes": "Tabs sit in a Tabs row (Figma node 139:798): a row of Tab instances with a shared bottom border, exactly one Selected. Duplicate a Tab to add one. Tabs are 37px high, below the 44px touch target (above the 24px WCAG 2.2 AA minimum); add vertical padding on touch screens."
+  },
+  {
+   "name": "Badge",
+   "group": "Data display",
+   "figma_node": "81:233",
+   "variants": 9,
+   "purpose": "A short label for status, programme or a tag. Not interactive: if it links anywhere, use Badge link.",
+   "props": {
+    "Variant": {
+     "type": "VARIANT",
+     "options": [
+      "Neutral",
+      "Info",
+      "Success",
+      "Warning",
+      "Error",
+      "PYP",
+      "MYP",
+      "DP",
+      "CP"
+     ],
+     "default": "Neutral"
+    },
+    "Leading icon": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Leading glyph": {
+     "type": "INSTANCE_SWAP",
+     "default": "Icon/tag"
+    },
+    "Trailing icon": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Trailing glyph": {
+     "type": "INSTANCE_SWAP",
+     "default": "Icon/external-link"
+    }
+   },
+   "tokens": [
+    "bg/muted",
+    "border/default",
+    "radius/pill",
+    "space/inset/sm",
+    "space/inset/xs",
+    "space/stack/xs",
+    "text/default",
+    "feedback/error/bg",
+    "feedback/error/border",
+    "feedback/error/text",
+    "feedback/info/bg",
+    "feedback/info/border",
+    "feedback/info/text",
+    "feedback/success/bg",
+    "feedback/success/border",
+    "feedback/success/text",
+    "feedback/warning/bg",
+    "feedback/warning/border",
+    "feedback/warning/text",
+    "programme/cp/bg",
+    "programme/cp/border",
+    "programme/cp/text",
+    "programme/dp/bg",
+    "programme/dp/border",
+    "programme/dp/text",
+    "programme/myp/bg",
+    "programme/myp/border",
+    "programme/myp/text",
+    "programme/pyp/bg",
+    "programme/pyp/border",
+    "programme/pyp/text"
+   ],
+   "text_styles": [
+    "Label/Small"
+   ],
+   "tailwind": "rounded-pill",
+   "kendo": "kendo-chip or badge, themed",
+   "a11y": "Always includes text; colour reinforces meaning and is never the only cue.",
+   "text_layers": [
+    "Label"
+   ],
+   "notes": "Text is a layer, not a property: override the Label layer on the instance."
+  },
+  {
+   "name": "Badge link",
+   "group": "Data display",
+   "figma_node": "99:762",
+   "variants": 36,
+   "purpose": "A Badge that links: a tag that opens a filtered list, or an external page such as Professional Learning with the external-link icon.",
+   "props": {
+    "Variant": {
+     "type": "VARIANT",
+     "options": [
+      "Neutral",
+      "Info",
+      "Success",
+      "Warning",
+      "Error",
+      "PYP",
+      "MYP",
+      "DP",
+      "CP"
+     ],
+     "default": "Neutral"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Pressed",
+      "Focus"
+     ],
+     "default": "Default"
+    },
+    "Leading icon": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Leading glyph": {
+     "type": "INSTANCE_SWAP",
+     "default": "Icon/tag"
+    },
+    "Trailing icon": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Trailing glyph": {
+     "type": "INSTANCE_SWAP",
+     "default": "Icon/external-link"
+    }
+   },
+   "tokens": [
+    "bg/muted",
+    "border/default",
+    "radius/pill",
+    "space/inset/sm",
+    "space/inset/xs",
+    "space/stack/xs",
+    "text/default",
+    "feedback/error/bg",
+    "feedback/error/border",
+    "feedback/error/text",
+    "feedback/info/bg",
+    "feedback/info/border",
+    "feedback/info/text",
+    "feedback/success/bg",
+    "feedback/success/border",
+    "feedback/success/text",
+    "feedback/warning/bg",
+    "feedback/warning/border",
+    "feedback/warning/text",
+    "programme/cp/bg",
+    "programme/cp/border",
+    "programme/cp/text",
+    "programme/dp/bg",
+    "programme/dp/border",
+    "programme/dp/text",
+    "programme/myp/bg",
+    "programme/myp/border",
+    "programme/myp/text",
+    "programme/pyp/bg",
+    "programme/pyp/border",
+    "programme/pyp/text",
+    "border/focus",
+    "icon/default",
+    "icon/info",
+    "icon/success",
+    "icon/warning",
+    "icon/error"
+   ],
+   "text_styles": [
+    "Label/Small"
+   ],
+   "tailwind": "underline rounded-pill",
+   "kendo": "kendo-chip as an anchor",
+   "a11y": "Label underlined (WCAG 1.4.1). Height 26px meets the 24px target (WCAG 2.5.8). Hover 2px border; pressed border in the text colour; focus ring. External links also say so in text or aria-label.",
+   "text_layers": [
+    "Label"
+   ],
+   "notes": "Text is a layer, not a property: override the Label layer on the instance."
+  },
+  {
+   "name": "Card",
+   "group": "Data display",
+   "figma_node": "81:250",
+   "variants": 3,
+   "purpose": "A container that groups one subject: a resource, a class, a report. Outlined by default; Raised for content above the page; Selected for a chosen card. If the whole card is a link, make the title the link.",
+   "props": {
+    "Variant": {
+     "type": "VARIANT",
+     "options": [
+      "Outlined",
+      "Raised",
+      "Selected"
+     ],
+     "default": "Outlined"
+    },
+    "Eyebrow": {
+     "type": "TEXT",
+     "default": "PROFESSIONAL LEARNING"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Planning for inquiry"
+    },
+    "Body": {
+     "type": "TEXT",
+     "default": "A self-paced workshop on designing units of inquiry that connect subjects and build student agency."
+    }
+   },
+   "tokens": [
+    "bg/default",
+    "bg/selected",
+    "border/default",
+    "border/selected",
+    "radius/surface",
+    "shadow/ambient",
+    "shadow/edge",
+    "shadow/key",
+    "space/inset/lg",
+    "space/stack/md",
+    "text/brand",
+    "text/default"
+   ],
+   "text_styles": [
+    "Overline",
+    "Heading/4",
+    "Body/Small"
+   ],
+   "tailwind": "rounded-surface p-inset-lg shadow-1",
+   "kendo": "kendo-card",
+   "a11y": "Raised has a 1px edge (shadow/edge) so it stays visible in Dark.",
+   "text_layers": [],
+   "notes": "The eyebrow uses the Overline style, which uppercases itself: write the text in sentence case. No figure or progress slot yet: place Display text beside it."
+  },
+  {
+   "name": "Table row",
+   "group": "Data display",
+   "figma_node": "81:275",
+   "variants": 4,
+   "purpose": "Tabular data for comparison. Assemble a table from one Header row and Body rows. Left-align text, right-align numbers; never for layout. Hover tints the whole row (Row = Hover) and applies only to rows that are links or selectable.",
+   "props": {
+    "Row": {
+     "type": "VARIANT",
+     "options": [
+      "Header",
+      "Body",
+      "Hover",
+      "Selected"
+     ],
+     "default": "Header"
+    }
+   },
+   "tokens": [
+    "bg/default",
+    "bg/hover",
+    "bg/muted",
+    "bg/selected",
+    "border/default",
+    "border/subtle",
+    "space/inset/md",
+    "space/inset/sm",
+    "space/stack/lg",
+    "text/default"
+   ],
+   "text_styles": [
+    "Body/Small",
+    "Label/Small"
+   ],
+   "tailwind": "",
+   "kendo": "kendo-grid",
+   "a11y": "Header cells are th with scope; selection is not conveyed by colour alone.",
+   "text_layers": [
+    "Cell 1",
+    "Cell 2",
+    "Cell 3",
+    "Cell 4"
+   ],
+   "notes": "Cells are overridden on the instance. A sortable header is an auto-layout row of Table header cell instances (16px padding, bg/muted, border/default); body rows are Table row instances with FILL cells. Cell 3 is right-aligned by default and the others left: right-align numeric columns and match their header cell Align. For no rows use Table empty."
+  },
+  {
+   "name": "Alert",
+   "group": "Feedback",
+   "figma_node": "83:264",
+   "variants": 4,
+   "purpose": "An inline message about the state of the page or a task: what happened and what to do next. Also the treatment for a service notice (planned maintenance, an outage, a policy change): Info, or Warning when action is needed by a date, shown above any announcements list with its date in the message and never as a row in that list. For a transient message use a toast pattern.",
+   "props": {
+    "Variant": {
+     "type": "VARIANT",
+     "options": [
+      "Info",
+      "Success",
+      "Warning",
+      "Error"
+     ],
+     "default": "Info"
+    },
+    "Message": {
+     "type": "TEXT",
+     "default": "Your changes have been recorded and will be visible to your team."
+    },
+    "Dismissible": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Action": {
+     "type": "BOOLEAN",
+     "default": false
+    }
+   },
+   "tokens": [
+    "feedback/error/bg",
+    "feedback/error/border",
+    "feedback/error/text",
+    "feedback/info/bg",
+    "feedback/info/border",
+    "feedback/info/text",
+    "feedback/success/bg",
+    "feedback/success/border",
+    "feedback/success/text",
+    "feedback/warning/bg",
+    "feedback/warning/border",
+    "feedback/warning/text",
+    "radius/control",
+    "radius/surface",
+    "size/control/sm",
+    "space/inset/md",
+    "space/stack/md",
+    "space/stack/sm",
+    "space/stack/xs",
+    "text/default",
+    "text/link",
+    "icon/info",
+    "icon/warning"
+   ],
+   "text_styles": [
+    "Label/Default",
+    "Body/Small",
+    "Link/Small"
+   ],
+   "tailwind": "rounded-surface p-inset-md",
+   "kendo": "kendo-notification inline",
+   "a11y": "role=status for Info and Success, role=alert for Warning and Error. Dismiss is an Icon button with an accessible name. The Action is a Link (use a Button if it triggers something on the page); keep it to one action.",
+   "text_layers": [
+    "Title",
+    "Message",
+    "Action"
+   ],
+   "notes": "Dismiss is an Icon button. Action is a nested Link instance: turn the Action property on, then override its label."
+  },
+  {
+   "name": "Dialog",
+   "group": "Overlays",
+   "figma_node": "83:307",
+   "variants": 2,
+   "purpose": "A modal window for a decision or short task that needs full attention. One primary action and one cancel. Destructive only when it deletes or discards.",
+   "props": {
+    "Type": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Destructive"
+     ],
+     "default": "Default"
+    }
+   },
+   "tokens": [
+    "action/primary/bg",
+    "action/destructive/bg",
+    "bg/default",
+    "border/interactive",
+    "radius/control",
+    "radius/overlay",
+    "shadow/ambient",
+    "shadow/edge",
+    "shadow/key",
+    "size/control/md",
+    "space/inset/lg",
+    "space/inset/md",
+    "space/stack/lg",
+    "space/stack/md",
+    "space/stack/sm",
+    "text/default"
+   ],
+   "text_styles": [
+    "Heading/3",
+    "Body/Default",
+    "Label/Default"
+   ],
+   "tailwind": "rounded-overlay p-inset-lg shadow-4 bg-default",
+   "kendo": "kendo-dialog (z-index via kendo-bridge-layers.css)",
+   "a11y": "role=dialog or alertdialog with aria-labelledby on the title. Focus moves in and returns on close; Escape closes. Scrim is bg/overlay.",
+   "text_layers": [
+    "Title",
+    "Body"
+   ],
+   "notes": "Footer actions are Button instances: Secondary Cancel and Primary (or Destructive) confirm. Set their Label on the instance."
+  },
+  {
+   "name": "Tooltip",
+   "group": "Overlays",
+   "figma_node": "83:312",
+   "variants": 1,
+   "purpose": "A short hint on hover or focus for a control whose meaning is not obvious. Never the only place important information appears.",
+   "props": {
+    "Text": {
+     "type": "TEXT",
+     "default": "Download mark scheme"
+    }
+   },
+   "tokens": [
+    "bg/inverse",
+    "text/inverse",
+    "radius/control",
+    "space/inset/sm",
+    "space/inset/xs"
+   ],
+   "text_styles": [
+    "Caption"
+   ],
+   "tailwind": "bg-inverse text-inverse rounded-control",
+   "kendo": "kendo-tooltip",
+   "a11y": "Shown on focus as well as hover; dismissible with Escape; inverted surface passes 4.5:1 in both modes.",
+   "text_layers": [
+    "Text"
+   ]
+  },
+  {
+   "name": "Option",
+   "group": "Forms",
+   "figma_node": "103:440",
+   "variants": 5,
+   "purpose": "One row in an open Select list. Focus draws the standard 2px focus ring inside the row so the list never clips it.",
+   "props": {
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Selected",
+      "Focus",
+      "Disabled"
+     ],
+     "default": "Default"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Option"
+    }
+   },
+   "sizes_px": {
+    "MD": 40
+   },
+   "tokens": [
+    "bg/default",
+    "bg/hover",
+    "bg/selected",
+    "border/focus",
+    "icon/brand",
+    "icon/default",
+    "size/control/md",
+    "size/icon/sm",
+    "space/inset/md",
+    "space/stack/sm",
+    "text/default",
+    "text/disabled"
+   ],
+   "text_styles": [
+    "Body/Default"
+   ],
+   "tailwind": "h-control-md px-inset-md",
+   "kendo": "kendo-dropdownlist list item",
+   "a11y": "role=option with aria-selected. Selected shows a check as well as the tint, so colour is never the only cue.",
+   "text_layers": []
+  },
+  {
+   "name": "Option list",
+   "group": "Forms",
+   "figma_node": "103:441",
+   "variants": 1,
+   "purpose": "The popup a Select opens: a bordered, raised list of Option rows.",
+   "props": {},
+   "sizes_px": {
+    "width": 320
+   },
+   "tokens": [
+    "bg/default",
+    "border/default",
+    "radius/overlay",
+    "space/inset/xs",
+    "shadow/key",
+    "shadow/ambient",
+    "shadow/edge"
+   ],
+   "text_styles": [],
+   "tailwind": "rounded-overlay shadow-2 bg-default",
+   "kendo": "kendo-dropdownlist popup",
+   "a11y": "role=listbox. Arrow keys move, Enter selects, Escape closes and returns focus to the Select. Sits on the popover layer (z-popover). Build it with the custom listbox in docs/examples/menu-select.html; do not use the browser's native dropdown, which cannot take the system's styling.",
+   "text_layers": []
+  },
+  {
+   "name": "Record card",
+   "group": "Data display",
+   "figma_node": "183:975",
+   "variants": 2,
+   "purpose": "One table row restated as a card for narrow screens. Below 640px a data table reflows rather than scrolling sideways: the first cell is the title, the status is a badge, and every other cell is a label and value pair so each value keeps its column heading. One card per row, in table order.",
+   "props": {
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Selected"
+     ],
+     "default": "Default"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "A. Okafor"
+    },
+    "Label 1": {
+     "type": "TEXT",
+     "default": "Component"
+    },
+    "Value 1": {
+     "type": "TEXT",
+     "default": "Paper 2"
+    },
+    "Label 2": {
+     "type": "TEXT",
+     "default": "Marks"
+    },
+    "Value 2": {
+     "type": "TEXT",
+     "default": "68"
+    },
+    "Label 3": {
+     "type": "TEXT",
+     "default": "Updated"
+    },
+    "Value 3": {
+     "type": "TEXT",
+     "default": "12 Nov"
+    }
+   },
+   "sizes_px": {
+    "width": 360
+   },
+   "tokens": [
+    "bg/default",
+    "bg/selected",
+    "border/selected",
+    "border/soft",
+    "radius/surface",
+    "space/inset/md",
+    "space/stack/sm",
+    "text/default",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Body/Small",
+    "Emphasis/Strong/Default"
+   ],
+   "tailwind": "rounded-surface border border-soft bg-default p-inset-md gap-stack-sm",
+   "kendo": "kendo-listview with an item template, or kendo-grid in its adaptive mode",
+   "a11y": "A real list (ul) of cards, with each label and value in a description list so they read as pairs. If the card opens the record, the title is the link. Selected adds a tick and a heavier border, never colour alone.",
+   "text_layers": []
+  },
+  {
+   "name": "Pagination",
+   "group": "Navigation",
+   "figma_node": "186:1068",
+   "variants": 9,
+   "purpose": "Moves through a long list or table one page at a time. Compact is a count with Previous and Next; Pages adds the written count (Summary, shown on the left) and numbered pages with ellipses; Document is for multi-page editorial content, with Previous and Next as wide links that show the title of the page they lead to beneath the direction. The current page is shown by a heavier border and a bold number, not colour alone. Previous is disabled on the first page and Next on the last.",
+   "props": {
+    "Variant": {
+     "type": "VARIANT",
+     "options": [
+      "Compact",
+      "Pages",
+      "Document"
+     ],
+     "default": "Compact"
+    },
+    "Position": {
+     "type": "VARIANT",
+     "options": [
+      "Start",
+      "Middle",
+      "End"
+     ],
+     "default": "Start"
+    },
+    "Summary": {
+     "type": "TEXT",
+     "default": "Showing 1 to 4 of 126 candidates"
+    },
+    "Show page size": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Page link titles": {
+     "type": "TEXT",
+     "default": "Edit on the Page link instance in Document"
+    }
+   },
+   "sizes_px": {
+    "width": 752,
+    "height": 32
+   },
+   "tokens": [
+    "bg/default",
+    "bg/selected",
+    "border/interactive",
+    "border/selected",
+    "border/focus",
+    "radius/control",
+    "space/inset/md",
+    "space/stack/sm",
+    "space/stack/md",
+    "text/default",
+    "text/subtle",
+    "text/link",
+    "text/link-hover",
+    "icon/disabled"
+   ],
+   "text_styles": [
+    "Body/Small",
+    "Label/Default",
+    "Label/Small",
+    "Emphasis/Strong/Default"
+   ],
+   "tailwind": "flex items-center gap-stack-sm",
+   "kendo": "kendo-pager",
+   "a11y": "A nav named Pagination. Arrows are named Previous page and Next page, each number is named Page n, and the current page has aria-current=page. A disabled arrow is not focusable. Announce the new range politely when it changes. Widen targets to 44px at 360px. Document: each block is one link named by direction and page title, with rel=prev and rel=next; at 360px stack the blocks, Next first. Document is a plain nav of links, not kendo-pager.",
+   "text_layers": []
+  },
+  {
+   "name": "Page item",
+   "group": "Navigation",
+   "figma_node": "186:952",
+   "variants": 6,
+   "purpose": "The numbered box that Pagination (Pages) is built from. Hover tints with bg/hover; Focus draws the standard 2px focus ring, 4px outside. The current page looks the same on hover.",
+   "props": {
+    "Current": {
+     "type": "VARIANT",
+     "options": [
+      "Off",
+      "On"
+     ],
+     "default": "Off"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus"
+     ],
+     "default": "Default"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "1"
+    }
+   },
+   "sizes_px": {
+    "width": 32,
+    "height": 32
+   },
+   "tokens": [
+    "bg/default",
+    "bg/hover",
+    "bg/selected",
+    "border/interactive",
+    "border/selected",
+    "border/focus",
+    "radius/control",
+    "text/default"
+   ],
+   "text_styles": [
+    "Label/Default",
+    "Emphasis/Strong/Small"
+   ],
+   "tailwind": "size-control-sm rounded-control border aria-[current=page]:border-2",
+   "kendo": "kendo-pager numeric button",
+   "a11y": "A link or button named Page n. The current page carries aria-current=page and a heavier border plus bold number.",
+   "text_layers": []
+  },
+  {
+   "name": "Page link",
+   "group": "Navigation",
+   "figma_node": "191:1121",
+   "variants": 6,
+   "purpose": "The wide Previous or Next link in Pagination (Document), with the title of the page it leads to beneath the direction. Hover tints with bg/hover and moves the title to text/link-hover; Focus draws the standard 2px focus ring, 4px outside. Titles are underlined in every state, like all links.",
+   "props": {
+    "Direction": {
+     "type": "VARIANT",
+     "options": [
+      "Previous",
+      "Next"
+     ],
+     "default": "Previous"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus"
+     ],
+     "default": "Default"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Section 4: Checking your work"
+    }
+   },
+   "sizes_px": {
+    "width": 360
+   },
+   "tokens": [
+    "bg/default",
+    "bg/hover",
+    "border/interactive",
+    "border/focus",
+    "radius/control",
+    "space/inset/md",
+    "text/link",
+    "text/link-hover",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Emphasis/Strong/Default",
+    "Label/Small"
+   ],
+   "tailwind": "flex flex-col gap-1 rounded-control border p-inset-md hover:bg-hover",
+   "kendo": "none (plain link)",
+   "a11y": "One link whose accessible name is the direction plus the page title, with rel=prev or rel=next. The focus ring is always visible and never clipped by the container.",
+   "text_layers": []
+  },
+  {
+   "name": "Account menu",
+   "group": "Overlays",
+   "figma_node": "186:1087",
+   "variants": 1,
+   "purpose": "The menu opened from the header Account button: who is signed in, then profile, settings and sign out. Sign out is last and divided off. Keep it short; work-related links belong in the section tabs.",
+   "props": {},
+   "sizes_px": {
+    "width": 280
+   },
+   "tokens": [
+    "bg/default",
+    "border/default",
+    "border/soft",
+    "text/default",
+    "text/subtle",
+    "radius/overlay",
+    "space/inset/sm",
+    "space/inset/md"
+   ],
+   "text_styles": [
+    "Emphasis/Strong/Default",
+    "Body/Small"
+   ],
+   "tailwind": "w-70 rounded-overlay border bg-default shadow-2 py-inset-sm",
+   "kendo": "kendo-menu or kendo-popup with a list",
+   "a11y": "The trigger is a button with aria-expanded and aria-haspopup=menu. The panel is role=menu with menuitem rows; arrows move, Home and End jump, Escape closes and returns focus to the trigger. The signed-in name is text, not an item.",
+   "text_layers": []
+  },
+  {
+   "name": "Footer",
+   "group": "Navigation",
+   "figma_node": "188:4593",
+   "variants": 2,
+   "purpose": "The page footer, shared by every page. Three Link groups above a divider, then the organisation mark and copyright with the legal links. Privacy, the Accessibility statement and Cookies are always present. Keep it to a handful of links per group. Narrow stacks everything, mark and copyright first.",
+   "props": {
+    "Layout": {
+     "type": "VARIANT",
+     "options": [
+      "Wide",
+      "Narrow"
+     ],
+     "default": "Wide"
+    }
+   },
+   "sizes_px": {
+    "width": 1194
+   },
+   "tokens": [
+    "bg/subtle",
+    "border/soft",
+    "text/default",
+    "text/subtle",
+    "layout/margin/lg",
+    "space/inset/md",
+    "space/inset/xl",
+    "space/stack/sm",
+    "space/stack/md",
+    "space/stack/lg",
+    "space/stack/xl"
+   ],
+   "text_styles": [
+    "Emphasis/Strong/Default",
+    "Body/Small"
+   ],
+   "tailwind": "bg-subtle border-t border-soft px-(--layout-margin-lg) py-inset-xl gap-stack-xl",
+   "kendo": "none (plain markup)",
+   "a11y": "A footer landmark (contentinfo) holding one nav per link group, each named by its heading; the legal links are their own nav named Legal. Check text/subtle on bg/subtle at 4.5:1.",
+   "text_layers": []
+  },
+  {
+   "name": "Table of contents",
+   "group": "Navigation",
+   "figma_node": "189:1096",
+   "variants": 3,
+   "purpose": "Lists the headings of a long page, or the pages of a multi-page document, so people can jump to what they need. Sidebar stays in view beside the content and fills its column (200px, layout/toc-width, in the content-page pattern); Inline is a bordered box above the content on narrow screens; it is a disclosure and is closed by default (Expanded: No) so the list does not push the content down. Two levels at most. The Heading is the Overline style in text/subtle so it stays distinct from the bold Level 1 entries.",
+   "props": {
+    "Layout": {
+     "type": "VARIANT",
+     "options": [
+      "Sidebar",
+      "Inline"
+     ],
+     "default": "Sidebar"
+    },
+    "Expanded": {
+     "type": "VARIANT",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "default": "Yes"
+    },
+    "Heading": {
+     "type": "TEXT",
+     "default": "On this page"
+    }
+   },
+   "sizes_px": {
+    "width": 280
+   },
+   "tokens": [
+    "bg/subtle",
+    "border/soft",
+    "radius/surface",
+    "space/inset/md",
+    "space/stack/sm",
+    "text/default"
+   ],
+   "text_styles": [
+    "Emphasis/Strong/Default"
+   ],
+   "tailwind": "flex flex-col gap-stack-sm",
+   "kendo": "kendo-expansionpanel for the Inline toggle; the list is plain markup",
+   "a11y": "A nav named by its heading (aria-labelledby). Items are links to heading ids. The Inline toggle is a button with aria-expanded and aria-controls, at least 44px tall; the list is hidden from assistive technology while closed.",
+   "text_layers": []
+  },
+  {
+   "name": "Toc item",
+   "group": "Navigation",
+   "figma_node": "189:1065",
+   "variants": 8,
+   "purpose": "One entry in a table of contents, built like the Mega menu link lists. Level 1 is a bold 16px heading; Level 2 is regular 16px, indented 16px further behind a 1px left rule (border/soft), so the hierarchy reads without the rule. Current is shown by a tinted background (bg/selected) and an outline (border/selected): a full 1px outline at Level 1, a 2px left rule at Level 2, with bold text, so it is not colour alone. Default is text/default, like the Mega menu links; Hover adds the bg/action-faint tint and moves the text to text/link; Focus draws the standard 2px focus ring, 2px inside the row so the list never clips it, and can sit on any entry including the current one; Current does not change on hover. Strokes sit outside the layout, so no state moves the text.",
+   "props": {
+    "Level": {
+     "type": "VARIANT",
+     "options": [
+      "1",
+      "2"
+     ],
+     "default": "1"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus",
+      "Current"
+     ],
+     "default": "Default"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Section heading"
+    }
+   },
+   "sizes_px": {
+    "width": 280
+   },
+   "tokens": [
+    "bg/hover",
+    "bg/selected",
+    "border/soft",
+    "border/selected",
+    "border/focus",
+    "space/inset/xs",
+    "space/inset/sm",
+    "space/inset/md",
+    "space/inset/lg",
+    "space/inset/xl",
+    "text/default",
+    "text/link",
+    "text/link-hover"
+   ],
+   "text_styles": [
+    "Body/Small",
+    "Emphasis/Strong/Default",
+    "Emphasis/Strong/Small"
+   ],
+   "tailwind": "border-l-2 border-soft aria-[current]:border-l-4 aria-[current]:border-selected aria-[current]:bg-selected",
+   "kendo": "none",
+   "a11y": "A link to a heading id. The current entry has aria-current=location on a single page or aria-current=page across pages; update on scroll without moving focus. Targets are 40px, 44px on touch.",
+   "text_layers": []
+  },
+  {
+   "name": "Callout",
+   "group": "Content",
+   "figma_node": "193:1134",
+   "variants": 4,
+   "purpose": "Draws attention to a point inside editorial content: Key point, Example, Definition or Caution (a common mistake or a warning). It belongs to the content and is read in order with it. It is not a message about the page or a task (that is Alert) and not the quiet Note used for clarifications. Each type has a leading rail, a tint and a title, so the type is named in words and never carried by colour or icon alone. Use sparingly; keep the body to a few short sentences.",
+   "props": {
+    "Variant": {
+     "type": "VARIANT",
+     "options": [
+      "Key point",
+      "Example",
+      "Definition",
+      "Caution"
+     ],
+     "default": "Key point"
+    },
+    "Body": {
+     "type": "TEXT",
+     "default": "State the point in one or two short sentences. Keep it about the content, not about the page."
+    },
+    "Show icon": {
+     "type": "BOOLEAN",
+     "default": true
+    }
+   },
+   "sizes_px": {
+    "width": 612
+   },
+   "tokens": [
+    "bg/action-faint",
+    "bg/muted",
+    "bg/warm",
+    "border/selected",
+    "border/strong",
+    "brand/accent",
+    "feedback/warning/bg",
+    "feedback/warning/border",
+    "radius/control",
+    "space/inset/lg",
+    "space/inset/md",
+    "text/default"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Emphasis/Strong/Default"
+   ],
+   "tailwind": "border-l-4 rounded-r-control py-inset-md pr-inset-md pl-inset-lg",
+   "kendo": "none (plain markup)",
+   "a11y": "Use role=note with the title as its label, or an aside only when the content is tangential. Never role=alert. The title is real text, so the type is announced. Check text/default on each tint at 4.5:1 in Light and Dark. Each type keeps its own title and icon; edit the Title text or swap the Icon on the instance.",
+   "text_layers": []
+  },
+  {
+   "name": "Link group",
+   "group": "Navigation",
+   "figma_node": "195:1318",
+   "variants": 16,
+   "purpose": "A heading with a short list of links beneath it, for the Footer: a plain-text heading above underlined Links. Choose 3 to 10 links; past 10, split into two groups. Every link is an exposed instance. The heading can be hidden when the group sits under something that already names it. For the lists inside a Mega menu use Link list.",
+   "props": {
+    "Links": {
+     "type": "VARIANT",
+     "options": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "default": "3"
+    },
+    "Heading": {
+     "type": "VARIANT",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "default": "Yes"
+    },
+    "Heading text": {
+     "type": "TEXT",
+     "default": "Group heading"
+    }
+   },
+   "sizes_px": {
+    "width": 240
+   },
+   "tokens": [
+    "space/stack/sm",
+    "text/default",
+    "text/link"
+   ],
+   "text_styles": [
+    "Emphasis/Strong/Default",
+    "Link/Default"
+   ],
+   "tailwind": "flex flex-col gap-stack-sm",
+   "kendo": "none (plain markup)",
+   "a11y": "The heading is a real heading at the level the page needs (h2 in a footer). The links are a ul inside a nav or region named by it, so a screen reader announces the group and the number of links.",
+   "text_layers": []
+  },
+  {
+   "name": "Resource list",
+   "group": "Navigation",
+   "figma_node": "195:2312",
+   "variants": 1,
+   "purpose": "A short, titled list of the most useful links for an area, beside or beneath other navigation (the Top resources panel in a Mega menu). It is a bordered box with a brand-coloured title and its links under a thin rule, and it fills the width of its column (240px wide, full width at 360px). Keep to three to five links, ordered by how often people need them.",
+   "props": {
+    "Layout": {
+     "type": "VARIANT",
+     "options": [
+      "Panel"
+     ],
+     "default": "Panel"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Top resources"
+    }
+   },
+   "sizes_px": {
+    "width": 240
+   },
+   "tokens": [
+    "bg/subtle",
+    "border/soft",
+    "icon/brand",
+    "radius/surface",
+    "space/inset/md",
+    "space/stack/sm",
+    "text/brand",
+    "text/default"
+   ],
+   "text_styles": [
+    "Emphasis/Strong/Default"
+   ],
+   "tailwind": "rounded-surface border border-soft bg-subtle p-inset-md",
+   "kendo": "none (plain markup)",
+   "a11y": "The title is a heading and the links are a ul in a region named by it. The icon is decorative.",
+   "text_layers": []
+  },
+  {
+   "name": "Menu link",
+   "group": "Navigation",
+   "figma_node": "198:1674",
+   "variants": 10,
+   "purpose": "A link inside a navigation panel. It sits in a list within a nav and is never underlined, so it cannot be mistaken for the underlined links used in text. Hover turns it link blue (text/link) and adds a bg/action-faint tint behind the row, Pressed keeps the tint and uses text/link-pressed, and Focus draws the standard 2px ring 4px outside the row. The style sets the level: Strong is a heading (semibold, flush left); Standard is an item under a heading (regular, indented, with a thin left rule that joins its neighbours'). Any list can mix them: setting an item to Strong steps it out to heading level, setting it to Standard makes it a sub-item.",
+   "props": {
+    "Style": {
+     "type": "VARIANT",
+     "options": [
+      "Standard",
+      "Strong"
+     ],
+     "default": "Standard"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus",
+      "Pressed",
+      "Disabled"
+     ],
+     "default": "Default"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Link"
+    }
+   },
+   "sizes_px": {
+    "MD": 24
+   },
+   "tokens": [
+    "bg/action-faint",
+    "border/focus",
+    "border/soft",
+    "radius/control",
+    "space/inset/md",
+    "space/inset/sm",
+    "space/inset/xs",
+    "text/default",
+    "text/disabled",
+    "text/link",
+    "text/link-pressed"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Emphasis/Strong/Default"
+   ],
+   "tailwind": "text-default hover:text-link hover:bg-action-faint rounded-control; sub-item: border-l border-soft pl-inset-md py-inset-xs",
+   "kendo": "none (plain markup)",
+   "a11y": "A real a element with a descriptive name. When levels are mixed, mirror them in the markup: a Strong item is an li and the Standard items under it are a nested ul inside it. Hover and focus must be visible because there is no underline at rest.",
+   "text_layers": []
+  },
+  {
+   "name": "Link list",
+   "group": "Navigation",
+   "figma_node": "206:3556",
+   "variants": 10,
+   "purpose": "A list of Menu links, 1 to 10 rows, for the links inside a Mega menu. There is no separate heading: row 1 is a Menu link set to Strong and the rows under it are Standard, which carries the indent and rule. Set every row to Strong for a plain column of headings, or mix freely; a Standard row set to Strong steps out to heading level. Every row is an exposed instance, so Style and Label are edited on the Mega menu.",
+   "props": {
+    "Rows": {
+     "type": "VARIANT",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "default": "1"
+    }
+   },
+   "sizes_px": {
+    "width": 240
+   },
+   "tokens": [
+    "border/soft",
+    "space/inset/md",
+    "space/inset/xs",
+    "space/inset/sm",
+    "text/default"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Emphasis/Strong/Default"
+   ],
+   "tailwind": "flex flex-col",
+   "kendo": "none (plain markup)",
+   "a11y": "A ul of links inside the nav or region it belongs to. A Strong row followed by Standard rows is an li containing a nested ul. Each link is a normal a element with the standard focus ring.",
+   "text_layers": []
+  },
+  {
+   "name": "Category list",
+   "group": "Navigation",
+   "figma_node": "201:6461",
+   "variants": 30,
+   "purpose": "The list of categories beside the links in a Mega menu, or the first step on a narrow screen. Count sets how many (3 to 7); Current says which one is selected, or None when no category is open. Each row is a Nav item (Style Menu, with chevron) and is an exposed instance, so labels and icons are edited on the instance.",
+   "props": {
+    "Count": {
+     "type": "VARIANT",
+     "options": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "default": "3"
+    },
+    "Current": {
+     "type": "VARIANT",
+     "options": [
+      "None",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "default": "None"
+    }
+   },
+   "sizes_px": {
+    "width": 280
+   },
+   "tokens": [
+    "space/stack/xs"
+   ],
+   "text_styles": [
+    "Emphasis/Strong/Default"
+   ],
+   "tailwind": "flex flex-col gap-stack-xs",
+   "kendo": "none (plain markup)",
+   "a11y": "A ul of buttons inside the panel nav. The current row is marked aria-current and has aria-expanded where it opens a second step. Tab moves between rows; the standard focus ring applies.",
+   "text_layers": []
+  },
+  {
+   "name": "Mega menu",
+   "group": "Navigation",
+   "figma_node": "196:1824",
+   "variants": 4,
+   "purpose": "The large navigation panel that opens from the programme name in the header (for example Middle Years Programme), for sites with many pages in several categories. Each programme has its own menu, and the Programme switcher at the foot lists the other programmes (Switch link 1 to 3, exposed) so people can change; it is not in Narrow open. A category list picks what the panel shows: up to three Link lists (a Strong row is a heading, the Standard rows under it are its sub-items) and a Top resources list. Wide and Medium show the category list beside the content; Narrow is a two-step drill-in (Narrow, then Narrow open for one category). Use one Mega menu per category: set Current on the Category list and edit labels, icons, row styles and links in the properties panel, where every nested part is exposed; the Show toggles hide a region a category does not need. Content is described by docs/mega-menu.content.schema.json. Use only above about twelve destinations.",
+   "props": {
+    "Layout": {
+     "type": "VARIANT",
+     "options": [
+      "Wide",
+      "Medium",
+      "Narrow",
+      "Narrow open"
+     ],
+     "default": "Wide"
+    },
+    "Show list 1": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show list 2": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show list 3": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show top resources": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show programme switcher": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Menu title": {
+     "type": "TEXT",
+     "default": "Middle Years Programme"
+    },
+    "Category title": {
+     "type": "TEXT",
+     "default": "Overview"
+    }
+   },
+   "sizes_px": {
+    "Wide": 1280,
+    "Medium": 768,
+    "Narrow": 360
+   },
+   "tokens": [
+    "bg/default",
+    "border/soft",
+    "radius/overlay",
+    "shadow/edge",
+    "space/inset/md",
+    "space/inset/lg",
+    "space/inset/xl",
+    "space/stack/xs",
+    "space/stack/sm",
+    "space/stack/lg",
+    "space/stack/xl",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Emphasis/Strong/Default",
+    "Label/Small"
+   ],
+   "tailwind": "bg-default rounded-overlay shadow-2 p-inset-xl",
+   "kendo": "none (plain markup; kendo-popup for positioning if needed)",
+   "a11y": "A disclosure navigation, not role=menu. The programme name is a button with aria-expanded and aria-controls; the panel is a nav named by it. Opens on click, Enter or Space, never on hover alone. Escape closes and returns focus to the name button. The tabs beside the name are plain links to catalogue pages. Category rows are buttons, the current one aria-current. At Narrow, opening a category moves focus to its title and Back returns focus to that row; touch targets are 44px; the panel scrolls inside itself and locks the page behind it.",
+   "text_layers": []
+  },
+  {
+   "name": "Table header cell",
+   "group": "Data display",
+   "figma_node": "103:494",
+   "variants": 9,
+   "purpose": "A column heading, optionally sortable. Right-align headings of numeric columns and centre headings of columns that hold an editable control (such as a Number stepper); always match the cells below. Turn Show sort icon off on a column that cannot be sorted, such as the Action column.",
+   "props": {
+    "Sort": {
+     "type": "VARIANT",
+     "options": [
+      "None",
+      "Ascending",
+      "Descending"
+     ],
+     "default": "None"
+    },
+    "Align": {
+     "type": "VARIANT",
+     "options": [
+      "Left",
+      "Right",
+      "Center"
+     ],
+     "default": "Left"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Marks"
+    },
+    "Show sort icon": {
+     "type": "BOOLEAN",
+     "default": true
+    }
+   },
+   "sizes_px": {
+    "width": 168
+   },
+   "tokens": [
+    "icon/default",
+    "size/icon/sm",
+    "space/stack/xs",
+    "text/default"
+   ],
+   "text_styles": [
+    "Label/Small"
+   ],
+   "tailwind": "text-start data-[align=end]:text-end",
+   "kendo": "kendo-grid sortable column header",
+   "a11y": "A sortable header is a button inside th with aria-sort (ascending, descending or none). The direction is announced as text, not only shown by the arrow.",
+   "text_layers": [],
+   "notes": "Combine with Table row: build the header row from these instances and set Align to match each column of the body rows below."
+  },
+  {
+   "name": "Table empty",
+   "group": "Data display",
+   "figma_node": "103:495",
+   "variants": 1,
+   "purpose": "What a table shows when it has no rows: say what is missing and what to do next. Replaces the body rows.",
+   "props": {
+    "Action": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "No results found"
+    },
+    "Message": {
+     "type": "TEXT",
+     "default": "Try a different search, or clear the filters to see every candidate."
+    }
+   },
+   "sizes_px": {
+    "width": 752
+   },
+   "tokens": [
+    "bg/default",
+    "border/subtle",
+    "icon/default",
+    "size/icon/xl",
+    "space/inset/lg",
+    "space/section/sm",
+    "space/stack/md",
+    "text/default",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Heading/4",
+    "Body/Default"
+   ],
+   "tailwind": "text-center py-section-sm",
+   "kendo": "kendo-grid noRecords template",
+   "a11y": "Announce the empty result politely (role=status) when a search or filter produces it.",
+   "text_layers": [],
+   "notes": "Action is an exposed Button instance: turn the Action property on and set its label on the instance, for example Clear filters."
+  },
+  {
+   "name": "Stat",
+   "group": "Data display",
+   "figma_node": "106:531",
+   "variants": 3,
+   "purpose": "One key figure with its label and, optionally, how it changed. The change is always written and has an arrow; colour only reinforces it. The card is bg/subtle so it stays visible on the page in Dark.",
+   "props": {
+    "Trend": {
+     "type": "VARIANT",
+     "options": [
+      "None",
+      "Up",
+      "Down"
+     ],
+     "default": "None"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Scripts marked"
+    },
+    "Value": {
+     "type": "TEXT",
+     "default": "12,480"
+    }
+   },
+   "sizes_px": {
+    "width": 240
+   },
+   "tokens": [
+    "bg/subtle",
+    "border/default",
+    "text/error",
+    "feedback/success/text",
+    "icon/error",
+    "icon/success",
+    "radius/surface",
+    "size/icon/sm",
+    "space/inset/lg",
+    "space/stack/xs",
+    "text/default",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Label/Default",
+    "Heading/1",
+    "Caption"
+   ],
+   "tailwind": "rounded-surface bg-subtle border border-default p-inset-lg flex flex-col gap-stack-xs",
+   "kendo": "none; compose with kendo-card or plain markup",
+   "a11y": "Read as label then value then change, in that order. Never convey direction by colour alone.",
+   "text_layers": [
+    "Change text"
+   ],
+   "notes": "The change sentence is a text layer (Change text), not a property: override it on the instance. Trend None hides it. The figure uses Heading/1 on purpose: Display is too large for a 240px card."
+  },
+  {
+   "name": "Progress",
+   "group": "Feedback",
+   "figma_node": "106:596",
+   "variants": 14,
+   "purpose": "How far along a task is, as a bar with the percentage written next to the label. Value 33 and 67 give thirds: for a three-step journey use the label Step 2 of 3 with Show value off, so the step is written and not a percentage. Success only when complete.",
+   "props": {
+    "Value": {
+     "type": "VARIANT",
+     "options": [
+      "0",
+      "25",
+      "33",
+      "50",
+      "67",
+      "75",
+      "100"
+     ],
+     "default": "0"
+    },
+    "Status": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Success"
+     ],
+     "default": "Default"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Unit 3 complete"
+    },
+    "Show value": {
+     "type": "BOOLEAN",
+     "default": true
+    }
+   },
+   "sizes_px": {
+    "track_height": 12
+   },
+   "tokens": [
+    "action/primary/bg",
+    "bg/muted",
+    "border/interactive",
+    "icon/success",
+    "radius/pill",
+    "space/stack/xs",
+    "text/default",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Label/Default"
+   ],
+   "tailwind": "rounded-pill bg-muted",
+   "kendo": "kendo-progressbar",
+   "a11y": "role=progressbar with aria-valuenow, aria-valuemin, aria-valuemax and an accessible name. The track border keeps the empty part at 3:1 (WCAG 1.4.11).",
+   "text_layers": []
+  },
+  {
+   "name": "Utility bar",
+   "group": "Navigation",
+   "figma_node": "178:823",
+   "variants": 1,
+   "purpose": "A slim bar of links above the main header, in the brand colour, for the parent organisation and related sites. Links only; no actions or state. Use once, at the very top. It is the first tier of the Programme App header.",
+   "props": {
+    "Link 1": {
+     "type": "TEXT",
+     "default": "Main site"
+    },
+    "Link 2": {
+     "type": "TEXT",
+     "default": "News"
+    },
+    "Link 3": {
+     "type": "TEXT",
+     "default": "Events"
+    },
+    "Link 4": {
+     "type": "TEXT",
+     "default": "Support"
+    },
+    "Link 5": {
+     "type": "TEXT",
+     "default": "Contact us"
+    }
+   },
+   "sizes_px": {
+    "height": 40
+   },
+   "tokens": [
+    "brand/bg-strong",
+    "brand/text-on-strong",
+    "brand/border-focus",
+    "layout/margin/lg"
+   ],
+   "text_styles": [
+    "Body/Small"
+   ],
+   "tailwind": "h-10 bg-brand-strong text-brand-on-strong focus-visible:outline-brand-focus px-(--layout-margin-lg) gap-6",
+   "kendo": "kendo-appbar (themeColor inverse)",
+   "a11y": "A nav named Related sites, after the skip link. Links underline on hover and focus. The focus ring is brand/border-focus (white), not border/focus, which is only 1.1:1 against the brand colour in Light. Contrast of brand/text-on-strong on brand/bg-strong passes AAA.",
+   "text_layers": []
+  },
+  {
+   "name": "App header",
+   "group": "Layout",
+   "figma_node": "115:656",
+   "variants": 6,
+   "purpose": "The bar across the top of every page: the product mark and name, then navigation and account actions. Educator is for public sites; Assessment is for the working tool; Programme is two tiers, a Utility bar above a main bar with the mark, name, section tabs and an account button. The name can open a Mega menu for that programme (Name opens menu; Name state has Default, Hover, Open and Focus for Programme. Open turns the chevron up and clears the current tab's underline so the menu does not look as if it sits under a tab); the tabs are plain links to catalogue pages.",
+   "props": {
+    "Variant": {
+     "type": "VARIANT",
+     "options": [
+      "Educator",
+      "Assessment",
+      "Programme"
+     ],
+     "default": "Educator"
+    },
+    "Product name": {
+     "type": "TEXT",
+     "default": "Educator network"
+    },
+    "Menu button": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Show user name": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show utility bar": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show section tabs": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Name opens menu": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Name state": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Open",
+      "Focus"
+     ],
+     "default": "Default"
+    }
+   },
+   "sizes_px": {
+    "height": 64
+   },
+   "tokens": [
+    "bg/default",
+    "bg/subtle",
+    "border/default",
+    "brand/bg-strong",
+    "layout/header-height",
+    "layout/margin/lg",
+    "radius/control",
+    "space/stack/lg",
+    "text/default",
+    "text/subtle",
+    "action/primary/bg",
+    "border/subtle"
+   ],
+   "text_styles": [
+    "Heading/5",
+    "Body/Default",
+    "Emphasis/Strong/Default",
+    "Label/Default"
+   ],
+   "tailwind": "h-(--layout-header-height) px-(--layout-margin-lg) gap-stack-lg",
+   "kendo": "kendo-appbar",
+   "a11y": "A header landmark. Section links sit in a nav with an aria-label; the current link has aria-current=page and is semibold, not only a different colour.",
+   "text_layers": [
+    "Product name",
+    "User name"
+   ],
+   "notes": "Menu button (off by default) shows an Icon button that opens the sidebar; turn it on for Tablet and Mobile. Show user name hides the name on narrow screens, keeping the account icon."
+  },
+  {
+   "name": "Toolbar",
+   "group": "Layout",
+   "figma_node": "108:562",
+   "variants": 2,
+   "purpose": "A row of actions for the content below it: filters and exports, or bulk actions on a selection. One Primary at most, on the right. To add search, put a Search field in the Start slot beside the filter Buttons. Place it directly above the content it acts on, filters and search on the left; it is not a page header, so the page title sits above it. In the Selection variant it replaces the filters with a count and bulk actions.",
+   "props": {
+    "Variant": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Selection"
+     ],
+     "default": "Default"
+    }
+   },
+   "sizes_px": {
+    "height": 56
+   },
+   "tokens": [
+    "bg/selected",
+    "bg/subtle",
+    "border/default",
+    "layout/toolbar-height",
+    "space/inset/md",
+    "space/stack/sm",
+    "text/default",
+    "icon/default",
+    "icon/on-action"
+   ],
+   "text_styles": [
+    "Label/Default"
+   ],
+   "tailwind": "h-(--layout-toolbar-height) px-inset-md gap-stack-sm bg-subtle",
+   "kendo": "kendo-toolbar",
+   "a11y": "role=toolbar with an aria-label; arrow keys move between actions and Tab leaves the toolbar. The selection count is announced (aria-live=polite).",
+   "text_layers": [
+    "Count"
+   ],
+   "notes": "Contents are Button instances (Size SM) plus a Count label in the Selection variant; change their labels on the instance. SM is 40px high, below the 44px touch target: on mobile use MD buttons."
+  },
+  {
+   "name": "Nav item",
+   "group": "Layout",
+   "figma_node": "108:603",
+   "variants": 15,
+   "purpose": "One link in the sidebar. The current page is never marked by colour alone: Style Bar uses a tint, a leading bar and a semibold label; Style Pill (for areas with item counts) uses a tinted pill with a soft outline and a semibold label; Style Menu has the same pill but a brand-coloured label and icon, for Mega menu categories. Focus draws the standard 2px focus ring: inside the edge for Bar (full-width rows), 4px outside for Pill; it sits on top of any state. Show chevron adds a trailing chevron-right for a row that opens a second level, as the category rows in a Mega menu do. Show count adds a count chip. Show icon turns the leading icon off; Pill filter lists in content areas use no icon and a count.",
+   "props": {
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Selected",
+      "Focus",
+      "Disabled"
+     ],
+     "default": "Default"
+    },
+    "Style": {
+     "type": "VARIANT",
+     "options": [
+      "Bar",
+      "Pill",
+      "Menu"
+     ],
+     "default": "Bar"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Scripts"
+    },
+    "Icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "Icon/list"
+    },
+    "Show count": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Count": {
+     "type": "TEXT",
+     "default": "40"
+    },
+    "Show chevron": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Show icon": {
+     "type": "BOOLEAN",
+     "default": true
+    }
+   },
+   "sizes_px": {
+    "MD": 40
+   },
+   "tokens": [
+    "bg/action-faint",
+    "bg/default",
+    "bg/hover",
+    "bg/muted",
+    "bg/selected",
+    "border/action-soft",
+    "border/focus",
+    "border/selected",
+    "icon/brand",
+    "icon/default",
+    "radius/control",
+    "size/control/md",
+    "size/icon/md",
+    "space/inset/sm",
+    "space/stack/sm",
+    "text/default",
+    "text/disabled",
+    "icon/disabled"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Caption",
+    "Emphasis/Strong/Default"
+   ],
+   "tailwind": "h-control-md rounded-control px-inset-sm",
+   "kendo": "kendo-drawer item",
+   "a11y": "The current item carries aria-current=page. A disabled item is not focusable and says why where it matters.",
+   "text_layers": [],
+   "notes": "Nav items are 40px high, below the 44px touch target; on mobile add padding."
+  },
+  {
+   "name": "Sidebar",
+   "group": "Layout",
+   "figma_node": "108:604",
+   "variants": 1,
+   "purpose": "Primary navigation for a product with several areas: an overline group heading, Nav items and a footer item. Two items always show; turn items 3 to 5, the spacer and the footer item off to fit the product. Set the current item on its Nav item.",
+   "props": {
+    "Show item 3": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show item 4": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show item 5": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show spacer": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show footer item": {
+     "type": "BOOLEAN",
+     "default": true
+    }
+   },
+   "sizes_px": {
+    "width": 280
+   },
+   "tokens": [
+    "bg/subtle",
+    "border/default",
+    "layout/sidebar-width",
+    "space/inset/lg",
+    "space/inset/md",
+    "space/stack/xs",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Overline"
+   ],
+   "tailwind": "w-(--layout-sidebar-width) bg-subtle",
+   "kendo": "kendo-drawer",
+   "a11y": "A nav landmark with an aria-label. Below 1024px it becomes a drawer opened from the menu button, with focus trapped while open and Escape to close.",
+   "text_layers": [
+    "Group heading"
+   ]
+  },
+  {
+   "name": "Radio group",
+   "group": "Forms",
+   "figma_node": "301:3327",
+   "variants": 2,
+   "purpose": "A question with one answer from a short list: a legend that asks the question, a hint, and a Radio for each option. Use Select above six options.",
+   "props": {
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Error"
+     ],
+     "default": "Default"
+    },
+    "Legend": {
+     "type": "TEXT",
+     "default": "How will the candidate sit the paper?"
+    },
+    "Hint": {
+     "type": "TEXT",
+     "default": "Select one option."
+    }
+   },
+   "tokens": [
+    "text/default",
+    "text/subtle",
+    "text/error",
+    "space/stack/sm",
+    "space/stack/xs"
+   ],
+   "text_styles": [
+    "Label/Default",
+    "Body/Small"
+   ],
+   "tailwind": "flex flex-col gap-stack-sm (fieldset)",
+   "kendo": "kendo-radiobutton in a fieldset",
+   "a11y": "A fieldset with a legend, radios sharing one name; the error message is linked with aria-describedby and the Error summary links to the first radio.",
+   "text_layers": []
+  },
+  {
+   "name": "Date input",
+   "group": "Forms",
+   "figma_node": "301:3375",
+   "variants": 1,
+   "purpose": "A date as three boxes (Day, Month, Year) with a format hint. Use for dates people know, instead of a calendar picker.",
+   "props": {
+    "Legend": {
+     "type": "TEXT",
+     "default": "Date of the exam"
+    },
+    "Hint": {
+     "type": "TEXT",
+     "default": "For example, 27 3 2026"
+    }
+   },
+   "sizes_px": {
+    "day": 72,
+    "month": 72,
+    "year": 112
+   },
+   "tokens": [
+    "text/default",
+    "text/subtle",
+    "space/stack/md",
+    "space/stack/xs"
+   ],
+   "text_styles": [
+    "Label/Default",
+    "Body/Small"
+   ],
+   "tailwind": "flex gap-stack-md (fieldset)",
+   "kendo": "three kendo-textbox in a fieldset",
+   "a11y": "A fieldset with a legend; each box has a visible label, inputmode=numeric and autocomplete (bday-day, bday-month, bday-year for a birth date). Errors name which part is wrong.",
+   "text_layers": []
+  },
+  {
+   "name": "Summary list",
+   "group": "Content",
+   "figma_node": "301:3447",
+   "variants": 2,
+   "purpose": "Questions and answers listed for checking, each with a Change link. Desktop puts question and answer side by side; Mobile stacks them. For the review step before submit.",
+   "props": {
+    "Breakpoint": {
+     "type": "VARIANT",
+     "options": [
+      "Desktop",
+      "Mobile"
+     ],
+     "default": "Desktop"
+    }
+   },
+   "sizes_px": {
+    "width": 640
+   },
+   "tokens": [
+    "border/soft",
+    "space/inset/md",
+    "space/stack/lg",
+    "space/stack/xs",
+    "text/default"
+   ],
+   "text_styles": [
+    "Label/Default",
+    "Body/Default"
+   ],
+   "tailwind": "divide-y divide-soft; row: flex gap-stack-lg py-inset-md",
+   "kendo": "none; plain dl markup",
+   "a11y": "A dl with one div per row. Each Change link has visually hidden text naming the question (Change arrangement).",
+   "text_layers": []
+  },
+  {
+   "name": "File attachment row",
+   "group": "Forms",
+   "figma_node": "301:3464",
+   "variants": 2,
+   "purpose": "One uploaded file in a form: name, type and size, and a Remove button. Error shows why a file was rejected, in text.",
+   "props": {
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Error"
+     ],
+     "default": "Default"
+    },
+    "File name": {
+     "type": "TEXT",
+     "default": "Letter-from-educational-psychologist.pdf"
+    }
+   },
+   "sizes_px": {
+    "width": 560
+   },
+   "tokens": [
+    "bg/default",
+    "border/default",
+    "feedback/error/border",
+    "text/error",
+    "radius/surface",
+    "space/inset/md"
+   ],
+   "text_styles": [
+    "Label/Default",
+    "Caption"
+   ],
+   "tailwind": "flex items-center gap-stack-md bg-default border border-default rounded-surface p-inset-md",
+   "kendo": "kendo-upload file list",
+   "a11y": "A list item. The Remove button's name includes the file name. Errors are text and are announced politely (role=status).",
+   "text_layers": []
+  },
+  {
+   "name": "Step indicator",
+   "group": "Feedback",
+   "figma_node": "301:3486",
+   "variants": 3,
+   "purpose": "Where the person is in a short journey: Step n of 3 with a matching bar. A Progress with the percentage hidden. Same number of steps on every page of the journey.",
+   "props": {
+    "Step": {
+     "type": "VARIANT",
+     "options": [
+      "1",
+      "2",
+      "3"
+     ],
+     "default": "1"
+    }
+   },
+   "sizes_px": {
+    "width": 320
+   },
+   "tokens": [
+    "action/primary/bg",
+    "bg/muted",
+    "text/default"
+   ],
+   "text_styles": [
+    "Label/Default"
+   ],
+   "tailwind": "same as Progress with the label Step n of 3",
+   "kendo": "kendo-stepper is heavier; prefer a Progress",
+   "a11y": "The text Step n of 3 is the accessible name; the bar is role=progressbar with aria-valuenow and aria-valuemax=3 or is hidden from assistive technology as decoration.",
+   "text_layers": []
+  },
+  {
+   "name": "Media",
+   "group": "Content",
+   "figma_node": "332:3514",
+   "variants": 6,
+   "purpose": "An image or a video poster with an optional caption and credit. Image shows a placeholder: replace the Frame fill with the picture. Video shows a poster, a play button and the length. Choose the Aspect that matches the media: 16:9 for video and wide images, 4:3 for diagrams, 1:1 for portraits. Every image needs alt text in the build (empty alt if decorative); every video needs captions and a transcript link; nothing autoplays. Interactive content stays on external sites: use External content.",
+   "props": {
+    "Type": {
+     "type": "VARIANT",
+     "options": [
+      "Image",
+      "Video"
+     ],
+     "default": "Image"
+    },
+    "Aspect": {
+     "type": "VARIANT",
+     "options": [
+      "16:9",
+      "4:3",
+      "1:1"
+     ],
+     "default": "16:9"
+    },
+    "Caption": {
+     "type": "TEXT",
+     "default": "Marking in practice: annotating a script as you go."
+    },
+    "Show caption": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Credit": {
+     "type": "TEXT",
+     "default": "Image: placeholder illustration"
+    },
+    "Show credit": {
+     "type": "BOOLEAN",
+     "default": false
+    }
+   },
+   "sizes_px": {
+    "width": 560
+   },
+   "tokens": [
+    "bg/muted",
+    "border/default",
+    "radius/surface",
+    "text/subtle",
+    "space/stack/sm",
+    "icon/default"
+   ],
+   "text_styles": [
+    "Caption"
+   ],
+   "tailwind": "figure: w-full; image: aspect-video | aspect-4/3 | aspect-square, object-cover, rounded-surface, bg-muted; figcaption: type-caption text-subtle",
+   "kendo": "none; figure markup",
+   "a11y": "img with alt text that carries the meaning (empty alt if decorative); figure with figcaption. Video: a real video element with controls, captions (track kind=captions), a transcript link, no autoplay, and reduced motion respected. Do not put text inside images. Provide width and height or aspect-ratio so the page does not jump while the media loads.",
+   "text_layers": []
+  },
+  {
+   "name": "External content",
+   "group": "Content",
+   "figma_node": "332:3547",
+   "variants": 2,
+   "purpose": "Interactive content that lives on another site, such as a Moodle activity. Link card says where it opens and that the person leaves this site. Frame embeds the activity in a labelled box with the same link as a fallback. Prefer the Link card: embedded activities are harder to use on mobile, by keyboard and with a screen reader, and may not load.",
+   "props": {
+    "Style": {
+     "type": "VARIANT",
+     "options": [
+      "Link card",
+      "Frame"
+     ],
+     "default": "Link card"
+    }
+   },
+   "sizes_px": {
+    "width": 560
+   },
+   "tokens": [
+    "bg/default",
+    "bg/subtle",
+    "border/default",
+    "radius/surface",
+    "space/inset/lg",
+    "space/inset/md",
+    "text/default",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Heading/5",
+    "Body/Default",
+    "Label/Small",
+    "Caption"
+   ],
+   "tailwind": "rounded-surface border border-default bg-default; header bg-subtle p-inset-md",
+   "kendo": "none; plain markup",
+   "a11y": "The link opens in a new tab: target=_blank rel=noopener, and the text says so. An iframe has a title that names the activity and a visible link to open it in a new tab. Say that the person needs to sign in there if they do.",
+   "text_layers": []
+  },
+  {
+   "name": "Modal",
+   "group": "Overlays",
+   "figma_node": "332:3620",
+   "variants": 4,
+   "purpose": "A window above the page for a short task that needs the person's full attention, such as editing details or choosing filters. SM (400), MD (560), LG (720) and Sheet, the full-width version at 375px. Content goes in the Body slot. For a yes or no decision use Dialog. To preview a resource before it is opened, put a Resource preview in the Body of an LG modal.",
+   "props": {
+    "Size": {
+     "type": "VARIANT",
+     "options": [
+      "SM",
+      "MD",
+      "LG",
+      "Sheet"
+     ],
+     "default": "SM"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Edit your details"
+    },
+    "Show footer": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Body": {
+     "type": "TEXT",
+     "default": "Slot: the modal content"
+    }
+   },
+   "sizes_px": {
+    "SM": 400,
+    "MD": 560,
+    "LG": 720
+   },
+   "tokens": [
+    "bg/default",
+    "bg/overlay",
+    "border/subtle",
+    "radius/overlay",
+    "shadow/key",
+    "shadow/ambient",
+    "shadow/edge",
+    "space/inset/lg",
+    "space/inset/md",
+    "space/stack/md",
+    "space/stack/sm",
+    "text/default"
+   ],
+   "text_styles": [
+    "Heading/4",
+    "Body/Default"
+   ],
+   "tailwind": "dialog: rounded-overlay bg-default shadow-4 w-full max-w-[400|560|720] ; ::backdrop bg-overlay",
+   "kendo": "kendo-dialog",
+   "a11y": "Use the dialog element and showModal(), or role=dialog with aria-modal=true and aria-labelledby on the title. Focus moves into the modal (the first field or the title) and returns to the button that opened it on close. Tab stays inside. Escape and the close button close it. Lock page scrolling with overflow hidden on html; the scrollbar gutter keeps the page from shifting. Never open one on page load. Sheet: full width from the bottom at 375px.",
+   "text_layers": []
+  },
+  {
+   "name": "Menu item",
+   "group": "Overlays",
+   "figma_node": "342:2871",
+   "variants": 9,
+   "purpose": "One row in a Menu. Default is a normal choice; Destructive is red text and icon and is only for deleting or discarding, always last. Selected shows a check and a tint, for the current choice in a Selectable menu. Disabled stays in the list.",
+   "props": {
+    "Kind": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Destructive"
+     ],
+     "default": "Default"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus",
+      "Disabled",
+      "Selected"
+     ],
+     "default": "Default"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Menu item"
+    },
+    "Show icon": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "Icon/pencil"
+    }
+   },
+   "sizes_px": {
+    "height": 40
+   },
+   "tokens": [
+    "bg/hover",
+    "bg/selected",
+    "border/focus",
+    "icon/default",
+    "icon/brand",
+    "icon/error",
+    "icon/disabled",
+    "text/default",
+    "text/error",
+    "text/disabled",
+    "space/inset/md",
+    "space/stack/sm"
+   ],
+   "text_styles": [
+    "Body/Default"
+   ],
+   "tailwind": "flex items-center gap-stack-sm h-control-md px-inset-md type-body text-default hover:bg-hover focus:bg-hover focus:outline-2 focus:-outline-offset-2 focus:outline-focus; destructive: text-error; disabled: text-disabled",
+   "kendo": "kendo-menu item",
+   "a11y": "role=menuitem (menuitemradio with aria-checked when it is a choice). Focus draws the standard 2px ring inside the row so the panel never clips it. A disabled item uses aria-disabled and stays in the list. Destructive is never the only cue: the label says what it does.",
+   "text_layers": []
+  },
+  {
+   "name": "Menu",
+   "group": "Overlays",
+   "figma_node": "342:2912",
+   "variants": 2,
+   "purpose": "A short list of actions or choices opened from a button, closed after one is picked. Actions holds commands, with a divider before a Destructive last item. Selectable has an overline heading and a check beside the current choice. For choosing a form value use Select (its popup is Option list); for the signed-in person use Account menu. Keep it to seven items or fewer.",
+   "props": {
+    "Kind": {
+     "type": "VARIANT",
+     "options": [
+      "Actions",
+      "Selectable"
+     ],
+     "default": "Actions"
+    }
+   },
+   "sizes_px": {
+    "width": 240
+   },
+   "tokens": [
+    "bg/default",
+    "border/default",
+    "border/soft",
+    "radius/overlay",
+    "shadow/key",
+    "shadow/ambient",
+    "shadow/edge",
+    "space/inset/xs",
+    "space/stack/xs",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Overline"
+   ],
+   "tailwind": "absolute z-popover mt-stack-xs w-60 rounded-overlay border border-default bg-default shadow-2 py-inset-xs; divider: my-stack-xs border-t border-soft",
+   "kendo": "kendo-menu or kendo-popup",
+   "a11y": "Trigger: a button with aria-haspopup=menu, aria-expanded and aria-controls. Panel: role=menu with menuitem children and role=separator dividers. Opening moves focus to the first item. Arrows move (skipping disabled), Home and End jump, a letter jumps to a matching item, Enter or Space activates, Escape closes and returns focus to the trigger, Tab closes. Sits on the popover layer (z-popover). Working reference: docs/examples/menu-select.html.",
+   "text_layers": []
+  },
+  {
+   "name": "Resource preview",
+   "group": "Overlays",
+   "figma_node": "340:2831",
+   "variants": 3,
+   "purpose": "Shows what a resource contains before the person opens or downloads it. Document page is an image of the first page of a PDF or slide deck; Text excerpt is the opening of a text resource; No preview is for files that cannot be previewed. It sits in the Body slot of a Modal (LG), with Download (Secondary) and Open resource (Primary) in the footer.",
+   "props": {
+    "Kind": {
+     "type": "VARIANT",
+     "options": [
+      "Document page",
+      "Text excerpt",
+      "No preview"
+     ],
+     "default": "Document page"
+    }
+   },
+   "sizes_px": {
+    "width": 672
+   },
+   "tokens": [
+    "bg/subtle",
+    "bg/default",
+    "border/default",
+    "border/subtle",
+    "radius/surface",
+    "space/inset/lg",
+    "space/stack/md",
+    "space/stack/sm",
+    "text/default",
+    "text/subtle",
+    "icon/default"
+   ],
+   "text_styles": [
+    "Heading/5",
+    "Body/Default",
+    "Body/Small",
+    "Caption"
+   ],
+   "tailwind": "figure: flex flex-col gap-stack-md; surface: bg-subtle border border-default rounded-surface p-inset-lg grid place-items-center; page image: max-h-80 w-auto bg-default border border-subtle shadow-1; meta: flex items-center gap-stack-sm type-body-sm text-subtle",
+   "kendo": "none; a figure inside kendo-dialog",
+   "a11y": "The page image has alt text that says what it shows (for example, First page of Marking with confidence) and width and height set so the layout does not jump. A text excerpt is real text, not an image. A preview is never the only way to read the resource: Open resource is always offered. Generate page images on the server; do not render a PDF in the browser for a preview.",
+   "text_layers": []
+  },
+  {
+   "name": "Search modal",
+   "group": "Overlays",
+   "figma_node": "332:3931",
+   "variants": 6,
+   "purpose": "Search from anywhere: a field at the top and grouped results below. The results area gets the height: a fixed 36rem panel capped to the viewport, results scroll inside it, the key-hint footer is hidden on short viewports and on mobile it is a full-height sheet. Recent shows earlier searches and suggestions, Results shows live matches by group with a View all link and the count, No results shows an Empty state. A full-screen sheet on mobile. The modal's close is a text button labelled Close, never an icon, so it cannot be confused with the clear (x) icon inside the field.",
+   "props": {
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Recent",
+      "Results",
+      "No results"
+     ],
+     "default": "Recent"
+    },
+    "Breakpoint": {
+     "type": "VARIANT",
+     "options": [
+      "Desktop",
+      "Mobile"
+     ],
+     "default": "Desktop"
+    }
+   },
+   "sizes_px": {
+    "width": 640
+   },
+   "tokens": [
+    "bg/default",
+    "bg/subtle",
+    "bg/overlay",
+    "border/subtle",
+    "radius/overlay",
+    "shadow/key",
+    "shadow/ambient",
+    "shadow/edge",
+    "space/inset/lg",
+    "space/inset/md",
+    "space/inset/sm",
+    "space/stack/md",
+    "space/stack/xs",
+    "text/default",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Overline",
+    "Body/Default",
+    "Caption"
+   ],
+   "tailwind": "dialog (as Modal); results: flex flex-col gap-stack-xs; group heading type-overline text-subtle",
+   "kendo": "kendo-dialog with a kendo-autocomplete or plain list",
+   "a11y": "A modal (see Modal). The field has role=searchbox or type=search with a visible label (the placeholder is not a label). Results are links in a list; arrow keys may move through them, Enter opens the highlighted one. Announce the result count politely (role=status). Open it from the search button and the shortcut, and return focus there on close.",
+   "text_layers": []
+  },
+  {
+   "name": "Empty state",
+   "group": "Feedback",
+   "figma_node": "297:6631",
+   "variants": 1,
+   "purpose": "What to show when a list, table or search has nothing to display. Always centred in its container, with a title that says what is empty, a hint on what to do next and one action. For a page that does not exist (404) use the same layout with an h1 as the page's only heading. Not for system errors, which use an Alert or an Error summary.",
+   "props": {
+    "Title": {
+     "type": "TEXT",
+     "default": "No results for 'parking permit'"
+    },
+    "Body": {
+     "type": "TEXT",
+     "default": "Check the spelling, try fewer or different words, or browse the handbook sections."
+    },
+    "Show icon": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show action": {
+     "type": "BOOLEAN",
+     "default": true
+    }
+   },
+   "sizes_px": {
+    "width": 560
+   },
+   "tokens": [
+    "icon/default",
+    "text/default",
+    "text/subtle",
+    "space/section/md",
+    "space/stack/md",
+    "space/inset/lg"
+   ],
+   "text_styles": [
+    "Heading/4",
+    "Body/Default"
+   ],
+   "tailwind": "mx-auto max-w-article text-center py-section-md flex flex-col items-center gap-stack-md",
+   "kendo": "none; plain markup",
+   "a11y": "role=status so the empty result is announced politely. The action is a real button or link. The icon is decorative (aria-hidden).",
+   "text_layers": []
+  },
+  {
+   "name": "Page content",
+   "group": "Layout",
+   "figma_node": "297:6618",
+   "variants": 4,
+   "purpose": "The main area of every page. It fixes the page margins from layout/margin, so no two pages of a journey have different edges. Width Reading is a 640px column for forms, steps and articles; Wide is the full content width for landing and listing pages. Every step of one journey uses the same Width.",
+   "props": {
+    "Width": {
+     "type": "VARIANT",
+     "options": [
+      "Reading",
+      "Wide"
+     ],
+     "default": "Reading"
+    },
+    "Breakpoint": {
+     "type": "VARIANT",
+     "options": [
+      "Desktop",
+      "Mobile"
+     ],
+     "default": "Desktop"
+    },
+    "Content": {
+     "type": "TEXT",
+     "default": "Slot: the page content"
+    }
+   },
+   "sizes_px": {
+    "reading": 640,
+    "wide": 1280
+   },
+   "tokens": [
+    "layout/margin/lg",
+    "layout/margin/sm",
+    "layout/article-width",
+    "layout/content-max-width",
+    "space/section/md"
+   ],
+   "text_styles": [],
+   "tailwind": "mx-auto w-full px-(--layout-margin-sm) lg:px-(--layout-margin-lg) py-section-md; Reading adds max-w-article",
+   "kendo": "none; plain markup",
+   "a11y": "The main landmark. One per page, after the header and before the footer.",
+   "text_layers": []
+  },
+  {
+   "name": "Page shell",
+   "group": "Layout",
+   "figma_node": "109:740",
+   "variants": 3,
+   "purpose": "The frame every page sits in: header, optional sidebar and a content area on the column grid. Desktop shows the sidebar and 12 columns; tablet and mobile move it behind a menu button and use 8 and 4.",
+   "props": {
+    "Breakpoint": {
+     "type": "VARIANT",
+     "options": [
+      "Desktop",
+      "Tablet",
+      "Mobile"
+     ],
+     "default": "Desktop"
+    }
+   },
+   "sizes_px": {
+    "header": 64,
+    "sidebar": 280,
+    "content_max": 1280
+   },
+   "tokens": [
+    "bg/default",
+    "border/default",
+    "layout/columns/lg",
+    "layout/columns/md",
+    "layout/columns/sm",
+    "layout/content-max-width",
+    "layout/gutter/lg",
+    "layout/gutter/sm",
+    "layout/header-height",
+    "layout/margin/lg",
+    "layout/margin/md",
+    "layout/margin/sm",
+    "layout/sidebar-width",
+    "space/section/sm",
+    "space/stack/lg",
+    "icon/default",
+    "icon/on-action",
+    "icon/disabled"
+   ],
+   "text_styles": [
+    "Heading/1",
+    "Heading/5"
+   ],
+   "tailwind": "grid grid-cols-4 md:grid-cols-8 lg:grid-cols-12 gap-x-(--layout-gutter-sm) lg:gap-x-(--layout-gutter-lg) px-(--layout-margin-sm) max-w-(--layout-content-max-width)",
+   "kendo": "kendo-drawer layout with a plain CSS grid for the content",
+   "a11y": "Landmarks: header, nav, main. A skip link is the first focusable element. At 320px wide the content reflows with no sideways scrolling (WCAG 1.4.10).",
+   "text_layers": [
+    "Product name",
+    "Page title"
+   ],
+   "notes": "The header is an App header instance (Menu button on for Tablet and Mobile, user name hidden on Mobile). Also contains instances of Sidebar, Toolbar, Stat and Button. Swap or restyle them on the instance; the layout grid for each breakpoint is attached to Main (hidden by default)."
+  },
+  {
+   "name": "Accordion",
+   "group": "Content",
+   "figma_node": "159:842",
+   "variants": 18,
+   "purpose": "A heading that opens and closes a panel below it, to keep long optional detail out of the way: clarifications, criteria, lists of downloads. Never hide content people need to finish their task.",
+   "props": {
+    "Open": {
+     "type": "VARIANT",
+     "options": [
+      "Off",
+      "On"
+     ],
+     "default": "Off"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus"
+     ],
+     "default": "Default"
+    },
+    "Tone": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Muted",
+      "Warm"
+     ],
+     "default": "Default"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Unit plans"
+    },
+    "Subtitle": {
+     "type": "TEXT",
+     "default": "Subject specific"
+    },
+    "Show subtitle": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Body": {
+     "type": "TEXT",
+     "default": "Body text that explains the section. Replace with your own content."
+    },
+    "Show action": {
+     "type": "BOOLEAN",
+     "default": false
+    }
+   },
+   "sizes_px": {
+    "width": 400
+   },
+   "tokens": [
+    "bg/action-faint",
+    "bg/default",
+    "bg/muted",
+    "bg/warm",
+    "border/action-soft",
+    "border/focus",
+    "border/soft",
+    "brand/border",
+    "radius/surface",
+    "space/inset/lg",
+    "space/inset/md",
+    "space/stack/md",
+    "space/stack/xs",
+    "text/default",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Body/Small",
+    "Heading/5"
+   ],
+   "tailwind": "rounded-surface border border-soft p-inset-lg",
+   "kendo": "kendo-expansionpanel",
+   "a11y": "A button with aria-expanded and aria-controls; Enter and Space toggle. The chevron is decoration; the state is announced.",
+   "text_layers": [],
+   "notes": "Show action is an exposed Link instance: set its label, for example Download all. Body is text; for richer content use a Criteria table or build the panel contents on the instance."
+  },
+  {
+   "name": "Nav card",
+   "group": "Content",
+   "figma_node": "160:696",
+   "variants": 4,
+   "purpose": "A whole card that is one link to another page or section, with a one-line description. For a card that is not a link use Card; with progress use Course card.",
+   "props": {
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Pressed",
+      "Focus"
+     ],
+     "default": "Default"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Navigation title"
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "Description text"
+    }
+   },
+   "sizes_px": {
+    "width": 320
+   },
+   "tokens": [
+    "bg/action-faint",
+    "bg/action-subtle",
+    "bg/default",
+    "border/action-soft",
+    "border/focus",
+    "border/soft",
+    "radius/surface",
+    "space/inset/lg",
+    "space/inset/md",
+    "space/stack/md",
+    "space/stack/xs",
+    "text/default",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Body/Small",
+    "Heading/5"
+   ],
+   "tailwind": "rounded-surface border border-soft p-inset-md hover:shadow-1 hover:bg-action-faint hover:border-action-soft",
+   "kendo": "none; plain anchor",
+   "a11y": "One link wraps the card, with the title as its accessible name. The chevron is decoration.",
+   "text_layers": []
+  },
+  {
+   "name": "Course card",
+   "group": "Content",
+   "figma_node": "160:757",
+   "variants": 4,
+   "purpose": "A wide card for one course or learning path: title, a line of facts, progress and the next action. The Selected state marks the open or current course.",
+   "props": {
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Selected",
+      "Focus"
+     ],
+     "default": "Default"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Getting started for coordinators"
+    },
+    "Meta": {
+     "type": "TEXT",
+     "default": "8 lessons \u00b7 2h \u00b7 Self-paced"
+    },
+    "Show progress": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show action": {
+     "type": "BOOLEAN",
+     "default": true
+    }
+   },
+   "sizes_px": {
+    "width": 720
+   },
+   "tokens": [
+    "action/primary/bg",
+    "bg/action-faint",
+    "bg/action-subtle",
+    "bg/default",
+    "border/action-soft",
+    "border/focus",
+    "border/soft",
+    "radius/surface",
+    "space/inset/lg",
+    "space/inset/md",
+    "space/stack/lg",
+    "space/stack/xs",
+    "text/default",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Body/Small",
+    "Heading/5"
+   ],
+   "tailwind": "flex items-center gap-stack-lg rounded-surface border border-soft p-inset-md",
+   "kendo": "none; compose with kendo-progressbar and a Button",
+   "a11y": "Write the progress as text beside the bar. The action's accessible name includes the course title.",
+   "text_layers": [],
+   "notes": "Progress and Action are exposed instances: set the Progress Value and label, and the Button label, on the Course card instance."
+  },
+  {
+   "name": "Resource card",
+   "group": "Content",
+   "figma_node": "162:1918",
+   "variants": 3,
+   "purpose": "A compact card for one resource in a grid: title, one line, and tags for its type and whether it is new. For a download, turn Show tags off and Show file info on: it adds the file type and size, for example PDF \u00b7 2.4 MB, in Caption text/subtle, so people know what they are getting before they open it. The whole card is the link.",
+   "props": {
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus"
+     ],
+     "default": "Default"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Resource title"
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "Short description of the resource."
+    },
+    "Show new tag": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Show tags": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show type tag": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show file info": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "File info": {
+     "type": "TEXT",
+     "default": "PDF \u00b7 2.4 MB"
+    }
+   },
+   "sizes_px": {
+    "width": 280
+   },
+   "tokens": [
+    "bg/action-faint",
+    "bg/default",
+    "border/action-soft",
+    "border/focus",
+    "border/soft",
+    "radius/surface",
+    "space/inset/md",
+    "space/stack/sm",
+    "text/default",
+    "text/subtle",
+    "icon/default"
+   ],
+   "text_styles": [
+    "Body/Small",
+    "Heading/5"
+   ],
+   "tailwind": "rounded-surface border border-soft p-inset-md hover:shadow-1 hover:bg-action-faint hover:border-action-soft",
+   "kendo": "none; plain anchor",
+   "a11y": "One link wraps the card; external links say they open in a new tab.",
+   "text_layers": [],
+   "notes": "Type and New are exposed Badge link and Badge instances: set their Label text on the instance; keep the external-link icon when it opens in a new tab."
+  },
+  {
+   "name": "Resource group card",
+   "group": "Content",
+   "figma_node": "230:6755",
+   "variants": 6,
+   "purpose": "A card, the same width as a Resource card, that holds a short list of related resources, for example in a sidebar. The header and description are optional; with Show header off it is a card around a Link list. The header opens and closes the list in place, and the list is a Link list with the same rules as in the Mega menu. Use Resource card when there is one destination.",
+   "props": {
+    "Expanded": {
+     "type": "VARIANT",
+     "options": [
+      "No",
+      "Yes"
+     ],
+     "default": "No"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus"
+     ],
+     "default": "Default"
+    },
+    "Show header": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show description": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Resource group title"
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "Short description of what the group holds"
+    },
+    "List": {
+     "type": "INSTANCE_SWAP",
+     "default": "Link list"
+    }
+   },
+   "sizes_px": {
+    "width": 280
+   },
+   "tokens": [
+    "bg/action-faint",
+    "bg/default",
+    "border/action-soft",
+    "border/focus",
+    "border/soft",
+    "radius/surface",
+    "space/inset/md",
+    "space/stack/md",
+    "space/stack/sm",
+    "space/stack/xs",
+    "text/default",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Body/Small",
+    "Heading/5"
+   ],
+   "tailwind": "rounded-surface border border-soft p-inset-md",
+   "kendo": "Kendo PanelBar or Expansion panel",
+   "a11y": "The header is a button with aria-expanded; the list is a region it controls. Do not use a link for the header. Focus stays on the header when it opens or closes.",
+   "text_layers": []
+  },
+  {
+   "name": "Status",
+   "group": "Data display",
+   "figma_node": "241:3236",
+   "variants": 5,
+   "purpose": "A short status in a table or list: a coloured dot and a text label. The label always carries the meaning; the dot only reinforces it. Use Badge when the status needs a container. The label hugs its text, so it never wraps inside a cell.",
+   "props": {
+    "Variant": {
+     "type": "VARIANT",
+     "options": [
+      "Neutral",
+      "Info",
+      "Success",
+      "Warning",
+      "Error"
+     ],
+     "default": "Neutral"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Status"
+    }
+   },
+   "sizes_px": {
+    "dot": 8
+   },
+   "tokens": [
+    "icon/default",
+    "icon/error",
+    "icon/info",
+    "icon/success",
+    "icon/warning",
+    "space/stack/sm",
+    "text/default"
+   ],
+   "text_styles": [
+    "Body/Default"
+   ],
+   "tailwind": "inline-flex items-center gap-stack-sm",
+   "kendo": "none; plain span",
+   "a11y": "The label is text, so never remove it and leave only the dot.",
+   "text_layers": []
+  },
+  {
+   "name": "Table cell",
+   "group": "Data display",
+   "figma_node": "241:3323",
+   "variants": 18,
+   "purpose": "One cell in a table row. Types: Text, Two line (a name over an email), Status, Action (an Icon button), Empty (a dash) and Row header. Numbers use Align Right; a column that holds an editable control (Number stepper) is Centre. A cell owns only its bottom border (and a left border where a column group starts); the last row drops its bottom border because the table outline supplies it. Width is set by the column; set it to Fill in a row. Hover is drawn by the Table row (Row = Hover, bg/hover behind every cell), never by a cell: cells have no hover state of their own, and a row only hovers when it is a link or can be selected.",
+   "props": {
+    "Type": {
+     "type": "VARIANT",
+     "options": [
+      "Text",
+      "Two line",
+      "Status",
+      "Action",
+      "Empty",
+      "Row header"
+     ],
+     "default": "Text"
+    },
+    "Align": {
+     "type": "VARIANT",
+     "options": [
+      "Left",
+      "Right",
+      "Center"
+     ],
+     "default": "Left"
+    },
+    "Text": {
+     "type": "TEXT",
+     "default": "Cell text"
+    },
+    "Heading": {
+     "type": "TEXT",
+     "default": "Row heading"
+    },
+    "Primary": {
+     "type": "TEXT",
+     "default": "Primary line"
+    },
+    "Secondary": {
+     "type": "TEXT",
+     "default": "Secondary line"
+    }
+   },
+   "sizes_px": {
+    "width": 160
+   },
+   "tokens": [
+    "border/soft",
+    "space/inset/md",
+    "space/stack/xs",
+    "text/default",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Body/Small",
+    "Label/Default"
+   ],
+   "tailwind": "px-inset-md py-inset-md border-b border-soft",
+   "kendo": "Kendo Grid column template",
+   "a11y": "Use th scope=row for Row header. Give an Empty cell the text No data for assistive technology. The Action icon button needs an accessible name such as View task.",
+   "text_layers": []
+  },
+  {
+   "name": "Table group header",
+   "group": "Data display",
+   "figma_node": "241:3370",
+   "variants": 1,
+   "purpose": "A header cell that spans several columns, such as years or papers. Match its width to the columns beneath it and use scope colgroup in code. Fill the height of the group row so no strip shows beneath it.",
+   "props": {
+    "Label": {
+     "type": "TEXT",
+     "default": "Group"
+    }
+   },
+   "sizes_px": {
+    "height": 41
+   },
+   "tokens": [
+    "bg/muted",
+    "border/default",
+    "space/inset/md",
+    "space/inset/sm",
+    "text/default"
+   ],
+   "text_styles": [
+    "Label/Default"
+   ],
+   "tailwind": "col-span-* text-center bg-muted border",
+   "kendo": "Kendo Grid column group",
+   "a11y": "Use th with colspan and scope=colgroup.",
+   "text_layers": []
+  },
+  {
+   "name": "Table note",
+   "group": "Data display",
+   "figma_node": "241:3417",
+   "variants": 1,
+   "purpose": "A full-width band inside a table that explains how to read or edit what is above it, for example which cells are calculated. One or two sentences.",
+   "props": {
+    "Text": {
+     "type": "TEXT",
+     "default": "Explain how to read or edit the table above."
+    }
+   },
+   "sizes_px": {
+    "height": 41
+   },
+   "tokens": [
+    "bg/muted",
+    "border/soft",
+    "space/inset/md",
+    "space/inset/sm",
+    "text/default"
+   ],
+   "text_styles": [
+    "Body/Small"
+   ],
+   "tailwind": "bg-muted border-y border-soft px-inset-md py-inset-sm",
+   "kendo": "none; plain row",
+   "a11y": "Place it in the table as a row with one cell that spans every column, or as a caption.",
+   "text_layers": []
+  },
+  {
+   "name": "Number stepper",
+   "group": "Forms",
+   "figma_node": "242:3295",
+   "variants": 4,
+   "purpose": "Edits a whole number by typing or with minus and plus buttons, for example a mark or a boundary. Set a minimum and maximum and disable the button at each limit.",
+   "props": {
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Focus",
+      "Error",
+      "Disabled"
+     ],
+     "default": "Default"
+    },
+    "Value": {
+     "type": "TEXT",
+     "default": "12"
+    }
+   },
+   "sizes_px": {
+    "field": 64,
+    "height": 40
+   },
+   "tokens": [
+    "bg/default",
+    "bg/muted",
+    "border/focus",
+    "border/interactive",
+    "border/soft",
+    "feedback/error/border",
+    "radius/control",
+    "space/stack/xs",
+    "text/default",
+    "text/disabled"
+   ],
+   "text_styles": [
+    "Body/Default"
+   ],
+   "tailwind": "flex items-center gap-stack-xs",
+   "kendo": "Kendo NumericTextBox with spinners",
+   "a11y": "Buttons need names such as Decrease boundary and Increase boundary. Announce the limits with aria-valuemin and aria-valuemax.",
+   "text_layers": []
+  },
+  {
+   "name": "Segment",
+   "group": "Forms",
+   "figma_node": "242:3364",
+   "variants": 6,
+   "purpose": "One option inside a Segmented control. Not used on its own. The selected segment has a tint, a check and a semibold label.",
+   "props": {
+    "Selected": {
+     "type": "VARIANT",
+     "options": [
+      "Off",
+      "On"
+     ],
+     "default": "Off"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus"
+     ],
+     "default": "Default"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Option"
+    }
+   },
+   "sizes_px": {
+    "height": 40
+   },
+   "tokens": [
+    "bg/action-faint",
+    "bg/action-subtle",
+    "bg/default",
+    "border/focus",
+    "space/inset/md",
+    "space/stack/sm",
+    "text/default",
+    "icon/default"
+   ],
+   "text_styles": [
+    "Label/Default"
+   ],
+   "tailwind": "px-inset-md",
+   "kendo": "none",
+   "a11y": "Each segment is a radio in a radiogroup.",
+   "text_layers": []
+  },
+  {
+   "name": "Segmented control",
+   "group": "Forms",
+   "figma_node": "242:3493",
+   "variants": 3,
+   "purpose": "Switches between two to four ways of viewing or doing the same thing, for example automatic or manual. One option is always selected and the change is immediate. Use Tabs for pages of content and Switch for a single on or off setting.",
+   "props": {
+    "Options": {
+     "type": "VARIANT",
+     "options": [
+      "2",
+      "3",
+      "4"
+     ],
+     "default": "2"
+    }
+   },
+   "sizes_px": {
+    "height": 42
+   },
+   "tokens": [
+    "border/interactive",
+    "radius/control"
+   ],
+   "text_styles": [],
+   "tailwind": "inline-flex rounded-control border border-interactive overflow-hidden",
+   "kendo": "Kendo ButtonGroup (selection single)",
+   "a11y": "Use role=radiogroup with an accessible name; arrow keys move between segments.",
+   "text_layers": []
+  },
+  {
+   "name": "Section heading",
+   "group": "Content",
+   "figma_node": "160:787",
+   "variants": 2,
+   "purpose": "The small heading above a group of cards or rows, with an optional link to see the whole group.",
+   "props": {
+    "Link": {
+     "type": "VARIANT",
+     "options": [
+      "On",
+      "Off"
+     ],
+     "default": "On"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Learning paths"
+    }
+   },
+   "sizes_px": {
+    "width": 640
+   },
+   "tokens": [
+    "space/stack/md",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Overline"
+   ],
+   "tailwind": "flex items-center justify-between gap-stack-md",
+   "kendo": "none",
+   "a11y": "Render the title as a real heading at the right level. The link text must make sense out of context.",
+   "text_layers": [],
+   "notes": "Link On shows an exposed Link as Action: set its label to name the group. The Overline style uppercases itself: write the title in sentence case."
+  },
+  {
+   "name": "Breadcrumb",
+   "group": "Navigation",
+   "figma_node": "161:761",
+   "variants": 4,
+   "purpose": "Shows where the page sits in the site, from Home to the current page. Levels counts every step including Home and the current page (Levels 3 is Home, one link, current page). Every step except the current page is a link. Use on pages two or more levels deep. It wraps onto a second line when its container is narrower than the trail (set the instance to Fill at 375px); the current page is never clipped. Collapsed (Home, an ellipsis, the parent, the current page) is for narrow screens with three or more levels: the ellipsis is a button named Show more levels that reveals the hidden steps. Use Collapsed on every mobile page with a trail longer than two levels.",
+   "props": {
+    "Levels": {
+     "type": "VARIANT",
+     "options": [
+      "2",
+      "3",
+      "4",
+      "Collapsed"
+     ],
+     "default": "2"
+    },
+    "Current page": {
+     "type": "TEXT",
+     "default": "Current page"
+    }
+   },
+   "tokens": [
+    "icon/default",
+    "space/stack/sm",
+    "text/default"
+   ],
+   "text_styles": [
+    "Body/Default"
+   ],
+   "tailwind": "flex flex-wrap items-center gap-stack-sm",
+   "kendo": "kendo-breadcrumb",
+   "a11y": "A nav named Breadcrumb with an ordered list; aria-current=page on the last item. Separators are decorative; the house icon needs the name Home.",
+   "text_layers": [],
+   "notes": "Each Link is an exposed instance: set its Label on the instance."
+  },
+  {
+   "name": "Search field",
+   "group": "Forms",
+   "figma_node": "161:816",
+   "variants": 10,
+   "purpose": "A single-line field for searching one body of content, with a search icon and an optional keyboard shortcut hint. Not a replacement for a labelled Text input in a form.",
+   "props": {
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus",
+      "Filled",
+      "Disabled"
+     ],
+     "default": "Default"
+    },
+    "Size": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Small"
+     ],
+     "default": "Default"
+    },
+    "Text": {
+     "type": "TEXT",
+     "default": "Search\u2026"
+    },
+    "Shortcut": {
+     "type": "TEXT",
+     "default": "\u2318K"
+    },
+    "Show shortcut": {
+     "type": "BOOLEAN",
+     "default": true
+    }
+   },
+   "sizes_px": {
+    "width": 480,
+    "Default": 40,
+    "Small": 32
+   },
+   "tokens": [
+    "bg/default",
+    "bg/hover",
+    "bg/muted",
+    "border/disabled",
+    "border/focus",
+    "border/interactive",
+    "radius/control",
+    "size/control/md",
+    "size/control/sm",
+    "space/inset/md",
+    "space/stack/md",
+    "space/stack/sm",
+    "space/stack/xs",
+    "text/default",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Caption"
+   ],
+   "tailwind": "h-control-md data-[size=sm]:h-control-sm rounded-control border-interactive",
+   "kendo": "kendo-textbox with a prefix icon",
+   "a11y": "input type=search inside a form role=search with a visible or aria label (a placeholder is not a label). The clear button is named Clear search. Announce the result count politely.",
+   "text_layers": []
+  },
+  {
+   "name": "Skeleton",
+   "group": "Feedback",
+   "figma_node": "161:828",
+   "variants": 3,
+   "purpose": "A quiet grey placeholder in the shape of content while it loads and its layout is known. For known progress use Progress. Never for an error or an empty result.",
+   "props": {
+    "Shape": {
+     "type": "VARIANT",
+     "options": [
+      "Line",
+      "Block",
+      "Card"
+     ],
+     "default": "Line"
+    }
+   },
+   "tokens": [
+    "bg/default",
+    "bg/muted",
+    "border/soft",
+    "radius/control",
+    "radius/surface",
+    "space/inset/lg",
+    "space/stack/md"
+   ],
+   "text_styles": [],
+   "tailwind": "bg-muted rounded-control",
+   "kendo": "kendo-skeleton",
+   "a11y": "Mark the region aria-busy=true and announce Loading with role=status. Skeletons are hidden from assistive tech. Stop any shimmer under prefers-reduced-motion.",
+   "text_layers": [],
+   "notes": "Shape Card matches Resource card width; place several in a grid while content loads."
+  },
+  {
+   "name": "Criteria table",
+   "group": "Content",
+   "figma_node": "171:1088",
+   "variants": 8,
+   "purpose": "Marking criteria as levels with one or two descriptor columns, in a bordered panel with a solid header row. Wide is for desktop; Stacked is for narrow screens, with the Level column kept at the left and the two descriptors stacked under their own labels.",
+   "props": {
+    "Columns": {
+     "type": "VARIANT",
+     "options": [
+      "One",
+      "Two"
+     ],
+     "default": "One"
+    },
+    "Layout": {
+     "type": "VARIANT",
+     "options": [
+      "Wide",
+      "Stacked"
+     ],
+     "default": "Wide"
+    },
+    "Expanded": {
+     "type": "VARIANT",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "default": "Yes"
+    },
+    "Question": {
+     "type": "TEXT",
+     "default": "A i."
+    },
+    "Criterion": {
+     "type": "TEXT",
+     "default": "Analyse how techniques shape meaning for the text or audience."
+    },
+    "Show clarifications": {
+     "type": "BOOLEAN",
+     "default": false
+    }
+   },
+   "sizes_px": {
+    "width_wide": 646,
+    "width_stacked": 450
+   },
+   "tokens": [
+    "bg/default",
+    "bg/muted",
+    "border/soft",
+    "brand/bg-strong",
+    "brand/border",
+    "brand/text-on-strong",
+    "level/1",
+    "level/2",
+    "level/3",
+    "level/4",
+    "level/5",
+    "radius/control",
+    "space/inset/md",
+    "space/inset/sm",
+    "space/stack/md",
+    "space/stack/sm",
+    "space/stack/xs",
+    "text/brand",
+    "text/default"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Label/Default",
+    "Label/Small"
+   ],
+   "tailwind": "rounded-control border border-brand",
+   "kendo": "kendo-grid or a plain table",
+   "a11y": "Wide is table markup with scope on headers. Stacked keeps a visible label before each descriptor so the pairing survives reflow (WCAG 1.4.10). The level is written as text, not only shown by the chip border.",
+   "text_layers": [
+    "Descriptor 1",
+    "Descriptor 2",
+    "Level heading",
+    "Column heading 1",
+    "Column heading 2"
+   ],
+   "notes": "Rows hold a Level chip and Descriptor text layers: override them on the instance, bold the key verbs, and duplicate or delete rows as needed. Level chips get a darker border as the level rises. Expanded=No shows the criterion row alone with the chevron turned over; the chevron toggles it. Level chip borders step through level/1 to level/5."
+  },
+  {
+   "name": "Criterion sections",
+   "group": "Content",
+   "figma_node": "180:1394",
+   "variants": 4,
+   "purpose": "A criterion written as titled sections (a purpose, then examples of strategies, tasks and approaches) inside one bordered panel, with a brand-coloured heading and body in each. For guidance that describes a criterion rather than grading it; for graded descriptors use Criteria table. Wide is for desktop; Stacked for narrow screens.",
+   "props": {
+    "Layout": {
+     "type": "VARIANT",
+     "options": [
+      "Wide",
+      "Stacked"
+     ],
+     "default": "Wide"
+    },
+    "Expanded": {
+     "type": "VARIANT",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "default": "Yes"
+    },
+    "Question": {
+     "type": "TEXT",
+     "default": "A i."
+    },
+    "Criterion": {
+     "type": "TEXT",
+     "default": "Analyse how techniques shape meaning for the text or audience."
+    },
+    "Heading 1": {
+     "type": "TEXT",
+     "default": "Purpose"
+    },
+    "Body 1": {
+     "type": "TEXT",
+     "default": "A short statement of what this criterion assesses."
+    },
+    "Heading 2": {
+     "type": "TEXT",
+     "default": "Example strategies"
+    },
+    "Body 2": {
+     "type": "TEXT",
+     "default": "Emergent: Use a simple structure to share an idea."
+    },
+    "Heading 3": {
+     "type": "TEXT",
+     "default": "Example tasks"
+    },
+    "Body 3": {
+     "type": "TEXT",
+     "default": "Emergent: Retell a routine in three steps."
+    },
+    "Heading 4": {
+     "type": "TEXT",
+     "default": "Example approaches to learning"
+    },
+    "Body 4": {
+     "type": "TEXT",
+     "default": "Communication: Express ideas clearly."
+    }
+   },
+   "sizes_px": {
+    "width_wide": 646,
+    "width_stacked": 450
+   },
+   "tokens": [
+    "bg/default",
+    "bg/muted",
+    "border/soft",
+    "brand/border",
+    "radius/control",
+    "space/inset/md",
+    "space/inset/sm",
+    "space/stack/sm",
+    "text/brand",
+    "text/default"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Emphasis/Strong/Default",
+    "Label/Default"
+   ],
+   "tailwind": "rounded-control border border-brand",
+   "kendo": "kendo-expansionpanel or plain sections",
+   "a11y": "Each heading is a real heading element at the level below the criterion; the body is paragraphs, so the structure reads in a screen reader. Bold lead-in words are emphasis, not the only cue.",
+   "text_layers": []
+  },
+  {
+   "name": "Clarifications",
+   "group": "Content",
+   "figma_node": "181:954",
+   "variants": 3,
+   "purpose": "Guidance that qualifies a criterion, in two forms. Note is always visible: a quiet panel with a heading and text, for the foot of a Criteria table or a page. Collapsed and Expanded are one reusable collapsible for the same content when space is short. Use Note when the text must always be read; use the collapsible for reference material.",
+   "props": {
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Note",
+      "Collapsed",
+      "Expanded"
+     ],
+     "default": "Note"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Clarifications"
+    },
+    "Body": {
+     "type": "TEXT",
+     "default": "When evaluating the work, show evidence of the process followed for this strand."
+    }
+   },
+   "sizes_px": {
+    "width": 612
+   },
+   "tokens": [
+    "bg/muted",
+    "border/soft",
+    "brand/border",
+    "radius/control",
+    "space/inset/md",
+    "space/stack/sm",
+    "text/default"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Emphasis/Strong/Default"
+   ],
+   "tailwind": "rounded-control border border-soft bg-muted p-inset-md",
+   "kendo": "kendo-expansionpanel (collapsible) or a plain section (Note)",
+   "a11y": "Collapsed and Expanded are one button with aria-expanded and aria-controls, named by the title; the chevron and close icon are decorative. Note is an aside or region named by its heading, not a button. Open or closed is shown by the icon and the border, never colour alone.",
+   "text_layers": []
+  }
+ ]
+}

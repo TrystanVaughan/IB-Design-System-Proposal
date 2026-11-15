@@ -1,0 +1,442 @@
+{
+  "color": {
+    "gray": {
+      "10": {
+        "$type": "color",
+        "$value": "#FAFAFA"
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#F2F2F2"
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#E0E0E0",
+        "$description": "Soft divider and card edge: between gray/20 and gray/40. Decorative only.",
+        "$extensions": {
+          "org.status": "extended"
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#C7C7C7"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#808080"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#515151"
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#424242",
+        "$description": "Dark-mode soft divider, between gray/80 and gray/60.",
+        "$extensions": {
+          "org.status": "extended"
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#333333"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#171717"
+      }
+    },
+    "blue": {
+      "10": {
+        "$type": "color",
+        "$value": "#F3FBFE"
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#D0F0FB"
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#A1E2F7"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#2ED1FF"
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#4F91F2"
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#0158A9"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#004A8D"
+      },
+      "110": {
+        "$type": "color",
+        "$value": "#02205F"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "#010E2B"
+      }
+    },
+    "red": {
+      "10": {
+        "$type": "color",
+        "$value": "#FFDEDE"
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#FBBFBF"
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#FF8A8A"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#FA5A5A"
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#E93333"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#B40808"
+      },
+      "110": {
+        "$type": "color",
+        "$value": "#911212"
+      },
+      "120": {
+        "$type": "color",
+        "$value": "#650707"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "#3D0000"
+      }
+    },
+    "green": {
+      "10": {
+        "$type": "color",
+        "$value": "#E9F2D8"
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#E3EDCE"
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#D4E5B4"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#BED690"
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#A3C06B"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#90AE57"
+      },
+      "110": {
+        "$type": "color",
+        "$value": "#454D35"
+      },
+      "120": {
+        "$type": "color",
+        "$value": "#1B2E1B"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "#243108"
+      }
+    },
+    "amber": {
+      "mid": {
+        "$type": "color",
+        "$value": "#B6770B"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#FFF9EE"
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#FFF5D4"
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#FDD8A0"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#FCC066"
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#F7B550"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#EDA63B"
+      },
+      "110": {
+        "$type": "color",
+        "$value": "#764906"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "#4C2E00"
+      }
+    },
+    "azure": {
+      "10": {
+        "$type": "color",
+        "$value": "#F3F6FC",
+        "$description": "Action blue at 5% on white: hover surface.",
+        "$extensions": {
+          "org.status": "extended"
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#E6ECFA",
+        "$description": "Action blue at 10% on white: selected and pressed surface.",
+        "$extensions": {
+          "org.status": "extended"
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#82A1E5",
+        "$description": "Action blue at 50% on white: soft hover edge. Decorative only.",
+        "$extensions": {
+          "org.status": "extended"
+        }
+      }
+    },
+    "brand-tint": {
+      "20": {
+        "$type": "color",
+        "$value": "#CCDBE8",
+        "$description": "Brand blue (blue/100) at 20/40/60/80% on white: the level ramp.",
+        "$extensions": {
+          "org.status": "extended"
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#99B7D1",
+        "$description": "Brand blue (blue/100) at 20/40/60/80% on white: the level ramp.",
+        "$extensions": {
+          "org.status": "extended"
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#6692BB",
+        "$description": "Brand blue (blue/100) at 20/40/60/80% on white: the level ramp.",
+        "$extensions": {
+          "org.status": "extended"
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#336EA4",
+        "$description": "Brand blue (blue/100) at 20/40/60/80% on white: the level ramp.",
+        "$extensions": {
+          "org.status": "extended"
+        }
+      }
+    },
+    "data-blue": {
+      "1": {
+        "$type": "color",
+        "$value": "#DBF3FF"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#9ADBFE"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#4EC0FF"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#089BE5"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#0177BC"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#1F5587"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#283648"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#121B28"
+      }
+    },
+    "base": {
+      "black": {
+        "$type": "color",
+        "$value": "#000000"
+      },
+      "white": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      }
+    },
+    "link": {
+      "base": {
+        "$type": "color",
+        "$value": "#0543CB"
+      }
+    },
+    "pyp": {
+      "base": {
+        "$type": "color",
+        "$value": "#FFD200"
+      },
+      "light": {
+        "$type": "color",
+        "$value": "#FFF3BC"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "#3C3202"
+      }
+    },
+    "myp": {
+      "base": {
+        "$type": "color",
+        "$value": "#F05133"
+      },
+      "light": {
+        "$type": "color",
+        "$value": "#FFE1DA"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "#500D00"
+      }
+    },
+    "cp": {
+      "base": {
+        "$type": "color",
+        "$value": "#652D89"
+      },
+      "light": {
+        "$type": "color",
+        "$value": "#F0DEF9"
+      },
+      "mid": {
+        "$type": "color",
+        "$value": "#A36BCB"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "#26003E"
+      }
+    },
+    "dp": {
+      "base": {
+        "$type": "color",
+        "$value": "#00B5CC"
+      },
+      "light": {
+        "$type": "color",
+        "$value": "#D6FAFF"
+      },
+      "mid": {
+        "$type": "color",
+        "$value": "#0092A5"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "#003137"
+      }
+    },
+    "alpha": {
+      "black-a0": {
+        "$type": "color",
+        "$value": "rgba(0, 0, 0, 0)"
+      },
+      "black-a8": {
+        "$type": "color",
+        "$value": "rgba(0, 0, 0, 0.08)"
+      },
+      "black-a16": {
+        "$type": "color",
+        "$value": "rgba(0, 0, 0, 0.16)"
+      },
+      "black-a20": {
+        "$type": "color",
+        "$value": "rgba(0, 0, 0, 0.2)"
+      },
+      "black-a40": {
+        "$type": "color",
+        "$value": "rgba(0, 0, 0, 0.4)"
+      },
+      "black-a60": {
+        "$type": "color",
+        "$value": "rgba(0, 0, 0, 0.6)"
+      },
+      "black-a80": {
+        "$type": "color",
+        "$value": "rgba(0, 0, 0, 0.8)"
+      },
+      "black-a100": {
+        "$type": "color",
+        "$value": "rgba(0, 0, 0, 1)"
+      },
+      "white-a0": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0)"
+      },
+      "white-a8": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.08)"
+      },
+      "white-a16": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.16)"
+      },
+      "white-a20": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.2)"
+      },
+      "white-a40": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.4)"
+      },
+      "white-a60": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.6)"
+      },
+      "white-a80": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.8)"
+      },
+      "white-a100": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 1)"
+      }
+    }
+  }
+}

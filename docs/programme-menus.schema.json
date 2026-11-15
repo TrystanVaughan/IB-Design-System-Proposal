@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Programme menus",
+  "description": "One entry per programme. The App header (Programme) shows the current programme's name; its tabs are plain links to catalogue pages; its name opens the Mega menu built from that programme's menu. The Programme switcher in the menu lists the other programmes (Switch link 1 to 3), so switching reloads the page with that programme's name, tabs and menu. A programme without a menu has no chevron on its name.",
+  "type": "object",
+  "required": [
+    "current",
+    "programmes"
+  ],
+  "properties": {
+    "current": {
+      "type": "string",
+      "description": "id of the programme the person is in."
+    },
+    "programmes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "href"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "Shown as the App header Product name and in the Programme switcher."
+          },
+          "href": {
+            "type": "string"
+          },
+          "tabs": {
+            "type": "array",
+            "maxItems": 3,
+            "description": "Section tabs: links to catalogue pages. They never open the menu.",
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "href"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "menu": {
+            "$ref": "./mega-menu.content.schema.json",
+            "description": "Menu opened from the name. Omit for none (Name opens menu off)."
+          }
+        }
+      }
+    }
+  }
+}

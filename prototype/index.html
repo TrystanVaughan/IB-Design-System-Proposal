@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Northlight Learning</title>
+  <script>
+    // Apply the remembered theme before first paint, using the system's data-theme mechanism.
+    try { var t = (JSON.parse(localStorage.getItem('northlight-learning.v1')) || {}).theme; if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="min-h-dvh flex flex-col bg-default text-default type-body">
+  <a id="skip" href="#main" data-act="skip" class="sr-only focus:not-sr-only focus:absolute focus:top-inset-sm focus:start-inset-sm focus:z-(--z-toast) focus:px-inset-md focus:py-inset-sm focus:rounded-control focus:bg-default focus:text-link focus:underline focus:shadow-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Skip to main content</a>
+  <header id="site-header" class="print:hidden"></header>
+  <div class="flex-1 flex w-full">
+    <aside id="lead-sidebar" class="hidden" hidden></aside>
+    <main id="main" tabindex="-1" class="outline-none"><noscript><p class="p-inset-lg type-body text-default">This prototype needs JavaScript.</p></noscript></main>
+  </div>
+  <footer id="site-footer" class="print:hidden"></footer>
+  <div id="toasts" role="region" aria-label="Notifications" aria-live="polite" class="fixed bottom-inset-md inset-x-inset-md sm:start-auto sm:w-96 z-(--z-toast) flex flex-col gap-stack-sm print:hidden"></div>
+  <div id="live" role="status" aria-live="polite" class="sr-only"></div>
+  <div id="dialog-root"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,701 @@
+{
+  "color": {
+    "bg": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.base.black}",
+        "$description": "Page / app canvas."
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.gray.100}",
+        "$description": "Secondary surface: cards, panels, table stripes."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.gray.80}",
+        "$description": "Tertiary surface: wells, sidebars, grouped areas."
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "{color.alpha.black-a80}",
+        "$description": "Scrim behind modals and drawers."
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.base.white}",
+        "$description": "Inverted surface for small overlays such as tooltips. Pair with text.inverse."
+      },
+      "action-faint": {
+        "$type": "color",
+        "$value": "{color.blue.dark}",
+        "$description": "Hover surface for cards and rows that are links.",
+        "$extensions": {
+          "org.status": "proposed"
+        }
+      },
+      "action-subtle": {
+        "$type": "color",
+        "$value": "{color.blue.110}",
+        "$description": "Selected or pressed surface for cards and rows that are links.",
+        "$extensions": {
+          "org.status": "proposed"
+        }
+      },
+      "warm": {
+        "$type": "color",
+        "$value": "{color.amber.dark}",
+        "$description": "Warm panel surface for notes and grouped lists. Pair with text/default.",
+        "$extensions": {
+          "org.status": "proposed"
+        }
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.gray.80}",
+        "$description": "Row and list-item hover."
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{color.blue.dark}",
+        "$description": "Selected row, item or cell."
+      },
+      "highlight": {
+        "$type": "color",
+        "$value": "{color.amber.dark}",
+        "$description": "Highlighted / marked text in running copy."
+      },
+      "code": {
+        "$type": "color",
+        "$value": "{color.gray.80}",
+        "$description": "Code and maths blocks, inline code."
+      }
+    },
+    "shadow": {
+      "key": {
+        "$type": "color",
+        "$value": "{color.alpha.black-a80}",
+        "$description": "Main (offset) layer of elevation shadows. Used by the elevation tokens, not directly."
+      },
+      "edge": {
+        "$type": "color",
+        "$value": "{color.gray.50}",
+        "$description": "1px outline layer of elevation shadows. Invisible in Light, where the shadow does the work; a visible edge in Dark, where black shadows cannot be seen. Used by the elevation tokens, not directly."
+      },
+      "ambient": {
+        "$type": "color",
+        "$value": "{color.alpha.black-a60}",
+        "$description": "Soft ambient layer of elevation shadows. Used by the elevation tokens, not directly."
+      }
+    },
+    "border": {
+      "soft": {
+        "$type": "color",
+        "$value": "{color.gray.70}",
+        "$description": "Dividers and card edges that should be quiet. Decorative: controls still use border/interactive.",
+        "$extensions": {
+          "org.status": "proposed"
+        }
+      },
+      "action-soft": {
+        "$type": "color",
+        "$value": "{color.link.base}",
+        "$description": "Hover edge of a card or row that is a link. Decorative; the surface change and shadow carry the state.",
+        "$extensions": {
+          "org.status": "proposed"
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.gray.80}",
+        "$description": "Dividers and decorative separators (no contrast requirement)."
+      },
+      "default": {
+        "$type": "color",
+        "$value": "{color.gray.60}",
+        "$description": "Card and container outlines (decorative; below 3:1, not for inputs)."
+      },
+      "interactive": {
+        "$type": "color",
+        "$value": "{color.gray.40}",
+        "$description": "Boundaries of inputs, checkboxes, selects: meets 3:1 non-text contrast."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.gray.60}",
+        "$description": "Outline of disabled controls."
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{color.blue.60}",
+        "$description": "Focus ring (2px+ outline with offset)."
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{color.blue.60}",
+        "$description": "Outline or edge marker of a selected item."
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.gray.50}",
+        "$description": "Meaningful non-text lines (3:1+ on every surface): chart axes, separators that carry structure."
+      }
+    },
+    "level": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.data-blue.7}",
+        "$description": "Level 1 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text.",
+        "$extensions": {
+          "org.status": "proposed"
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.data-blue.6}",
+        "$description": "Level 2 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text.",
+        "$extensions": {
+          "org.status": "proposed"
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.data-blue.5}",
+        "$description": "Level 3 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text.",
+        "$extensions": {
+          "org.status": "proposed"
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.data-blue.4}",
+        "$description": "Level 4 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text.",
+        "$extensions": {
+          "org.status": "proposed"
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{color.blue.60}",
+        "$description": "Level 5 of 5 on a ramp from light to strong, for chips that rise with a score band. Decorative: write the level as text.",
+        "$extensions": {
+          "org.status": "proposed"
+        }
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.base.white}",
+        "$description": "Body copy and headings on any bg.*."
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.gray.40}",
+        "$description": "Secondary copy, captions, helper text on any bg.*."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.gray.50}",
+        "$description": "Text in disabled controls. Deliberately lighter than text.subtle so disabled reads as disabled; still 3:1+ so it stays legible (inactive controls are exempt from WCAG 1.4.3)."
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.gray.100}",
+        "$description": "Text on an inverted (opposite-mode) surface."
+      },
+      "on-action": {
+        "$type": "color",
+        "$value": "{color.base.white}",
+        "$description": "Label on action.primary.* and action.destructive.* fills."
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{color.blue.40}",
+        "$description": "Inline links, link-style buttons."
+      },
+      "link-hover": {
+        "$type": "color",
+        "$value": "{color.blue.20}",
+        "$description": "Link hover."
+      },
+      "link-pressed": {
+        "$type": "color",
+        "$value": "{color.blue.20}",
+        "$description": "Link active/pressed."
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{color.red.20}",
+        "$description": "Error message text on neutral surfaces (the page, a card, a panel), for example under a field. On feedback.error.bg use feedback.error.text. Always pair with an icon or a prefix, never colour alone."
+      },
+      "brand": {
+        "$type": "color",
+        "$value": "{color.blue.60}",
+        "$description": "Brand-coloured text and icons on any bg.*."
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": "{color.blue.dark}",
+        "$description": "Label on action.primary.* fills. White in Light, dark navy in Dark (the Dark fills are light). Destructive buttons still use text.on-action."
+      },
+      "body": {
+        "$type": "color",
+        "$value": "{color.gray.10}",
+        "$description": "Long-form body copy. Off-white in dark mode to reduce glare on thin strokes (CJK, Arabic, Devanagari)."
+      }
+    },
+    "action": {
+      "primary": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.blue.40}",
+          "$description": "Primary button fill. Dark uses a light blue so the button stands out from the black page (3:1+) and takes a dark label."
+        },
+        "bg-hover": {
+          "$type": "color",
+          "$value": "{color.blue.20}",
+          "$description": "Primary button hover (Dark goes lighter)."
+        },
+        "bg-pressed": {
+          "$type": "color",
+          "$value": "{color.blue.60}",
+          "$description": "Primary button active/pressed."
+        },
+        "border-pressed": {
+          "$type": "color",
+          "$value": "{color.blue.20}",
+          "$description": "Primary pressed outline (separates the pressed fill from the surface)."
+        }
+      },
+      "destructive": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.red.100}",
+          "$description": "Destructive button fill."
+        },
+        "bg-hover": {
+          "$type": "color",
+          "$value": "{color.red.110}",
+          "$description": "Destructive hover."
+        },
+        "bg-pressed": {
+          "$type": "color",
+          "$value": "{color.red.120}",
+          "$description": "Destructive active/pressed."
+        }
+      },
+      "disabled": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.gray.80}",
+          "$description": "Disabled button fill (any variant)."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.gray.50}",
+          "$description": "Disabled button label and icon. 3:1+ on action.disabled.bg; lighter than enabled text on purpose."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.gray.60}",
+          "$description": "Disabled button outline."
+        }
+      }
+    },
+    "feedback": {
+      "error": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.red.dark}",
+          "$description": "Error messages, invalid fields. Surface."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.red.10}",
+          "$description": "Text and icon on feedback.error.bg."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.red.100}",
+          "$description": "Outline of feedback.error surfaces."
+        }
+      },
+      "success": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.green.120}",
+          "$description": "Success confirmations. Surface."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.green.10}",
+          "$description": "Text and icon on feedback.success.bg."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.green.100}",
+          "$description": "Outline of feedback.success surfaces."
+        }
+      },
+      "warning": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.amber.dark}",
+          "$description": "Warnings and cautions. Surface."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.amber.10}",
+          "$description": "Text and icon on feedback.warning.bg."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.amber.100}",
+          "$description": "Outline of feedback.warning surfaces."
+        }
+      },
+      "info": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.blue.dark}",
+          "$description": "Neutral information. Surface."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.blue.40}",
+          "$description": "Text and icon on feedback.info.bg."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.blue.60}",
+          "$description": "Outline of feedback.info surfaces."
+        }
+      }
+    },
+    "icon": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.gray.40}",
+        "$description": "Standalone icons and icons beside body text."
+      },
+      "brand": {
+        "$type": "color",
+        "$value": "{color.blue.60}",
+        "$description": "Brand-coloured icons."
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{color.green.100}",
+        "$description": "Success icons. Always pair with a label or shape, never colour alone."
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{color.red.40}",
+        "$description": "Error icons. Always pair with a label or shape, never colour alone."
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.amber.100}",
+        "$description": "Warning icons. Always pair with a label or shape, never colour alone."
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{color.blue.60}",
+        "$description": "Info icons. Always pair with a label or shape, never colour alone."
+      },
+      "on-action": {
+        "$type": "color",
+        "$value": "{color.base.white}",
+        "$description": "Icon on action.destructive.* fills."
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": "{color.blue.dark}",
+        "$description": "Icon on action.primary.* fills."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.gray.50}",
+        "$description": "Disabled icon. Same value as text.disabled and action.disabled.text."
+      }
+    },
+    "data": {
+      "axis": {
+        "$type": "color",
+        "$value": "{color.gray.50}",
+        "$description": "Chart axes and baselines."
+      },
+      "gridline": {
+        "$type": "color",
+        "$value": "{color.gray.80}",
+        "$description": "Chart gridlines (decorative)."
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{color.gray.40}",
+        "$description": "Axis labels, legends, data labels."
+      },
+      "outline": {
+        "$type": "color",
+        "$value": "{color.gray.40}",
+        "$description": "Outline for every chart mark (bars, areas, points, legend swatches), 1px. One colour for all series so marks stay consistent and each mark meets 3:1 against the surface even when its fill does not (e.g. PYP yellow)."
+      },
+      "status": {
+        "positive": {
+          "$type": "color",
+          "$value": "{color.blue.70}",
+          "$description": "Positive / on-track marks. Blue, not green, so it stays distinct from negative for colour-blind users."
+        },
+        "negative": {
+          "$type": "color",
+          "$value": "{color.red.40}",
+          "$description": "Negative / at-risk marks."
+        },
+        "warning": {
+          "$type": "color",
+          "$value": "{color.amber.60}",
+          "$description": "Warning marks."
+        },
+        "neutral": {
+          "$type": "color",
+          "$value": "{color.gray.50}",
+          "$description": "Neutral or no-change marks."
+        }
+      },
+      "category": {
+        "1": {
+          "$type": "color",
+          "$value": "{color.blue.70}",
+          "$description": "Categorical series 1. Use in order; pair with direct labels or patterns."
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{color.myp.base}",
+          "$description": "Categorical series 2. Use in order; pair with direct labels or patterns."
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{color.cp.mid}",
+          "$description": "Categorical series 3. Use in order; pair with direct labels or patterns."
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{color.dp.base}",
+          "$description": "Categorical series 4. Use in order; pair with direct labels or patterns."
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{color.pyp.base}",
+          "$description": "Categorical series 5. Use in order; pair with direct labels or patterns."
+        },
+        "6": {
+          "$type": "color",
+          "$value": "{color.gray.50}",
+          "$description": "Categorical series 6. Use in order; pair with direct labels or patterns."
+        }
+      },
+      "programme": {
+        "pyp": {
+          "$type": "color",
+          "$value": "{color.pyp.base}",
+          "$description": "PYP series in charts."
+        },
+        "myp": {
+          "$type": "color",
+          "$value": "{color.myp.base}",
+          "$description": "MYP series in charts."
+        },
+        "dp": {
+          "$type": "color",
+          "$value": "{color.dp.base}",
+          "$description": "DP series in charts."
+        },
+        "cp": {
+          "$type": "color",
+          "$value": "{color.cp.mid}",
+          "$description": "CP series in charts."
+        }
+      },
+      "seq": {
+        "1": {
+          "$type": "color",
+          "$value": "{color.data-blue.8}",
+          "$description": "Sequential scale step 1 of 8 (low to high). Reverses in dark mode so high values stay prominent."
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{color.data-blue.7}",
+          "$description": "Sequential scale step 2 of 8 (low to high). Reverses in dark mode so high values stay prominent."
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{color.data-blue.6}",
+          "$description": "Sequential scale step 3 of 8 (low to high). Reverses in dark mode so high values stay prominent."
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{color.data-blue.5}",
+          "$description": "Sequential scale step 4 of 8 (low to high). Reverses in dark mode so high values stay prominent."
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{color.data-blue.4}",
+          "$description": "Sequential scale step 5 of 8 (low to high). Reverses in dark mode so high values stay prominent."
+        },
+        "6": {
+          "$type": "color",
+          "$value": "{color.data-blue.3}",
+          "$description": "Sequential scale step 6 of 8 (low to high). Reverses in dark mode so high values stay prominent."
+        },
+        "7": {
+          "$type": "color",
+          "$value": "{color.data-blue.2}",
+          "$description": "Sequential scale step 7 of 8 (low to high). Reverses in dark mode so high values stay prominent."
+        },
+        "8": {
+          "$type": "color",
+          "$value": "{color.data-blue.1}",
+          "$description": "Sequential scale step 8 of 8 (low to high). Reverses in dark mode so high values stay prominent."
+        }
+      }
+    },
+    "brand": {
+      "bg-strong": {
+        "$type": "color",
+        "$value": "{color.blue.100}",
+        "$description": "Strongest brand fill: headers, hero bands."
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.blue.80}",
+        "$description": "Standard brand fill."
+      },
+      "bg-subtle": {
+        "$type": "color",
+        "$value": "{color.blue.110}",
+        "$description": "Tinted brand surface."
+      },
+      "bg-faint": {
+        "$type": "color",
+        "$value": "{color.blue.dark}",
+        "$description": "Faintest brand surface. With brand/text-on-subtle, brand/border and brand/accent, the org-wide equivalent of programme/*."
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.blue.100}",
+        "$description": "Outline of brand surfaces (decorative). Org-wide equivalent of programme/*/border."
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{color.blue.60}",
+        "$description": "Brand identity colour for decorative use: rules, stripes, quote bars. Org-wide equivalent of programme/*/accent."
+      },
+      "text-on-strong": {
+        "$type": "color",
+        "$value": "{color.base.white}",
+        "$description": "Text on brand.bg-strong and brand.bg."
+      },
+      "border-focus": {
+        "$type": "color",
+        "$value": "{color.base.white}",
+        "$description": "Focus ring on brand.bg-strong, where border/focus is under 2:1 in Light (1.1:1). Use on the Utility bar and any control on a brand strip."
+      },
+      "text-on-subtle": {
+        "$type": "color",
+        "$value": "{color.base.white}",
+        "$description": "Text on brand.bg-subtle and brand.bg-faint."
+      }
+    },
+    "programme": {
+      "pyp": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.pyp.dark}",
+          "$description": "Primary Years Programme surface: tags, badges, section bands."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Text on programme.pyp.bg."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.pyp.base}",
+          "$description": "Outline of programme.pyp surfaces (decorative)."
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "{color.pyp.base}",
+          "$description": "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons."
+        }
+      },
+      "myp": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.myp.dark}",
+          "$description": "Middle Years Programme surface: tags, badges, section bands."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Text on programme.myp.bg."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.myp.base}",
+          "$description": "Outline of programme.myp surfaces (decorative)."
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "{color.myp.base}",
+          "$description": "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons."
+        }
+      },
+      "dp": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.dp.dark}",
+          "$description": "Diploma Programme surface: tags, badges, section bands."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Text on programme.dp.bg."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.dp.base}",
+          "$description": "Outline of programme.dp surfaces (decorative)."
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "{color.dp.base}",
+          "$description": "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons."
+        }
+      },
+      "cp": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.cp.dark}",
+          "$description": "Career-related Programme surface: tags, badges, section bands."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Text on programme.cp.bg."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.cp.base}",
+          "$description": "Outline of programme.cp surfaces (decorative)."
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "{color.cp.base}",
+          "$description": "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons."
+        }
+      }
+    }
+  }
+}
