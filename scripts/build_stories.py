@@ -106,6 +106,11 @@ const SIZE: Record<string, any> = { SM: 'small', MD: 'medium', LG: 'large' };'''
     props="{ title: a.Title, body: a.Body, footer: a['Show footer'], width: WIDTH[a.Size] }",
     template='<kendo-dialog [title]="title" [width]="width"><p style="margin:0">{{ body }}</p><kendo-dialog-actions *ngIf="footer" layout="end"><button kendoButton type="button" fillMode="outline">Cancel</button><button kendoButton type="button" themeColor="primary">Save</button></kendo-dialog-actions></kendo-dialog>',
     stories={'MD': {'Size': 'MD'}, 'SM': {'Size': 'SM'}, 'LG': {'Size': 'LG'}, 'Sheet': {'Size': 'Sheet'}, 'NoFooter': {'Show footer': False}}),
+  'Alert': dict(imports=[('NotificationComponent', '@progress/kendo-angular-notification'), ('ButtonComponent', '@progress/kendo-angular-buttons')],
+    maps="const STYLE: Record<string, string> = { Info: 'info', Success: 'success', Warning: 'warning', Error: 'error' };",
+    props="{ type: { style: STYLE[a.Variant], icon: true }, message: a.Message, closable: a.Dismissible, action: a.Action }",
+    template='<kendo-notification [type]="type" [closable]="closable" [hideAfter]="0" [notificationRole]="type.style === \'error\' ? \'alert\' : \'status\'" notificationLabel="Notification"><span>{{ message }}</span><button *ngIf="action" kendoButton type="button" fillMode="flat" style="margin-left:12px">Undo</button></kendo-notification>',
+    stories={'Info': {'Variant': 'Info'}, 'Success': {'Variant': 'Success'}, 'Warning': {'Variant': 'Warning'}, 'Error': {'Variant': 'Error'}, 'WithAction': {'Action': True}}),
 }
 
 def ident(n): return re.sub(r'[^A-Za-z0-9]', '', n.title())

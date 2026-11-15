@@ -37,3 +37,11 @@ body { background: var(--color-bg-default); color: var(--color-text-default); fo
 .k-dropdownlist.k-invalid, .k-dropdownlist[aria-invalid="true"] { border-color: var(--color-feedback-error-border); border-width: 2px; }
 .k-dropdownlist.k-picker { background-color: var(--color-bg-default); }                        /* Kendo fills the picker grey; the system Select is bg/default, bg/muted when disabled */
 .k-dropdownlist.k-picker.k-disabled { background-color: var(--color-bg-muted); opacity: 1; border-color: var(--color-border-disabled); }
+
+/* Alert (kendo-notification): the spec is a subtle fill with a token border, Kendo's default is a solid fill. */
+.k-notification { border-width: 1px; border-style: solid; border-radius: var(--radius-surface); }
+.k-notification.k-notification-info    { background-color: var(--color-feedback-info-bg);    color: var(--color-feedback-info-text);    border-color: var(--color-feedback-info-border); }
+.k-notification.k-notification-success { background-color: var(--color-feedback-success-bg); color: var(--color-feedback-success-text); border-color: var(--color-feedback-success-border); }
+.k-notification.k-notification-warning { background-color: var(--color-feedback-warning-bg); color: var(--color-feedback-warning-text); border-color: var(--color-feedback-warning-border); }
+.k-notification.k-notification-error   { background-color: var(--color-feedback-error-bg);   color: var(--color-feedback-error-text);   border-color: var(--color-feedback-error-border); }
+.k-notification .k-notification-actions .k-button, .k-notification .k-button { color: inherit; }
