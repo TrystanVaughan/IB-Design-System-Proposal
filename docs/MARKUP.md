@@ -455,6 +455,13 @@ Use the Toolbar once per table, directly above it. Disabled controls use `disabl
 </dialog>
 ```
 
+## Popups inside scrolling containers
+
+A Select list, Menu, tooltip or date picker is positioned inside its trigger's parent. If any ancestor has `overflow: auto`, `scroll` or `hidden` (a scrolling table wrapper, a card with rounded clipping, a drawer), the popup is cut off at that edge. Rules:
+- Never put a popup trigger inside an `overflow` container that is shorter than the popup. Put filters, sort and actions in a toolbar outside the scrolling table wrapper.
+- If it cannot be avoided, render the popup in the top layer with the native Popover API (`popover` attribute and `popovertarget`) or `<dialog>`, which is not clipped by ancestors, and position it from the trigger's bounding box.
+- Test by opening every popup at its lowest and rightmost position in the page, at 375px and at 1280px.
+
 ## Notices and announcements
 
 A message about the service itself (planned maintenance, an outage, a policy change that needs action, a deadline) is a **notice**, not a news item. Show it as an Info Alert (Warning if it needs action before a date) above the list, with the date in the message. It is never a row in the announcements list. News (new course, updated content) stays in the list: date, linked title, one line.
