@@ -1,4 +1,5 @@
-import type { Preview } from '@storybook/angular';
+import { applicationConfig, type Preview } from '@storybook/angular';
+import { provideAnimations } from '@angular/platform-browser/animations';
 import '@angular/localize/init';
 
 const preview: Preview = {
@@ -8,6 +9,7 @@ const preview: Preview = {
   },
   initialGlobals: { theme: 'light' },
   decorators: [
+    applicationConfig({ providers: [provideAnimations()] }), // Kendo popups and panels inject AnimationBuilder, as in the app
     (story, ctx) => {
       document.documentElement.setAttribute('data-theme', ctx.globals['theme']);
       return story();

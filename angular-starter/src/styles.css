@@ -31,3 +31,6 @@ body { background: var(--color-bg-default); color: var(--color-text-default); fo
 .k-input[aria-invalid="true"], .k-textarea[aria-invalid="true"], .k-checkbox[aria-invalid="true"], .k-radio[aria-invalid="true"] { border-color: var(--color-feedback-error-border); border-width: 2px; }
 .k-input:disabled, .k-textarea:disabled { background-color: var(--color-bg-muted); border-color: var(--color-border-disabled); color: var(--color-text-disabled); opacity: 1; }
 .k-checkbox:disabled, .k-radio:disabled { background-color: var(--color-action-disabled-bg); border-color: var(--color-border-disabled); opacity: 1; }
+/* Breadcrumb: Kendo dims the current page to 60% of the link colour, which fails contrast. The system shows it as default text. */
+.k-breadcrumb-link.k-disabled[aria-current="page"] { opacity: 1; }
+.k-breadcrumb-link.k-disabled[aria-current="page"], .k-breadcrumb-link.k-disabled[aria-current="page"] .k-breadcrumb-item-text { color: var(--color-text-default); }
