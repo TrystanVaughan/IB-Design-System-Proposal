@@ -1,4 +1,4 @@
-# Design tokens · v0.5 (draft)
+# IB Design System Proposal · tokens v0.5 (draft)
 
 Light and dark colour tokens built from the agreed foundations (gray, blue, red, green, amber, the four programme sub-brands, alpha overlays) and from the AAA reference sheet of component pairings.
 
