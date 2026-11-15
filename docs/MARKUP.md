@@ -526,6 +526,7 @@ Icons above 32px, images and video: set `aspect-ratio` on the container and keep
 
 ```html
 <!-- Resource preview in a Modal (LG): the image is the first page, generated on the server -->
+<!-- The first-page image is the real page, shown as it is: white paper stays white in Dark, so never invert, tint or recolour a document preview. The black "page" in the Figma example and the token-drawn placeholder in the prototype are stand-ins only; ship the real image (with alt text) in its place, inside the bg-subtle frame with a border so its edge reads in both modes. -->
 <dialog aria-labelledby="rp-title" class="m-auto max-sm:m-0 max-sm:mt-auto w-full max-w-[720px] max-sm:max-w-none rounded-overlay max-sm:rounded-b-none bg-default shadow-4 p-0 backdrop:bg-overlay">
   <div class="flex items-center justify-between gap-stack-md px-inset-lg py-inset-md"><h2 id="rp-title" class="type-heading-4 text-default">Marking with confidence</h2><button type="button" aria-label="Close" data-close class="size-control-md grid place-items-center rounded-control hover:bg-hover"><svg class="size-5 text-icon-default" aria-hidden="true"></svg></button></div>
   <figure class="flex flex-col gap-stack-md px-inset-lg py-inset-md">
