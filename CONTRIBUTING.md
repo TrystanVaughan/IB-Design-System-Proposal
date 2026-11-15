@@ -100,6 +100,7 @@ Never stack two borders. Where two surfaces meet, exactly one of them draws the 
 1. Both build scripts run with 0 failures.
 2. Figma matches: variables, styles, components, documentation text.
 3. `python3 scripts/build_reference.py` regenerates `REFERENCE.md` and `dist/system.json` so AI agents read the current system.
+4. `python3 scripts/build_kendo.py` regenerates `docs/KENDO.md` from the component manifest.
 4. README changelog line added. Counts in the docs (tokens, roles, components) still true.
 5. Checked in Light and Dark, and where it touches Kendo, in the Kendo test page (`docs/spike`).
 6. Reviewed by one other person against this list.

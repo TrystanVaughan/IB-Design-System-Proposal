@@ -14,3 +14,4 @@ jobs:
           python3 scripts/build.py
           python3 scripts/build_foundations.py
           python3 scripts/build_reference.py
+          python3 scripts/build_kendo.py
