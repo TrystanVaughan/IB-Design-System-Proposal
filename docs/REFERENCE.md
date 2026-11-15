@@ -95,6 +95,7 @@ Learn the pattern once. The Figma name uses slashes, the CSS name uses dashes, a
 Version 0.5, draft. Text contrast meets 7:1 (WCAG 2.2 AAA) in Light and Dark for every declared pairing; non-text contrast meets 3:1.
 
 - Typeface is Myriad Pro. Source Sans 3 stands in inside Figma until it is installed: change font/family/sans in _Scale (hidden) and every text style follows.
+- Myriad Pro is a licensed font and stays first in the stack. The system never ships its files: the organisation loads it from its own licence (an @font-face from licensed files or its font service) before dist/tokens.css. Where it is not loaded, the stack falls back to Noto Sans, which is wider, so check layouts with both. Do not substitute another first choice in product code.
 - The Kendo colour bridge was spiked against @progress/kendo-theme-default 14.10.0 (Light and Dark). The foundations bridge (font, spacing, radius, elevation) is still unverified: it now maps font families, the 4px spacing base and the radius scale (35 of 221 non-colour variables; the rest are Kendo-internal defaults). An optional dist/kendo-bridge-sizing.css sets Kendo's control heights to our 32/40/48 (Kendo md alone renders 34px).
 - Tailwind v4 is supported. A v3 preset has not been written.
 - The page that mapped the previous 390 tokens to this set has been removed from the Figma file.
