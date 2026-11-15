@@ -58,10 +58,10 @@ For no error, drop `aria-invalid`, the error paragraph, its id in `aria-describe
   <legend class="type-label text-default">Which subjects do you teach?</legend>
   <p class="type-body-sm text-subtle">Select all that apply.</p>
   <label class="flex items-center gap-stack-md min-h-target-comfortable type-body text-default">
-    <input type="checkbox" class="size-5 accent-action-primary"> Mathematics
+    <input type="checkbox" class="size-icon-md accent-action-primary"> Mathematics
   </label>
   <label class="flex items-center gap-stack-md min-h-target-comfortable type-body text-default">
-    <input type="checkbox" class="size-5 accent-action-primary"> Sciences
+    <input type="checkbox" class="size-icon-md accent-action-primary"> Sciences
   </label>
 </fieldset>
 ```
@@ -72,7 +72,7 @@ Place at the top of the form after a failed submit and move focus to it. Each li
 
 ```html
 <div role="alert" tabindex="-1" class="bg-feedback-error border border-feedback-error rounded-surface p-inset-md flex gap-stack-sm">
-  <svg class="size-5 shrink-0 text-icon-error" aria-hidden="true"></svg>
+  <svg class="size-icon-md shrink-0 text-icon-error" aria-hidden="true"></svg>
   <div class="flex flex-col gap-stack-sm">
     <h2 class="type-heading-5 text-default">There is a problem</h2>
     <ul class="flex flex-col gap-stack-xs">
@@ -99,7 +99,7 @@ Place at the top of the form after a failed submit and move focus to it. Each li
 
 ```html
 <div role="status" class="flex gap-stack-md p-inset-md rounded-surface border border-feedback-info bg-feedback-info">
-  <svg aria-hidden="true" class="size-5 shrink-0 text-icon-info">…</svg>
+  <svg aria-hidden="true" class="size-icon-md shrink-0 text-icon-info">…</svg>
   <div class="flex flex-col gap-stack-xs">
     <p class="type-label text-feedback-info">Information</p>
     <p class="type-body text-default">Your changes have been recorded.</p>
@@ -160,7 +160,8 @@ Hover is drawn on the row only, and only when the row is a link or selectable.
 ```html
 <header class="max-w-article flex flex-col gap-stack-md">
   <nav aria-label="Breadcrumb">…</nav>
-  <h1 class="type-heading-1 text-default">Page title</h1>
+  <h1 tabindex="-1" class="type-heading-1 text-default outline-none">Page title</h1>
+<!-- After a route change a script moves focus here so screen readers start at the new page. tabindex="-1" makes it focusable by script only; outline-none is correct because it is not an interactive control (the global :focus-visible ring would otherwise draw on it). Never put outline-none on anything a person can tab to. -->
   <p class="type-body-lg text-default">One or two sentences saying what the page is for.</p>
   <p class="type-caption text-subtle">Last reviewed 14 November 2026</p>
 </header>
@@ -303,14 +304,15 @@ A status dot (a small coloured circle next to a label) uses the icon tokens: `<s
 </aside>
 
 <!-- Toolbar: filters and search left, one Primary right -->
-<div role="toolbar" aria-label="Entries" class="flex items-center gap-stack-sm h-(--layout-toolbar-height) px-inset-md bg-subtle border border-default rounded-surface">
-  <label class="flex items-center gap-stack-sm min-h-control-md px-inset-md rounded-control bg-default border border-interactive w-80 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus">
+<!-- role="group", not role="toolbar": this bar holds a search field, so each control is its own tab stop. Use role="toolbar" (roving tabindex, arrow keys) only for a bar of buttons. Buttons here are Size SM (min-h-control-sm, 32px) on pointer screens and MD (40px) on touch. -->
+<div role="group" aria-label="Entries" class="flex items-center gap-stack-sm h-(--layout-toolbar-height) px-inset-md bg-subtle border border-default rounded-surface">
+  <label class="flex items-center gap-stack-sm min-h-control-md md:min-h-control-sm px-inset-md rounded-control bg-default border border-interactive w-80 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus">
     <span class="sr-only">Search entries</span>
     <input type="search" placeholder="Search entries" class="flex-1 min-w-0 bg-transparent type-body text-default outline-none">
   </label>
-  <button type="button" class="min-h-control-md px-inset-md rounded-control type-label border border-interactive bg-default text-default hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Filters</button>
+  <button type="button" class="min-h-control-md md:min-h-control-sm px-inset-md rounded-control type-label border border-interactive bg-default text-default hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Filters</button>
   <span class="flex-1"></span>
-  <button type="button" class="min-h-control-md px-inset-md rounded-control type-label bg-action-primary text-on-primary hover:bg-action-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Add entry</button>
+  <button type="button" class="min-h-control-md md:min-h-control-sm px-inset-md rounded-control type-label bg-action-primary text-on-primary hover:bg-action-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Add entry</button>
 </div>
 
 <!-- Stat -->
@@ -334,7 +336,7 @@ Use the Toolbar once per table, directly above it. Disabled controls use `disabl
 ```html
 <!-- Empty state: always centred in its container -->
 <div role="status" class="mx-auto max-w-article text-center py-section-md flex flex-col items-center gap-stack-md">
-  <svg class="size-8 text-icon-default" aria-hidden="true"><!-- search icon --></svg>
+  <svg class="size-icon-xl text-icon-default" aria-hidden="true"><!-- search icon --></svg>
   <!-- use h1 instead of h2 when this is the whole page, such as a 404 -->
   <h2 class="type-heading-4 text-default">No results for “parking permit”</h2>
   <p class="type-body text-subtle">Check the spelling, try fewer or different words, or browse the handbook sections.</p>
@@ -371,8 +373,8 @@ Use the Toolbar once per table, directly above it. Disabled controls use `disabl
 <fieldset class="flex flex-col gap-stack-sm">
   <legend class="type-label text-default">How will the candidate sit the paper?</legend>
   <p id="r-hint" class="type-body-sm text-subtle">Select one option.</p>
-  <label class="flex items-center gap-stack-sm type-body text-default"><input type="radio" name="mode" class="size-5 accent-action-primary">On paper</label>
-  <label class="flex items-center gap-stack-sm type-body text-default"><input type="radio" name="mode" class="size-5 accent-action-primary">On screen</label>
+  <label class="flex items-center gap-stack-sm type-body text-default"><input type="radio" name="mode" class="size-icon-md accent-action-primary">On paper</label>
+  <label class="flex items-center gap-stack-sm type-body text-default"><input type="radio" name="mode" class="size-icon-md accent-action-primary">On screen</label>
 </fieldset>
 
 <!-- Date input -->
@@ -491,7 +493,7 @@ These are compositions of existing components. Do not add new tokens or classes 
 <!-- Toast: a polite live region, bottom of the viewport. It never holds the only copy of important information and has a Dismiss button. -->
 <div role="status" aria-live="polite" class="fixed inset-x-inset-md bottom-inset-md mx-auto max-w-article">
   <div class="flex items-center gap-stack-md p-inset-md rounded-surface border border-feedback-success bg-feedback-success text-default shadow-3">
-    <svg class="size-5 shrink-0 text-icon-success" aria-hidden="true"></svg>
+    <svg class="size-icon-md shrink-0 text-icon-success" aria-hidden="true"></svg>
     <p class="type-body grow">Course saved to your list</p>
     <button type="button" class="type-label underline text-link min-h-target-comfortable px-inset-sm">Dismiss</button>
   </div>
@@ -547,7 +549,7 @@ Working, tested reference with the keyboard behaviour: `docs/examples/menu-selec
 <div class="relative" data-select>
   <button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-list" aria-labelledby="sort-label sort-value"
     class="flex w-full items-center justify-between gap-stack-sm min-h-control-md px-inset-md rounded-control border border-interactive bg-default type-body text-default hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus aria-expanded:border-selected">
-    <span id="sort-value" data-value>Title A to Z</span><svg class="size-5 shrink-0 text-icon-default" aria-hidden="true"></svg></button>
+    <span id="sort-value" data-value>Title A to Z</span><svg class="size-icon-md shrink-0 text-icon-default" aria-hidden="true"></svg></button>
   <ul id="sort-list" role="listbox" hidden class="absolute z-popover mt-stack-xs w-full max-h-80 overflow-y-auto rounded-overlay border border-default bg-default shadow-2 py-inset-xs">
     <li role="option" aria-selected="true" class="group flex items-center justify-between h-control-md px-inset-md type-body text-default aria-selected:bg-selected data-active:bg-hover data-active:outline-2 data-active:-outline-offset-2 data-active:outline-focus">Title A to Z<svg class="size-4 text-icon-brand invisible group-aria-selected:visible" aria-hidden="true"></svg></li>
     <li role="option" aria-selected="false" aria-disabled="true" class="flex items-center h-control-md px-inset-md type-body text-disabled">Unavailable option</li>

@@ -2613,7 +2613,7 @@
    "text_styles": [
     "Label/Default"
    ],
-   "tailwind": "",
+   "tailwind": "min-h-target-comfortable px-inset-md type-label border-b-4 text-default hover:bg-hover",
    "kendo": "kendo-tabstrip",
    "a11y": "Arrow keys move between tabs. The selected tab has a 4px bar in action/primary/bg plus text/default, not colour alone; unselected tabs have a 1px bottom border (border/subtle). The selected tab's bottom padding is 5px (not 8px) so the label does not move between states.",
    "text_layers": [],
@@ -2889,7 +2889,7 @@
     "Body/Small",
     "Label/Small"
    ],
-   "tailwind": "",
+   "tailwind": "px-inset-md py-inset-md border-b border-soft hover:bg-hover",
    "kendo": "kendo-grid",
    "a11y": "Header cells are th with scope; selection is not conveyed by colour alone.",
    "text_layers": [
@@ -3355,7 +3355,7 @@
     "Emphasis/Strong/Default",
     "Label/Small"
    ],
-   "tailwind": "flex flex-col gap-1 rounded-control border p-inset-md hover:bg-hover",
+   "tailwind": "flex flex-col gap-stack-xs rounded-control border p-inset-md hover:bg-hover",
    "kendo": "none (plain link)",
    "a11y": "One link whose accessible name is the direction plus the page title, with rel=prev or rel=next. The focus ring is always visible and never clipped by the container.",
    "text_layers": []
@@ -4148,7 +4148,7 @@
    "text_styles": [
     "Body/Small"
    ],
-   "tailwind": "h-10 bg-brand-strong text-brand-on-strong focus-visible:outline-brand-focus px-(--layout-margin-lg) gap-6",
+   "tailwind": "h-control-md bg-brand-strong text-brand-on-strong focus-visible:outline-brand-focus px-(--layout-margin-lg) gap-stack-xl",
    "kendo": "kendo-appbar (themeColor inverse)",
    "a11y": "A nav named Related sites, after the skip link. Links underline on hover and focus. The focus ring is brand/border-focus (white), not border/focus, which is only 1.1:1 against the brand colour in Light. Contrast of brand/text-on-strong on brand/bg-strong passes AAA.",
    "text_layers": []
@@ -4271,11 +4271,11 @@
    ],
    "tailwind": "h-(--layout-toolbar-height) px-inset-md gap-stack-sm bg-subtle",
    "kendo": "kendo-toolbar",
-   "a11y": "role=toolbar with an aria-label; arrow keys move between actions and Tab leaves the toolbar. The selection count is announced (aria-live=polite).",
+   "a11y": "A toolbar of buttons only: role=toolbar with an aria-label, one tab stop, arrow keys move between buttons (roving tabindex). A toolbar that also holds a search field, Select or other input is a plain group (role=group with an aria-label) and every control is its own tab stop. The selection count is announced (aria-live=polite).",
    "text_layers": [
     "Count"
    ],
-   "notes": "Contents are Button instances (Size SM) plus a Count label in the Selection variant; change their labels on the instance. SM is 40px high, below the 44px touch target: on mobile use MD buttons."
+   "notes": "Contents are Button instances (Size SM) plus a Count label in the Selection variant; change their labels on the instance. SM is 32px high (md is 40px, lg 48px), centred in the 56px bar; SM is below the 44px touch target, so on touch screens use MD buttons."
   },
   {
    "name": "Nav item",
@@ -5182,7 +5182,7 @@
    ],
    "tailwind": "rounded-surface border border-soft p-inset-lg",
    "kendo": "kendo-expansionpanel",
-   "a11y": "A button with aria-expanded and aria-controls; Enter and Space toggle. The chevron is decoration; the state is announced.",
+   "a11y": "Use native details and summary (the markup in docs/MARKUP.md): the summary is the toggle, announced with its expanded state, and Enter and Space work with no script. If you build it from a button instead, use aria-expanded and aria-controls. The chevron is decoration; the state is announced.",
    "text_layers": [],
    "notes": "Show action is an exposed Link instance: set its label, for example Download all. Body is text; for richer content use a Criteria table or build the panel contents on the instance."
   },
