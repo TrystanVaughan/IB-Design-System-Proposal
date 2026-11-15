@@ -81,6 +81,21 @@ const SIZE: Record<string, any> = { SM: 'small', MD: 'medium', LG: 'large' };'''
     props="{ items: (a.Levels === 'Collapsed' ? ALL : ALL.slice(0, +a.Levels - 1).concat([a['Current page']])).map((t: string) => ({ text: t, title: t })), width: a.Levels === 'Collapsed' ? '20rem' : 'auto' }",
     template='<kendo-breadcrumb [items]="items" [style.width]="width" collapseMode="auto" />',
     stories={'ThreeLevels': {'Levels': '3'}, 'FourLevels': {'Levels': '4'}, 'Collapsed': {'Levels': 'Collapsed'}}),
+  'Select': dict(imports=[('DropDownListComponent', '@progress/kendo-angular-dropdowns')], skip=['Show label', 'Show help text'], drop={'State': ['Read-only']},
+    maps="const ITEMS = ['Mathematics', 'Science', 'Languages', 'Humanities'];",
+    props="{ label: a.Label, helpText: a['Help text'], errorMessage: a['Error message'], showOptional: a['Show optional'], items: ITEMS, value: a.Value === 'Filled' ? 'Science' : null, disabled: a.State === 'Disabled', error: a.State === 'Error', size: a.Size === 'Small' ? 'small' : 'medium' }",
+    template=FIELD.replace('%CONTROL%', '<kendo-dropdownlist [data]="items" [value]="value" [disabled]="disabled" [size]="size" [attr.aria-label]="label" [class.k-invalid]="error" aria-describedby="d" />'),
+    stories={'Empty': {}, 'Filled': {'Value': 'Filled'}, 'Error': {'State': 'Error'}, 'Disabled': {'State': 'Disabled'}, 'Small': {'Size': 'Small', 'Value': 'Filled'}}),
+  'Tab': dict(imports=[('TabStripComponent', '@progress/kendo-angular-layout'), ('TabStripTabComponent', '@progress/kendo-angular-layout'), ('TabContentDirective', '@progress/kendo-angular-layout')], skip=['Has menu'], drop={'State': ['Default', 'Disabled']},
+    maps="",
+    props="{ label: a.Label, sel: a.Selected === 'On' ? 0 : 1 }",
+    template='<kendo-tabstrip style="width:28rem"><kendo-tabstrip-tab [title]="label" [selected]="sel === 0"><ng-template kendoTabContent><p style="margin:0">Content for the first tab.</p></ng-template></kendo-tabstrip-tab><kendo-tabstrip-tab title="Resources" [selected]="sel === 1"><ng-template kendoTabContent><p style="margin:0">Content for the second tab.</p></ng-template></kendo-tabstrip-tab><kendo-tabstrip-tab title="History"><ng-template kendoTabContent><p style="margin:0">Content for the third tab.</p></ng-template></kendo-tabstrip-tab></kendo-tabstrip>',
+    stories={'FirstSelected': {'Selected': 'On'}, 'SecondSelected': {'Selected': 'Off'}}),
+  'Pagination': dict(imports=[('PagerComponent', '@progress/kendo-angular-pager')], skip=['Position', 'Page link titles', 'Show page size'],
+    maps="",
+    props="{ type: a.Variant === 'Compact' ? 'input' : 'numeric' }",
+    template='<kendo-pager [total]="126" [pageSize]="4" [skip]="0" [type]="type" [info]="true" style="width:42rem" />',
+    stories={'Pages': {'Variant': 'Pages'}, 'Compact': {'Variant': 'Compact'}, 'Document': {'Variant': 'Document'}}),
 }
 
 def ident(n): return re.sub(r'[^A-Za-z0-9]', '', n.title())
@@ -93,7 +108,7 @@ def render(c, spec):
         if p['type'] == 'INSTANCE_SWAP' or k in skip: continue
         key = js(k)
         if p['type'] == 'VARIANT':
-            opts = [o for o in p['options'] if o not in INTERACTION]
+            opts = [o for o in p['options'] if o not in INTERACTION and o not in spec.get('drop', {}).get(k, [])]
             if not opts: continue
             arg_types.append(f"{key}: {{ control: 'inline-radio', options: {js(opts)} }}")
             d = spec.get('defaults', {}).get(k, p['default'] if p['default'] in opts else opts[0])

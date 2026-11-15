@@ -34,3 +34,6 @@ body { background: var(--color-bg-default); color: var(--color-text-default); fo
 /* Breadcrumb: Kendo dims the current page to 60% of the link colour, which fails contrast. The system shows it as default text. */
 .k-breadcrumb-link.k-disabled[aria-current="page"] { opacity: 1; }
 .k-breadcrumb-link.k-disabled[aria-current="page"], .k-breadcrumb-link.k-disabled[aria-current="page"] .k-breadcrumb-item-text { color: var(--color-text-default); }
+.k-dropdownlist.k-invalid, .k-dropdownlist[aria-invalid="true"] { border-color: var(--color-feedback-error-border); border-width: 2px; }
+.k-dropdownlist.k-picker { background-color: var(--color-bg-default); }                        /* Kendo fills the picker grey; the system Select is bg/default, bg/muted when disabled */
+.k-dropdownlist.k-picker.k-disabled { background-color: var(--color-bg-muted); opacity: 1; border-color: var(--color-border-disabled); }
