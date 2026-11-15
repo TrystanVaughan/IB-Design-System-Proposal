@@ -1510,6 +1510,9 @@
     .md\:hidden {
       display: none;
     }
+    .md\:min-h-control-sm {
+      min-height: var(--spacing-control-sm);
+    }
     .md\:w-45 {
       width: calc(var(--spacing) * 45);
     }

@@ -280,16 +280,16 @@ Inline layout: wrap the same list in a `<details class="rounded-surface border b
       <p class="type-caption text-subtle">© Example organisation</p>
       <!-- Legal links are a nav of their own, in the bottom row, never inside a link group -->
       <nav aria-label="Legal"><ul class="flex flex-wrap gap-x-stack-lg gap-y-stack-sm">
-        <li><a href="#" class="type-caption text-default underline">Privacy</a></li>
-        <li><a href="#" class="type-caption text-default underline">Accessibility</a></li>
-        <li><a href="#" class="type-caption text-default underline">Cookies</a></li>
+        <li><a href="#" class="inline-flex items-center min-h-target-min type-caption text-default hover:bg-hover rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Privacy</a></li>
+        <li><a href="#" class="inline-flex items-center min-h-target-min type-caption text-default hover:bg-hover rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Accessibility</a></li>
+        <li><a href="#" class="inline-flex items-center min-h-target-min type-caption text-default hover:bg-hover rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Cookies</a></li>
       </ul></nav>
     </div>
   </div>
 </footer>
 ```
 
-The legal links sit in the bottom row beside the copyright, as their own `nav aria-label="Legal"`. They are footer navigation, so they follow the menu rule, but they are short text links on their own: underline them as shown.
+The legal links sit in the bottom row beside the copyright, as their own `nav aria-label="Legal"`. They are footer navigation, so they follow the menu rule: never underlined, at any state. They stay recognisable by position, the Legal nav name and the hover and focus states.
 
 A status dot (a small coloured circle next to a label) uses the icon tokens: `<span class="size-2 rounded-full bg-icon-success" aria-hidden="true"></span>` followed by the written status. There is no dot-size token; use `size-2` (8px) and always write the status as text beside it.
 

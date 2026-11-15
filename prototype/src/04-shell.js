@@ -250,7 +250,7 @@ function renderFooter() {
     <div class="grid grid-cols-1 md:grid-cols-3 gap-stack-xl">${groups.map(([h, ls]) => `<nav aria-label="${h}"><h2 class="type-label text-default mb-stack-sm">${h}</h2><ul class="flex flex-col gap-stack-xs">${ls.map(([l, u]) => `<li><a href="${u}" class="inline-flex items-center min-h-target-min type-body-sm text-default hover:text-link ${FOCUS}">${l}</a></li>`).join('')}</ul></nav>`).join('')}</div>
     <div class="border-t border-soft pt-stack-xl flex flex-col md:flex-row md:justify-between gap-stack-md">
       <p class="type-caption text-subtle">© ${new Date().getFullYear()} ${ORG}. A prototype with placeholder content.</p>
-      <nav aria-label="Legal"><ul class="flex flex-wrap gap-x-stack-lg gap-y-stack-sm">${[['Privacy', 'privacy'], ['Accessibility', 'accessibility'], ['Cookies', 'cookies']].map(([l, s]) => `<li><a href="#/page/${s}" class="inline-flex items-center min-h-target-min type-caption text-default underline ${FOCUS}">${l}</a></li>`).join('')}</ul></nav>
+      <nav aria-label="Legal"><ul class="flex flex-wrap gap-x-stack-lg gap-y-stack-sm">${[['Privacy', 'privacy'], ['Accessibility', 'accessibility'], ['Cookies', 'cookies']].map(([l, s]) => `<li><a href="#/page/${s}" class="inline-flex items-center min-h-target-min type-caption text-default rounded-control hover:bg-hover ${FOCUS}">${l}</a></li>`).join('')}</ul></nav>
     </div></div></div>`;
 }
 
