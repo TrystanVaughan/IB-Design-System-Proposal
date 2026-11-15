@@ -1504,6 +1504,16 @@
     }
   }
   @media (width >= 48rem) {
+    .md\:not-sr-only {
+      position: static;
+      width: auto;
+      height: auto;
+      padding: 0;
+      margin: 0;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+    }
     .md\:block {
       display: block;
     }
@@ -2278,6 +2288,15 @@
     --duration-base: 0.01ms;
     --duration-slow: 0.01ms;
     --duration-slower: 0.01ms;
+  }
+}
+@media (forced-colors: active) {
+  [role="progressbar"] > * {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+  [class*="bg-action-"] {
+    border: var(--border-width-medium, 2px) solid ButtonText;
   }
 }
 :lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(bn), :lang(ta), :lang(te), :lang(th), :lang(km) {

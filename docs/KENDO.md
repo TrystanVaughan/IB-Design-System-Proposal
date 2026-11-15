@@ -168,6 +168,10 @@ Verified by building `angular-starter/` (a Resource library page) and running 20
 - Dialog actions stretch full width by default: use `layout="end"` to match the system.
 - A custom `cssClass` on a menu item is not styled by the theme: the destructive Delete item needs `color: var(--color-text-error)`.
 - The Grid stripes alternate rows, uses a regular-weight header and a different hover; the starter overrides these (no stripes, Label/Small header, `bg-hover`).
+- The Grid has no accessible name for an empty column heading: give the actions column `title="Actions"` and visually hide it (`headerClass` plus an sr-only style). axe reports an empty table header otherwise.
+- axe reports `aria-required-children` (critical) on the Grid root: Kendo 26.0.0 puts a focusable div inside `role="grid"`. This is Kendo's own markup; test with a screen reader before relying on the Grid for complex data.
+- Kendo's licence notification sits outside any landmark (axe `region`) and covers the page header on narrow screens. It goes away with a licence key.
+- The Grid scrolls sideways inside itself at 320px. It does not turn rows into Record cards; that needs a custom template or a separate list.
 - Kendo Dialog sizing ignores the Search modal height rule (36rem, results scroll, bottom sheet on mobile): set height and a mobile layout class yourself.
 
 ## Known gaps

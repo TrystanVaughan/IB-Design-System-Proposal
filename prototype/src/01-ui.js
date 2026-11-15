@@ -249,7 +249,7 @@ function dataTable(o) {
   }
   const head = o.columns.find((c) => c.rowHeader) || o.columns[0];
   const rest = o.columns.filter((c) => c !== head);
-  return `<div class="hidden sm:block border border-default rounded-surface overflow-x-auto"><table class="w-full border-collapse">
+  return `<div class="hidden sm:block relative border border-default rounded-surface overflow-x-auto"><table class="w-full border-collapse">
       <caption class="sr-only">${esc(o.caption)}</caption>
       <thead><tr class="bg-muted">${o.columns.map(th).join('')}</tr></thead>
       <tbody>${sorted.map((r, i) => `<tr>${o.columns.map((c) => cell(c, r, i === sorted.length - 1)).join('')}</tr>`).join('')}</tbody></table></div>

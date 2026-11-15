@@ -933,6 +933,17 @@
   }
 }
 
+/* Windows High Contrast and other forced-colours modes remove background colours. Keep filled shapes visible. */
+@media (forced-colors: active) {
+  [role="progressbar"] > * {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+  [class*="bg-action-"] {
+    border: var(--border-width-medium, 2px) solid ButtonText;
+  }
+}
+
 :lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(bn), :lang(ta), :lang(te), :lang(th), :lang(km) {
   /* Scripts with tall marks need more line height than Latin. Wide tracking breaks joined and cursive scripts. */
   --tracking-tight: 0em;

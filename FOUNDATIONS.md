@@ -147,6 +147,7 @@ Z-index: base 0, sticky 1020, dropdown 1030, overlay 1040, modal 1050, popover 1
 - PASS: content max width equals the xl breakpoint
 - PASS: header and toolbar are at least 44px tall
 - PASS: reduced-motion block is emitted
+- PASS: forced-colours block is emitted in both outputs
 - PASS: links are always underlined (WCAG 1.4.1)
 - PASS: overline is 12px or more and spaced at 0.05em or more
 - PASS: uppercase is only used by overline

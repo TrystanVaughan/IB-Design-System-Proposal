@@ -191,6 +191,16 @@ REDUCED = """@media (prefers-reduced-motion: reduce) {
     --duration-slower: 0.01ms;
   }
 }"""
+FORCED = """/* Windows High Contrast and other forced-colours modes remove background colours. Keep filled shapes visible. */
+@media (forced-colors: active) {
+  [role="progressbar"] > * {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+  [class*="bg-action-"] {
+    border: var(--border-width-medium, 2px) solid ButtonText;
+  }
+}"""
 def tall_px(r):
     """Tall-script line height: at least 1.5 x (large) or 1.7 x (small) the size and 1.15 x the Latin value, rounded up to the 4px grid."""
     import math
@@ -212,7 +222,7 @@ def foundations_css():
          " * Load after tokens.css (elevation uses --color-shadow-key, --color-shadow-ambient and --color-shadow-edge).",
          " * Names follow Tailwind v4 theme namespaces. Tailwind projects use tailwind.css instead. */", ":root {"]
     for k, val in theme_vars().items(): L.append(f"  {k}: {val};")
-    L += ["}", "", ":root {", *[f"  {k}: {val};" for k, val in role_vars().items()], "}", "", REDUCED, "", lang_css(), "", "/* Type roles. Use these, not raw sizes. */"]
+    L += ["}", "", ":root {", *[f"  {k}: {val};" for k, val in role_vars().items()], "}", "", REDUCED, "", FORCED, "", lang_css(), "", "/* Type roles. Use these, not raw sizes. */"]
     for r in ROLES:
         L += [f".type-{r[0]} {{", *["  " + x for x in role_decls(r)], "}"]
     L += ["", "/* Reserve the scrollbar's space so the page does not shift sideways when a long page gets a scrollbar. */", "html {", "  scrollbar-gutter: stable;", "}",
@@ -298,7 +308,7 @@ def tailwind_css():
     dk = [f"  {B.cssname(n)}: {pr(d['dark'])};" for n, d in B.S.items()]
     L += ['[data-theme="dark"] {', "  color-scheme: dark;"] + dk + ["}", "",
           "@media (prefers-color-scheme: dark) {", '  :root:not([data-theme="light"]) {', "    color-scheme: dark;"] + ["  " + x for x in dk] + ["  }", "}", "",
-          REDUCED, "", lang_css(), "", "/* Type roles as utilities: class=\"type-body-lg\". */"]
+          REDUCED, "", FORCED, "", lang_css(), "", "/* Type roles as utilities: class=\"type-body-lg\". */"]
     for r in ROLES:
         L += [f"@utility type-{r[0]} {{", *["  " + x for x in role_decls(r, tw=True)], "}"]
     L += ["", "@layer base {", "  html {", "    scrollbar-gutter: stable;", "  }", "  :focus-visible {", "    outline: var(--focus-ring-width) solid var(--color-border-focus);",
@@ -469,6 +479,7 @@ def checks():
     chk("content max width equals the xl breakpoint", LAYOUT_SIZE["content-max-width"] == BREAKPOINT["xl"])
     chk("header and toolbar are at least 44px tall", LAYOUT_SIZE["header-height"] >= 44 and LAYOUT_SIZE["toolbar-height"] >= 44)
     chk("reduced-motion block is emitted", "prefers-reduced-motion" in foundations_css())
+    chk("forced-colours block is emitted in both outputs", "forced-colors: active" in foundations_css() and "forced-colors: active" in tailwind_css())
     chk("links are always underlined (WCAG 1.4.1)", all(EXTRA.get(r[0], {}).get("decoration") == "underline" for r in ROLES if r[0].startswith("link")))
     chk("overline is 12px or more and spaced at 0.05em or more", all(FONT_SIZE[r[1]] >= 12 and TRACKING[r[5]] >= 0.05 for r in ROLES if EXTRA.get(r[0], {}).get("case") == "uppercase"))
     chk("uppercase is only used by overline", [r[0] for r in ROLES if EXTRA.get(r[0], {}).get("case")] == ["overline"])

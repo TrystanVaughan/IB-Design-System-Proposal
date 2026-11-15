@@ -183,7 +183,7 @@ On narrow screens the three columns stack in this order: this header (title, int
   <div class="bg-default border-b border-default">
     <div class="flex items-center justify-between gap-stack-lg h-(--layout-header-height) px-(--layout-margin-sm) md:px-(--layout-margin-md) lg:px-(--layout-margin-lg)">
       <div class="flex items-center gap-stack-lg h-full">
-        <a href="/" aria-label="Example Programme home" class="flex items-center gap-stack-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+        <a href="/" class="flex items-center gap-stack-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
           <span aria-hidden="true" class="grid place-items-center size-icon-xl rounded-control bg-brand-strong text-brand-on-strong type-label">EP</span>
           <span class="type-heading-5 text-default">Example Programme</span>
         </a>
@@ -344,7 +344,7 @@ Use the Toolbar once per table, directly above it. Disabled controls use `disabl
 </div>
 
 <!-- Page content: the margins every page shares. Reading = 640px column -->
-<main class="mx-auto w-full px-(--layout-margin-sm) lg:px-(--layout-margin-lg) py-section-md">
+<main class="mx-auto w-full min-w-0 px-(--layout-margin-sm) lg:px-(--layout-margin-lg) py-section-md">
   <div class="mx-auto max-w-article flex flex-col gap-stack-xl"><!-- page content --></div>
 </main>
 
@@ -499,8 +499,8 @@ These are compositions of existing components. Do not add new tokens or classes 
   </div>
 </div>
 
-<!-- Responsive data table, no popups in the rows: horizontal scroll inside a focusable region on narrow screens; the caption names it. If rows hold a Menu or Select, do not scroll sideways (the popup would be clipped): below 640px swap the table for Record cards (one card per row, a label/value list, the row actions at the foot) and keep the real table for wider screens. -->
-<div role="region" aria-labelledby="t1" tabindex="0" class="overflow-x-auto rounded-surface border border-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+<!-- Responsive data table, no popups in the rows: horizontal scroll inside a focusable region on narrow screens; the caption names it. If rows hold a Menu or Select, do not scroll sideways (the popup would be clipped): below 640px swap the table for Record cards (one card per row, a label/value list, the row actions at the foot) and keep the real table for wider screens. The scroll region needs `relative`: without it the table's `sr-only` text escapes the region and the whole page scrolls sideways. A table that is shown from 640px must fit at 640px (200% zoom on a 1280px screen): give fixed widths only to the actions column (at most `w-40`), never numeric widths on every column. Page flex parents need `min-w-0`, or a wide table pushes the page wider than the screen. -->
+<div role="region" aria-labelledby="t1" tabindex="0" class="relative overflow-x-auto rounded-surface border border-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
   <table class="w-full min-w-[40rem]"><caption id="t1" class="sr-only">Cohort progress</caption><!-- thead, tbody as the Table component --></table>
 </div>
 

@@ -303,7 +303,7 @@ function dataTable(o) {
   }
   const head = o.columns.find((c) => c.rowHeader) || o.columns[0];
   const rest = o.columns.filter((c) => c !== head);
-  return `<div class="hidden sm:block border border-default rounded-surface overflow-x-auto"><table class="w-full border-collapse">
+  return `<div class="hidden sm:block relative border border-default rounded-surface overflow-x-auto"><table class="w-full border-collapse">
       <caption class="sr-only">${esc(o.caption)}</caption>
       <thead><tr class="bg-muted">${o.columns.map(th).join('')}</tr></thead>
       <tbody>${sorted.map((r, i) => `<tr>${o.columns.map((c) => cell(c, r, i === sorted.length - 1)).join('')}</tr>`).join('')}</tbody></table></div>
@@ -699,7 +699,7 @@ window.addEventListener('afterprint', applyTheme);
 
 // Header ----------------------------------------------------------------------
 const MARGINS = 'px-(--layout-margin-sm) lg:px-(--layout-margin-lg)';
-const WIDE = 'mx-auto w-full max-w-(--layout-content-max-width)';
+const WIDE = 'mx-auto w-full min-w-0 max-w-(--layout-content-max-width)';
 function navTabs() {
   const t = [['Dashboard', '#/dashboard', 'dashboard', 'layout-dashboard'], ['Catalogue', '#/catalogue', 'catalogue', 'book-open'], ['My progress', '#/progress', 'progress', 'award'], ['Community', '#/community', 'community', 'message-square']];
   if (state.role === 'lead') t.push(['Course lead', '#/lead/courses', 'lead', 'clipboard-check']);
@@ -720,14 +720,14 @@ function renderHeader(view) {
     <div class="bg-default border-b border-default"><div class="${WIDE} ${MARGINS} flex items-center justify-between gap-stack-md h-(--layout-header-height)">
       <div class="flex items-center gap-stack-md lg:gap-stack-lg h-full min-w-0">
         ${signedIn ? `<button type="button" id="menu-btn" data-act="menu-open" aria-haspopup="dialog" class="lg:hidden inline-flex items-center gap-stack-sm min-h-target-comfortable px-inset-sm -ms-inset-sm rounded-control type-label text-default hover:bg-hover ${FOCUS}">${icon('menu', 'size-icon-lg text-icon-default')}<span class="sr-only sm:not-sr-only">Menu</span></button>` : ''}
-        <a href="${signedIn ? '#/dashboard' : '#/welcome'}" aria-label="${PRODUCT} home" class="flex items-center gap-stack-md min-w-0 rounded-control ${FOCUS}">
+        <a href="${signedIn ? '#/dashboard' : '#/welcome'}" class="flex items-center gap-stack-md min-w-0 rounded-control ${FOCUS}">
           <span aria-hidden="true" class="grid place-items-center size-icon-xl shrink-0 rounded-control bg-brand-strong text-brand-on-strong type-label">NL</span>
           <span class="type-heading-5 text-default truncate">${PRODUCT}</span></a>
         ${signedIn ? `<nav aria-label="Sections" class="hidden lg:flex h-full"><ul class="flex gap-stack-xs h-full">${tabs}</ul></nav>` : ''}
       </div>
-      ${signedIn ? `<div class="flex items-center gap-stack-xs shrink-0"><button type="button" id="search-btn" data-act="search-open" aria-haspopup="dialog" class="inline-flex items-center gap-stack-sm min-h-target-comfortable px-inset-sm rounded-control type-label text-default hover:bg-hover ${FOCUS}">${icon('search', 'size-icon-lg text-icon-default')}<span class="sr-only sm:not-sr-only">Search</span><kbd class="hidden lg:inline type-caption text-subtle border border-default rounded-control px-inset-xs">Ctrl K</kbd></button><div id="account-wrap" class="relative shrink-0">
+      ${signedIn ? `<div class="flex items-center gap-stack-xs shrink-0"><button type="button" id="search-btn" data-act="search-open" aria-haspopup="dialog" class="inline-flex items-center gap-stack-sm min-h-target-comfortable px-inset-sm rounded-control type-label text-default hover:bg-hover ${FOCUS}">${icon('search', 'size-icon-lg text-icon-default')}<span class="sr-only md:not-sr-only">Search</span><kbd class="hidden lg:inline type-caption text-subtle border border-default rounded-control px-inset-xs">Ctrl K</kbd></button><div id="account-wrap" class="relative shrink-0">
         <button type="button" id="account-btn" data-act="account-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" class="inline-flex items-center gap-stack-sm min-h-target-comfortable px-inset-sm -me-inset-sm rounded-control type-label text-default hover:bg-hover ${FOCUS}">
-          ${icon('user', 'size-icon-lg text-icon-default')}<span class="sr-only">Account: </span><span class="sr-only sm:not-sr-only">${esc(state.name)}</span>${icon('chevron-down', 'size-icon-sm text-icon-default')}</button>
+          ${icon('user', 'size-icon-lg text-icon-default')}<span class="sr-only">Account: </span><span class="sr-only md:not-sr-only">${esc(state.name)}</span>${icon('chevron-down', 'size-icon-sm text-icon-default')}</button>
         <div id="account-menu" hidden class="absolute end-0 top-full mt-stack-xs w-70 max-w-[calc(100vw-var(--layout-margin-sm)*2)] rounded-overlay border border-default bg-default shadow-2 py-inset-sm z-popover">
           <div class="px-inset-md py-inset-sm border-b border-soft"><p class="type-body font-semibold text-default">${esc(state.name)}</p><p class="type-body-sm text-subtle">Signed in as ${roleName}</p></div>
           <ul role="menu" aria-labelledby="account-btn" class="py-inset-xs">

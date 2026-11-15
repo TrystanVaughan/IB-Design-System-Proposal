@@ -23,3 +23,6 @@ body { background: var(--color-bg-default); color: var(--color-text-default); fo
 .k-grid .k-table-row:hover { background-color: var(--color-bg-hover); }
 .k-grid th.k-table-th { font-family: var(--type-label-sm-family); font-weight: var(--type-label-sm-weight); font-size: var(--type-label-sm-size); line-height: var(--type-label-sm-leading); }                              /* table headings use Label/Small */
 .k-dialog-actions .k-button { min-width: var(--spacing-control-lg); }
+
+/* The actions column has no visible heading but needs an accessible name (empty-table-header). */
+.ds-actions-head .k-column-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

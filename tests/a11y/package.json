@@ -1,0 +1,1 @@
+{ "name": "a11y-audit", "private": true, "devDependencies": { "axe-core": "^4.10.0" } }
