@@ -1,0 +1,2 @@
+/* Source Sans 3 is the documented stand-in for Myriad Pro (the Figma file uses it too), so Storybook and Figma can be compared like for like. */
+html:root { --font-sans: "Myriad Pro", "Source Sans 3", "Noto Sans", ui-sans-serif, system-ui, sans-serif; }

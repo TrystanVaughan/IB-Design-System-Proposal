@@ -45,3 +45,8 @@ body { background: var(--color-bg-default); color: var(--color-text-default); fo
 .k-notification.k-notification-warning { background-color: var(--color-feedback-warning-bg); color: var(--color-feedback-warning-text); border-color: var(--color-feedback-warning-border); }
 .k-notification.k-notification-error   { background-color: var(--color-feedback-error-bg);   color: var(--color-feedback-error-text);   border-color: var(--color-feedback-error-border); }
 .k-notification .k-notification-actions .k-button, .k-notification .k-button { color: inherit; }
+
+/* Button anatomy from the Figma component: 16px side padding, 8px gap, Label type (SM uses Label/Small), height from the control-size tokens. */
+.k-button:not(.k-icon-button) { padding-block: 0; padding-inline: var(--spacing-inset-md); gap: var(--spacing-inset-sm); align-items: center; justify-content: center;
+  font-family: var(--type-label-family); font-weight: var(--type-label-weight); font-size: var(--type-label-size); line-height: var(--type-label-leading); letter-spacing: var(--type-label-tracking); }
+.k-button-sm:not(.k-icon-button) { font-family: var(--type-label-sm-family); font-weight: var(--type-label-sm-weight); font-size: var(--type-label-sm-size); line-height: var(--type-label-sm-leading); letter-spacing: var(--type-label-sm-tracking); }
