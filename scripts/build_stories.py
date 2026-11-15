@@ -96,6 +96,16 @@ const SIZE: Record<string, any> = { SM: 'small', MD: 'medium', LG: 'large' };'''
     props="{ type: a.Variant === 'Compact' ? 'input' : 'numeric' }",
     template='<kendo-pager [total]="126" [pageSize]="4" [skip]="0" [type]="type" [info]="true" style="width:42rem" />',
     stories={'Pages': {'Variant': 'Pages'}, 'Compact': {'Variant': 'Compact'}, 'Document': {'Variant': 'Document'}}),
+  'Dialog': dict(imports=[('DialogComponent', '@progress/kendo-angular-dialog'), ('DialogActionsComponent', '@progress/kendo-angular-dialog'), ('ButtonComponent', '@progress/kendo-angular-buttons')],
+    maps="",
+    props="{ tone: a.Type === 'Destructive' ? 'error' : 'primary', title: a.Type === 'Destructive' ? 'Delete resource' : 'Open resource', action: a.Type === 'Destructive' ? 'Delete resource' : 'Open resource' }",
+    template='<kendo-dialog [title]="title" [width]="400"><p style="margin:0">This is a short description of the decision the person is making.</p><kendo-dialog-actions layout="end"><button kendoButton type="button" fillMode="outline">Cancel</button><button kendoButton type="button" [themeColor]="tone">{{ action }}</button></kendo-dialog-actions></kendo-dialog>',
+    stories={'Default': {}, 'Destructive': {'Type': 'Destructive'}}),
+  'Modal': dict(imports=[('DialogComponent', '@progress/kendo-angular-dialog'), ('DialogActionsComponent', '@progress/kendo-angular-dialog'), ('ButtonComponent', '@progress/kendo-angular-buttons')],
+    maps="const WIDTH: Record<string, number> = { SM: 400, MD: 560, LG: 720, Sheet: 375 };",
+    props="{ title: a.Title, body: a.Body, footer: a['Show footer'], width: WIDTH[a.Size] }",
+    template='<kendo-dialog [title]="title" [width]="width"><p style="margin:0">{{ body }}</p><kendo-dialog-actions *ngIf="footer" layout="end"><button kendoButton type="button" fillMode="outline">Cancel</button><button kendoButton type="button" themeColor="primary">Save</button></kendo-dialog-actions></kendo-dialog>',
+    stories={'MD': {'Size': 'MD'}, 'SM': {'Size': 'SM'}, 'LG': {'Size': 'LG'}, 'Sheet': {'Size': 'Sheet'}, 'NoFooter': {'Show footer': False}}),
 }
 
 def ident(n): return re.sub(r'[^A-Za-z0-9]', '', n.title())
