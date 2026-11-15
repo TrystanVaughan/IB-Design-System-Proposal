@@ -1,0 +1,100 @@
+<header class="bg-default border-b border-default">
+  <div class="mx-auto max-w-[1200px] flex items-center gap-stack-lg px-inset-lg min-h-(--layout-header-height)">
+    <span class="grid place-items-center size-control-md rounded-control bg-brand-strong text-brand-on-strong type-label" aria-hidden="true">EP</span>
+    <span class="type-heading-5 text-default flex-1">Example Programme</span>
+    <button type="button" class="inline-flex items-center gap-stack-sm min-h-target-comfortable px-inset-md rounded-control border border-interactive type-label text-default hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" aria-haspopup="dialog" (click)="remember(); searchOpen.set(true)">
+      <ds-icon name="search" /> Search
+    </button>
+  </div>
+</header>
+
+<main class="mx-auto max-w-[1200px] px-inset-lg py-section-sm flex flex-col gap-stack-xl">
+  <div class="flex flex-col gap-stack-sm">
+    <h1 tabindex="-1" class="type-heading-1 text-default outline-none">Resource library</h1>
+    <p class="type-body-large text-default max-w-[40rem]">Find teaching guides and worksheets, then preview, update or share them.</p>
+  </div>
+
+  <section aria-labelledby="news-h" class="flex flex-col gap-stack-md">
+    <h2 id="news-h" class="type-heading-3 text-default">Recent announcements</h2>
+    <div role="status" class="flex gap-stack-md p-inset-md rounded-surface border border-feedback-info bg-feedback-info">
+      <ds-icon name="info" class="text-icon-info" />
+      <div class="flex flex-col gap-stack-xs min-w-0">
+        <p class="type-label text-feedback-info">Planned maintenance this weekend</p>
+        <p class="type-body-sm text-default">The library will be read-only on Saturday 21 November 2026 from 06:00 to 08:00. <span class="text-subtle">Posted 12 November 2026.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="all-h" class="flex flex-col gap-stack-md">
+    <h2 id="all-h" class="type-heading-3 text-default">All resources</h2>
+    <div role="group" aria-label="Filter and sort" class="flex flex-col sm:flex-row sm:items-center gap-stack-md rounded-surface border border-default bg-subtle p-inset-md">
+      <label class="flex items-center gap-stack-sm type-label text-default">Subject
+        <kendo-dropdownlist [data]="subjects" [value]="subject()" (valueChange)="subject.set($event)" aria-label="Subject" class="w-56" />
+      </label>
+      <label class="flex items-center gap-stack-sm type-label text-default">Sort by
+        <kendo-dropdownlist [data]="sorts" [value]="sort()" (valueChange)="sort.set($event)" aria-label="Sort by" class="w-56" />
+      </label>
+      <p class="type-body-sm text-subtle sm:ms-auto" role="status">{{ rows().length }} resources</p>
+    </div>
+
+    <kendo-grid [data]="rows()" [navigable]="true" aria-label="Resources">
+      <kendo-grid-column field="title" title="Title">
+        <ng-template kendoGridCellTemplate let-r>
+          <a href="#" class="text-link underline" (click)="$event.preventDefault()">{{ r.title }}</a>
+          <div class="type-caption text-subtle">{{ r.detail }}</div>
+        </ng-template>
+      </kendo-grid-column>
+      <kendo-grid-column field="type" title="Type" [width]="110" />
+      <kendo-grid-column field="subject" title="Subject" [width]="150" />
+      <kendo-grid-column field="updated" title="Updated" [width]="140" />
+      <kendo-grid-column title="" [width]="200">
+        <ng-template kendoGridCellTemplate let-r>
+          <div class="inline-flex items-center gap-stack-sm">
+            <button kendoButton type="button" size="small" fillMode="outline" [attr.aria-label]="'Preview ' + r.title" (click)="remember(); previewRow.set(r)">Preview</button>
+            <button type="button" class="grid place-items-center size-control-sm rounded-control hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" aria-haspopup="menu" [attr.aria-label]="'Actions for ' + r.title" (click)="openMenu($event, r)"><ds-icon name="ellipsis" /></button>
+          </div>
+        </ng-template>
+      </kendo-grid-column>
+    </kendo-grid>
+    <p class="type-body-sm text-subtle" role="status">{{ status() }}</p>
+  </section>
+</main>
+
+<kendo-contextmenu #menu [items]="menuItems" (select)="onMenuSelect($event)" (popupClose)="onMenuClose()" />
+
+@if (searchOpen()) {
+  <kendo-dialog title="Search" (close)="closeAll()" [width]="640" [minHeight]="320">
+    <div role="search" class="flex flex-col gap-stack-md">
+      <label class="sr-only" for="q">Search resources</label>
+      <input #qInput id="q" type="search" class="min-h-control-md px-inset-md rounded-control border border-interactive bg-default type-body text-default" placeholder="Search resources" (input)="query.set($any($event.target).value)" (keydown.escape)="$event.preventDefault(); closeAll()" />
+      @if (query().trim()) {
+        @if (results().length) {
+          <ul class="flex flex-col">
+            @for (r of results(); track r.id) { <li><a href="#" class="flex items-center gap-stack-md min-h-control-md px-inset-md rounded-control text-default hover:bg-hover" (click)="$event.preventDefault()"><ds-icon name="file" />{{ r.title }}</a></li> }
+          </ul>
+        } @else {
+          <div role="status" class="text-center py-section-sm"><h3 class="type-heading-4 text-default">No results for “{{ query() }}”</h3><p class="type-body text-subtle">Check the spelling or try fewer words.</p></div>
+        }
+      }
+    </div>
+  </kendo-dialog>
+}
+
+@if (previewRow(); as r) {
+  <kendo-dialog [title]="r.title" (close)="closeAll()" [width]="560">
+    <figure class="flex flex-col gap-stack-sm">
+      <div class="grid place-items-center rounded-surface border border-default bg-subtle p-inset-lg min-h-80">
+        <div role="img" [attr.aria-label]="'First page of ' + r.title + '. A stand-in image.'" class="grid place-items-center w-53 h-75 border border-subtle bg-default type-caption text-subtle">First page image</div>
+      </div>
+      <figcaption class="type-body-sm text-subtle">{{ r.type }} · {{ r.detail }}</figcaption>
+    </figure>
+    <kendo-dialog-actions layout="end"><button kendoButton type="button" fillMode="outline" (click)="closeAll()">Close</button><button kendoButton type="button" themeColor="primary" (click)="closeAll()">Open resource</button></kendo-dialog-actions>
+  </kendo-dialog>
+}
+
+@if (deleteRow(); as r) {
+  <kendo-dialog title="Delete this resource?" (close)="closeAll()" [width]="440">
+    <p class="type-body text-default">You cannot undo this. “{{ r.title }}” is removed for everyone who can see it.</p>
+    <kendo-dialog-actions layout="end"><button kendoButton type="button" fillMode="outline" (click)="closeAll()">Cancel</button><button kendoButton type="button" themeColor="error" (click)="confirmDelete()">Delete resource</button></kendo-dialog-actions>
+  </kendo-dialog>
+}

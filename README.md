@@ -211,4 +211,5 @@ AA is required: 4.5:1 for text, 3:1 for UI and chart marks. Every pairing curren
 - `tokens/`, `dist/`, `scripts/`: token source, built CSS/JSON, and the build (`python3 scripts/build.py`, `build_foundations.py`, `build_reference.py`, `build_kendo.py`).
 - `docs/`: REFERENCE.md (what an agent reads), MARKUP.md (copy-paste markup), PLANNING.md, examples.
 - `prototype/`: the Northlight Learning reference app and its tests (see its README).
+- `angular-starter/`: an Angular + Kendo app that proves `docs/KENDO.md` (see its README). Run `npm run sync-ds` to copy `dist/` into it.
 - The Figma file is the visual source of truth. `scripts/components_manifest.py` records Figma node IDs; update it when a frame is rebuilt.

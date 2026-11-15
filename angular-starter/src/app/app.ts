@@ -1,0 +1,69 @@
+import { Component, ElementRef, effect, signal, viewChild, computed } from '@angular/core';
+import { ButtonComponent } from '@progress/kendo-angular-buttons';
+import { DropDownListComponent } from '@progress/kendo-angular-dropdowns';
+import { DialogComponent, DialogActionsComponent } from '@progress/kendo-angular-dialog';
+import { GridComponent, ColumnComponent, CellTemplateDirective } from '@progress/kendo-angular-grid';
+import { ContextMenuComponent, ContextMenuSelectEvent } from '@progress/kendo-angular-menu';
+import { IconComponent } from './icon';
+
+interface Resource { id: number; title: string; type: string; subject: string; updated: string; detail: string }
+
+@Component({
+  selector: 'app-root',
+  imports: [ButtonComponent, DropDownListComponent, DialogComponent, DialogActionsComponent, GridComponent, ColumnComponent, CellTemplateDirective, ContextMenuComponent, IconComponent],
+  templateUrl: './app.html',
+})
+export class App {
+  subjects = ['All subjects', 'Mathematics', 'Science', 'Languages', 'Humanities', 'Arts', 'Technology'];
+  sorts = ['Recently updated', 'Title A to Z', 'Subject'];
+  subject = signal('All subjects');
+  sort = signal('Recently updated');
+
+  all: Resource[] = [
+    { id: 1, title: 'Fractions and ratios: teacher guide', type: 'PDF', subject: 'Mathematics', updated: '12 Nov 2026', detail: '12 pages · 2.4 MB' },
+    { id: 2, title: 'Investigating forces: practical worksheet', type: 'PDF', subject: 'Science', updated: '10 Nov 2026', detail: '4 pages · 0.8 MB' },
+    { id: 3, title: 'Reading across texts: classroom activities', type: 'Web page', subject: 'Languages', updated: '6 Nov 2026', detail: 'Online · 8 minute read' },
+    { id: 4, title: 'Sources and evidence: introduction video', type: 'Video', subject: 'Humanities', updated: '5 Nov 2026', detail: '11 minutes' },
+    { id: 5, title: 'Colour and composition: unit guide', type: 'PDF', subject: 'Arts', updated: '29 Oct 2026', detail: '16 pages · 3.1 MB' },
+    { id: 6, title: 'Algorithms in everyday life: slides', type: 'Slides', subject: 'Technology', updated: '27 Oct 2026', detail: '24 slides' },
+  ];
+  rows = computed(() => {
+    let r = this.all.filter((x) => this.subject() === 'All subjects' || x.subject === this.subject());
+    if (this.sort() === 'Title A to Z') r = [...r].sort((a, b) => a.title.localeCompare(b.title));
+    if (this.sort() === 'Subject') r = [...r].sort((a, b) => a.subject.localeCompare(b.subject));
+    return r;
+  });
+
+  menuItems = [{ text: 'Edit details' }, { text: 'Duplicate' }, { text: 'Share' }, { text: 'Delete', cssClass: 'ds-destructive' }];
+  menu = viewChild.required<ContextMenuComponent>('menu');
+  menuRow = signal<Resource | null>(null);
+
+  // Kendo Dialog neither moves focus into its content nor returns it to the trigger. Both are done here.
+  private trigger: HTMLElement | null = null;
+  qInput = viewChild<ElementRef<HTMLInputElement>>('qInput');
+  constructor() { effect(() => { if (this.searchOpen()) setTimeout(() => this.qInput()?.nativeElement.focus(), 0); }); }
+  remember() { this.trigger = document.activeElement as HTMLElement; }
+  restore() { const t = this.trigger; this.trigger = null; if (t && document.contains(t)) setTimeout(() => t.focus(), 0); }
+  closeAll() { this.searchOpen.set(false); this.query.set(''); this.previewRow.set(null); this.deleteRow.set(null); this.restore(); }
+
+  searchOpen = signal(false);
+  query = signal('');
+  results = computed(() => { const q = this.query().trim().toLowerCase(); return q ? this.all.filter((x) => x.title.toLowerCase().includes(q) || x.subject.toLowerCase().includes(q)) : []; });
+  previewRow = signal<Resource | null>(null);
+  deleteRow = signal<Resource | null>(null);
+  status = signal('');
+
+  openMenu(ev: MouseEvent, row: Resource) {
+    this.menuRow.set(row);
+    this.trigger = ev.currentTarget as HTMLElement; const el = this.trigger; const r = el.getBoundingClientRect();
+    this.menu().show({ left: r.right - 4, top: r.bottom + 4 });
+  }
+  // Kendo ContextMenu closes without returning focus; return it to the trigger unless a dialog is about to open.
+  onMenuClose() { setTimeout(() => { if (!this.deleteRow()) this.trigger?.focus(); }, 60); }
+  onMenuSelect(e: ContextMenuSelectEvent) {
+    const row = this.menuRow(); if (!row) return;
+    if (e.item.text === 'Delete') this.deleteRow.set(row);
+    else this.status.set(`${e.item.text}: ${row.title}`);
+  }
+  confirmDelete() { const r = this.deleteRow(); if (r) { this.all = this.all.filter((x) => x.id !== r.id); this.status.set(`Deleted ${r.title}`); } this.deleteRow.set(null); this.restore(); }
+}

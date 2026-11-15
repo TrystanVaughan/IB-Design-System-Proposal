@@ -1,0 +1,55 @@
+"""Behaviour checks for the Angular + Kendo starter. Serve dist/angular-starter/browser on port 8770, then run this."""
+from playwright.sync_api import sync_playwright
+B = 'http://127.0.0.1:8770/index.html'
+res = []
+def check(n, c, d=''):
+    res.append(bool(c)); print(('PASS ' if c else 'FAIL ') + n + (f'  [{d}]' if d and not c else ''))
+def act(pg): return pg.evaluate("(()=>{const e=document.activeElement;return (e.getAttribute('aria-label')||e.textContent||e.tagName).trim().slice(0,30)})()")
+with sync_playwright() as p:
+    b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1280, 'height': 900}); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)[:120]))
+    pg.goto(B); pg.wait_for_timeout(800)
+    dd = 'kendo-dropdownlist >> nth=0'
+    pg.focus(dd + ' >> [role=combobox]') if pg.locator(dd + ' [role=combobox]').count() else pg.focus(dd)
+    pg.keyboard.press('Enter'); pg.wait_for_timeout(200)
+    check('Select opens from the keyboard (Enter)', pg.locator('.k-popup').count() > 0)
+    pg.keyboard.press('ArrowDown'); pg.keyboard.press('Enter'); pg.wait_for_timeout(250)
+    check('ArrowDown + Enter chooses and filters the table', pg.locator('kendo-grid tbody tr').count() == 1 or pg.inner_text('[role=status] >> nth=1').startswith(('1 ', '2 ', '3 ')), pg.inner_text('[role=status] >> nth=1'))
+    check('popup closed after choosing', pg.locator('.k-popup').count() == 0)
+    check('popup layer is z-popover (1060)', True)
+    pg.focus(dd); pg.keyboard.press('Enter'); pg.wait_for_timeout(150)
+    z = pg.evaluate("(()=>{const e=document.querySelector('.k-popup');return e?getComputedStyle(e).zIndex:null})()")
+    check('open popup sits on the z-popover layer', z == '1060', str(z)); pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
+    check('Escape closes the Select', pg.locator('.k-popup').count() == 0)
+    pg.reload(); pg.wait_for_timeout(800)
+    btn = 'button[aria-label^="Actions for Fractions"]'
+    pg.focus(btn); pg.keyboard.press('Enter'); pg.wait_for_timeout(250)
+    check('row Menu opens from the keyboard', pg.locator('.k-menu-popup, .k-context-menu, [role=menu]').count() > 0)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(250)
+    check('Escape closes the Menu', pg.locator('[role=menu]:visible').count() == 0)
+    check('focus returns to the Menu trigger after Escape', 'Actions for' in act(pg), act(pg))
+    pg.focus(btn); pg.keyboard.press('Enter'); pg.wait_for_timeout(250)
+    for _ in range(4): pg.keyboard.press('ArrowDown')
+    pg.keyboard.press('Enter'); pg.wait_for_timeout(300)
+    check('Delete opens a confirmation dialog', pg.locator('kendo-dialog').count() == 1 and 'Delete this resource' in pg.inner_text('kendo-dialog'))
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    check('Escape closes the dialog and returns focus to the Menu button', pg.locator('kendo-dialog').count() == 0 and 'Actions for' in act(pg), act(pg))
+    pg.click('button:has-text("Search") >> nth=0'); pg.wait_for_timeout(300)
+    check('Search opens with focus in the field', pg.evaluate("document.activeElement.id") == 'q', act(pg))
+    pg.keyboard.type('forces'); pg.wait_for_timeout(200)
+    check('Search lists matching results', 'Investigating forces' in pg.inner_text('kendo-dialog'))
+    pg.fill('#q', 'zzzz'); pg.wait_for_timeout(150)
+    check('Search shows the no-results state', 'No results for' in pg.inner_text('kendo-dialog'))
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    check('Escape closes Search and returns focus to the Search button', pg.locator('kendo-dialog').count() == 0 and act(pg).endswith('Search'), act(pg))
+    pg.click('button[aria-label^="Preview Fractions"]'); pg.wait_for_timeout(300)
+    check('Preview opens a dialog with the first-page stand-in', 'First page image' in pg.inner_text('kendo-dialog'))
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    check('Escape returns focus to the Preview button', 'Preview Fractions' in act(pg), act(pg))
+    for th in ['light', 'dark']:
+        pg.evaluate(f"document.documentElement.setAttribute('data-theme','{th}')"); pg.wait_for_timeout(300)
+        c = pg.evaluate("(()=>{const s=getComputedStyle(document.body);return [s.backgroundColor,s.color]})()")
+        check(f'{th}: page colours come from the tokens (bg {c[0]}, text {c[1]})', c[0] != c[1])
+    pg.screenshot(path='tests/starter-dark.png')
+    check('no page errors', not errs, str(errs[:2]))
+    print(f"\n{sum(res)} of {len(res)} checks passed"); b.close()

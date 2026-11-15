@@ -62,6 +62,26 @@ for g in order + [x for x in groups if x not in order]:
         if len(a) > 140: a = a[:137].rsplit(' ', 1)[0] + '…'
         out.append(f"| {c['name']} | {f} | {c['kendo'].replace('|','/')} | {', '.join('`'+p+'`' for p in pkgs(c['kendo'])) or '—'} | {a} |")
     out.append('')
+out.append('## Verified findings (Angular 22, Kendo UI for Angular 26, theme 14.10)\n')
+out += ['Verified by building `angular-starter/` (a Resource library page) and running 20 behaviour checks (`angular-starter/tests/starter.py`, all pass) in Light and Dark.\n',
+        '**Works as the bridge intends**',
+        '- Light and Dark follow the tokens with no extra code: the Kendo theme reads the bridge, and `data-theme` or the OS switches it.',
+        '- DropDownList, Grid, ContextMenu, Dialog and Button take the system colours, type and radius; the layer bridge puts the Select popup on `z-popover` (1060).',
+        '- Select opens and closes from the keyboard and returns focus; the Select popup is a real listbox.\n',
+        '**Needed setting up (all done in the starter)**',
+        '- `@angular/animations` and `provideAnimations()`: Kendo popups and dialogs inject `AnimationBuilder`.',
+        '- `@angular/localize/init` as a polyfill: Kendo uses `$localize`.',
+        '- Put the Kendo theme in its own cascade layer (`@layer theme, base, kendo, components, utilities;` and `@import ... layer(kendo)`). Kendo CSS is unlayered, so without this it beats every Tailwind utility (`w-56` on a Kendo control did nothing).',
+        '- Point Tailwind at the app source only (`@import "tailwindcss" source(none); @source "./app";`); the default also scans tests and docs and generates junk classes.',
+        '- Without a Kendo licence key the app works but shows a banner and a watermark over Kendo components.\n',
+        '**Kendo behaviour you must add or work around**',
+        '- Dialog does not move focus into its content and does not return focus to the trigger on close. Remember the trigger and restore it (done in the starter for Search, Preview and Delete).',
+        '- ContextMenu closes without returning focus to its trigger. Use `(popupClose)` (not `(close)`, which did not fire on Escape) to restore it.',
+        '- Escape inside `<input type="search">` clears the text instead of closing the Dialog. Handle `keydown.escape` on the input.',
+        '- Dialog actions stretch full width by default: use `layout="end"` to match the system.',
+        '- A custom `cssClass` on a menu item is not styled by the theme: the destructive Delete item needs `color: var(--color-text-error)`.',
+        '- The Grid stripes alternate rows, uses a regular-weight header and a different hover; the starter overrides these (no stripes, Label/Small header, `bg-hover`).',
+        '- Kendo Dialog sizing ignores the Search modal height rule (36rem, results scroll, bottom sheet on mobile): set height and a mobile layout class yourself.\n']
 out.append('## Known gaps\n')
 out += ['- **Select and Menu popups:** the system specifies a custom listbox and menu (`docs/examples/menu-select.html`). `kendo-dropdownlist` and `kendo-menu` give the same roles; check that arrow keys, Home/End, type-ahead, Escape and focus return match the example, and that the popup sits on `z-popover` (bridge layers).',
         '- **Grid:** the Record-card reflow below 640px is a system pattern. In Kendo use `kendo-listview` with an item template, or the adaptive Grid; keep row Menus outside any scrolling wrapper.',

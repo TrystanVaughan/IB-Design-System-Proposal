@@ -1,0 +1,25 @@
+/* Load order matters (see docs/KENDO.md): Kendo theme, tokens, bridges, then Tailwind and the system theme. */
+/* Kendo CSS is unlayered by default and would beat every Tailwind utility. Put it in its own layer below utilities. */
+@layer theme, base, kendo, components, utilities;
+@import "@progress/kendo-theme-default/dist/all.css" layer(kendo);
+@import "./design-system/tokens.css";
+@import "./design-system/foundations.css";
+@import "./design-system/kendo-bridge.css";
+@import "./design-system/kendo-bridge-foundations.css";
+@import "./design-system/kendo-bridge-sizing.css";
+@import "./design-system/kendo-bridge-layers.css";
+/* Scan only the app source: the default also scans tests and docs and generates junk classes from them. */
+@import "tailwindcss" source(none);
+@source "./app";
+@source "./index.html";
+@import "./design-system/tailwind.css";
+
+html { scrollbar-gutter: stable; }
+body { background: var(--color-bg-default); color: var(--color-text-default); font-family: var(--font-sans); }
+
+/* Starter overrides: where Kendo's default differs from the system (see docs/KENDO.md, Verified findings). */
+.k-menu-popup .ds-destructive .k-menu-link-text, .k-menu-popup .ds-destructive { color: var(--color-text-error); }
+.k-grid .k-table-alt-row { background-color: transparent; }                       /* the system does not stripe rows */
+.k-grid .k-table-row:hover { background-color: var(--color-bg-hover); }
+.k-grid th.k-table-th { font-family: var(--type-label-sm-family); font-weight: var(--type-label-sm-weight); font-size: var(--type-label-sm-size); line-height: var(--type-label-sm-leading); }                              /* table headings use Label/Small */
+.k-dialog-actions .k-button { min-width: var(--spacing-control-lg); }
