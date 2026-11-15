@@ -27,3 +27,7 @@ body { background: var(--color-bg-default); color: var(--color-text-default); fo
 /* The actions column has no visible heading but needs an accessible name (empty-table-header). */
 .ds-actions-head .k-column-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .k-button.k-disabled, .k-button:disabled { background-color: var(--color-action-disabled-bg); color: var(--color-action-disabled-text); border-color: var(--color-action-disabled-border); opacity: 1; } /* Kendo dims the enabled colours; the system has disabled tokens */
+/* Field states: Kendo directives on a native input do not style aria-invalid or disabled; the system has error and disabled tokens. */
+.k-input[aria-invalid="true"], .k-textarea[aria-invalid="true"], .k-checkbox[aria-invalid="true"], .k-radio[aria-invalid="true"] { border-color: var(--color-feedback-error-border); border-width: 2px; }
+.k-input:disabled, .k-textarea:disabled { background-color: var(--color-bg-muted); border-color: var(--color-border-disabled); color: var(--color-text-disabled); opacity: 1; }
+.k-checkbox:disabled, .k-radio:disabled { background-color: var(--color-action-disabled-bg); border-color: var(--color-border-disabled); opacity: 1; }

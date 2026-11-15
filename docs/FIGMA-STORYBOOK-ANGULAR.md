@@ -1,6 +1,6 @@
 # Figma, Storybook and Angular: the flow
 
-Status: one slice proven end to end (Button). Everything else is the plan.
+Status: 8 components generated as stories (35 stories), all passing axe in Light and Dark. The remaining Kendo-mapped components are the plan.
 
 ## The flow
 
@@ -17,7 +17,13 @@ The loop closes in review: designer opens the story next to the Figma node, flip
 - Five stories (Primary, Secondary, Tertiary, Destructive, Disabled), Light and Dark: computed colours match the system (Primary `#0543CB` / Dark `#A1E2F7` with `#010E2B` label, height 40px at MD), and axe reports 0 violations in all ten.
 - The story found a real gap: a disabled Kendo button kept its enabled colours at 0.6 opacity, not the Figma Disabled state. Fixed in `src/styles.css` with the `action/disabled/*` tokens and recorded in `docs/KENDO.md`.
 
-## Mapping used (Figma to Kendo)
+## Generated stories: what they found
+
+Writing stories for form controls found a second gap: Kendo directives on a native input (`kendoTextBox`, `kendoTextArea`, `kendoCheckBox`, `kendoRadioButton`) show no error or disabled styling from `aria-invalid` or `disabled`. The starter now overrides them with the `feedback/error/border`, `border/disabled` and disabled tokens (see `docs/KENDO.md`). Switch needed an `aria-label` on `kendo-switch` itself; a `label for` does not name it.
+
+## Mapping used (Figma to Kendo), Button
+
+
 
 | Figma Variant | Kendo themeColor / fillMode |
 |---|---|
@@ -40,7 +46,7 @@ Code Connect needs a Figma Organization or Enterprise plan; the file's team is o
 
 ## Next steps
 
-1. Generate stories from `system.json` instead of writing them by hand, starting with the 53 components mapped straight to Kendo. The Button story is the template: props become `argTypes`, `figma_node` becomes the `design` URL, `purpose` and `a11y` become the docs description.
+1. Extend `scripts/build_stories.py` to the remaining Kendo-mapped components. It reads `dist/system.json`: Figma properties become controls, `figma_node` becomes the design link, `purpose` and `a11y` become the docs text. Only the Kendo template and the Figma-to-Kendo value map are written by hand, in the script's `REGISTRY`. Done so far: Button, Icon button, Text input, Textarea, Checkbox, Radio, Switch and Badge. Run `python3 scripts/build_stories.py`, then `npm run build-storybook` in `angular-starter/`.
 2. Run Storybook's test runner (or the existing Playwright audit) in CI over every story, Light and Dark.
 3. Publish `dist/storybook` somewhere the design team can open it; add the Figma plugin that embeds Storybook if wanted.
 4. Decide whether tokens flow from Figma into code (today the build is the source and Figma variables are generated from it).

@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Generate Storybook stories from dist/system.json.
+
+Controls come from each component's Figma properties (VARIANT, BOOLEAN, TEXT); the Figma node
+becomes the story's design link; purpose and a11y become the docs text. Only the Kendo template
+and the Figma-to-Kendo value maps are written by hand (REGISTRY below).
+Run after build.py:  python3 scripts/build_stories.py
+"""
+import json, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'angular-starter', 'src', 'stories')
+FIGMA = 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id='
+INTERACTION = {'Hover', 'Pressed', 'Focus', 'Open'}  # shown in Figma, driven by the pointer or keyboard, not by a control
+
+FIELD = '''<div style="display:flex;flex-direction:column;gap:var(--spacing-stack-xs);width:18rem">
+      <label for="f" style="font:var(--type-label-sm-weight) var(--type-label-sm-size)/var(--type-label-sm-leading) var(--type-label-sm-family);color:var(--color-text-default)">{{ label }}<span *ngIf="showOptional" style="color:var(--color-text-subtle)"> (optional)</span></label>
+      %CONTROL%
+      <p id="d" style="margin:0;font:var(--type-label-sm-weight) var(--type-label-sm-size)/var(--type-label-sm-leading) var(--type-label-sm-family);color:var(--color-text-subtle)" [style.color]="error ? 'var(--color-text-error)' : 'var(--color-text-subtle)'">{{ error ? errorMessage : helpText }}</p>
+    </div>'''
+
+REGISTRY = {
+  'Button': dict(imports=[('ButtonComponent', '@progress/kendo-angular-buttons')],
+    maps='''const VARIANT: Record<string, any> = { Primary: { themeColor: 'primary', fillMode: 'solid' }, Secondary: { themeColor: 'base', fillMode: 'outline' }, Tertiary: { themeColor: 'base', fillMode: 'flat' }, Destructive: { themeColor: 'error', fillMode: 'solid' } };
+const SIZE: Record<string, any> = { SM: 'small', MD: 'medium', LG: 'large' };''',
+    props='{ v: VARIANT[a.Variant], s: SIZE[a.Size], label: a.Label, disabled: a.State === \'Disabled\' }',
+    template='<button kendoButton type="button" [themeColor]="v.themeColor" [fillMode]="v.fillMode" [size]="s" [disabled]="disabled">{{ label }}</button>',
+    stories={'Primary': {}, 'Secondary': {'Variant': 'Secondary'}, 'Tertiary': {'Variant': 'Tertiary'}, 'Destructive': {'Variant': 'Destructive'}, 'Disabled': {'State': 'Disabled'}}, skip=['Leading icon', 'Trailing icon'], defaults={'Size': 'MD'}),
+  'Icon button': dict(imports=[('ButtonComponent', '@progress/kendo-angular-buttons'), ('IconComponent', '../app/icon')],
+    maps='''const VARIANT: Record<string, any> = { Primary: { themeColor: 'primary', fillMode: 'solid' }, Secondary: { themeColor: 'base', fillMode: 'outline' }, Tertiary: { themeColor: 'base', fillMode: 'flat' } };
+const SIZE: Record<string, any> = { SM: 'small', MD: 'medium', LG: 'large' };''',
+    props='{ v: VARIANT[a.Variant], s: SIZE[a.Size], disabled: a.State === \'Disabled\' }',
+    template='<button kendoButton type="button" aria-label="Search" [themeColor]="v.themeColor" [fillMode]="v.fillMode" [size]="s" [disabled]="disabled"><ds-icon name="search" /></button>',
+    stories={'Primary': {}, 'Secondary': {'Variant': 'Secondary'}, 'Tertiary': {'Variant': 'Tertiary'}, 'Disabled': {'State': 'Disabled'}}, defaults={'Size': 'MD'}),
+  'Text input': dict(imports=[('TextBoxDirective', '@progress/kendo-angular-inputs')], skip=['Show leading icon', 'Show trailing icon'],
+    maps="", props="{ label: a.Label, helpText: a['Help text'], errorMessage: a['Error message'], showOptional: a['Show optional'], value: a.Value === 'Filled' ? 'Maple Grove' : '', disabled: a.State === 'Disabled', readonly: a.State === 'Read-only', error: a.State === 'Error' }",
+    template=FIELD.replace('%CONTROL%', '<input kendoTextBox id="f" aria-describedby="d" [value]="value" [disabled]="disabled" [readonly]="readonly" [attr.aria-invalid]="error ? true : null" />'),
+    stories={'Default': {}, 'Filled': {'Value': 'Filled'}, 'Error': {'State': 'Error', 'Value': 'Filled'}, 'Disabled': {'State': 'Disabled'}, 'ReadOnly': {'State': 'Read-only', 'Value': 'Filled'}}),
+  'Textarea': dict(imports=[('TextAreaDirective', '@progress/kendo-angular-inputs')],
+    maps="", props="{ label: a.Label, helpText: a['Help text'], errorMessage: a['Error message'], showOptional: a['Show optional'], value: a.Value === 'Filled' ? 'A short paragraph of example text.' : '', disabled: a.State === 'Disabled', readonly: a.State === 'Read-only', error: a.State === 'Error' }",
+    template=FIELD.replace('%CONTROL%', '<textarea kendoTextArea id="f" rows="4" aria-describedby="d" [value]="value" [disabled]="disabled" [readonly]="readonly" [attr.aria-invalid]="error ? true : null"></textarea>'),
+    stories={'Default': {}, 'Filled': {'Value': 'Filled'}, 'Error': {'State': 'Error', 'Value': 'Filled'}, 'Disabled': {'State': 'Disabled'}}),
+  'Checkbox': dict(imports=[('CheckBoxDirective', '@progress/kendo-angular-inputs')],
+    maps="", props="{ label: a.Label, checked: a.Checked === 'On', indeterminate: a.Checked === 'Mixed', disabled: a.State === 'Disabled', error: a.State === 'Error' }",
+    template='<div style="display:flex;align-items:center;gap:var(--spacing-stack-sm)"><input kendoCheckBox type="checkbox" id="f" [checked]="checked" [indeterminate]="indeterminate" [disabled]="disabled" [attr.aria-invalid]="error ? true : null" /><label for="f" style="color:var(--color-text-default)">{{ label }}</label></div>',
+    stories={'Off': {}, 'On': {'Checked': 'On'}, 'Mixed': {'Checked': 'Mixed'}, 'Disabled': {'State': 'Disabled'}, 'Error': {'State': 'Error'}}),
+  'Radio': dict(imports=[('RadioButtonDirective', '@progress/kendo-angular-inputs')],
+    maps="", props="{ label: a.Label, checked: a.Selected === 'On', disabled: a.State === 'Disabled', error: a.State === 'Error' }",
+    template='<div style="display:flex;align-items:center;gap:var(--spacing-stack-sm)"><input kendoRadioButton type="radio" name="r" id="f" [checked]="checked" [disabled]="disabled" [attr.aria-invalid]="error ? true : null" /><label for="f" style="color:var(--color-text-default)">{{ label }}</label></div>',
+    stories={'Off': {}, 'On': {'Selected': 'On'}, 'Disabled': {'State': 'Disabled'}, 'Error': {'State': 'Error'}}),
+  'Switch': dict(imports=[('SwitchComponent', '@progress/kendo-angular-inputs')],
+    maps="", props="{ label: a.Label, on: a.On === 'On', disabled: a.State === 'Disabled' }",
+    template='<div style="display:flex;align-items:center;gap:var(--spacing-stack-sm)"><kendo-switch [attr.aria-label]="label" [checked]="on" [disabled]="disabled" /><span style="color:var(--color-text-default)">{{ label }}</span></div>',
+    stories={'Off': {}, 'On': {'On': 'On'}, 'Disabled': {'State': 'Disabled'}}),
+  'Badge': dict(imports=[('ChipComponent', '@progress/kendo-angular-buttons')], skip=['Leading icon', 'Trailing icon'],
+    maps="const TONE: Record<string, any> = { Neutral: 'base', Info: 'info', Success: 'success', Warning: 'warning', Error: 'error', PYP: 'primary', MYP: 'primary', DP: 'primary', CP: 'primary' };",
+    props="{ tone: TONE[a.Variant], label: a.Variant }",
+    template='<kendo-chip [label]="label" [themeColor]="tone" fillMode="solid" size="small" />',
+    stories={'Neutral': {}, 'Info': {'Variant': 'Info'}, 'Success': {'Variant': 'Success'}, 'Warning': {'Variant': 'Warning'}, 'Error': {'Variant': 'Error'}}),
+}
+
+def ident(n): return re.sub(r'[^A-Za-z0-9]', '', n.title())
+def js(v): return json.dumps(v)
+
+def render(c, spec):
+    props = c['props']; skip = set(spec.get('skip', []))
+    arg_types, args = [], []
+    for k, p in props.items():
+        if p['type'] == 'INSTANCE_SWAP' or k in skip: continue
+        key = js(k)
+        if p['type'] == 'VARIANT':
+            opts = [o for o in p['options'] if o not in INTERACTION]
+            if not opts: continue
+            arg_types.append(f"{key}: {{ control: 'inline-radio', options: {js(opts)} }}")
+            d = spec.get('defaults', {}).get(k, p['default'] if p['default'] in opts else opts[0])
+            args.append(f"{key}: {js(d)}")
+        elif p['type'] == 'BOOLEAN':
+            arg_types.append(f"{key}: {{ control: 'boolean' }}"); args.append(f"{key}: {js(bool(p['default']))}")
+        else:
+            arg_types.append(f"{key}: {{ control: 'text' }}"); args.append(f"{key}: {js(p['default'])}")
+    imports = ''.join(f"import {{ {n} }} from '{m}';\n" for n, m in spec['imports'])
+    names = ', '.join(n for n, _ in spec['imports'])
+    desc = (c['purpose'] + ' Accessibility: ' + c['a11y']).replace('`', "'")
+    stories = ''.join(f"export const {n}: Story = {{ args: {js(a)} }};\n" for n, a in spec['stories'].items())
+    return f"""// Generated by scripts/build_stories.py from dist/system.json ({c['name']}, figma_node {c['figma_node']}). Do not edit by hand.
+import {{ moduleMetadata, type Meta, type StoryObj }} from '@storybook/angular';
+import {{ NgIf }} from '@angular/common';
+{imports}
+{spec['maps']}
+
+type Args = Record<string, any>;
+const meta: Meta<Args> = {{
+  title: '{c['group']}/{c['name']}',
+  tags: ['autodocs'],
+  decorators: [moduleMetadata({{ imports: [NgIf, {names}] }})],
+  parameters: {{
+    design: {{ type: 'figma', url: '{FIGMA}{c['figma_node'].replace(':', '-')}' }},
+    docs: {{ description: {{ component: {js(desc + ' Tailwind: ' + c['tailwind'] + '. Kendo: ' + c['kendo'] + '.')} }} }},
+  }},
+  argTypes: {{ {', '.join(arg_types)} }},
+  args: {{ {', '.join(args)} }},
+  render: (args) => {{
+    const a: any = args;
+    return {{ props: {spec['props']}, template: {js(spec['template'])} }};
+  }},
+}};
+export default meta;
+type Story = StoryObj<Args>;
+
+{stories}"""
+
+def main():
+    d = json.load(open(os.path.join(ROOT, 'dist', 'system.json')))
+    by = {c['name']: c for c in d['components']}
+    os.makedirs(OUT, exist_ok=True)
+    for f in os.listdir(OUT):
+        if f.endswith('.stories.ts'): os.remove(os.path.join(OUT, f))
+    for name, spec in REGISTRY.items():
+        c = by[name]
+        fn = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-') + '.stories.ts'
+        open(os.path.join(OUT, fn), 'w').write(render(c, spec))
+    print(f'wrote {len(REGISTRY)} stories to {OUT}')
+
+if __name__ == '__main__': main()
