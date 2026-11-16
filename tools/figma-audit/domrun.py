@@ -27,7 +27,7 @@ with sync_playwright() as p:
     for sid in ids:
         try:
             pg.goto(f'http://127.0.0.1:{port}/iframe.html?id={sid}&viewMode=story&globals=theme:{theme}')
-            pg.wait_for_selector('#storybook-root > *', timeout=15000); pg.wait_for_timeout(700)
+            pg.wait_for_selector('#storybook-root > *', timeout=15000); pg.evaluate('document.fonts.ready.then(()=>1)'); pg.wait_for_function("[...document.querySelectorAll('#storybook-root ds-icon, #storybook-root .ds-icon')].every(e=>e.querySelector('svg'))", timeout=5000); pg.wait_for_timeout(1500)
             res[sid]=pg.evaluate(js, W.get(sid))
         except Exception as e: res[sid]={'err':str(e)[:200]}
     b.close()

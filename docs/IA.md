@@ -8,6 +8,7 @@ Figma (components, tokens)
   -> src/app/ds/*.ts  Angular components     (scripts/build_components.py), one per component,
                                               one typed @Input() per Figma property
   -> src/stories/*.stories.ts                (scripts/build_stories.py), render those components
+  -> src/stories/foundations-*.stories.ts    (scripts/build_foundations.py): colour, type, spacing and shape, icons
   -> ia/pages/*.json  -> IaPage renderer     (scripts/validate_ia.py, src/app/ia/ia-page.ts)
 ```
 

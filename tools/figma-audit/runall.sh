@@ -24,6 +24,8 @@ PY
 python3 - <<'PY'
 import json,sys
 r=json.load(open('report.json'))
+for sid,ls in list(r['light'].items())[:12]:
+  print('DIFF',sid,[l[:150] for l in ls[:3]])
 n=sum(len(v) for t in r.values() for v in t.values())
 print('FIDELITY', 'PASS: every story matches Figma' if n==0 else f'FAIL: {n} stories differ from Figma')
 sys.exit(1 if n else 0)
