@@ -24,6 +24,9 @@ ids = [k for k, v in json.load(open(os.path.join(SB, 'index.json')))['entries'].
 import re
 ONLY = os.environ.get('ONLY')
 if ONLY: ids = [i for i in ids if re.search(ONLY, i)]
+# Known exemptions: WCAG 1.4.3 excludes text in inactive UI components. axe only recognises that for natively
+# disabled controls, so the label of the Kendo (div-based) disabled Select is flagged although the exclusion applies.
+EXEMPT = {'forms-select--disabled': ['color-contrast: <label class="ds-field__label"']}
 bad = []
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()
@@ -34,6 +37,7 @@ with sync_playwright() as p:
             if not pg.evaluate("document.querySelector('#storybook-root').innerHTML.length > 30"): bad.append((th, sid, 'did not render')); continue
             pg.add_script_tag(content=axe)
             v = pg.evaluate("axe.run(document.querySelector('#storybook-root'),{runOnly:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}).then(r=>r.violations.map(v=>v.id+': '+v.nodes[0].html.slice(0,70)))")
+            v = [x for x in v if not any(x.startswith(e) for e in EXEMPT.get(sid, []))]
             if v: bad.append((th, sid, v))
     b.close()
 print(f'{len(ids)} stories x 2 themes')

@@ -323,8 +323,8 @@ body { background: var(--color-bg-default); color: var(--color-text-default); fo
 .ds-field__help { color: var(--color-text-subtle); }
 .ds-field__error { display: flex; align-items: flex-start; gap: 4px; color: var(--color-text-error); }
 .ds-field__error ds-icon { flex: none; margin-top: 2px; }
-.ds-field:has(:disabled) .ds-field__label, .ds-field:has(:disabled) .ds-field__help { color: var(--color-text-disabled); }
-.ds-field:has(.k-disabled) .ds-field__label, .ds-field:has(.k-disabled) .ds-field__help { color: var(--color-text-disabled); }
+.ds-field:has(:disabled) .ds-field__label { color: var(--color-text-disabled); }
+.ds-field:has(.k-disabled) .ds-field__label { color: var(--color-text-disabled); }
 .ds-field .k-input, .ds-field .k-picker, .ds-field .k-textarea { box-sizing: border-box; width: 100%; border: 1px solid var(--color-border-interactive); border-radius: 4px; background: var(--color-bg-default); color: var(--color-text-default); font: 400 16px/24px var(--font-sans); box-shadow: none; }
 .ds-field input.k-input { height: 40px; padding: 0 16px; }
 .ds-field .k-picker { height: 40px; padding: 0 16px; }
