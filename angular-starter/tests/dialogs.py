@@ -37,7 +37,7 @@ with sync_playwright() as p:
     SJ = J.replace("const t=q('.k-dialog-title')","const t=q('.k-dialog-title')")  # reuse helper scope
     SEARCH = '''(()=>{const d=document.querySelector('.k-dialog');const o=d.getBoundingClientRect();const R=e=>{const b=e.getBoundingClientRect();return [b.x-o.x,b.y-o.y,b.width,b.height].map(v=>Math.round(v*10)/10)};const q=s=>d.querySelector(s);const g=s=>{const e=q(s);return e&&R(e)};
     return {size:[o.width,o.height],head:g('.ds-sm__head'),field:g('.ds-sm__field'),close:g('.ds-sm__close'),group:g('.ds-sm__group'),rowicon:g('.ds-sm__row ds-icon'),rowt:g('.ds-sm__t'),pill:g('.ds-pill'),hints:g('.ds-sm__hints'),eicon:g('.ds-sm__empty ds-icon'),etitle:g('.ds-sm__etitle'),ebody:g('.ds-sm__ebody'),ebtn:g('.ds-sm__empty .k-button')}})()'''
-    pg.click('button:has-text("Search") >> nth=0'); pg.wait_for_timeout(300); pg.keyboard.type('forces'); pg.wait_for_timeout(200)
+    pg.click('button[aria-label="Search"]'); pg.wait_for_timeout(300); pg.keyboard.type('forces'); pg.wait_for_timeout(200)
     m = pg.evaluate(SEARCH); print(m)
     check('Search is 640 wide, header 73 high with the field at 24,16 (515x40)', m['size'][0] == 640 and m['head'] == [0, 0, 640, 73] and m['field'] == [24, 16, 515, 40], (m['head'], m['field']))
     check('Search Close at x567', m['close'][0] == 567, m['close'])

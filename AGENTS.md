@@ -1,0 +1,60 @@
+# AGENTS.md: working in the IB Design System Proposal
+
+For AI agents (and people) changing or using this repo. Figma is the source of truth. Everything else is generated from it or checked against it. A change is finished only when Figma, `dist/system.json`, Storybook and the Angular starter agree 1:1.
+
+## The chain
+
+Figma file `UGZuKne5bQ3y78xC8TP6am` → `scripts/components_manifest.py` → `dist/system.json` → generated Angular components (`angular-starter/src/app/ds/*.ts`, selector `ds-*`) and Storybook stories (`angular-starter/src/stories`) → the Angular + Kendo starter app. Tokens come from `scripts/build.py` (colour) and `scripts/build_foundations.py` (everything else) into `dist/`.
+
+Never hand-edit generated files (`dist/*`, `src/app/ds/*`, `src/stories/*`, `docs/REFERENCE.md`, `code-connect/*`). Change the generator or its input, then rebuild.
+
+## Using the system (building a page)
+
+1. Use `ds-*` components from `angular-starter/src/app/ds` (`import { DsX } from './ds/x'`). Inputs are named after the Figma properties in camelCase; content inputs (labels, rows, links) carry the text. Outputs are real events (`rowAction`, `searchClick`, `selectedChange`).
+2. Use token classes, never raw values: `bg-default`, `text-subtle`, `border-interactive`, `rounded-control`, `px-inset-md`. The full list is in `dist/system.json`; component rules and states are in `docs/REFERENCE.md`.
+3. Overlays (dialogs, menus, popups) stay Kendo: use `kendo-dialog` and `kendo-contextmenu`. `ds-dialog` and `ds-search-modal` are visual specs, not behaviour. The starter shows the anatomy to copy: class `ds-dlg-confirm` for a Dialog, the default for a Modal, `ds-sm__*` markup inside a Kendo dialog for Search.
+4. Component widths in Figma are fixed. In a real page wrap them in an element with class `ds-fluid` so they fill their container.
+5. Always: underline in-text links, give every interactive element a focus ring, never rely on colour alone. WCAG 2.2 AAA text contrast is a build contract.
+
+## Changing the system (the loop)
+
+1. **Figma first.** Make the change in the Figma file, bound to variables and text styles (no raw values).
+2. **Manifest.** Add or edit the component in `scripts/components_manifest.py` (`figma_node`, `props` with every VARIANT/BOOLEAN/TEXT property, `tokens`, `a11y`). Behaviour and markup go in `scripts/stories_extra.py` (EXTRA) and `scripts/stories_icons.py` (`apply(R)` patches; `_r(t, old, new)` must stay idempotent).
+3. **Truth.** Extract the Figma geometry into `tools/figma-audit/fx_*.json` (keys `Component|story-suffix`) and add the story to `tools/figma-audit/manifest.json` with every property spelled out.
+4. **Build and verify:**
+
+```
+python3 scripts/build.py                  # tokens; fails on a contrast regression
+python3 scripts/build_reference.py        # dist/system.json + docs/REFERENCE.md
+python3 scripts/build_stories.py          # NEVER hide its errors: a silent failure empties src/stories
+python3 scripts/build_components.py
+python3 scripts/build_code_connect.py
+cd angular-starter && npx ng run angular-starter:build-storybook && cd ..
+bash tools/figma-audit/runall.sh          # must print FIDELITY PASS (0 diffs vs Figma)
+```
+
+5. **Tests.**
+   - Axe: `cd tests/a11y && ONLY='<story-id regex>' python3 stories.py` (full run is long; run in chunks). Exemptions live in the `EXEMPT` dict with a reason.
+   - Starter: `npx ng build`, serve `angular-starter/dist/angular-starter/browser` on port 8770, then `python3 angular-starter/tests/starter.py` (behaviour) and `python3 angular-starter/tests/dialogs.py` (Kendo dialog geometry against Figma).
+   - Storybook static build is served on port 8771 for the audit and axe.
+6. **Commit** only when the user confirms. Commit messages end with the Co-Authored-By and Claude-Session lines.
+
+## Fidelity audit (how 1:1 is enforced)
+
+`tools/figma-audit` compares every story's DOM (boxes, text, icons, fills, strokes, radii, typography, tokens) with Figma truth and fails on any difference. If it flags something, fix the DOM or the Figma file; do not widen the ALLOW list in `compare.py` without a reason. `rep.py <story-id-prefix>` shows one component's report. Timeouts ("NO DOM") under load are flaky: rerun.
+
+## Gotchas
+
+- Build order matters: `build_reference` → `build_stories` → `build_components`. A props key equal to an input name becomes a `<name>View` getter in the component.
+- Kendo quirks that cost time: `cssClass` only works on service-opened dialogs, so put a class on the `<kendo-dialog>` host and select `.cls .k-dialog`. `.ds-search` is already a class of the search field; do not reuse it. Kendo adds negative margins to the dialog title and titlebar actions.
+- WCAG 1.4.3 exempts inactive text, but axe only recognises native disabled controls, so div-based disabled Select and Switch labels are listed in `EXEMPT`.
+- Figma screenshot URLs cannot be downloaded from the sandbox. Verify Figma numerically through `use_figma`.
+- The Table border is an inside stroke in Figma, so the DOM uses a 1px border with a -1px margin on the content to keep positions identical.
+
+## Code Connect
+
+`scripts/build_code_connect.py` writes one parserless template per component to `code-connect/*.figma.ts` and `figma.config.json`. They only take effect after the Figma file is published as a library and `npx figma connect publish` is run with a Figma token (Organization or Enterprise plan). Until then the MCP `get_code_connect_suggestions` reports "No published components".
+
+## Where to read more
+
+`README.md` (package map), `CONTRIBUTING.md` (checklists and definition of done), `docs/FIDELITY.md` (what the audit covers), `docs/KENDO.md` (component to Kendo mapping), `docs/MARKUP.md` (reference markup), `docs/VERIFICATION.md` (what was tested), `FOUNDATIONS.md`, `CONTRAST.md`.

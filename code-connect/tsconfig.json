@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "types": [
+      "@figma/code-connect/figma-types"
+    ],
+    "strict": true,
+    "noEmit": true
+  }
+}

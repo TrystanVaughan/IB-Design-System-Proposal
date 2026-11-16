@@ -1,0 +1,15 @@
+// url=https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/IB-Design-System-Proposal?node-id=301-3327
+// source=angular-starter/src/app/ds/radio-group.ts
+// component=DsRadioGroup
+import figma from 'figma'
+const instance = figma.selectedInstance
+const state = instance.getEnum("State", { "Default": "Default", "Error": "Error" })
+const legend = instance.getString("Legend")
+const hint = instance.getString("Hint")
+
+export default {
+  example: figma.code`<ds-radio-group state="${state}" legend="${legend}" hint="${hint}" />`,
+  imports: ["import { DsRadioGroup } from './ds/radio-group'"],
+  id: "radio-group",
+  metadata: { nestable: true },
+}

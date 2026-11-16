@@ -1,12 +1,4 @@
-<header class="bg-default border-b border-default">
-  <div class="mx-auto max-w-[1200px] flex items-center gap-stack-lg px-inset-lg min-h-(--layout-header-height)">
-    <span class="grid place-items-center size-control-md rounded-control bg-brand-strong text-brand-on-strong type-label" aria-hidden="true">EP</span>
-    <span class="type-heading-5 text-default flex-1">Example Programme</span>
-    <button type="button" class="inline-flex items-center gap-stack-sm min-h-target-comfortable px-inset-md rounded-control border border-interactive type-label text-default hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" aria-haspopup="dialog" (click)="remember(); searchOpen.set(true)">
-      <ds-icon name="search" /> Search
-    </button>
-  </div>
-</header>
+<ds-app-header class="ds-fluid" variant="Educator" productName="Example Programme" [showUserName]="false" [showUtilityBar]="false" [navItems]="[]" (searchClick)="remember(); searchOpen.set(true)" />
 
 <main class="ds-fluid mx-auto max-w-[1200px] px-inset-lg py-section-sm flex flex-col gap-stack-xl">
   <ds-page-header title="Resource library" intro="Find teaching guides and worksheets, then preview, update or share them." [showBreadcrumb]="false" [showLastReviewed]="false" [showActions]="false" />

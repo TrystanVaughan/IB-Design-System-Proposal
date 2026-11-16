@@ -154,6 +154,7 @@ EXTRA.update({
              ('sectionTabs', '{ label: string; current?: boolean }[]', "[{ label: 'Curriculum resources' }, { label: 'Professional learning', current: true }, { label: 'Support' }]", 'Programme: the section tabs under the utility bar. Pass [] for none; they are optional.'),
              ('utilityLinks', 'string[]', "['Main site', 'News', 'Events', 'Support', 'Contact us']", 'Programme: links in the Utility bar. Pass [] to drop the bar.'),
              ('userLabel', 'string', "'Marker 4417'", 'Assessment: the signed-in user shown beside the account icon.')],
+    outputs=[('searchClick', 'void', 'Educator: fires when the Search button is pressed. Open your search dialog here.')],
     template="""<header class="ds-ahw">
       <div *ngIf="variant === 'Programme' && util && utilityLinks.length" class="ds-ah__util"><nav aria-label="Utility"><a *ngFor="let l of utilityLinks" href="#" (click)="$event.preventDefault()">{{ l }}</a></nav></div>
       <div class="ds-ah" [class.is-assessment]="variant === 'Assessment'" [class.is-programme]="variant === 'Programme'">
@@ -162,7 +163,7 @@ EXTRA.update({
         <nav *ngIf="variant === 'Educator' && tabsOn && navItems.length" class="ds-ah__nav" aria-label="Primary"><a *ngFor="let n of navItems" href="#" [attr.aria-current]="n.current ? 'page' : null" (click)="$event.preventDefault()">{{ n.label }}</a></nav>
         <nav *ngIf="variant === 'Programme' && tabsOn && sectionTabs.length" class="ds-ah__tabs" aria-label="Sections"><a *ngFor="let t of sectionTabs" href="#" class="ds-ah__tab" [class.is-current]="t.current && !open" [attr.aria-current]="t.current && !open ? 'page' : null" (click)="$event.preventDefault()">{{ t.label }}</a></nav>
         <span class="ds-ah__spacer"></span>
-        <ng-container *ngIf="variant === 'Educator'"><button kendoButton fillMode="flat" type="button" aria-label="Search" class="ds-ah__search"><ds-icon name="search" /></button><button *ngIf="user" kendoButton type="button" themeColor="primary">Sign in</button></ng-container>
+        <ng-container *ngIf="variant === 'Educator'"><button kendoButton fillMode="flat" type="button" aria-label="Search" aria-haspopup="dialog" class="ds-ah__search" (click)="searchClick.emit()"><ds-icon name="search" /></button><button *ngIf="user" kendoButton type="button" themeColor="primary">Sign in</button></ng-container>
         <span *ngIf="variant === 'Assessment' && user" class="ds-ah__user">{{ userLabel }}</span>
         <ds-icon *ngIf="variant === 'Assessment'" name="user" size="md" />
         <button *ngIf="variant === 'Programme'" kendoButton fillMode="flat" type="button" aria-label="Account" class="ds-ah__acct"><ds-icon name="user" size="md" /></button>
