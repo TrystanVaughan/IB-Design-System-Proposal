@@ -24,3 +24,11 @@ The Storybook output follows the sensible reading, and the audit allowlists thes
 ## Known axe flags
 
 Four disabled-state stories fail colour contrast: Select, Switch, Text input and Textarea. Figma colours their label and help text `text/disabled`. WCAG exempts inactive controls but does not clearly cover help text. Decision: stay 1:1 with Figma and revisit if the token changes.
+
+## Findings from the App header / Error summary pass
+
+- **Figma default drift.** Figma's real variant default can differ from `system.json`. Error summary's default is now `3` links (it was wrong in the manifest, so "One" looked identical to "Three"). Every VARIANT/BOOLEAN prop is now spelled out in the audit manifest.
+- **App header coverage gap closed.** Assessment and Programme variants, their toggles and the open-menu state are now audited. Nav items and section tabs are optional in code.
+- **Educator toggles.** Figma ignores `Show section tabs` on Educator. Code honours it (`navItems=[]` or the toggle hides the nav). That is a superset of Figma, so Figma should gain the toggle.
+- **Mega menu is fluid.** It responds to its container width (container queries), so it is not a fixed-width frame.
+- **Known gaps.** No story for Mega menu "Narrow open". 242 stories cover 608 Figma variants (mostly interaction states). 41 of 298 Figma props are not exposed as inputs, mostly BOOLEAN and INSTANCE_SWAP.

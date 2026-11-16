@@ -1,9 +1,11 @@
+import os as _os
+HERE=_os.path.dirname(_os.path.abspath(__file__)); REPO=_os.path.abspath(_os.path.join(HERE,'..','..'))
 import json,re,sys
 from collections import defaultdict
-sys.path.insert(0,'/tmp/figma_audit')
+sys.path.insert(0,HERE)
 from decode import load,slug
 m,F=load()
-V=json.load(open('/home/claude/colour-tokens/dist/figma-variables.json'))['collections']
+V=json.load(open(REPO+'/dist/figma-variables.json'))['collections']
 prim={v['name']:v['values']['Value'] for v in V[0]['variables']}
 sem={v['name']:v['values'] for v in V[1]['variables']}
 def resolve(tok,mode):
@@ -24,7 +26,7 @@ def parse(l):
     p=l.split(' ')
     return p
 def run(theme):
-    D=json.load(open(f'/tmp/figma_audit/dom_{theme}.json'))
+    D=json.load(open(f'{HERE}/dom_{theme}.json'))
     out=defaultdict(list)
     for e in m:
         ks=[f"{e['component']}|{x}" for x in (slug(e['story']), e['id'].split('--')[-1])]
@@ -144,12 +146,16 @@ def run(theme):
 if __name__=='__main__':
     res={t:run(t) for t in ('light','dark')}
     ALLOW={'forms-number-stepper--disabled':'ICON Icon @122.0,10.0','navigation-category-list--seven':'ICON Icon @8.0,230.0'}
+    # App header: Figma draws the Name button chevron as a bare 8x4 vector, not an Icon instance; the DOM uses the 20px chevron glyph.
+    for _s in ('programme-menu','programme-menu-open'): ALLOW['layout-app-header--'+_s]=('NOICON Vector @231.0,69.5','NOBOX F Tab_3 ')
+    # The stand-in font runs 0.5px narrower per text run than Figma's, so the third tab sits 2.5px early. Same 2px tolerance, accumulated over four runs.
+    for _s in ('programme','programme-without-utility-bar'): ALLOW['layout-app-header--'+_s]=('NOBOX F Tab_3 ',)
     for t_ in res:
         for sid_,ls_ in list(res[t_].items()):
             a_=ALLOW.get(sid_)
             if a_: res[t_][sid_]=[l for l in ls_ if not l.startswith(a_)]
             if not res[t_][sid_]: del res[t_][sid_]
-    json.dump(res,open('/tmp/figma_audit/report.json','w'),indent=1)
+    json.dump(res,open(HERE+'/report.json','w'),indent=1)
     from collections import Counter
     for t in res:
         c=Counter(); 

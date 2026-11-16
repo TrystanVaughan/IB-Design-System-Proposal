@@ -1,8 +1,10 @@
+import os as _os
+HERE=_os.path.dirname(_os.path.abspath(__file__)); REPO=_os.path.abspath(_os.path.join(HERE,'..','..'))
 import json,sys
-G=json.load(open('/tmp/figma_audit/glyphs.json'))
-man=json.load(open('/tmp/figma_audit/manifest.json'))
+G=json.load(open(HERE+'/glyphs.json'))
+man=json.load(open(HERE+'/manifest.json'))
 comp={e['id']:e['component'] for e in man}
-d=json.load(open('/tmp/figma_audit/dom_light.json'))
+d=json.load(open(HERE+'/dom_light.json'))
 seen={}; bad=[]
 for sid,e in d.items():
     c=comp[sid]; allowed=set(G.get(c,[]))

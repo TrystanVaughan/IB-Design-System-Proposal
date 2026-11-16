@@ -63,7 +63,7 @@ EXTRA = {
   'Table note': dict(imports=[], maps="", props="{ text: a.Text }",
     template='<p class="ds-tn">{{ text }}</p>', stories={'Default': {}}),
   'Error summary': dict(imports=[ICON], maps="const ALL = ['Enter a first name', 'Choose at least one subject', 'Enter a date in the format 12 3 2026'];",
-    props="{ links: ALL.slice(0, +a.Links === 2 ? 2 : 3) }",
+    props="{ links: ALL.slice(0, +a.Links) }",
     template='<div class="ds-error-summary" role="alert" tabindex="-1"><ds-icon name="circle-alert" /><div class="ds-error-summary__body"><h2>There is a problem</h2><ul><li *ngFor="let l of links"><a href="#" (click)="$event.preventDefault()">{{ l }}</a></li></ul></div></div>',
     stories={'One': {'Links': '1'}, 'Two': {'Links': '2'}, 'Three': {'Links': '3'}}),
   'File attachment row': dict(imports=[], maps="", props="{ name: a['File name'], error: a.State === 'Error' }",
@@ -149,9 +149,28 @@ EXTRA.update({
   'Sidebar': dict(imports=[ICON], skip=['Show spacer'], maps="", props="{ i3: a['Show item 3'], i4: a['Show item 4'], i5: a['Show item 5'], footer: a['Show footer item'] }",
     template='<nav class="ds-sb" aria-label="Sidebar"><p class="ds-sb__eyebrow">Assessment</p><a class="ds-sb__item is-current" href="#" aria-current="page" (click)="$event.preventDefault()"><ds-icon name="layout-dashboard" />Dashboard</a><a class="ds-sb__item" href="#" (click)="$event.preventDefault()"><ds-icon name="file-text" />Scripts</a><a *ngIf="i3" class="ds-sb__item" href="#" (click)="$event.preventDefault()"><ds-icon name="users" />Candidates</a><a *ngIf="i4" class="ds-sb__item" href="#" (click)="$event.preventDefault()"><ds-icon name="chart-column" />Reports</a><a *ngIf="i5" class="ds-sb__item is-disabled" aria-disabled="true" href="#" (click)="$event.preventDefault()"><ds-icon name="settings" />Settings</a><a *ngIf="footer" class="ds-sb__item ds-sb__footer" href="#" (click)="$event.preventDefault()"><ds-icon name="circle-help" />Help</a></nav>',
     stories={'Default': {}, 'Short': {'Show item 3': False, 'Show item 4': False, 'Show item 5': False}}),
-  'App header': dict(imports=[ICON, ('ButtonComponent', KB)], skip=['Name state', 'Name opens menu', 'Menu button', 'Show section tabs', 'Show utility bar'], maps="", props="{ name: a['Product name'], user: a['Show user name'] }",
-    template='<header class="ds-ah"><span class="ds-ah__mark" aria-hidden="true"></span><strong class="ds-ah__name">{{ name }}</strong><nav class="ds-ah__nav" aria-label="Primary"><a href="#" (click)="$event.preventDefault()">Teaching</a><a href="#" (click)="$event.preventDefault()">Professional learning</a><a href="#" aria-current="page" (click)="$event.preventDefault()">School resources</a></nav><span class="ds-ah__spacer"></span><button kendoButton fillMode="flat" type="button" aria-label="Search" class="ds-ah__search"><ds-icon name="search" /></button><button *ngIf="user" kendoButton type="button" themeColor="primary">Sign in</button></header>',
-    stories={'Educator': {'Show utility bar': False}, 'With utility bar': {}}),
+  'App header': dict(imports=[ICON, ('ButtonComponent', KB)], skip=['Menu button'], keep={'Name state': ['Open']}, maps="", props="{ name: a['Product name'], user: a['Show user name'], util: a['Show utility bar'], tabsOn: a['Show section tabs'], menu: a['Name opens menu'], open: a['Name state'] === 'Open' }",
+    content=[('navItems', '{ label: string; current?: boolean }[]', "[{ label: 'Teaching' }, { label: 'Professional learning' }, { label: 'School resources', current: true }]", 'Educator: the links beside the name. Pass [] for none; they are optional.'),
+             ('sectionTabs', '{ label: string; current?: boolean }[]', "[{ label: 'Curriculum resources' }, { label: 'Professional learning', current: true }, { label: 'Support' }]", 'Programme: the section tabs under the utility bar. Pass [] for none; they are optional.'),
+             ('utilityLinks', 'string[]', "['Main site', 'News', 'Events', 'Support', 'Contact us']", 'Programme: links in the Utility bar. Pass [] to drop the bar.'),
+             ('userLabel', 'string', "'Marker 4417'", 'Assessment: the signed-in user shown beside the account icon.')],
+    template="""<header class="ds-ahw">
+      <div *ngIf="variant === 'Programme' && util && utilityLinks.length" class="ds-ah__util"><nav aria-label="Utility"><a *ngFor="let l of utilityLinks" href="#" (click)="$event.preventDefault()">{{ l }}</a></nav></div>
+      <div class="ds-ah" [class.is-assessment]="variant === 'Assessment'" [class.is-programme]="variant === 'Programme'">
+        <button *ngIf="variant === 'Programme' && menu; else plainName" type="button" class="ds-ah__namebtn" [class.is-open]="open" [attr.aria-expanded]="open"><span class="ds-ah__mark" aria-hidden="true"></span><strong class="ds-ah__name">{{ name }}</strong><ds-icon [name]="open ? 'chevron-up' : 'chevron-down'" size="md" /></button>
+        <ng-template #plainName><span class="ds-ah__mark" aria-hidden="true"></span><strong class="ds-ah__name">{{ name }}</strong></ng-template>
+        <nav *ngIf="variant === 'Educator' && tabsOn && navItems.length" class="ds-ah__nav" aria-label="Primary"><a *ngFor="let n of navItems" href="#" [attr.aria-current]="n.current ? 'page' : null" (click)="$event.preventDefault()">{{ n.label }}</a></nav>
+        <nav *ngIf="variant === 'Programme' && tabsOn && sectionTabs.length" class="ds-ah__tabs" aria-label="Sections"><a *ngFor="let t of sectionTabs" href="#" class="ds-ah__tab" [class.is-current]="t.current && !open" [attr.aria-current]="t.current && !open ? 'page' : null" (click)="$event.preventDefault()">{{ t.label }}</a></nav>
+        <span class="ds-ah__spacer"></span>
+        <ng-container *ngIf="variant === 'Educator'"><button kendoButton fillMode="flat" type="button" aria-label="Search" class="ds-ah__search"><ds-icon name="search" /></button><button *ngIf="user" kendoButton type="button" themeColor="primary">Sign in</button></ng-container>
+        <span *ngIf="variant === 'Assessment' && user" class="ds-ah__user">{{ userLabel }}</span>
+        <ds-icon *ngIf="variant === 'Assessment'" name="user" size="md" />
+        <button *ngIf="variant === 'Programme'" kendoButton fillMode="flat" type="button" aria-label="Account" class="ds-ah__acct"><ds-icon name="user" size="md" /></button>
+      </div></header>""",
+    stories={'Educator': {'Show utility bar': False}, 'Assessment': {'Variant': 'Assessment'}, 'Programme': {'Variant': 'Programme'},
+             'Programme menu': {'Variant': 'Programme', 'Name opens menu': True}, 'Programme menu open': {'Variant': 'Programme', 'Name opens menu': True, 'Name state': 'Open'},
+             'Programme without tabs': {'Variant': 'Programme', 'Show section tabs': False}, 'Programme without utility bar': {'Variant': 'Programme', 'Show utility bar': False},
+             'Programme minimal': {'Variant': 'Programme', 'Show utility bar': False, 'Show section tabs': False}}),
   'Segment': dict(imports=[ICON], drop={'State': ['Hover', 'Focus']}, maps="", props="{ label: a.Label, on: a.Selected === 'On' }",
     template='<button type="button" class="ds-segment" [class.is-on]="on" [attr.aria-pressed]="on"><ds-icon *ngIf="on" name="check" size="sm" />{{ label }}</button>',
     stories={'Off': {}, 'On': {'Selected': 'On'}}),
@@ -253,7 +272,7 @@ EXTRA.update({
     stories={'Desktop': {}, 'Tablet': {'Breakpoint': 'Tablet'}, 'Mobile': {'Breakpoint': 'Mobile'}}),
   'Mega menu': dict(imports=[ICON], maps="const CATS = [['Overview', 'graduation-cap'], ['Teaching', 'award'], ['Assessment', 'list'], ['Support', 'user'], ['Training', 'users']];",
     props="{ layout: a.Layout, narrow: a.Layout === 'Narrow', wide: a.Layout === 'Wide', title: a['Menu title'], cat: a['Category title'], l1: a['Show list 1'], l2: a['Show list 2'], l3: a['Show list 3'], top: a['Show top resources'], sw: a['Show programme switcher'], cats: CATS }",
-    template="""<div class="ds-mg" [attr.data-layout]="layout" role="navigation" aria-label="Mega menu">
+    template="""<div class="ds-mgw" [attr.data-layout]="layout"><div class="ds-mg" [attr.data-layout]="layout" role="navigation" aria-label="Mega menu">
       <div *ngIf="narrow" class="ds-mg__head"><span class="ds-mg__title">{{ title }}</span><button type="button" class="ds-mg__x" aria-label="Close menu"><ds-icon name="x" size="md" /></button></div>
       <div class="ds-mg__panels">
         <div class="ds-mg__side">
@@ -267,10 +286,10 @@ EXTRA.update({
         <nav *ngIf="top" class="ds-mg__res" aria-label="Top resources"><div class="ds-mg__rt"><ds-icon name="award" size="lg" /><span>Top resources</span></div><a class="ds-mg__row" href="#" (click)="$event.preventDefault()">Getting started guide</a><a class="ds-mg__row" href="#" (click)="$event.preventDefault()">Glossary of terms</a><a class="ds-mg__row" href="#" (click)="$event.preventDefault()">Programme overview</a></nav>
       </div>
       <div *ngIf="sw" class="ds-mg__switch"><span class="ds-mg__swl">Switch programme</span><a class="ds-mg__sw" href="#" (click)="$event.preventDefault()">Primary Years Programme</a><a class="ds-mg__sw" href="#" (click)="$event.preventDefault()">Diploma Programme</a><a class="ds-mg__sw" href="#" (click)="$event.preventDefault()">Career-related Programme</a></div>
-    </div>""",
+    </div></div>""",
     stories={'Wide': {}, 'Medium': {'Layout': 'Medium'}, 'Narrow': {'Layout': 'Narrow'}}),
-  'Breadcrumb': dict(imports=[ICON], maps="", props="{ mids: a.Levels === 'Collapsed' ? ['…', 'Section'] : Array.from({ length: +a.Levels - 1 }, () => 'Section'), cur: a['Current page'] }",
-    template='<nav class="ds-bc" aria-label="Breadcrumb"><ol><li><a href="#" aria-label="Home" (click)="$event.preventDefault()"><ds-icon name="home" size="lg" /></a></li><li *ngFor="let m of mids" class="ds-bc__item"><ds-icon name="chevron-right" size="lg" /><a href="#" (click)="$event.preventDefault()">{{ m }}</a></li><li class="ds-bc__item"><ds-icon name="chevron-right" size="lg" /><span aria-current="page">{{ cur }}</span></li></ol></nav>',
+  'Breadcrumb': dict(imports=[ICON], maps="", outputs=[('showMore', 'void', 'Collapsed: the ellipsis button was pressed; reveal the hidden levels.')], props="{ mids: a.Levels === 'Collapsed' ? ['…', 'Section'] : Array.from({ length: +a.Levels - 1 }, () => 'Section'), cur: a['Current page'] }",
+    template='<nav class="ds-bc" aria-label="Breadcrumb"><ol><li><a href="#" aria-label="Home" (click)="$event.preventDefault()"><ds-icon name="home" size="lg" /></a></li><li *ngFor="let m of mids" class="ds-bc__item"><ds-icon name="chevron-right" size="lg" /><button *ngIf="m === \'…\'; else lnk" type="button" class="ds-bc__more" aria-label="Show more levels" (click)="showMore.emit()">…</button><ng-template #lnk><a href="#" (click)="$event.preventDefault()">{{ m }}</a></ng-template></li><li class="ds-bc__item"><ds-icon name="chevron-right" size="lg" /><span aria-current="page">{{ cur }}</span></li></ol></nav>',
     stories={'ThreeLevels': {'Levels': '3'}, 'FourLevels': {'Levels': '4'}, 'Collapsed': {'Levels': 'Collapsed'}}),
   'Badge': dict(imports=[], skip=['Leading icon', 'Trailing icon'],
     maps="const TONE: Record<string, string> = { Neutral: 'neutral', Info: 'info', Success: 'success', Warning: 'warning', Error: 'error', PYP: 'pyp', MYP: 'myp', DP: 'dp', CP: 'cp' };\nconst TEXT: Record<string, string> = { Neutral: 'Draft', Info: 'In review', Success: 'Marked', Warning: 'Moderation due', Error: 'Overdue', PYP: 'PYP', MYP: 'MYP', DP: 'DP', CP: 'CP' };",

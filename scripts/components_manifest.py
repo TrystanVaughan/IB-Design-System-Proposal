@@ -71,7 +71,7 @@ COMPONENTS = [
   a11y="A fieldset with a legend, never a heading. The error message is linked with aria-describedby."),
  dict(name="Error summary", group="Forms", figma_node="284:10297", variants=3,
   purpose="Lists every problem after a failed submit, at the top of the form. Each message is a link to its field. An error icon leads the box and the title and the links are body text colour (text/default); the links are always underlined, because blue on the red tint is hard to read. Links = 1, 2 or 3 sets the list length; duplicate a link for more.",
-  props={"Links": var("1", "2", "3")},
+  props={"Links": var("1", "2", "3", default="3")},
   tokens=["feedback/error/bg", "feedback/error/border", "icon/error", "text/default", "radius/surface", "space/inset/md", "space/stack/sm"],
   text_styles=["Heading/5"], tailwind="bg-feedback-error border border-feedback-error text-default rounded-surface p-inset-md gap-stack-sm", kendo="none; plain markup",
   a11y="Focus moves to the summary on load (role=alert or tabindex -1). Links are underlined, text/default, and go to the field with the problem."),

@@ -1,16 +1,18 @@
+import os as _os
+HERE=_os.path.dirname(_os.path.abspath(__file__)); REPO=_os.path.abspath(_os.path.join(HERE,'..','..'))
 import http.server, socketserver, threading, sys, json
 from functools import partial
 from playwright.sync_api import sync_playwright
-SB='/home/claude/colour-tokens/angular-starter/dist/storybook'
+SB=REPO+'/angular-starter/dist/storybook'
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 srv=socketserver.ThreadingTCPServer(('127.0.0.1',0),partial(Q,directory=SB)); port=srv.server_address[1]
 threading.Thread(target=srv.serve_forever,daemon=True).start()
 theme, part, nparts, out = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
-ids=[m['id'] for m in json.load(open('/tmp/figma_audit/manifest.json'))]
+ids=[m['id'] for m in json.load(open(HERE+'/manifest.json'))]
 ids=ids[part::nparts]
-js=open('/tmp/figma_audit/domx.js').read()
-import sys; sys.path.insert(0,'/tmp/figma_audit')
+js=open(HERE+'/domx.js').read()
+import sys; sys.path.insert(0,HERE)
 from decode import load,slug
 m_,F_=load()
 W={}
@@ -21,7 +23,7 @@ for e in m_:
             W[e['id']]=float(F_[k][0].split(' ')[1]); break
 res={}
 with sync_playwright() as p:
-    b=p.chromium.launch(); pg=b.new_page(viewport={'width':1240,'height':900})
+    b=p.chromium.launch(); pg=b.new_page(viewport={'width':1400,'height':900})
     for sid in ids:
         try:
             pg.goto(f'http://127.0.0.1:{port}/iframe.html?id={sid}&viewMode=story&globals=theme:{theme}')
