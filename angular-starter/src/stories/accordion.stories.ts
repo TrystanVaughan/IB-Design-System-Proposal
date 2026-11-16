@@ -18,7 +18,7 @@ const meta: Meta<Args> = {
   args: { "Open": "Off", "State": "Default", "Tone": "Default", "Title": "Unit plans", "Subtitle": "Subject specific", "Show subtitle": true, "Body": "Body text that explains the section. Replace with your own content." },
   render: (args) => {
     const a: any = args;
-    return { props: { title: a.Title, subtitle: a['Show subtitle'] ? a.Subtitle : '', body: a.Body, expanded: a.Open === 'On', bg: TONE[a.Tone] }, template: "<kendo-expansionpanel style=\"width:28rem\" [title]=\"title\" [subtitle]=\"subtitle\" [expanded]=\"expanded\" [style.background]=\"bg\"><p style=\"margin:0;color:var(--color-text-default)\">{{ body }}</p></kendo-expansionpanel>" };
+    return { props: { title: a.Title, subtitle: a['Show subtitle'] ? a.Subtitle : '', body: a.Body, expanded: a.Open === 'On', bg: TONE[a.Tone] }, template: "<kendo-expansionpanel style=\"width:25rem\" [title]=\"title\" [subtitle]=\"subtitle\" [expanded]=\"expanded\" [style.background]=\"bg\"><p style=\"margin:0;color:var(--color-text-default)\">{{ body }}</p></kendo-expansionpanel>" };
   },
 };
 export default meta;

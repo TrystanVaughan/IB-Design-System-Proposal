@@ -244,3 +244,81 @@ textarea.k-textarea { padding: var(--spacing-inset-sm) var(--spacing-inset-md); 
 .ds-form-panel { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-stack-lg); width: 24rem; padding: var(--spacing-inset-lg); border: 1px solid var(--color-border-interactive); border-radius: var(--radius-control); color: var(--color-text-default); }
 .ds-form-panel h2 { margin: 0; font: 700 1.5rem/2rem var(--font-sans); }
 .ds-form-panel label { display: flex; flex-direction: column; gap: var(--spacing-stack-xs); width: 100%; }
+
+/* ---- Fidelity pass 2 (Figma 08 Components anatomy, read 2026-11-16) ---- */
+/* Alert: 560 wide, 16 pad, 12 gap; Title 14/20 semibold in the status colour, Message 14/20 */
+.k-notification { max-width: 560px; width: 560px; padding: var(--spacing-inset-md); gap: var(--spacing-stack-md); align-items: flex-start; border-radius: 8px; font: var(--type-body-sm-weight) var(--type-body-sm-size)/var(--type-body-sm-leading) var(--type-body-sm-family); }
+.ds-alert__text { display: flex; flex-direction: column; gap: var(--spacing-stack-xs); flex: 1; min-width: 0; }
+.ds-alert__title { font: var(--type-label-sm-weight) var(--type-label-sm-size)/var(--type-label-sm-leading) var(--type-label-sm-family); }
+.ds-alert__message { color: var(--color-text-default); }
+.k-notification-info .ds-alert__title { color: var(--color-feedback-info-text); }
+.k-notification-success .ds-alert__title { color: var(--color-feedback-success-text); }
+.k-notification-warning .ds-alert__title { color: var(--color-feedback-warning-text); }
+.k-notification-error .ds-alert__title { color: var(--color-feedback-error-text); }
+/* Card: 24 pad, 12 gap, radius 8, eyebrow 12/16 caps, title 20/28, body 14/20 */
+.k-card.ds-card { display: flex; flex-direction: column; gap: var(--spacing-stack-md); width: 20rem; padding: var(--spacing-inset-lg); border-radius: 8px; border: 1px solid var(--color-border-default); background: var(--color-bg-default); box-shadow: none; }
+.ds-card--raised { box-shadow: var(--shadow-2) !important; }
+.ds-card--selected { border: 2px solid var(--color-feedback-info-border) !important; background: var(--color-feedback-info-bg) !important; padding: calc(var(--spacing-inset-lg) - 1px) !important; }
+.ds-card__eyebrow { margin: 0; font: 600 12px/16px var(--font-sans); color: var(--color-feedback-info-text); text-transform: uppercase; }
+.ds-card__title { margin: 0; font: 600 20px/28px var(--font-sans); color: var(--color-text-default); }
+.ds-card__body { margin: 0; font: 400 14px/20px var(--font-sans); color: var(--color-text-default); }
+/* Dialog: 480, 24 pad, 16 gap, radius 12, title 24/32, body 16/24, actions gap 12 */
+.ds-dialog .k-dialog-titlebar { padding: var(--spacing-inset-lg) var(--spacing-inset-lg) 0; background: transparent; border: 0; }
+.ds-dialog .k-dialog-title { font: 600 24px/32px var(--font-sans); color: var(--color-text-default); }
+.ds-dialog .k-dialog-content { padding: var(--spacing-inset-md) var(--spacing-inset-lg) 0; font: 400 16px/24px var(--font-sans); }
+.ds-dialog .k-dialog-actions { padding: var(--spacing-inset-md) var(--spacing-inset-lg) var(--spacing-inset-lg); gap: var(--spacing-stack-md); border: 0; }
+/* Modal: header 16/24 pad, title 20/28, body 16/24 pad, footer 16/24 pad with top rule, gap 8 */
+.ds-modal .k-dialog-titlebar { padding: var(--spacing-inset-md) var(--spacing-inset-lg); background: transparent; border: 0; }
+.ds-modal .k-dialog-title { font: 600 20px/28px var(--font-sans); color: var(--color-text-default); }
+.ds-modal .k-dialog-content { padding: var(--spacing-inset-md) var(--spacing-inset-lg); font: 400 16px/24px var(--font-sans); }
+.ds-modal .k-dialog-actions { padding: var(--spacing-inset-md) var(--spacing-inset-lg); gap: var(--spacing-inset-sm); border: 0; border-top: 1px solid var(--color-bg-muted); }
+/* Progress: 320 wide, heading 14/20 semibold, 12px track (full radius, 1px border), fill */
+.ds-progress { display: flex; flex-direction: column; gap: var(--spacing-stack-xs); width: 20rem; color: var(--color-text-default); font: 600 14px/20px var(--font-sans); }
+.ds-progress__head { display: flex; justify-content: space-between; }
+.ds-progress__value { color: var(--color-text-subtle); }
+.ds-progress__track { height: 12px; border-radius: 9999px; background: var(--color-bg-muted); border: 1px solid var(--color-text-subtle); overflow: hidden; }
+.ds-progress__fill { height: 100%; background: var(--color-action-primary-bg); }
+.ds-progress__fill.is-ok { background: var(--color-feedback-success-text); }
+/* Skeleton: Line 320x12 r4, Block 320x120, Card 320x90 with 200x16 title + 270x12 line */
+.ds-skel { background: var(--color-bg-muted); width: 20rem; }
+.ds-skel--line { height: 12px; border-radius: 4px; }
+.ds-skel--block { height: 120px; }
+.ds-skel--card { display: flex; flex-direction: column; gap: 12px; height: 90px; padding: 24px 24px 0; background: var(--color-bg-default); border: 1px solid var(--color-border-default); box-sizing: border-box; }
+.ds-skel__title { display: block; width: 200px; height: 16px; background: var(--color-bg-muted); }
+.ds-skel__line { display: block; width: 270px; max-width: 100%; height: 12px; background: var(--color-bg-muted); }
+/* Badge: 4/8 pad, 4 gap, 12/16 semibold, full radius; subtle fills from feedback tokens */
+.k-chip { padding: 4px var(--spacing-inset-sm); gap: var(--spacing-stack-xs); border-radius: 9999px; min-height: 0; font: 600 12px/16px var(--font-sans); border: 1px solid var(--color-border-default); background: var(--color-bg-muted); color: var(--color-text-default); }
+.k-chip .k-chip-content { padding: 0; }
+.k-chip.k-chip-info { background: var(--color-feedback-info-bg); border-color: var(--color-feedback-info-border); color: var(--color-feedback-info-text); }
+.k-chip.k-chip-success { background: var(--color-feedback-success-bg); border-color: var(--color-feedback-success-border); color: var(--color-feedback-success-text); }
+.k-chip.k-chip-warning { background: var(--color-feedback-warning-bg); border-color: var(--color-feedback-warning-border); color: var(--color-feedback-warning-text); }
+.k-chip.k-chip-error { background: var(--color-feedback-error-bg); border-color: var(--color-feedback-error-border); color: var(--color-feedback-error-text); }
+/* Breadcrumb: 16/24, 8 gap, links in link colour, current page default */
+.k-breadcrumb { font: 400 16px/24px var(--font-sans); gap: var(--spacing-inset-sm); }
+/* Default-size Kendo buttons carry no k-button-md class, so the bridge min-height never applied */
+.k-button:not(.k-icon-button):not(.k-button-sm):not(.k-button-lg) { min-height: var(--spacing-control-md); }
+.ds-alert__title, .k-notification .ds-alert__title { font: 600 14px/20px var(--font-sans); }
+.k-notification .k-notification-actions { align-self: flex-start; }
+.k-notification .k-notification-close-action { width: 32px; height: 32px; margin: -6px -6px -6px 0; display: grid; place-items: center; border-radius: 4px; }
+.k-notification .k-notification-status { width: 20px; height: 20px; }
+.k-dialog .k-dialog-title { padding: 0; line-height: 32px; display: flex; align-items: center; min-height: 40px; }
+.ds-modal .k-dialog-title { line-height: 28px; }
+.k-dialog .k-dialog-titlebar-action.k-button { width: 40px; height: 40px; min-height: 40px; padding: 0; }
+.k-dialog .k-dialog-titlebar { align-items: center; gap: var(--spacing-stack-md); }
+.k-dialog .k-dialog-titlebar { height: auto; min-height: 0; flex: none; }
+.k-notification { box-shadow: none; }
+
+/* Tab: 8/16 pad, 14/20 semibold, subtle text, 1px muted rule; selected = default text + 4px primary underline */
+.k-tabstrip .k-tabstrip-items .k-tabstrip-item { border: 0; border-bottom: 1px solid var(--color-bg-muted); background: transparent; }
+.k-tabstrip .k-tabstrip-items .k-tabstrip-item .k-link { padding: var(--spacing-inset-sm) var(--spacing-inset-md); font: 600 14px/20px var(--font-sans); color: var(--color-text-subtle); }
+.k-tabstrip .k-tabstrip-items .k-tabstrip-item.k-active { border-bottom: 4px solid var(--color-action-primary-bg); }
+.k-tabstrip .k-tabstrip-items .k-tabstrip-item.k-active .k-link { color: var(--color-text-default); }
+/* Accordion: 16/24 pad, radius 8, 1px border, title 18/24 over subtitle 14/20, chevron 24 */
+.k-expander { border-radius: 8px; border: 1px solid var(--color-border-default); }
+.k-expander.k-expanded { border-color: var(--color-feedback-info-border); }
+.k-expander-header { display: grid; grid-template-columns: 1fr auto; column-gap: var(--spacing-stack-md); row-gap: var(--spacing-stack-xs); align-items: center; padding: var(--spacing-inset-md) var(--spacing-inset-lg); }
+.k-expander-header .k-spacer { display: none; }
+.k-expander-title { grid-column: 1; grid-row: 1; font: 600 18px/24px var(--font-sans); color: var(--color-text-default); }
+.k-expander-sub-title { grid-column: 1; grid-row: 2; font: 400 14px/20px var(--font-sans); color: var(--color-text-subtle); }
+.k-expander-indicator { grid-column: 2; grid-row: 1 / span 2; width: 24px; height: 24px; }
+.k-expander-content { padding: var(--spacing-stack-md) var(--spacing-inset-lg) var(--spacing-inset-md); font: 400 16px/24px var(--font-sans); }

@@ -20,7 +20,7 @@ const meta: Meta<Args> = {
   args: { "Type": "Default" },
   render: (args) => {
     const a: any = args;
-    return { props: { tone: a.Type === 'Destructive' ? 'error' : 'primary', title: a.Type === 'Destructive' ? 'Delete resource' : 'Open resource', action: a.Type === 'Destructive' ? 'Delete resource' : 'Open resource' }, template: "<kendo-dialog [title]=\"title\" [width]=\"400\"><p style=\"margin:0\">This is a short description of the decision the person is making.</p><kendo-dialog-actions layout=\"end\"><button kendoButton type=\"button\" fillMode=\"outline\">Cancel</button><button kendoButton type=\"button\" [themeColor]=\"tone\">{{ action }}</button></kendo-dialog-actions></kendo-dialog>" };
+    return { props: { tone: a.Type === 'Destructive' ? 'error' : 'primary', title: a.Type === 'Destructive' ? 'Delete these marks?' : 'Submit your marks?', body: a.Type === 'Destructive' ? 'This permanently removes the marks. This cannot be undone.' : 'Marks cannot be changed after you submit them.', action: a.Type === 'Destructive' ? 'Delete' : 'Submit' }, template: "<kendo-dialog class=\"ds-dialog\" [title]=\"title\" [width]=\"480\"><p style=\"margin:0\">{{ body }}</p><kendo-dialog-actions layout=\"end\"><button kendoButton type=\"button\" fillMode=\"outline\">Cancel</button><button kendoButton type=\"button\" [themeColor]=\"tone\">{{ action }}</button></kendo-dialog-actions></kendo-dialog>" };
   },
 };
 export default meta;

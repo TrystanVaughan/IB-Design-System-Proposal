@@ -20,7 +20,7 @@ const meta: Meta<Args> = {
   args: { "Size": "SM", "Title": "Edit your details", "Show footer": true, "Body": "Slot: the modal content" },
   render: (args) => {
     const a: any = args;
-    return { props: { title: a.Title, body: a.Body, footer: a['Show footer'], width: WIDTH[a.Size] }, template: "<kendo-dialog [title]=\"title\" [width]=\"width\"><p style=\"margin:0\">{{ body }}</p><kendo-dialog-actions *ngIf=\"footer\" layout=\"end\"><button kendoButton type=\"button\" fillMode=\"outline\">Cancel</button><button kendoButton type=\"button\" themeColor=\"primary\">Save</button></kendo-dialog-actions></kendo-dialog>" };
+    return { props: { title: a.Title, body: 'Changes apply to every course you are enrolled on. You can change them again at any time.', footer: a['Show footer'], width: WIDTH[a.Size] }, template: "<kendo-dialog class=\"ds-modal\" [title]=\"title\" [width]=\"width\"><p style=\"margin:0\">{{ body }}</p><kendo-dialog-actions *ngIf=\"footer\" layout=\"end\"><button kendoButton type=\"button\" fillMode=\"outline\">Cancel</button><button kendoButton type=\"button\" themeColor=\"primary\">Save changes</button></kendo-dialog-actions></kendo-dialog>" };
   },
 };
 export default meta;

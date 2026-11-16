@@ -19,7 +19,7 @@ const meta: Meta<Args> = {
   args: { "Variant": "Outlined", "Eyebrow": "PROFESSIONAL LEARNING", "Title": "Planning for inquiry", "Body": "A self-paced workshop on designing units of inquiry that connect subjects and build student agency." },
   render: (args) => {
     const a: any = args;
-    return { props: { eyebrow: a.Eyebrow, title: a.Title, body: a.Body, outline: a.Variant === 'Selected' ? 'var(--color-border-selected)' : 'var(--color-border-default)', shadow: a.Variant === 'Raised' ? 'var(--shadow-2)' : 'none', bw: a.Variant === 'Selected' ? '2px' : '1px' }, template: "<kendo-card style=\"width:22rem\" [style.border-color]=\"outline\" [style.border-width]=\"bw\" [style.box-shadow]=\"shadow\"><kendo-card-body><p style=\"margin:0;font-size:.75rem;letter-spacing:.08em;color:var(--color-text-subtle)\">{{ eyebrow }}</p><h3 style=\"margin:.25rem 0 .5rem;color:var(--color-text-default)\">{{ title }}</h3><p style=\"margin:0;color:var(--color-text-default)\">{{ body }}</p></kendo-card-body></kendo-card>" };
+    return { props: { eyebrow: a.Eyebrow, title: a.Title, body: a.Body, raised: a.Variant === 'Raised', selected: a.Variant === 'Selected' }, template: "<kendo-card class=\"ds-card\" [class.ds-card--raised]=\"raised\" [class.ds-card--selected]=\"selected\"><p class=\"ds-card__eyebrow\">{{ eyebrow }}</p><h3 class=\"ds-card__title\">{{ title }}</h3><p class=\"ds-card__body\">{{ body }}</p></kendo-card>" };
   },
 };
 export default meta;

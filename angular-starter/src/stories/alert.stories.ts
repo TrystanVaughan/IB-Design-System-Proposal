@@ -5,6 +5,7 @@ import { NotificationComponent } from '@progress/kendo-angular-notification';
 import { ButtonComponent } from '@progress/kendo-angular-buttons';
 
 const STYLE: Record<string, string> = { Info: 'info', Success: 'success', Warning: 'warning', Error: 'error' };
+const TITLE: Record<string, string> = { Info: 'Information', Success: 'Saved', Warning: 'Check before you continue', Error: 'Something went wrong' };
 
 type Args = Record<string, any>;
 const meta: Meta<Args> = {
@@ -19,7 +20,7 @@ const meta: Meta<Args> = {
   args: { "Variant": "Info", "Message": "Your changes have been recorded and will be visible to your team.", "Dismissible": true, "Action": false },
   render: (args) => {
     const a: any = args;
-    return { props: { type: { style: STYLE[a.Variant], icon: true }, message: a.Message, closable: a.Dismissible, action: a.Action }, template: "<kendo-notification [type]=\"type\" [closable]=\"closable\" [hideAfter]=\"0\" [notificationRole]=\"type.style === 'error' ? 'alert' : 'status'\" notificationLabel=\"Notification\"><span>{{ message }}</span><button *ngIf=\"action\" kendoButton type=\"button\" fillMode=\"flat\" style=\"margin-left:12px\">Undo</button></kendo-notification>" };
+    return { props: { type: { style: STYLE[a.Variant], icon: true }, title: TITLE[a.Variant], message: a.Message, closable: a.Dismissible, action: a.Action }, template: "<ng-template #t><div class=\"ds-alert__text\"><strong class=\"ds-alert__title\">{{ title }}</strong><span class=\"ds-alert__message\">{{ message }}</span><button *ngIf=\"action\" kendoButton type=\"button\" fillMode=\"flat\" class=\"ds-alert__action\">Undo</button></div></ng-template><kendo-notification [templateRef]=\"t\" [type]=\"type\" [closable]=\"closable\" [hideAfter]=\"0\" [notificationRole]=\"type.style === 'error' ? 'alert' : 'status'\" notificationLabel=\"Notification\" />" };
   },
 };
 export default meta;
