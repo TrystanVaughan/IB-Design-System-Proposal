@@ -22,3 +22,5 @@ export const Filled: Story = { name: "Filled", args: {"value": "Filled"} };
 export const Error: Story = { name: "Error", args: {"state": "Error", "value": "Filled"} };
 export const Disabled: Story = { name: "Disabled", args: {"state": "Disabled"} };
 export const Readonly: Story = { name: "ReadOnly", args: {"state": "Read-only", "value": "Filled"} };
+export const Withleadingicon: Story = { name: "WithLeadingIcon", args: {"showLeadingIcon": true} };
+export const Withtrailingicon: Story = { name: "WithTrailingIcon", args: {"showTrailingIcon": true} };

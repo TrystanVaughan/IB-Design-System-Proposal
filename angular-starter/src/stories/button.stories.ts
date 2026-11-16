@@ -22,3 +22,5 @@ export const Secondary: Story = { name: "Secondary", args: {"variant": "Secondar
 export const Tertiary: Story = { name: "Tertiary", args: {"variant": "Tertiary"} };
 export const Destructive: Story = { name: "Destructive", args: {"variant": "Destructive"} };
 export const Disabled: Story = { name: "Disabled", args: {"state": "Disabled"} };
+export const Withleadingicon: Story = { name: "WithLeadingIcon", args: {"size": "MD", "leadingIcon": true} };
+export const Withtrailingicon: Story = { name: "WithTrailingIcon", args: {"size": "MD", "trailingIcon": true} };

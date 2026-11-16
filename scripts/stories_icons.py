@@ -30,8 +30,8 @@ def apply(R):
     t = s['template']
     inp = '<input kendoTextBox id="f" aria-describedby="d" placeholder="Placeholder" [value]="value" [disabled]="disabled" [readonly]="readonly" [attr.aria-invalid]="error ? true : null" />'
     wrapped = ('<div *ngIf="showLeadingIcon || showTrailingIcon; else plainInput" class="ds-field__iconbox" [class.has-lead]="showLeadingIcon" [class.has-trail]="showTrailingIcon">'
-               '<ds-icon *ngIf="showLeadingIcon" class="ds-field__lead" [name]="leadingIcon" /><input kendoTextBox id="f" aria-describedby="d" placeholder="Placeholder" [value]="value" [disabled]="disabled" [readonly]="readonly" [attr.aria-invalid]="error ? true : null" />'
-               '<ds-icon *ngIf="showTrailingIcon" class="ds-field__trail" [name]="trailingIcon" /></div><ng-template #plainInput>' + inp + '</ng-template>')
+               '<ds-icon *ngIf="showLeadingIcon" class="ds-field__lead" size="lg" [name]="leadingIcon" /><input kendoTextBox id="f" aria-describedby="d" placeholder="Placeholder" [value]="value" [disabled]="disabled" [readonly]="readonly" [attr.aria-invalid]="error ? true : null" />'
+               '<ds-icon *ngIf="showTrailingIcon" class="ds-field__trail" size="lg" [name]="trailingIcon" /></div><ng-template #plainInput>' + inp + '</ng-template>')
     s['template'] = _r(t, inp, wrapped)
 
     s = R['Badge']; add_imp(s); s['skip'] = []
@@ -45,7 +45,7 @@ def apply(R):
 
     s = R['Tab']; add_imp(s); s['skip'] = []
     swap(s, menuIcon=('chevron-down', 'Icon name for the menu icon (Figma "Menu icon" swap). Shown when Has menu is on.'))
-    s['template'] = _r(s['template'], '{{ label }}</span>', '{{ label }}<ds-icon *ngIf="hasMenu" [name]="menuIcon" size="sm" /></span>')
+    s['template'] = _r(s['template'], '{{ label }}</span>', '{{ label }}<ds-icon *ngIf="hasMenu" class="ds-tab1__menu" [name]="menuIcon" size="sm" /></span>')
 
     s = R['Nav item']; swap(s, iconName=('list', 'Icon name (Figma "Icon" swap). Shown when Show icon is on.'))
     s['template'] = _r(s['template'], 'name="list"', '[name]="iconName"')
@@ -73,19 +73,19 @@ def apply(R):
     s = R['Page header']; s['skip'] = []
     t = s['template']
     t = _r(t, '<nav class="ds-bc" aria-label="Breadcrumb">', '<nav *ngIf="showBreadcrumb" class="ds-bc" aria-label="Breadcrumb">')
-    t = _r(t, '<h1>{{ title }}</h1>', '<h1>{{ title }}</h1><span *ngIf="showStatusTag" class="ds-badge" data-tone="info">In review</span>')
+    t = _r(t, '<h1>{{ title }}</h1>', '<div *ngIf="showStatusTag; else plainTitle" class="ds-ph__titlerow"><h1>{{ title }}</h1><span class="ds-badge" data-tone="neutral">Draft</span></div><ng-template #plainTitle><h1>{{ title }}</h1></ng-template>')
     t = _r(t, '<div *ngIf="action" class="ds-ph__actions"><button kendoButton type="button" themeColor="primary">Button</button></div>',
-        '<div *ngIf="showActions && (action || showSecondaryAction)" class="ds-ph__actions"><button *ngIf="showSecondaryAction" kendoButton type="button" themeColor="base" fillMode="outline">Secondary</button><button *ngIf="action" kendoButton type="button" themeColor="primary">Button</button></div>')
+        '<div *ngIf="showActions && (action || showSecondaryAction)" class="ds-ph__actions"><button *ngIf="showSecondaryAction" kendoButton type="button" themeColor="base" fillMode="outline">Secondary action</button><button *ngIf="action" kendoButton type="button" themeColor="primary">Button</button></div>')
     s['template'] = t
 
     s = R['Pagination']; s['skip'] = ['Page link titles']   # Figma authoring note, not a runtime prop
-    s['template'] = _r(s['template'], '<p class="ds-pagination__summary">{{ summary }}</p>', '<p class="ds-pagination__summary">{{ summary }}</p><span *ngIf="showPageSize" class="ds-pagination__size">Items per page: 10</span>')
+    s['template'] = _r(s['template'], '<p class="ds-pagination__summary">{{ summary }}</p>', '<span *ngIf="showPageSize" class="ds-pagination__size">Items per page<span class="ds-pagination__sizectl"><span>25</span><ds-icon name="chevron-down" size="md" /></span></span><p class="ds-pagination__summary">{{ summary }}</p>')
 
     s = R['Sidebar']; s['skip'] = []
     s['template'] = _r(s['template'], '<a *ngIf="footer" class="ds-sb__item ds-sb__footer"', '<span *ngIf="showSpacer" class="ds-sb__spacer"></span><a *ngIf="footer" class="ds-sb__item ds-sb__footer"')
 
     s = R['Accordion']; s['skip'] = []
-    s['template'] = _r(s['template'], '<ds-icon name="chevron-down" size="lg" /></summary>', '<a *ngIf="showAction" class="ds-acc__action" href="#" (click)="$event.preventDefault(); $event.stopPropagation()">Action</a><ds-icon name="chevron-down" size="lg" /></summary>')
+    s['template'] = _r(s['template'], '<p class="ds-acc__body">{{ body }}</p></details>', '<p class="ds-acc__body">{{ body }}</p><a *ngIf="showAction" class="ds-acc__action" href="#" (click)="$event.preventDefault()">Download all</a></details>')
 
     s = R['Resource card']; s['skip'] = []
     s['template'] = _r(s['template'], '<span class="ds-rcard__tags">', '<span *ngIf="showTags" class="ds-rcard__tags">')
@@ -137,6 +137,60 @@ def apply(R):
     cont(s, 'items', '{ label: string; icon: string; destructive?: boolean; divider?: boolean }[]',
          "[{ label: 'Edit details', icon: 'pencil' }, { label: 'Duplicate', icon: 'copy' }, { label: 'Share', icon: 'share-2' }, { label: 'Delete course', icon: 'trash-2', destructive: true, divider: true }]", 'Items of the action menu (Kind = Action). A divider is drawn above any item with divider: true.')
     t = s['template']
-    if 'let m of items' in t: return
-    i = t.index('<button type="button" role="menuitem" class="ds-mn__item">'); j = t.index('</div><div class="ds-mn" role="menu" aria-label="Sort by"')
-    s['template'] = _r(t, t[i:j], '<ng-container *ngFor="let m of items"><div *ngIf="m.divider" class="ds-mn__divider" role="separator"></div><button type="button" role="menuitem" class="ds-mn__item" [class.is-destructive]="m.destructive"><ds-icon [name]="m.icon" /><span class="ds-mn__label">{{ m.label }}</span></button></ng-container>')
+    if 'let m of items' not in t:
+        i = t.index('<button type="button" role="menuitem" class="ds-mn__item">'); j = t.index('</div><div class="ds-mn" role="menu" aria-label="Sort by"')
+        s['template'] = _r(t, t[i:j], '<ng-container *ngFor="let m of items"><div *ngIf="m.divider" class="ds-mn__divider" role="separator"></div><button type="button" role="menuitem" class="ds-mn__item" [class.is-destructive]="m.destructive"><ds-icon [name]="m.icon" /><span class="ds-mn__label">{{ m.label }}</span></button></ng-container>')
+
+    # ---- content inputs for the remaining hard-coded components (defaults equal the Figma sample content) ----------
+    s = R['Mega menu']
+    cont(s, 'categories', 'string[][]', 'CATS', 'Category rows as [label, icon name].')
+    cont(s, 'topResources', 'string[]', "['Getting started guide', 'Glossary of terms', 'Programme overview']", 'Links in the Top resources panel.')
+    cont(s, 'programmes', 'string[]', "['Primary Years Programme', 'Diploma Programme', 'Career-related Programme']", 'Links in the programme switcher.')
+    s['props'] = _r(s['props'], 'cats: CATS', 'cats: this.categories')
+    t = s['template']
+    t = _r(t, '<a class="ds-mg__row" href="#" (click)="$event.preventDefault()">Getting started guide</a><a class="ds-mg__row" href="#" (click)="$event.preventDefault()">Glossary of terms</a><a class="ds-mg__row" href="#" (click)="$event.preventDefault()">Programme overview</a>',
+           '<a *ngFor="let r of topResources" class="ds-mg__row" href="#" (click)="$event.preventDefault()">{{ r }}</a>')
+    s['template'] = _r(t, '<a class="ds-mg__sw" href="#" (click)="$event.preventDefault()">Primary Years Programme</a><a class="ds-mg__sw" href="#" (click)="$event.preventDefault()">Diploma Programme</a><a class="ds-mg__sw" href="#" (click)="$event.preventDefault()">Career-related Programme</a>',
+           '<a *ngFor="let p of programmes" class="ds-mg__sw" href="#" (click)="$event.preventDefault()">{{ p }}</a>')
+
+    s = R['Page shell']
+    cont(s, 'productName', 'string', '"Product name"', 'Product name in the header.'); cont(s, 'userName', 'string', '"Marker 4417"', 'Signed-in user label in the header.')
+    t = s['template']; t = _r(t, '>Product name<', '>{{ productName }}<'); s['template'] = _r(t, '>Marker 4417<', '>{{ userName }}<')
+
+    s = R['Search modal']
+    cont(s, 'placeholder', 'string', '"Search…"', 'Placeholder in the search field.'); cont(s, 'emptyTitle', 'string', '"No results for “parking permit”"', 'Heading in the No results state.'); cont(s, 'emptyBody', 'string', '"Check the spelling, try fewer or different words, or browse the handbook sections."', 'Body text in the No results state.')
+    t = s['template']; t = _r(t, '>Search…<', '>{{ placeholder }}<'); t = _r(t, '>No results for “parking permit”<', '>{{ emptyTitle }}<'); s['template'] = _r(t, '>Check the spelling, try fewer or different words, or browse the handbook sections.<', '>{{ emptyBody }}<')
+
+    s = R['Toolbar']
+    cont(s, 'filterLabel', 'string', '"Filter"', 'Filter button label.'); cont(s, 'exportLabel', 'string', '"Export"', 'Export button label.'); cont(s, 'primaryLabel', 'string', '"Add candidate"', 'Primary action label.'); cont(s, 'selectedLabel', 'string', '"3 selected"', 'Selection count text in the Selection variant.')
+    t = s['template']; t = _r(t, '/>Filter</button>', '/>{{ filterLabel }}</button>'); t = _r(t, '/>Export</button>', '/>{{ exportLabel }}</button>'); t = _r(t, '/>Add candidate</button>', '/>{{ primaryLabel }}</button>'); s['template'] = _r(t, '>3 selected<', '>{{ selectedLabel }}<')
+
+    s = R['Sidebar']
+    cont(s, 'eyebrow', 'string', '"Assessment"', 'Group heading above the items.'); cont(s, 'itemLabels', 'string[]', "['Dashboard', 'Scripts', 'Candidates', 'Reports', 'Settings']", 'Labels of the five items, in order.'); cont(s, 'helpLabel', 'string', '"Help"', 'Footer item label.')
+    t = s['template']; t = _r(t, '>Assessment</p>', '>{{ eyebrow }}</p>')
+    for n, lab in enumerate(['Dashboard', 'Scripts', 'Candidates', 'Reports', 'Settings']): t = _r(t, '/>%s</a>' % lab, '/>{{ itemLabels[%d] }}</a>' % n)
+    s['template'] = _r(t, '/>Help</a>', '/>{{ helpLabel }}</a>')
+
+    s = R['Footer']
+    cont(s, 'copyright', 'string', '"© 2026 Organisation name. All rights reserved."', 'Copyright line.'); cont(s, 'legalLinks', 'string[]', "['Privacy', 'Accessibility statement', 'Cookies']", 'Legal links on the bottom row.')
+    t = s['template']; t = _r(t, '>© 2026 Organisation name. All rights reserved.<', '>{{ copyright }}<')
+    s['template'] = _r(t, '<a href="#" (click)="$event.preventDefault()">Privacy</a><a href="#" (click)="$event.preventDefault()">Accessibility statement</a><a href="#" (click)="$event.preventDefault()">Cookies</a>', '<a *ngFor="let l of legalLinks" href="#" (click)="$event.preventDefault()">{{ l }}</a>')
+
+    # ---- toggled-on stories (audited against Figma: tools/figma-audit/manifest.json) -------------------------------
+    for comp, stories in TOGGLE_STORIES.items():
+        st = R[comp].setdefault('stories', {})
+        for key, over in stories.items(): st.setdefault(key, over)
+
+# Story key -> Figma property overrides. Mirrored in tools/figma-audit/manifest.json (add_toggle_stories.py).
+TOGGLE_STORIES = {
+    'Button': {'WithLeadingIcon': {'Size': 'MD', 'Leading icon': True}, 'WithTrailingIcon': {'Size': 'MD', 'Trailing icon': True}},
+    'Text input': {'WithLeadingIcon': {'Show leading icon': True}, 'WithTrailingIcon': {'Show trailing icon': True}},
+    'Badge': {'WithLeadingIcon': {'Variant': 'Info', 'Leading icon': True}, 'WithTrailingIcon': {'Variant': 'Info', 'Trailing icon': True}},
+    'Badge link': {'WithLeadingIcon': {'Variant': 'Neutral', 'Leading icon': True}},
+    'Tab': {'WithMenu': {'Selected': 'On', 'Has menu': True}},
+    'Page header': {'WithStatusTag': {'Show status tag': True}, 'WithSecondaryAction': {'Show secondary action': True}, 'NoBreadcrumb': {'Show breadcrumb': False}},
+    'Pagination': {'WithPageSize': {'Variant': 'Pages', 'Position': 'Start', 'Show page size': True}},
+    'Sidebar': {'NoSpacer': {'Show spacer': False}},
+    'Accordion': {'WithAction': {'Open': 'On', 'Show action': True}},
+    'Resource card': {'NoTags': {'Show tags': False}},
+}

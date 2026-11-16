@@ -19,3 +19,4 @@ type Story = StoryObj<DsResourceCard>;
 
 export const Default: Story = { name: "Default", args: {} };
 export const NewWithFileInfo: Story = { name: "New with file info", args: {"showNewTag": true, "showFileInfo": true} };
+export const Notags: Story = { name: "NoTags", args: {"showTags": false} };

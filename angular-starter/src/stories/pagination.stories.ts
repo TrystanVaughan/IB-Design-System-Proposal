@@ -26,3 +26,4 @@ export const Pagesend: Story = { name: "PagesEnd", args: {"variant": "Pages", "p
 export const Document: Story = { name: "Document", args: {"variant": "Document", "position": "Middle"} };
 export const Documentstart: Story = { name: "DocumentStart", args: {"variant": "Document", "position": "Start"} };
 export const Documentend: Story = { name: "DocumentEnd", args: {"variant": "Document", "position": "End"} };
+export const Withpagesize: Story = { name: "WithPageSize", args: {"variant": "Pages", "position": "Start", "showPageSize": true} };

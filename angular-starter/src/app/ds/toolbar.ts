@@ -13,11 +13,19 @@ let uidCount = 0;
   selector: 'ds-toolbar',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, ButtonComponent, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-tb\" role=\"toolbar\" aria-label=\"Table actions\" [class.is-selection]=\"selection\"><ng-container *ngIf=\"!selection\"><button kendoButton type=\"button\" fillMode=\"flat\" size=\"small\"><ds-icon name=\"funnel\" size=\"sm\" />Filter</button><button kendoButton type=\"button\" fillMode=\"flat\" size=\"small\"><ds-icon name=\"download\" size=\"sm\" />Export</button><span class=\"ds-tb__spacer\"></span><button kendoButton type=\"button\" themeColor=\"primary\" size=\"small\"><ds-icon name=\"plus\" size=\"sm\" />Add candidate</button></ng-container><ng-container *ngIf=\"selection\"><span class=\"ds-tb__count\">3 selected</span><button kendoButton type=\"button\" fillMode=\"flat\" size=\"small\">Clear selection</button><span class=\"ds-tb__spacer\"></span><button kendoButton type=\"button\" fillMode=\"outline\" size=\"small\"><ds-icon name=\"download\" size=\"sm\" />Download</button><button kendoButton type=\"button\" themeColor=\"error\" size=\"small\"><ds-icon name=\"trash-2\" size=\"sm\" />Delete</button></ng-container></div>",
+  template: "<div class=\"ds-tb\" role=\"toolbar\" aria-label=\"Table actions\" [class.is-selection]=\"selection\"><ng-container *ngIf=\"!selection\"><button kendoButton type=\"button\" fillMode=\"flat\" size=\"small\"><ds-icon name=\"funnel\" size=\"sm\" />{{ filterLabel }}</button><button kendoButton type=\"button\" fillMode=\"flat\" size=\"small\"><ds-icon name=\"download\" size=\"sm\" />{{ exportLabel }}</button><span class=\"ds-tb__spacer\"></span><button kendoButton type=\"button\" themeColor=\"primary\" size=\"small\"><ds-icon name=\"plus\" size=\"sm\" />{{ primaryLabel }}</button></ng-container><ng-container *ngIf=\"selection\"><span class=\"ds-tb__count\">{{ selectedLabel }}</span><button kendoButton type=\"button\" fillMode=\"flat\" size=\"small\">Clear selection</button><span class=\"ds-tb__spacer\"></span><button kendoButton type=\"button\" fillMode=\"outline\" size=\"small\"><ds-icon name=\"download\" size=\"sm\" />Download</button><button kendoButton type=\"button\" themeColor=\"error\" size=\"small\"><ds-icon name=\"trash-2\" size=\"sm\" />Delete</button></ng-container></div>",
 })
 export class DsToolbar {
   /** Figma property "Variant". */
   @Input() variant: "Default" | "Selection" = "Default";
+  /** Filter button label. */
+  @Input() filterLabel: string = "Filter";
+  /** Export button label. */
+  @Input() exportLabel: string = "Export";
+  /** Primary action label. */
+  @Input() primaryLabel: string = "Add candidate";
+  /** Selection count text in the Selection variant. */
+  @Input() selectedLabel: string = "3 selected";
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {

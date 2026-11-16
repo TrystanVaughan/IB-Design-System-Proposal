@@ -21,3 +21,4 @@ export const Closed: Story = { name: "Closed", args: {} };
 export const Open: Story = { name: "Open", args: {"open": "On"} };
 export const Muted: Story = { name: "Muted", args: {"open": "On", "tone": "Muted"} };
 export const Warm: Story = { name: "Warm", args: {"open": "On", "tone": "Warm"} };
+export const Withaction: Story = { name: "WithAction", args: {"open": "On", "showAction": true} };

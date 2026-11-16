@@ -11,13 +11,17 @@ let uidCount = 0;
   selector: 'ds-footer',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault],
   host: { style: 'display: contents' },
-  template: "<footer class=\"ds-footer\" [class.ds-footer--narrow]=\"!wide\"><div class=\"ds-footer__groups\"><nav *ngFor=\"let g of groups\" [attr.aria-label]=\"g.h\"><h3>{{ g.h }}</h3><ul><li *ngFor=\"let l of g.l\"><a href=\"#\" (click)=\"$event.preventDefault()\">{{ l }}</a></li></ul></nav></div><div class=\"ds-footer__divider\"></div><div class=\"ds-footer__legal\"><span class=\"ds-footer__id\"><span class=\"ds-footer__mark\" aria-hidden=\"true\"></span><span class=\"ds-footer__copy\">\u00a9 2026 Organisation name. All rights reserved.</span></span><span class=\"ds-footer__legal-links\"><a href=\"#\" (click)=\"$event.preventDefault()\">Privacy</a><a href=\"#\" (click)=\"$event.preventDefault()\">Accessibility statement</a><a href=\"#\" (click)=\"$event.preventDefault()\">Cookies</a></span></div></footer>",
+  template: "<footer class=\"ds-footer\" [class.ds-footer--narrow]=\"!wide\"><div class=\"ds-footer__groups\"><nav *ngFor=\"let g of groups\" [attr.aria-label]=\"g.h\"><h3>{{ g.h }}</h3><ul><li *ngFor=\"let l of g.l\"><a href=\"#\" (click)=\"$event.preventDefault()\">{{ l }}</a></li></ul></nav></div><div class=\"ds-footer__divider\"></div><div class=\"ds-footer__legal\"><span class=\"ds-footer__id\"><span class=\"ds-footer__mark\" aria-hidden=\"true\"></span><span class=\"ds-footer__copy\">{{ copyright }}</span></span><span class=\"ds-footer__legal-links\"><a *ngFor=\"let l of legalLinks\" href=\"#\" (click)=\"$event.preventDefault()\">{{ l }}</a></span></div></footer>",
 })
 export class DsFooter {
   /** Figma property "Layout". */
   @Input() layout: "Wide" | "Narrow" = "Wide";
   /** Link groups: heading (h) and links (l). */
   @Input() linkGroups: { h: string; l: string[] }[] = GROUPS;
+  /** Copyright line. */
+  @Input() copyright: string = "© 2026 Organisation name. All rights reserved.";
+  /** Legal links on the bottom row. */
+  @Input() legalLinks: string[] = ['Privacy', 'Accessibility statement', 'Cookies'];
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {

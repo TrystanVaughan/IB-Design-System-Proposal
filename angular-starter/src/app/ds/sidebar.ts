@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-sidebar',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<nav class=\"ds-sb\" aria-label=\"Sidebar\"><p class=\"ds-sb__eyebrow\">Assessment</p><a class=\"ds-sb__item is-current\" href=\"#\" aria-current=\"page\" (click)=\"$event.preventDefault()\"><ds-icon name=\"layout-dashboard\" />Dashboard</a><a class=\"ds-sb__item\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"file-text\" />Scripts</a><a *ngIf=\"i3\" class=\"ds-sb__item\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"users\" />Candidates</a><a *ngIf=\"i4\" class=\"ds-sb__item\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"chart-column\" />Reports</a><a *ngIf=\"i5\" class=\"ds-sb__item is-disabled\" aria-disabled=\"true\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"settings\" />Settings</a><span *ngIf=\"showSpacer\" class=\"ds-sb__spacer\"></span><a *ngIf=\"footer\" class=\"ds-sb__item ds-sb__footer\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"circle-help\" />Help</a></nav>",
+  template: "<nav class=\"ds-sb\" aria-label=\"Sidebar\"><p class=\"ds-sb__eyebrow\">{{ eyebrow }}</p><a class=\"ds-sb__item is-current\" href=\"#\" aria-current=\"page\" (click)=\"$event.preventDefault()\"><ds-icon name=\"layout-dashboard\" />{{ itemLabels[0] }}</a><a class=\"ds-sb__item\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"file-text\" />{{ itemLabels[1] }}</a><a *ngIf=\"i3\" class=\"ds-sb__item\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"users\" />{{ itemLabels[2] }}</a><a *ngIf=\"i4\" class=\"ds-sb__item\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"chart-column\" />{{ itemLabels[3] }}</a><a *ngIf=\"i5\" class=\"ds-sb__item is-disabled\" aria-disabled=\"true\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"settings\" />{{ itemLabels[4] }}</a><span *ngIf=\"showSpacer\" class=\"ds-sb__spacer\"></span><a *ngIf=\"footer\" class=\"ds-sb__item ds-sb__footer\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"circle-help\" />{{ helpLabel }}</a></nav>",
 })
 export class DsSidebar {
   /** Figma property "Show item 3". */
@@ -25,6 +25,12 @@ export class DsSidebar {
   @Input() showSpacer: boolean = true;
   /** Figma property "Show footer item". */
   @Input() showFooterItem: boolean = true;
+  /** Group heading above the items. */
+  @Input() eyebrow: string = "Assessment";
+  /** Labels of the five items, in order. */
+  @Input() itemLabels: string[] = ['Dashboard', 'Scripts', 'Candidates', 'Reports', 'Settings'];
+  /** Footer item label. */
+  @Input() helpLabel: string = "Help";
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {

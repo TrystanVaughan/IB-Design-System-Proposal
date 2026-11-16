@@ -19,3 +19,6 @@ type Story = StoryObj<DsPageHeader>;
 
 export const Default: Story = { name: "Default", args: {} };
 export const TitleOnly: Story = { name: "Title only", args: {"showIntro": false, "showLastReviewed": false, "showAction": false} };
+export const Withstatustag: Story = { name: "WithStatusTag", args: {"showStatusTag": true} };
+export const Withsecondaryaction: Story = { name: "WithSecondaryAction", args: {"showSecondaryAction": true} };
+export const Nobreadcrumb: Story = { name: "NoBreadcrumb", args: {"showBreadcrumb": false} };

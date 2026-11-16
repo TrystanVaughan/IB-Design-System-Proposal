@@ -21,3 +21,4 @@ export const Neutral: Story = { name: "Neutral", args: {} };
 export const Success: Story = { name: "Success", args: {"variant": "Success"} };
 export const Error: Story = { name: "Error", args: {"variant": "Error"} };
 export const Dp: Story = { name: "DP", args: {"variant": "DP"} };
+export const Withleadingicon: Story = { name: "WithLeadingIcon", args: {"variant": "Neutral", "leadingIcon": true} };

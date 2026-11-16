@@ -19,3 +19,4 @@ type Story = StoryObj<DsTab>;
 
 export const Firstselected: Story = { name: "FirstSelected", args: {"selected": "On"} };
 export const Secondselected: Story = { name: "SecondSelected", args: {"selected": "Off"} };
+export const Withmenu: Story = { name: "WithMenu", args: {"selected": "On", "hasMenu": true} };

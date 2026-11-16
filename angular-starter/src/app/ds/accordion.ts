@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-accordion',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<details class=\"ds-acc\" [attr.open]=\"expanded ? '' : null\" [style.background]=\"bg\"><summary><span class=\"ds-acc__text\"><span class=\"ds-acc__title\">{{ title }}</span><span *ngIf=\"subtitleView\" class=\"ds-acc__sub\">{{ subtitleView }}</span></span><a *ngIf=\"showAction\" class=\"ds-acc__action\" href=\"#\" (click)=\"$event.preventDefault(); $event.stopPropagation()\">Action</a><ds-icon name=\"chevron-down\" size=\"lg\" /></summary><p class=\"ds-acc__body\">{{ body }}</p></details>",
+  template: "<details class=\"ds-acc\" [attr.open]=\"expanded ? '' : null\" [style.background]=\"bg\"><summary><span class=\"ds-acc__text\"><span class=\"ds-acc__title\">{{ title }}</span><span *ngIf=\"subtitleView\" class=\"ds-acc__sub\">{{ subtitleView }}</span></span><ds-icon name=\"chevron-down\" size=\"lg\" /></summary><p class=\"ds-acc__body\">{{ body }}</p><a *ngIf=\"showAction\" class=\"ds-acc__action\" href=\"#\" (click)=\"$event.preventDefault()\">Download all</a></details>",
 })
 export class DsAccordion {
   /** Figma property "Open". */

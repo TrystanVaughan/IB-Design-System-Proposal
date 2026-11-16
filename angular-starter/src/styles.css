@@ -1080,8 +1080,13 @@ kendo-buttongroup.ds-seg.k-button-group > button.k-button { width: auto; min-wid
   .ds-mg .ds-mg__links { flex: none; }
 }
 /* ===== end parity-batch13 ===== */
-/* icon-inputs: Text input with leading/trailing icons */
-.ds-field__iconbox{position:relative;display:flex;align-items:center}.ds-field__iconbox>input{width:100%}.ds-field__iconbox .ds-field__lead{position:absolute;left:12px;pointer-events:none;color:var(--color-text-muted)}.ds-field__iconbox .ds-field__trail{position:absolute;right:12px;pointer-events:none;color:var(--color-text-muted)}.ds-field__iconbox.has-lead>input{padding-left:40px}.ds-field__iconbox.has-trail>input{padding-right:40px}
-/* icon-inputs batch 2: spacer, action, size, status tag */
-.ds-sb{display:flex;flex-direction:column}.ds-sb__footer{margin-top:0}.ds-sb__spacer{flex:1 1 auto}.ds-ph .ds-badge{align-self:flex-start;margin-top:8px}.ds-pagination__size{font:var(--type-body-sm-weight,400) 14px/20px var(--font-sans);color:var(--color-text-muted)}.ds-acc__action{margin-left:auto;margin-right:16px;font:600 14px/20px var(--font-sans);color:var(--color-text-link)}
-.ds-field__iconbox .ds-field__lead,.ds-field__iconbox .ds-field__trail{z-index:1}
+/* toggles-audited: measured from Figma (tools/figma-audit/fx_toggles.json) */
+.ds-field__iconbox{position:relative}.ds-field__iconbox>input{width:100%}.ds-field__iconbox .ds-field__lead,.ds-field__iconbox .ds-field__trail{position:absolute;top:8px;z-index:1;pointer-events:none;color:var(--color-icon-default)}.ds-field__iconbox .ds-field__lead{left:17px}.ds-field__iconbox .ds-field__trail{right:17px}.ds-field__iconbox.has-lead>input{padding-left:48px}.ds-field__iconbox.has-trail>input{padding-right:48px}
+.ds-badge ds-icon{color:var(--color-icon-default)}.ds-badge ds-icon svg{width:12px;height:12px}
+.ds-tab1__menu{margin-left:4px;color:var(--color-icon-default)}
+.ds-ph__titlerow{display:flex;align-items:center;gap:12px}.ds-ph__titlerow h1{flex:1 1 auto;min-width:0}
+.ds-pagination__size{display:inline-flex;align-items:center;gap:8px;font:400 14px/20px var(--font-sans);color:var(--color-text-subtle)}.ds-pagination__sizectl{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:space-between;width:88px;height:32px;padding:0 14.33px 0 16px;border:1px solid var(--color-border-interactive);border-radius:4px;background:var(--color-bg-default);font:400 16px/24px var(--font-sans);color:var(--color-text-default)}.ds-pagination__sizectl ds-icon{color:var(--color-icon-default)}
+.ds-acc__action{display:block;margin:-4px 0 0;padding:0 24px 16px;font:400 16px/24px var(--font-sans);color:var(--color-text-link);text-decoration:underline}
+.ds-sb{display:flex;flex-direction:column}.ds-sb__footer{margin-top:0}.ds-sb__spacer{flex:1 1 auto}
+.k-button .k-button-text:has(ds-icon){display:inline-flex;align-items:center;gap:8px}
+.ds-ph__actions{display:flex;gap:12px}

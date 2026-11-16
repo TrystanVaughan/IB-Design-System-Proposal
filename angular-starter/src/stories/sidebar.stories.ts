@@ -19,3 +19,4 @@ type Story = StoryObj<DsSidebar>;
 
 export const Default: Story = { name: "Default", args: {} };
 export const Short: Story = { name: "Short", args: {"showItem3": false, "showItem4": false, "showItem5": false} };
+export const Nospacer: Story = { name: "NoSpacer", args: {"showSpacer": false} };

@@ -22,3 +22,5 @@ export const Info: Story = { name: "Info", args: {"variant": "Info"} };
 export const Success: Story = { name: "Success", args: {"variant": "Success"} };
 export const Warning: Story = { name: "Warning", args: {"variant": "Warning"} };
 export const Error: Story = { name: "Error", args: {"variant": "Error"} };
+export const Withleadingicon: Story = { name: "WithLeadingIcon", args: {"variant": "Info", "leadingIcon": true} };
+export const Withtrailingicon: Story = { name: "WithTrailingIcon", args: {"variant": "Info", "trailingIcon": true} };

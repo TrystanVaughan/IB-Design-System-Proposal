@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-tab',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"k-tabstrip ds-tab1\" [class.is-active]=\"sel\"><ul class=\"k-tabstrip-items k-reset\" role=\"tablist\"><li class=\"k-item k-tabstrip-item\" role=\"tab\" [class.k-active]=\"sel\" [attr.aria-selected]=\"sel\"><span class=\"k-link\">{{ label }}<ds-icon *ngIf=\"hasMenu\" [name]=\"menuIcon\" size=\"sm\" /></span></li></ul></div>",
+  template: "<div class=\"k-tabstrip ds-tab1\" [class.is-active]=\"sel\"><ul class=\"k-tabstrip-items k-reset\" role=\"tablist\"><li class=\"k-item k-tabstrip-item\" role=\"tab\" [class.k-active]=\"sel\" [attr.aria-selected]=\"sel\"><span class=\"k-link\">{{ label }}<ds-icon *ngIf=\"hasMenu\" class=\"ds-tab1__menu\" [name]=\"menuIcon\" size=\"sm\" /></span></li></ul></div>",
 })
 export class DsTab {
   /** Figma property "Selected". */
