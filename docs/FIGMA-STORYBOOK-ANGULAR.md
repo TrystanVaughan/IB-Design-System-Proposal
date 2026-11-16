@@ -1,6 +1,6 @@
 # Figma, Storybook and Angular: the flow
 
-Status: 19 components generated as stories (73 stories), all passing axe in Light and Dark. The remaining Kendo-mapped components are the plan.
+Status: all 81 components in `system.json` have stories (236 stories), all passing axe in Light and Dark. Anatomy (size, padding, gap, radius, type) was read from Figma and checked against the built Storybook for Button, Pagination, form controls, Alert, Card, Dialog, Modal, Badge, Progress, Skeleton, Accordion and the composites added in batch 3. Batches 1 and 2 (the 43 plain-markup components) are built from `system.json` tokens and have not been compared with Figma yet.
 
 ## The flow
 
@@ -46,7 +46,7 @@ Code Connect needs a Figma Organization or Enterprise plan; the file's team is o
 
 ## Next steps
 
-1. Extend `scripts/build_stories.py` to the remaining Kendo-mapped components. It reads `dist/system.json`: Figma properties become controls, `figma_node` becomes the design link, `purpose` and `a11y` become the docs text. Only the Kendo template and the Figma-to-Kendo value map are written by hand, in the script's `REGISTRY`. Done so far: Button, Icon button, Text input, Textarea, Checkbox, Radio, Switch, Badge, Progress, Skeleton, Card, Accordion, Breadcrumb, Select, Tab and Pagination. Tooltip and the menus (popups, overlays) are still to do. Dialog and Modal render open inline in Storybook. Run `python3 scripts/build_stories.py`, then `npm run build-storybook` in `angular-starter/`.
+1. Extend `scripts/build_stories.py` to the remaining Kendo-mapped components. It reads `dist/system.json`: Figma properties become controls, `figma_node` becomes the design link, `purpose` and `a11y` become the docs text. Only the Kendo template and the Figma-to-Kendo value map are written by hand, in the script's `REGISTRY`. Every component in `system.json` now has a story; plain-markup ones live in `scripts/stories_extra.py`. Popups (Tooltip, Menu, Account menu) render open inline rather than as real popups. Dialog and Modal render open inline in Storybook. Run `python3 scripts/build_stories.py`, then `npm run build-storybook` in `angular-starter/`.
 2. Run Storybook's test runner (or the existing Playwright audit) in CI over every story, Light and Dark.
 3. Publish `dist/storybook` somewhere the design team can open it; add the Figma plugin that embeds Storybook if wanted.
 4. Decide whether tokens flow from Figma into code (today the build is the source and Figma variables are generated from it).

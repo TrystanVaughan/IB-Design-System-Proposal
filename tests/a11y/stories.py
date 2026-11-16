@@ -3,6 +3,7 @@
 
 Usage: python3 tests/a11y/stories.py [path to built storybook]   (default angular-starter/dist/storybook)
 Needs: playwright with Chromium, and axe-core (angular-starter/node_modules/axe-core, or set AXE).
+Set ONLY=<regex> to test a subset of story ids.
 Exit code 1 if any story fails to render or has an axe violation.
 """
 import http.server, json, os, socketserver, sys, threading
@@ -20,6 +21,9 @@ srv = socketserver.TCPServer(('127.0.0.1', 0), partial(Quiet, directory=SB)); po
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 base = f'http://127.0.0.1:{port}'
 ids = [k for k, v in json.load(open(os.path.join(SB, 'index.json')))['entries'].items() if v['type'] == 'story']
+import re
+ONLY = os.environ.get('ONLY')
+if ONLY: ids = [i for i in ids if re.search(ONLY, i)]
 bad = []
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()
