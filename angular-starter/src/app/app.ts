@@ -1,4 +1,5 @@
 import { DsAlert } from './ds/alert';
+import { DsPageHeader } from './ds/page-header';
 import { Component, ElementRef, effect, signal, viewChild, computed } from '@angular/core';
 import { ButtonComponent } from '@progress/kendo-angular-buttons';
 import { DropDownListComponent } from '@progress/kendo-angular-dropdowns';
@@ -11,7 +12,7 @@ interface Resource { id: number; title: string; type: string; subject: string; u
 
 @Component({
   selector: 'app-root',
-  imports: [ButtonComponent, DropDownListComponent, DialogComponent, DialogActionsComponent, GridComponent, ColumnComponent, CellTemplateDirective, ContextMenuComponent, IconComponent, DsAlert],
+  imports: [ButtonComponent, DropDownListComponent, DialogComponent, DialogActionsComponent, GridComponent, ColumnComponent, CellTemplateDirective, ContextMenuComponent, IconComponent, DsAlert, DsPageHeader],
   templateUrl: './app.html',
 })
 export class App {

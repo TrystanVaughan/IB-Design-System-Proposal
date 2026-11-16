@@ -75,7 +75,7 @@ def apply(R):
     t = _r(t, '<nav class="ds-bc" aria-label="Breadcrumb">', '<nav *ngIf="showBreadcrumb" class="ds-bc" aria-label="Breadcrumb">')
     t = _r(t, '<h1>{{ title }}</h1>', '<div *ngIf="showStatusTag; else plainTitle" class="ds-ph__titlerow"><h1>{{ title }}</h1><span class="ds-badge" data-tone="neutral">Draft</span></div><ng-template #plainTitle><h1>{{ title }}</h1></ng-template>')
     t = _r(t, '<div *ngIf="action" class="ds-ph__actions"><button kendoButton type="button" themeColor="primary">Button</button></div>',
-        '<div *ngIf="showActions && (action || showSecondaryAction)" class="ds-ph__actions"><button *ngIf="showSecondaryAction" kendoButton type="button" themeColor="base" fillMode="outline">Secondary action</button><button *ngIf="action" kendoButton type="button" themeColor="primary">Button</button></div>')
+        '<div *ngIf="showActions && (action || showSecondaryAction)" class="ds-ph__actions"><button *ngIf="showSecondaryAction" kendoButton type="button" themeColor="base" fillMode="outline">{{ secondaryActionLabel }}</button><button *ngIf="action" kendoButton type="button" themeColor="primary">{{ actionLabel }}</button></div>')
     s['template'] = t
 
     s = R['Pagination']; s['skip'] = ['Page link titles']   # Figma authoring note, not a runtime prop
@@ -179,6 +179,16 @@ def apply(R):
     s = R['Alert']
     cont(s, 'heading', 'string | null', 'null', 'Heading text. When null the Variant decides it (Information, Saved, ...). Set it for a service notice such as "Planned maintenance this weekend".')
     s['props'] = _r(s['props'], 'title: TITLE[a.Variant]', 'title: this.heading ?? TITLE[a.Variant]')
+
+    s = R['Page header']
+    cont(s, 'trail', 'string[]', "['Section', 'Current page']", 'Breadcrumb labels after Home; the last is the current page.')
+    cont(s, 'actionLabel', 'string', '"Button"', 'Primary action label.'); cont(s, 'secondaryActionLabel', 'string', '"Secondary action"', 'Secondary action label.')
+    cont(s, 'reviewedText', 'string', '"Last reviewed 14 November 2026"', 'Last reviewed line.')
+    t = s['template']
+    t = _r(t, '<li class="ds-bc__item"><ds-icon name="chevron-right" size="lg" /><a href="#" (click)="$event.preventDefault()">Section</a></li><li class="ds-bc__item"><ds-icon name="chevron-right" size="lg" /><span aria-current="page">Current page</span></li>',
+           '<li *ngFor="let c of trail; let last = last" class="ds-bc__item"><ds-icon name="chevron-right" size="lg" /><span *ngIf="last; else crumb" aria-current="page">{{ c }}</span><ng-template #crumb><a href="#" (click)="$event.preventDefault()">{{ c }}</a></ng-template></li>')
+    t = _r(t, '>Last reviewed 14 November 2026<', '>{{ reviewedText }}<'); t = _r(t, '>Secondary action</button>', '>{{ secondaryActionLabel }}</button>')
+    s['template'] = _r(t, 'themeColor="primary">Button</button>', 'themeColor="primary">{{ actionLabel }}</button>')
 
     # ---- toggled-on stories (audited against Figma: tools/figma-audit/manifest.json) -------------------------------
     for comp, stories in TOGGLE_STORIES.items():
