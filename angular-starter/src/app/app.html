@@ -8,7 +8,7 @@
   </div>
 </header>
 
-<main class="mx-auto max-w-[1200px] px-inset-lg py-section-sm flex flex-col gap-stack-xl">
+<main class="ds-fluid mx-auto max-w-[1200px] px-inset-lg py-section-sm flex flex-col gap-stack-xl">
   <ds-page-header title="Resource library" intro="Find teaching guides and worksheets, then preview, update or share them." [showBreadcrumb]="false" [showLastReviewed]="false" [showActions]="false" />
 
   <section aria-labelledby="news-h" class="flex flex-col gap-stack-md">
@@ -28,6 +28,8 @@
     <p class="type-body-sm text-subtle" role="status">{{ status() }}</p>
   </section>
 </main>
+
+<ds-footer class="ds-fluid" layout="Wide" [linkGroups]="footerGroups" copyright="© 2026 Example Programme. All rights reserved." [legalLinks]="['Privacy', 'Accessibility statement', 'Cookies']" />
 
 <kendo-contextmenu #menu [items]="menuItems" (select)="onMenuSelect($event)" (popupClose)="onMenuClose()" />
 

@@ -2,6 +2,7 @@ import { DsAlert } from './ds/alert';
 import { DsPageHeader } from './ds/page-header';
 import { DsSelect } from './ds/select';
 import { DsTable } from './ds/table';
+import { DsFooter } from './ds/footer';
 import { Component, ElementRef, effect, signal, viewChild, computed } from '@angular/core';
 import { ButtonComponent } from '@progress/kendo-angular-buttons';
 import { DropDownListComponent } from '@progress/kendo-angular-dropdowns';
@@ -14,7 +15,7 @@ interface Resource { id: number; title: string; type: string; subject: string; u
 
 @Component({
   selector: 'app-root',
-  imports: [ButtonComponent, DropDownListComponent, DialogComponent, DialogActionsComponent, GridComponent, ColumnComponent, CellTemplateDirective, ContextMenuComponent, IconComponent, DsAlert, DsPageHeader, DsSelect, DsTable],
+  imports: [ButtonComponent, DropDownListComponent, DialogComponent, DialogActionsComponent, GridComponent, ColumnComponent, CellTemplateDirective, ContextMenuComponent, IconComponent, DsAlert, DsPageHeader, DsSelect, DsTable, DsFooter],
   templateUrl: './app.html',
 })
 export class App {
@@ -38,6 +39,7 @@ export class App {
     return r;
   });
 
+  footerGroups = [{ h: 'Resources', l: ['Teaching guides', 'Worksheets', 'Videos'] }, { h: 'Support', l: ['Help centre', 'Contact us', 'Accessibility'] }];
   menuItems = [{ text: 'Preview' }, { text: 'Edit details' }, { text: 'Duplicate' }, { text: 'Share' }, { text: 'Delete', cssClass: 'ds-destructive' }];
   menu = viewChild.required<ContextMenuComponent>('menu');
   menuRow = signal<Resource | null>(null);
