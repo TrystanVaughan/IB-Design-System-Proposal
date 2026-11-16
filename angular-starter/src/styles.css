@@ -421,3 +421,50 @@ textarea.k-textarea { padding: var(--spacing-inset-sm) var(--spacing-inset-md); 
 .ds-mega__switch span { color: var(--color-text-subtle); font: 600 12px/16px var(--font-sans); }
 .ds-page-link { width: 360px; max-width: 100%; box-sizing: border-box; }
 .ds-page-link__dir { min-height: 24px; }
+
+/* ---- Fidelity pass 3: batches 1 and 2, values read from Figma (default variants) ---- */
+.ds-callout { width: 612px; max-width: none; padding: var(--spacing-inset-md) var(--spacing-inset-md) var(--spacing-inset-md) var(--spacing-inset-lg); flex-direction: column; gap: var(--spacing-stack-sm); }
+.ds-empty { width: 560px; max-width: none; padding: 48px var(--spacing-inset-lg); }
+.ds-section-heading { width: 640px; min-width: 0; padding-bottom: 0; border-bottom: 0; gap: var(--spacing-stack-md); align-items: center; }
+.ds-section-heading h2 { font: var(--type-label-weight) var(--type-label-size)/var(--type-label-leading) var(--type-label-family); }
+.ds-search { gap: var(--spacing-stack-md); padding-block: var(--spacing-inset-sm); }
+.ds-nav-item { padding-inline: var(--spacing-inset-sm); }
+.ds-steps { min-height: 40px; align-items: center; }
+.ds-toc-item { padding-inline: var(--spacing-inset-sm); min-height: 32px; display: flex; align-items: center; }
+.ds-toc { width: 280px; }
+.ds-file-row { width: 560px; padding: var(--spacing-inset-md); gap: var(--spacing-stack-md); }
+.ds-group { gap: var(--spacing-stack-sm); }
+.ds-clar { width: 612px; max-width: none; padding: 12px var(--spacing-inset-md); display: flex; flex-direction: column; gap: var(--spacing-stack-sm); }
+.ds-badge-link { height: 26px; }
+.ds-record, .ds-resource, .ds-card-link, .ds-course { padding: var(--spacing-inset-md); }
+.ds-record { width: 360px; padding-block: 12px; }
+.ds-resource { width: 280px; }
+.ds-card-link { padding-inline-start: var(--spacing-inset-lg); gap: var(--spacing-stack-xs); }
+.ds-course { width: 720px; flex-direction: row; align-items: center; gap: var(--spacing-stack-lg); padding-inline: var(--spacing-inset-lg); }
+.ds-course > :first-child { flex: 1; }
+.ds-menu-link { display: inline-flex; align-items: center; min-height: 32px; padding: var(--spacing-inset-xs) 0 var(--spacing-inset-xs) var(--spacing-inset-md); }
+.ds-link-list li { min-height: 36px; display: flex; align-items: center; }
+.ds-link-list, .ds-cat-list { gap: 0; }
+.ds-cat-list { gap: var(--spacing-stack-xs); }
+.ds-utility { min-height: 40px; padding: 0 var(--spacing-inset-xl); align-items: center; gap: var(--spacing-inset-lg); }
+.ds-toolbar { padding: 0 var(--spacing-inset-md); min-height: 56px; width: 960px; border-radius: 0; }
+.ds-option-list { min-width: 0; width: 320px; padding: var(--spacing-inset-xs) 0; }
+.ds-menu { width: 240px; padding: var(--spacing-inset-xs) 0; }
+.ds-menu-item, .ds-option { min-height: 40px; padding-block: 0; padding-inline: var(--spacing-inset-md); display: flex; align-items: center; }
+.ds-summary { max-width: none; width: 640px; }
+.ds-summary > div { padding-block: 16px; }
+.ds-page-header { max-width: none; width: 880px; }
+.ds-footer { width: 1194px; flex-direction: column; gap: var(--spacing-inset-lg); }
+.ds-sidebar { width: 280px; min-height: 560px; padding: var(--spacing-inset-lg) var(--spacing-inset-md) var(--spacing-inset-lg) var(--spacing-inset-xl); gap: var(--spacing-stack-xs); }
+.ds-form-panel { width: 560px; }
+.ds-stat { min-width: 240px; }
+.ds-segment { padding-inline: var(--spacing-inset-md); }
+.ds-footer--narrow { width: 320px; }
+.ds-footer p { padding-top: var(--spacing-inset-md); border-top: 1px solid var(--color-border-interactive); }
+.ds-app-header { width: 1194px; padding-inline: var(--spacing-inset-xl); gap: var(--spacing-inset-md); justify-content: flex-start; }
+.ds-app-header__mark { width: 32px; height: 32px; border-radius: var(--radius-control); background: var(--color-action-primary-bg); }
+.ds-app-header__spacer { flex: 1; }
+.ds-course__text { display: flex; flex-direction: column; gap: var(--spacing-stack-xs); }
+.ds-course > :first-child { flex: 1 1 350px; min-width: 0; }
+.ds-course kendo-progressbar { flex: 0 0 200px; width: 200px; }
+.ds-course .k-button { flex: none; }

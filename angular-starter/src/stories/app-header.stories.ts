@@ -18,7 +18,7 @@ const meta: Meta<Args> = {
   args: { "Variant": "Educator", "Product name": "Educator network", "Show user name": true, "Show utility bar": true },
   render: (args) => {
     const a: any = args;
-    return { props: { name: a['Product name'], user: a['Show user name'], utility: a['Show utility bar'] }, template: "<header><nav *ngIf=\"utility\" class=\"ds-utility\" aria-label=\"Utility\"><a href=\"#\" (click)=\"$event.preventDefault()\">Main site</a><a href=\"#\" (click)=\"$event.preventDefault()\">Support</a></nav><div class=\"ds-app-header\"><strong>{{ name }}</strong><span *ngIf=\"user\" class=\"ds-app-header__user\">Trystan V.</span></div></header>" };
+    return { props: { name: a['Product name'], user: a['Show user name'], utility: a['Show utility bar'] }, template: "<header><nav *ngIf=\"utility\" class=\"ds-utility\" aria-label=\"Utility\"><a href=\"#\" (click)=\"$event.preventDefault()\">Main site</a><a href=\"#\" (click)=\"$event.preventDefault()\">Support</a></nav><div class=\"ds-app-header\"><span class=\"ds-app-header__mark\" aria-hidden=\"true\"></span><strong class=\"ds-app-header__name\">{{ name }}</strong><span class=\"ds-app-header__spacer\"></span><span *ngIf=\"user\" class=\"ds-app-header__user\">Trystan V.</span></div></header>" };
   },
 };
 export default meta;

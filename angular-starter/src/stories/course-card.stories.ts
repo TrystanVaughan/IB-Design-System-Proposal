@@ -19,7 +19,7 @@ const meta: Meta<Args> = {
   args: { "State": "Default", "Title": "Getting started for coordinators", "Meta": "8 lessons \u00b7 2h \u00b7 Self-paced", "Show progress": true, "Show action": true },
   render: (args) => {
     const a: any = args;
-    return { props: { title: a.Title, meta: a.Meta, progress: a['Show progress'], action: a['Show action'], selected: a.State === 'Selected' }, template: "<article class=\"ds-course\" [class.is-selected]=\"selected\"><h3 class=\"ds-course__title\">{{ title }}</h3><p class=\"ds-course__meta\">{{ meta }}</p><kendo-progressbar *ngIf=\"progress\" [value]=\"40\" [label]=\"{ visible: false }\" aria-label=\"Course progress\" /><button *ngIf=\"action\" kendoButton type=\"button\" themeColor=\"primary\">Continue</button></article>" };
+    return { props: { title: a.Title, meta: a.Meta, progress: a['Show progress'], action: a['Show action'], selected: a.State === 'Selected' }, template: "<article class=\"ds-course\" [class.is-selected]=\"selected\"><div class=\"ds-course__text\"><h3 class=\"ds-course__title\">{{ title }}</h3><p class=\"ds-course__meta\">{{ meta }}</p></div><kendo-progressbar *ngIf=\"progress\" [value]=\"40\" [label]=\"{ visible: false }\" aria-label=\"Course progress\" /><button *ngIf=\"action\" kendoButton type=\"button\" themeColor=\"primary\">Continue</button></article>" };
   },
 };
 export default meta;
