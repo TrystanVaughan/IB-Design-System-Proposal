@@ -117,7 +117,7 @@ sem("text.default",  "gray.100",  "base.white", "Body copy and headings on any b
 sem("text.subtle",   "gray.60",   "gray.40",    "Secondary copy, captions, helper text on any bg.*.")
 sem("text.disabled", "gray.50",   "gray.50",    "Text in disabled controls. Deliberately lighter than text.subtle so disabled reads as disabled; still 3:1+ so it stays legible (inactive controls are exempt from WCAG 1.4.3).")
 sem("text.inverse",  "base.white","gray.100",   "Text on an inverted (opposite-mode) surface.")
-sem("text.on-action","base.white","base.white", "Label on action.primary.* and action.destructive.* fills.")
+sem("text.on-action","base.white","base.white", "Label on action.destructive.* fills only. On action.primary.* fills use text.on-primary (navy in Dark).")
 sem("text.link",        "link.base", "blue.40",  "Inline links, link-style buttons.")
 sem("text.link-hover",  "blue.100",  "blue.20", "Link hover.")
 sem("text.link-pressed","blue.100",  "blue.20",  "Link active/pressed.")

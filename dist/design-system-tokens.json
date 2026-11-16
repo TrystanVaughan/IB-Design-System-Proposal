@@ -566,7 +566,7 @@
       "light": "{base-white}",
       "dark": "{base-white}"
     },
-    "usage": "Label on action.primary.* and action.destructive.* fills. CSS: var(--color-text-on-action)."
+    "usage": "Label on action.destructive.* fills only. On action.primary.* fills use text.on-primary (navy in Dark). CSS: var(--color-text-on-action)."
   },
   {
     "name": "text-link",

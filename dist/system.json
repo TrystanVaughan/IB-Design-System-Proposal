@@ -236,7 +236,7 @@
    ],
    "light": "#FFFFFF",
    "dark": "#FFFFFF",
-   "usage": "Label on action.primary.* and action.destructive.* fills."
+   "usage": "Label on action.destructive.* fills only. On action.primary.* fills use text.on-primary (navy in Dark)."
   },
   {
    "figma": "text/link",

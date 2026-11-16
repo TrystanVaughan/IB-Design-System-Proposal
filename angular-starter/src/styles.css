@@ -93,7 +93,7 @@ textarea.k-textarea { padding: var(--spacing-inset-sm) var(--spacing-inset-md); 
 .k-switch-on .k-switch-track { background: var(--color-action-primary-bg); }
 .k-switch-label-on, .k-switch-label-off { display: none; }
 .k-switch .k-switch-thumb { width: 16px; height: 16px; border: 0; background: var(--color-bg-default); }
-.k-switch-on .k-switch-thumb { background: var(--color-text-on-action); }
+.k-switch-on .k-switch-thumb { background: var(--color-text-on-primary); }
 
 /* Card, dialog, modal anatomy (matches Figma) */
 .k-card { padding: 0; border-radius: var(--radius-control); border: 1px solid var(--color-border-interactive); background: var(--color-bg-default); }
@@ -151,7 +151,7 @@ textarea.k-textarea { padding: var(--spacing-inset-sm) var(--spacing-inset-md); 
 .ds-steps__item { display: flex; align-items: center; gap: var(--spacing-inset-sm); font: var(--type-body-sm-weight) var(--type-body-sm-size)/var(--type-body-sm-leading) var(--type-body-sm-family); color: var(--color-text-subtle); }
 .ds-steps__dot { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 9999px; border: 1px solid var(--color-border-interactive); font-weight: 600; }
 .ds-steps__item.is-current { color: var(--color-text-default); font-weight: 600; }
-.ds-steps__item.is-current .ds-steps__dot, .ds-steps__item.is-done .ds-steps__dot { background: var(--color-action-primary-bg); border-color: var(--color-action-primary-bg); color: var(--color-text-on-action); }
+.ds-steps__item.is-current .ds-steps__dot, .ds-steps__item.is-done .ds-steps__dot { background: var(--color-action-primary-bg); border-color: var(--color-action-primary-bg); color: var(--color-text-on-primary); }
 .ds-option-list { display: inline-flex; flex-direction: column; min-width: 16rem; border: 1px solid var(--color-border-interactive); border-radius: var(--radius-control); background: var(--color-bg-default); padding: var(--spacing-inset-xs); }
 .ds-option { padding: var(--spacing-inset-sm) var(--spacing-inset-md); border-radius: 2px; color: var(--color-text-default); font: var(--type-body-weight) var(--type-body-size)/var(--type-body-leading) var(--type-body-family); }
 .ds-option:hover { background: var(--color-bg-hover); }

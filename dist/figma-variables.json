@@ -791,7 +791,7 @@
         {
           "name": "text/on-action",
           "type": "COLOR",
-          "description": "Label on action.primary.* and action.destructive.* fills.",
+          "description": "Label on action.destructive.* fills only. On action.primary.* fills use text.on-primary (navy in Dark).",
           "values": {
             "light": {
               "alias": "_Primitives (hidden)/base/white"

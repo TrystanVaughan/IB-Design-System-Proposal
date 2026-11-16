@@ -207,7 +207,7 @@ Every colour token and primitive with its resolved value, as a static reference.
 | text/subtle | var(--color-text-subtle) | text-subtle | #515151 | #C7C7C7 | Secondary copy, captions, helper text on any bg.*. |
 | text/disabled | var(--color-text-disabled) | text-disabled | #808080 | #808080 | Text in disabled controls. Deliberately lighter than text.subtle so disabled reads as disabled; still 3:1+ so it stays legible (inactive controls are exempt from WCAG 1.4.3). |
 | text/inverse | var(--color-text-inverse) | text-inverse | #FFFFFF | #171717 | Text on an inverted (opposite-mode) surface. |
-| text/on-action | var(--color-text-on-action) | text-on-action | #FFFFFF | #FFFFFF | Label on action.primary.* and action.destructive.* fills. |
+| text/on-action | var(--color-text-on-action) | text-on-action | #FFFFFF | #FFFFFF | Label on action.destructive.* fills only. On action.primary.* fills use text.on-primary (navy in Dark). |
 | text/link | var(--color-text-link) | text-link | #0543CB | #A1E2F7 | Inline links, link-style buttons. |
 | text/link-hover | var(--color-text-link-hover) | text-link-hover | #004A8D | #D0F0FB | Link hover. |
 | text/link-pressed | var(--color-text-link-pressed) | text-link-pressed | #004A8D | #D0F0FB | Link active/pressed. |
