@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ia.schema.json",
+  "title": "IA page",
+  "description": "A page as assembly instructions: which design-system components appear, in what order, with which Figma properties. Component names and property names are exactly those in dist/system.json (and in Figma), so the same file is the brief for the Figma layout and for the app. scripts/validate_ia.py checks every node against system.json.",
+  "type": "object",
+  "required": ["id", "title", "root"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string" },
+    "purpose": { "type": "string", "description": "Who the page is for and the task it supports." },
+    "root": { "$ref": "#/$defs/layout" }
+  },
+  "$defs": {
+    "node": { "oneOf": [{ "$ref": "#/$defs/component" }, { "$ref": "#/$defs/layout" }] },
+    "component": {
+      "type": "object",
+      "required": ["component"],
+      "additionalProperties": false,
+      "properties": {
+        "component": { "type": "string", "description": "A component name from system.json, e.g. \"Resource card\"." },
+        "props": { "type": "object", "description": "Figma property name -> value. Omitted properties take the Figma default." },
+        "note": { "type": "string", "description": "Why this component is here (not rendered)." }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "required": ["layout", "children"],
+      "additionalProperties": false,
+      "properties": {
+        "layout": { "enum": ["stack", "row", "grid"], "description": "stack: vertical; row: horizontal, wraps; grid: equal columns." },
+        "gap": { "enum": ["xs", "sm", "md", "lg", "xl"], "description": "A --spacing-stack-* token." },
+        "columns": { "type": "integer", "minimum": 1, "maximum": 6 },
+        "role": { "enum": ["banner", "main", "navigation", "contentinfo", "region", "group"] },
+        "label": { "type": "string", "description": "Accessible name; required for role region, group and navigation." },
+        "children": { "type": "array", "items": { "$ref": "#/$defs/node" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+import { Component, Input } from '@angular/core';
+import { NgComponentOutlet, NgFor, NgIf, NgTemplateOutlet } from '@angular/common';
+import { DS_COMPONENTS } from '../ds/registry';
+
+export interface IaComponentNode { component: string; props?: Record<string, unknown>; note?: string }
+export interface IaLayoutNode { layout: 'stack' | 'row' | 'grid'; gap?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'; columns?: number; role?: string; label?: string; children: IaNode[] }
+export type IaNode = IaComponentNode | IaLayoutNode;
+export interface IaPageDef { id: string; title: string; purpose?: string; root: IaLayoutNode }
+
+/** Renders an IA page (ia/pages/*.json): layout nodes become token-spaced containers, component nodes
+ *  become the generated design-system components with their Figma properties mapped to inputs. */
+@Component({
+  selector: 'ia-page',
+  imports: [NgComponentOutlet, NgFor, NgIf, NgTemplateOutlet],
+  template: `
+    <ng-template #node let-n>
+      <ng-container *ngIf="n.component; else lay">
+        <ng-container *ngComponentOutlet="entry(n).type; inputs: inputs(n)" />
+      </ng-container>
+      <ng-template #lay>
+        <div [class]="'ia-' + n.layout" [style.--ia-gap]="'var(--spacing-stack-' + (n.gap || 'md') + ')'" [style.--ia-cols]="n.columns || null"
+             [attr.role]="n.role || null" [attr.aria-label]="n.label || null">
+          <ng-container *ngFor="let c of n.children"><ng-container *ngTemplateOutlet="node; context: { $implicit: c }" /></ng-container>
+        </div>
+      </ng-template>
+    </ng-template>
+    <ng-container *ngTemplateOutlet="node; context: { $implicit: page.root }" />
+  `,
+})
+export class IaPage {
+  @Input({ required: true }) page!: IaPageDef;
+
+  entry(n: IaComponentNode) {
+    const e = DS_COMPONENTS[n.component];
+    if (!e) throw new Error(`IA page '${this.page.id}': unknown component '${n.component}'`);
+    return e;
+  }
+  inputs(n: IaComponentNode): Record<string, unknown> {
+    const map = this.entry(n).inputs, out: Record<string, unknown> = {};
+    for (const [fig, v] of Object.entries(n.props ?? {})) {
+      if (!(fig in map)) throw new Error(`IA page '${this.page.id}': '${n.component}' has no property '${fig}'`);
+      out[map[fig]] = v;
+    }
+    return out;
+  }
+}

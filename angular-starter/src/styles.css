@@ -497,3 +497,9 @@ textarea.k-textarea { padding: var(--spacing-inset-sm) var(--spacing-inset-md); 
 .ds-link-group__heading { margin: 0; font-size: var(--type-body-size); line-height: var(--type-body-leading); }
 .ds-link-group .ds-link-list { gap: var(--spacing-stack-sm); }
 .ds-link-group li { min-height: 0; }
+
+/* ---- IA page layout containers (src/app/ia): spacing comes from --spacing-stack-* tokens ---- */
+.ia-stack { display: flex; flex-direction: column; gap: var(--ia-gap); }
+.ia-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--ia-gap); }
+.ia-grid { display: grid; grid-template-columns: repeat(var(--ia-cols, 3), minmax(0, 1fr)); gap: var(--ia-gap); }
+.ia-stack[role="main"] { padding-inline: var(--spacing-inset-xl); max-width: 1194px; }

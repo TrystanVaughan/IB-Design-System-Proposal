@@ -1,0 +1,27 @@
+{
+  "id": "resource-library",
+  "title": "Resource library",
+  "purpose": "Educators find teaching guides and worksheets, see what is new, and move through the results.",
+  "root": {
+    "layout": "stack", "gap": "xl", "children": [
+      { "component": "App header", "props": { "Variant": "Educator", "Product name": "Educator network", "Show utility bar": true } },
+      {
+        "layout": "stack", "gap": "lg", "role": "main", "children": [
+          { "component": "Page header", "props": { "Title": "Resource library", "Intro": "Find teaching guides and worksheets, then preview, update or share them.", "Show action": false } },
+          { "component": "Alert", "props": { "Variant": "Info", "Message": "The library will be read-only on Saturday 21 November 2026 from 06:00 to 08:00.", "Dismissible": false }, "note": "Planned maintenance notice" },
+          { "component": "Search field", "props": { "Text": "Search the library", "Show shortcut": false } },
+          { "component": "Section heading", "props": { "Title": "Latest resources", "Link": "On" } },
+          {
+            "layout": "grid", "columns": 3, "gap": "md", "label": "Latest resources", "role": "group", "children": [
+              { "component": "Resource card", "props": { "Title": "Fractions and ratios: teacher guide", "Description": "Sequenced activities for building fluency with ratio reasoning.", "Show new tag": true, "Show file info": true, "File info": "PDF · 2.4 MB" } },
+              { "component": "Resource card", "props": { "Title": "Investigating forces: practical worksheet", "Description": "A hands-on investigation with a recording sheet.", "Show file info": true, "File info": "PDF · 0.8 MB" } },
+              { "component": "Resource card", "props": { "Title": "Reading across texts: classroom activities", "Description": "Comparing perspectives in two or more texts.", "Show type tag": false } }
+            ]
+          },
+          { "component": "Pagination", "props": { "Variant": "Pages", "Position": "Start", "Summary": "Showing 1 to 3 of 126 resources" } }
+        ]
+      },
+      { "component": "Footer", "props": { "Layout": "Wide" } }
+    ]
+  }
+}
