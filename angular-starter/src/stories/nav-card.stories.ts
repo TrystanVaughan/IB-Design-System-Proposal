@@ -18,7 +18,7 @@ const meta: Meta<Args> = {
   args: { "State": "Default", "Title": "Navigation title", "Description": "Description text" },
   render: (args) => {
     const a: any = args;
-    return { props: { title: a.Title, desc: a.Description }, template: "<a class=\"ds-card-link\" href=\"#\" (click)=\"$event.preventDefault()\"><span class=\"ds-card-link__title\">{{ title }}</span><span class=\"ds-card-link__desc\">{{ desc }}</span><ds-icon name=\"chevron-right\" /></a>" };
+    return { props: { title: a.Title, desc: a.Description }, template: "<a class=\"ds-card-link\" href=\"#\" (click)=\"$event.preventDefault()\"><span class=\"ds-card-link__top\"><span class=\"ds-card-link__title\">{{ title }}</span><ds-icon name=\"chevron-right\" /></span><span class=\"ds-card-link__desc\">{{ desc }}</span></a>" };
   },
 };
 export default meta;

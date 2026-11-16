@@ -96,7 +96,7 @@ EXTRA.update({
     template='<article class="ds-record" [class.is-selected]="selected"><h3 class="ds-record__title">{{ title }}</h3><dl><div *ngFor="let r of rows"><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div></dl></article>',
     stories={'Default': {}, 'Selected': {'State': 'Selected'}}),
   'Nav card': dict(imports=[ICON], drop={'State': ['Hover', 'Pressed', 'Focus']}, maps="", props="{ title: a.Title, desc: a.Description }",
-    template='<a class="ds-card-link" href="#" (click)="$event.preventDefault()"><span class="ds-card-link__title">{{ title }}</span><span class="ds-card-link__desc">{{ desc }}</span><ds-icon name="chevron-right" /></a>',
+    template='<a class="ds-card-link" href="#" (click)="$event.preventDefault()"><span class="ds-card-link__top"><span class="ds-card-link__title">{{ title }}</span><ds-icon name="chevron-right" /></span><span class="ds-card-link__desc">{{ desc }}</span></a>',
     stories={'Default': {}}),
   'Course card': dict(imports=[('ProgressBarComponent', '@progress/kendo-angular-progressbar'), ('ButtonComponent', KB)], drop={'State': ['Hover', 'Focus']}, maps="",
     props="{ title: a.Title, meta: a.Meta, progress: a['Show progress'], action: a['Show action'], selected: a.State === 'Selected' }",
