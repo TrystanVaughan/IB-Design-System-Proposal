@@ -468,3 +468,27 @@ textarea.k-textarea { padding: var(--spacing-inset-sm) var(--spacing-inset-md); 
 .ds-course > :first-child { flex: 1 1 350px; min-width: 0; }
 .ds-course kendo-progressbar { flex: 0 0 200px; width: 200px; }
 .ds-course .k-button { flex: none; }
+
+/* ---- Fidelity pass 4: Page header, Footer, App header anatomy from Figma ---- */
+.ds-page-header { flex-direction: row; align-items: flex-start; gap: var(--spacing-stack-lg); }
+.ds-page-header__block { display: flex; flex-direction: column; gap: var(--spacing-stack-md); width: 640px; }
+.ds-page-header__actions { margin-inline-start: auto; }
+.ds-page-header__crumbs { font: var(--type-body-weight) var(--type-body-size)/var(--type-body-leading) var(--type-body-family); color: var(--color-text-subtle); }
+.ds-page-header h1 { font: 700 36px/44px var(--font-sans); }
+.ds-page-header__meta { font: var(--type-caption-weight) var(--type-caption-size)/var(--type-caption-leading) var(--type-caption-family); }
+.ds-footer { gap: var(--spacing-inset-lg); }
+.ds-footer__groups { display: flex; gap: var(--spacing-inset-lg); }
+.ds-footer__groups nav { flex: 1; flex-direction: column; flex-wrap: nowrap; gap: var(--spacing-stack-sm); }
+.ds-footer__groups h3 { margin: 0; font: var(--type-label-weight) var(--type-label-size)/var(--type-label-leading) var(--type-label-family); }
+.ds-footer__groups ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-stack-sm); }
+.ds-footer__legal { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-stack-md); border-top: 1px solid var(--color-border-interactive); padding-top: var(--spacing-inset-lg); font: var(--type-body-sm-weight) var(--type-body-sm-size)/var(--type-body-sm-leading) var(--type-body-sm-family); }
+.ds-footer__id { display: inline-flex; align-items: center; gap: var(--spacing-stack-sm); }
+.ds-footer__mark { width: 24px; height: 24px; border-radius: var(--radius-control); background: var(--color-bg-default); }
+.ds-footer__legal-links { display: flex; gap: var(--spacing-inset-md); }
+.ds-footer p { border-top: 0; padding-top: 0; }
+.ds-footer--narrow .ds-footer__groups, .ds-footer--narrow .ds-footer__legal { flex-direction: column; align-items: flex-start; }
+.ds-app-header__name { font: 600 18px/24px var(--font-sans); }
+.ds-app-header__nav { display: flex; gap: var(--spacing-inset-md); font: var(--type-body-weight) var(--type-body-size)/var(--type-body-leading) var(--type-body-family); }
+.ds-app-header__nav a { color: var(--color-text-default); text-decoration: none; }
+.ds-app-header__nav a[aria-current] { font-weight: 600; }
+.ds-footer__legal { min-height: 49px; box-sizing: border-box; }

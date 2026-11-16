@@ -2,7 +2,7 @@
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 
-
+const GROUPS = [{ h: 'About', l: ['About us', 'Careers', 'Press'] }, { h: 'Support', l: ['Help centre', 'Contact', 'Status'] }, { h: 'Resources', l: ['Guides', 'Research', 'Events'] }];
 
 type Args = Record<string, any>;
 const meta: Meta<Args> = {
@@ -17,7 +17,7 @@ const meta: Meta<Args> = {
   args: { "Layout": "Wide" },
   render: (args) => {
     const a: any = args;
-    return { props: { wide: a.Layout === 'Wide' }, template: "<footer class=\"ds-footer\" [class.ds-footer--narrow]=\"!wide\"><nav aria-label=\"Footer\"><a href=\"#\" (click)=\"$event.preventDefault()\">Privacy</a><a href=\"#\" (click)=\"$event.preventDefault()\">Accessibility</a><a href=\"#\" (click)=\"$event.preventDefault()\">Terms</a></nav><p>\u00a9 International Baccalaureate</p></footer>" };
+    return { props: { wide: a.Layout === 'Wide', groups: GROUPS }, template: "<footer class=\"ds-footer\" [class.ds-footer--narrow]=\"!wide\"><div class=\"ds-footer__groups\"><nav *ngFor=\"let g of groups\" [attr.aria-label]=\"g.h\"><h3>{{ g.h }}</h3><ul><li *ngFor=\"let l of g.l\"><a href=\"#\" (click)=\"$event.preventDefault()\">{{ l }}</a></li></ul></nav></div><div class=\"ds-footer__legal\"><span class=\"ds-footer__id\"><span class=\"ds-footer__mark\" aria-hidden=\"true\"></span>\u00a9 2026 Organisation name. All rights reserved.</span><span class=\"ds-footer__legal-links\"><a href=\"#\" (click)=\"$event.preventDefault()\">Privacy</a><a href=\"#\" (click)=\"$event.preventDefault()\">Accessibility</a><a href=\"#\" (click)=\"$event.preventDefault()\">Terms</a></span></div></footer>" };
   },
 };
 export default meta;
