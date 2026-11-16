@@ -62,6 +62,7 @@ export { DsSidebar } from './sidebar';
 export { DsAppHeader } from './app-header';
 export { DsSegment } from './segment';
 export { DsFormPanel } from './form-panel';
+export { DsTable } from './table';
 export { DsTableRow } from './table-row';
 export { DsTableCell } from './table-cell';
 export { DsTableGroupHeader } from './table-group-header';

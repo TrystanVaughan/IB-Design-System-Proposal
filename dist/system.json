@@ -2856,6 +2856,44 @@
    "notes": "The eyebrow uses the Overline style, which uppercases itself: write the text in sentence case. No figure or progress slot yet: place Display text beside it."
   },
   {
+   "name": "Table",
+   "group": "Data display",
+   "figma_node": "446:14207",
+   "variants": 2,
+   "purpose": "A data table: a header row of Table header cells over body rows of Table cells. Use it for records people compare, sort or act on. Left-align text and right-align numbers. Row actions sit in the last column as an Icon button. State=Empty replaces the rows with a Table empty block when nothing matches; say why and offer a way out.",
+   "props": {
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Empty"
+     ],
+     "default": "Default"
+    }
+   },
+   "sizes_px": {
+    "width": 880
+   },
+   "tokens": [
+    "bg/default",
+    "bg/muted",
+    "border/default",
+    "border/soft",
+    "space/inset/md",
+    "text/default",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Body/Small",
+    "Label/Small"
+   ],
+   "tailwind": "w-full border-collapse",
+   "kendo": "kendo-grid",
+   "a11y": "A real table: header cells are th with scope=col, and a sorted column carries aria-sort. Every row action has an accessible name that includes the row, such as View Fractions and ratios. Empty is announced as a status.",
+   "text_layers": []
+  },
+  {
    "name": "Table row",
    "group": "Data display",
    "figma_node": "81:275",

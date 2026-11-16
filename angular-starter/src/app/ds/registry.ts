@@ -63,6 +63,7 @@ import { DsSidebar } from './sidebar';
 import { DsAppHeader } from './app-header';
 import { DsSegment } from './segment';
 import { DsFormPanel } from './form-panel';
+import { DsTable } from './table';
 import { DsTableRow } from './table-row';
 import { DsTableCell } from './table-cell';
 import { DsTableGroupHeader } from './table-group-header';
@@ -149,6 +150,7 @@ export const DS_COMPONENTS: Record<string, DsEntry> = {
   "App header": { type: DsAppHeader, inputs: {"Variant": "variant", "Product name": "productName", "Show user name": "showUserName", "Show utility bar": "showUtilityBar", "Show section tabs": "showSectionTabs", "Name opens menu": "nameOpensMenu", "Name state": "nameState"} },
   "Segment": { type: DsSegment, inputs: {"Selected": "selected", "State": "state", "Label": "label"} },
   "Form panel": { type: DsFormPanel, inputs: {"Title": "title"} },
+  "Table": { type: DsTable, inputs: {"State": "state"} },
   "Table row": { type: DsTableRow, inputs: {"Row": "row"} },
   "Table cell": { type: DsTableCell, inputs: {"Type": "type", "Align": "align", "Text": "text", "Heading": "heading", "Primary": "primary", "Secondary": "secondary"} },
   "Table group header": { type: DsTableGroupHeader, inputs: {"Label": "label"} },

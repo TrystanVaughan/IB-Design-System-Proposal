@@ -24,25 +24,7 @@
       <p class="type-body-sm text-subtle md:ms-auto" role="status">{{ rows().length }} resources</p>
     </div>
 
-    <kendo-grid [data]="rows()" [navigable]="true" aria-label="Resources">
-      <kendo-grid-column field="title" title="Title">
-        <ng-template kendoGridCellTemplate let-r>
-          <a href="#" class="text-link underline" (click)="$event.preventDefault()">{{ r.title }}</a>
-          <div class="type-caption text-subtle">{{ r.detail }}</div>
-        </ng-template>
-      </kendo-grid-column>
-      <kendo-grid-column field="type" title="Type" [width]="110" />
-      <kendo-grid-column field="subject" title="Subject" [width]="150" />
-      <kendo-grid-column field="updated" title="Updated" [width]="140" />
-      <kendo-grid-column title="Actions" headerClass="ds-actions-head" [width]="200">
-        <ng-template kendoGridCellTemplate let-r>
-          <div class="inline-flex items-center gap-stack-sm">
-            <button kendoButton type="button" size="small" fillMode="outline" [attr.aria-label]="'Preview ' + r.title" (click)="remember(); previewRow.set(r)">Preview</button>
-            <button type="button" class="grid place-items-center size-control-sm rounded-control hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" aria-haspopup="menu" [attr.aria-label]="'Actions for ' + r.title" (click)="openMenu($event, r)"><ds-icon name="ellipsis" /></button>
-          </div>
-        </ng-template>
-      </kendo-grid-column>
-    </kendo-grid>
+    <ds-table [columns]="columns" [rows]="tableRows()" caption="Resources" actionLabel="Actions for" actionIcon="ellipsis" [state]="rows().length ? 'Default' : 'Empty'" emptyAction="Clear filters" (rowAction)="openRowMenu($event)" />
     <p class="type-body-sm text-subtle" role="status">{{ status() }}</p>
   </section>
 </main>

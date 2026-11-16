@@ -1,6 +1,7 @@
 import { DsAlert } from './ds/alert';
 import { DsPageHeader } from './ds/page-header';
 import { DsSelect } from './ds/select';
+import { DsTable } from './ds/table';
 import { Component, ElementRef, effect, signal, viewChild, computed } from '@angular/core';
 import { ButtonComponent } from '@progress/kendo-angular-buttons';
 import { DropDownListComponent } from '@progress/kendo-angular-dropdowns';
@@ -13,7 +14,7 @@ interface Resource { id: number; title: string; type: string; subject: string; u
 
 @Component({
   selector: 'app-root',
-  imports: [ButtonComponent, DropDownListComponent, DialogComponent, DialogActionsComponent, GridComponent, ColumnComponent, CellTemplateDirective, ContextMenuComponent, IconComponent, DsAlert, DsPageHeader, DsSelect],
+  imports: [ButtonComponent, DropDownListComponent, DialogComponent, DialogActionsComponent, GridComponent, ColumnComponent, CellTemplateDirective, ContextMenuComponent, IconComponent, DsAlert, DsPageHeader, DsSelect, DsTable],
   templateUrl: './app.html',
 })
 export class App {
@@ -37,7 +38,7 @@ export class App {
     return r;
   });
 
-  menuItems = [{ text: 'Edit details' }, { text: 'Duplicate' }, { text: 'Share' }, { text: 'Delete', cssClass: 'ds-destructive' }];
+  menuItems = [{ text: 'Preview' }, { text: 'Edit details' }, { text: 'Duplicate' }, { text: 'Share' }, { text: 'Delete', cssClass: 'ds-destructive' }];
   menu = viewChild.required<ContextMenuComponent>('menu');
   menuRow = signal<Resource | null>(null);
 
@@ -56,9 +57,12 @@ export class App {
   deleteRow = signal<Resource | null>(null);
   status = signal('');
 
-  openMenu(ev: MouseEvent, row: Resource) {
+  columns = [{ label: 'Title', kind: 'two-line' as const, sortable: true }, { label: 'Type', width: 120 }, { label: 'Subject', width: 160 }, { label: 'Updated', width: 140, sortable: true }, { label: 'Actions', width: 72, kind: 'action' as const }];
+  tableRows = computed(() => this.rows().map((r) => [[r.title, r.detail], r.type, r.subject, r.updated, null]));
+  openRowMenu(i: number) { const row = this.rows()[i]; if (row) this.openMenu(document.activeElement as HTMLElement, row); }
+  openMenu(el: HTMLElement, row: Resource) {
     this.menuRow.set(row);
-    this.trigger = ev.currentTarget as HTMLElement; const el = this.trigger; const r = el.getBoundingClientRect();
+    this.trigger = el; const r = el.getBoundingClientRect();
     this.menu().show({ left: r.right - 4, top: r.bottom + 4 });
   }
   // Kendo ContextMenu closes without returning focus; return it to the trigger unless a dialog is about to open.
@@ -66,6 +70,7 @@ export class App {
   onMenuSelect(e: ContextMenuSelectEvent) {
     const row = this.menuRow(); if (!row) return;
     if (e.item.text === 'Delete') this.deleteRow.set(row);
+    else if (e.item.text === 'Preview') this.previewRow.set(row);
     else this.status.set(`${e.item.text}: ${row.title}`);
   }
   confirmDelete() { const r = this.deleteRow(); if (r) { this.all = this.all.filter((x) => x.id !== r.id); this.status.set(`Deleted ${r.title}`); } this.deleteRow.set(null); this.restore(); }

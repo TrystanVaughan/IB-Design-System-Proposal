@@ -3109,5 +3109,23 @@
    "Show file info": false,
    "File info": "PDF \u00b7 2.4 MB"
   }
+ },
+ {
+  "id": "data-display-table--default",
+  "component": "Table",
+  "node": "446:14207",
+  "story": "Default",
+  "props": {
+   "State": "Default"
+  }
+ },
+ {
+  "id": "data-display-table--empty",
+  "component": "Table",
+  "node": "446:14207",
+  "story": "Empty",
+  "props": {
+   "State": "Empty"
+  }
  }
 ]

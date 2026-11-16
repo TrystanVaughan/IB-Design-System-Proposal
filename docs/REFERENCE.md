@@ -85,7 +85,7 @@ Learn the pattern once. The Figma name uses slashes, the CSS name uses dashes, a
 | 05 Space, size and shape | Space, size, radius, border, focus ring and elevation. |
 | 06 Motion, layers and layout | Durations, easing, z-index, breakpoints and reading measure. |
 | 07 Icons | The curated Lucide icon set, sizes, colour and how to add one. |
-| 08 Components | The 81 components, their states and rules. |
+| 08 Components | The 82 components, their states and rules. |
 | 09 Patterns | Forms, data tables, messages and states, and dialogs built from components. |
 | 10 Examples | Whole screens for both products in Light and Dark. |
 | 11 Using the system | Tailwind, icons, Kendo, Make and AI agents, and how to change the system. |
@@ -506,7 +506,7 @@ Lucide icons on a 24px grid. A curated set of 81 is built as components named Ic
 
 # 08 · Components
 
-A core set of 81 components in eight groups: Actions, Forms, Navigation, Content, Data display, Feedback, Overlays and Layout. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.
+A core set of 82 components in eight groups: Actions, Forms, Navigation, Content, Data display, Feedback, Overlays and Layout. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.
 
 ## The set
 
@@ -627,7 +627,7 @@ import { LucideAngularModule, Search } from 'lucide-angular';
 
 ## Figma Make and AI agents
 
-- docs/REFERENCE.md and dist/system.json describe every token and all 81 components (properties, tokens, Kendo and Tailwind equivalents, accessibility) with its Figma, CSS and Tailwind name, value and usage. Give these to an agent instead of screenshots.
+- docs/REFERENCE.md and dist/system.json describe every token and all 82 components (properties, tokens, Kendo and Tailwind equivalents, accessibility) with its Figma, CSS and Tailwind name, value and usage. Give these to an agent instead of screenshots.
 - Make generates React; production is Angular and Kendo. Treat generated code as a design sketch and bring tokens, not components, across.
 - An agent should obey the ten rules on the first page: semantic tokens only, pairings as listed, no hex values.
 
@@ -662,6 +662,7 @@ GENERATED from scripts/components_manifest.py and checked against the token data
 | Badge | Data display | Variant (variant: Neutral, Info, Success, Warning, Error, PYP, MYP, DP, CP); Leading icon (boolean); Leading glyph (swap); Trailing icon (boolean); Trailing glyph (swap) | kendo-chip or badge, themed | rounded-pill |
 | Badge link | Data display | Variant (variant: Neutral, Info, Success, Warning, Error, PYP, MYP, DP, CP); State (variant: Default, Hover, Pressed, Focus); Leading icon (boolean); Leading glyph (swap); Trailing icon (boolean); Trailing glyph (swap) | kendo-chip as an anchor | underline rounded-pill |
 | Card | Data display | Variant (variant: Outlined, Raised, Selected); Eyebrow (text); Title (text); Body (text) | kendo-card | rounded-surface p-inset-lg shadow-1 |
+| Table | Data display | State (variant: Default, Empty) | kendo-grid | w-full border-collapse |
 | Table row | Data display | Row (variant: Header, Body, Hover, Selected) | kendo-grid | px-inset-md py-inset-md border-b border-soft hover:bg-hover |
 | Alert | Feedback | Variant (variant: Info, Success, Warning, Error); Message (text); Dismissible (boolean); Action (boolean) | kendo-notification inline | rounded-surface p-inset-md |
 | Dialog | Overlays | Type (variant: Default, Destructive) | kendo-dialog (z-index via kendo-bridge-layers.css) | rounded-overlay p-inset-lg shadow-4 bg-default |
