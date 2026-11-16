@@ -26,6 +26,8 @@ export class DsAlert {
   @Input() dismissible: boolean = true;
   /** Figma property "Action". */
   @Input() action: boolean = false;
+  /** Heading text. When null the Variant decides it (Information, Saved, ...). Set it for a service notice such as "Planned maintenance this weekend". */
+  @Input() heading: string | null = null;
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
@@ -33,6 +35,6 @@ export class DsAlert {
   }
   protected get type() { const a = this.a; return { style: STYLE[a.Variant] as any, icon: false }; }
   protected get glyph() { const a = this.a; return GLYPH[a.Variant]; }
-  protected get title() { const a = this.a; return TITLE[a.Variant]; }
+  protected get title() { const a = this.a; return this.heading ?? TITLE[a.Variant]; }
   protected get closable() { const a = this.a; return a.Dismissible; }
 }

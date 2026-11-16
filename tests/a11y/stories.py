@@ -25,8 +25,9 @@ import re
 ONLY = os.environ.get('ONLY')
 if ONLY: ids = [i for i in ids if re.search(ONLY, i)]
 # Known exemptions: WCAG 1.4.3 excludes text in inactive UI components. axe only recognises that for natively
-# disabled controls, so the label of the Kendo (div-based) disabled Select is flagged although the exclusion applies.
-EXEMPT = {'forms-select--disabled': ['color-contrast: <label class="ds-field__label"']}
+# disabled controls, so the labels of the Kendo (div-based) disabled Select and Switch are flagged although the exclusion applies.
+EXEMPT = {'forms-select--disabled': ['color-contrast: <label class="ds-field__label"'],
+          'forms-switch--disabled': ['color-contrast: <span class="ds-choice-label"']}
 bad = []
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()

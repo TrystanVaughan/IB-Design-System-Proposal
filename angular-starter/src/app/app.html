@@ -16,13 +16,7 @@
 
   <section aria-labelledby="news-h" class="flex flex-col gap-stack-md">
     <h2 id="news-h" class="type-heading-3 text-default">Recent announcements</h2>
-    <div role="status" class="flex gap-stack-md p-inset-md rounded-surface border border-feedback-info bg-feedback-info">
-      <ds-icon name="info" class="text-icon-info" />
-      <div class="flex flex-col gap-stack-xs min-w-0">
-        <p class="type-label text-feedback-info">Planned maintenance this weekend</p>
-        <p class="type-body-sm text-default">The library will be read-only on Saturday 21 November 2026 from 06:00 to 08:00. <span class="text-subtle">Posted 12 November 2026.</span></p>
-      </div>
-    </div>
+    <ds-alert variant="Info" heading="Planned maintenance this weekend" message="The library will be read-only on Saturday 21 November 2026 from 06:00 to 08:00. Posted 12 November 2026." [dismissible]="false" />
   </section>
 
   <section aria-labelledby="all-h" class="flex flex-col gap-stack-md">

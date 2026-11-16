@@ -176,6 +176,10 @@ def apply(R):
     t = s['template']; t = _r(t, '>© 2026 Organisation name. All rights reserved.<', '>{{ copyright }}<')
     s['template'] = _r(t, '<a href="#" (click)="$event.preventDefault()">Privacy</a><a href="#" (click)="$event.preventDefault()">Accessibility statement</a><a href="#" (click)="$event.preventDefault()">Cookies</a>', '<a *ngFor="let l of legalLinks" href="#" (click)="$event.preventDefault()">{{ l }}</a>')
 
+    s = R['Alert']
+    cont(s, 'heading', 'string | null', 'null', 'Heading text. When null the Variant decides it (Information, Saved, ...). Set it for a service notice such as "Planned maintenance this weekend".')
+    s['props'] = _r(s['props'], 'title: TITLE[a.Variant]', 'title: this.heading ?? TITLE[a.Variant]')
+
     # ---- toggled-on stories (audited against Figma: tools/figma-audit/manifest.json) -------------------------------
     for comp, stories in TOGGLE_STORIES.items():
         st = R[comp].setdefault('stories', {})
