@@ -11,8 +11,8 @@ const meta: Meta<DsBadge> = {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=81-233' },
     docs: { description: { component: "A short label for status, programme or a tag. Not interactive: if it links anywhere, use Badge link. Accessibility: Always includes text; colour reinforces meaning and is never the only cue. Tailwind: rounded-pill. Kendo: kendo-chip or badge, themed." } },
   },
-  argTypes: { variant: { control: 'inline-radio', options: ["Neutral", "Info", "Success", "Warning", "Error", "PYP", "MYP", "DP", "CP"] } },
-  args: { variant: "Neutral" },
+  argTypes: { variant: { control: 'inline-radio', options: ["Neutral", "Info", "Success", "Warning", "Error", "PYP", "MYP", "DP", "CP"] }, leadingIcon: { control: 'boolean' }, trailingIcon: { control: 'boolean' } },
+  args: { variant: "Neutral", leadingIcon: false, trailingIcon: false },
 };
 export default meta;
 type Story = StoryObj<DsBadge>;

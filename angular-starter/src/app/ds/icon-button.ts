@@ -14,7 +14,7 @@ let uidCount = 0;
   selector: 'ds-icon-button',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, ButtonComponent, IconComponent],
   host: { style: 'display: contents' },
-  template: "<button kendoButton type=\"button\" aria-label=\"Search\" [themeColor]=\"v.themeColor\" [fillMode]=\"v.fillMode\" [size]=\"s\" [disabled]=\"disabled\"><ds-icon name=\"ellipsis\" /></button>",
+  template: "<button kendoButton type=\"button\" aria-label=\"Search\" [themeColor]=\"v.themeColor\" [fillMode]=\"v.fillMode\" [size]=\"s\" [disabled]=\"disabled\"><ds-icon [name]=\"icon\" /></button>",
 })
 export class DsIconButton {
   /** Figma property "Variant". */
@@ -23,6 +23,8 @@ export class DsIconButton {
   @Input() size: "SM" | "MD" | "LG" = "MD";
   /** Figma property "State". */
   @Input() state: "Default" | "Disabled" = "Default";
+  /** Icon name (Figma "Icon" swap). */
+  @Input() icon: string = "ellipsis";
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {

@@ -11,8 +11,8 @@ const meta: Meta<DsAccordion> = {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=159-842' },
     docs: { description: { component: "A heading that opens and closes a panel below it, to keep long optional detail out of the way: clarifications, criteria, lists of downloads. Never hide content people need to finish their task. Accessibility: Use native details and summary (the markup in docs/MARKUP.md): the summary is the toggle, announced with its expanded state, and Enter and Space work with no script. If you build it from a button instead, use aria-expanded and aria-controls. The chevron is decoration; the state is announced. Tailwind: rounded-surface border border-soft p-inset-lg. Kendo: kendo-expansionpanel." } },
   },
-  argTypes: { open: { control: 'inline-radio', options: ["Off", "On"] }, state: { control: 'inline-radio', options: ["Default"] }, tone: { control: 'inline-radio', options: ["Default", "Muted", "Warm"] }, title: { control: 'text' }, subtitle: { control: 'text' }, showSubtitle: { control: 'boolean' }, body: { control: 'text' } },
-  args: { open: "Off", state: "Default", tone: "Default", title: "Unit plans", subtitle: "Subject specific", showSubtitle: true, body: "Body text that explains the section. Replace with your own content." },
+  argTypes: { open: { control: 'inline-radio', options: ["Off", "On"] }, state: { control: 'inline-radio', options: ["Default"] }, tone: { control: 'inline-radio', options: ["Default", "Muted", "Warm"] }, title: { control: 'text' }, subtitle: { control: 'text' }, showSubtitle: { control: 'boolean' }, body: { control: 'text' }, showAction: { control: 'boolean' } },
+  args: { open: "Off", state: "Default", tone: "Default", title: "Unit plans", subtitle: "Subject specific", showSubtitle: true, body: "Body text that explains the section. Replace with your own content.", showAction: false },
 };
 export default meta;
 type Story = StoryObj<DsAccordion>;

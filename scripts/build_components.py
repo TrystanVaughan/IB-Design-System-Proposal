@@ -43,7 +43,7 @@ def inputs_for(c, spec):
             d = spec.get('defaults', {}).get(k, p['default'] if p['default'] in opts else opts[0])
             res.append((k, camel(k), ' | '.join(js(o) for o in opts), js(d)))
         elif p['type'] == 'BOOLEAN': res.append((k, camel(k), 'boolean', js(bool(p['default']))))
-        else: res.append((k, camel(k), 'string', js(p['default'])))
+        else: res.append((k, camel(k), 'string', js(spec.get('text_defaults', {}).get(k, p['default']))))
     return res
 
 def uid_fix(t):

@@ -13,15 +13,23 @@ let uidCount = 0;
   selector: 'ds-badge-link',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<a class=\"ds-badge ds-badge--link\" [attr.data-tone]=\"tone\" href=\"#\" (click)=\"$event.preventDefault()\"><span class=\"ds-badge__label\">{{ label }}</span><ds-icon name=\"external-link\" size=\"sm\" /></a>",
+  template: "<a class=\"ds-badge ds-badge--link\" [attr.data-tone]=\"tone\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon *ngIf=\"leadingIcon\" [name]=\"leadingGlyph\" size=\"sm\" /><span class=\"ds-badge__label\">{{ label }}</span><ds-icon *ngIf=\"trailingIcon\" [name]=\"trailingGlyph\" size=\"sm\" /></a>",
 })
 export class DsBadgeLink {
   /** Figma property "Variant". */
   @Input() variant: "Neutral" | "Info" | "Success" | "Warning" | "Error" | "PYP" | "MYP" | "DP" | "CP" = "Neutral";
+  /** Figma property "Leading icon". */
+  @Input() leadingIcon: boolean = false;
+  /** Figma property "Trailing icon". */
+  @Input() trailingIcon: boolean = true;
+  /** Icon name for the leading icon (Figma "Leading glyph" swap). */
+  @Input() leadingGlyph: string = "tag";
+  /** Icon name for the trailing icon (Figma "Trailing glyph" swap). */
+  @Input() trailingGlyph: string = "external-link";
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
-    return { "Variant": this.variant };
+    return { "Variant": this.variant, "Leading icon": this.leadingIcon, "Trailing icon": this.trailingIcon };
   }
   protected get tone() { const a = this.a; return TONE[a.Variant]; }
   protected get label() { const a = this.a; return TEXT[a.Variant]; }

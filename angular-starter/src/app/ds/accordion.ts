@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-accordion',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<details class=\"ds-acc\" [attr.open]=\"expanded ? '' : null\" [style.background]=\"bg\"><summary><span class=\"ds-acc__text\"><span class=\"ds-acc__title\">{{ title }}</span><span *ngIf=\"subtitleView\" class=\"ds-acc__sub\">{{ subtitleView }}</span></span><ds-icon name=\"chevron-down\" size=\"lg\" /></summary><p class=\"ds-acc__body\">{{ body }}</p></details>",
+  template: "<details class=\"ds-acc\" [attr.open]=\"expanded ? '' : null\" [style.background]=\"bg\"><summary><span class=\"ds-acc__text\"><span class=\"ds-acc__title\">{{ title }}</span><span *ngIf=\"subtitleView\" class=\"ds-acc__sub\">{{ subtitleView }}</span></span><a *ngIf=\"showAction\" class=\"ds-acc__action\" href=\"#\" (click)=\"$event.preventDefault(); $event.stopPropagation()\">Action</a><ds-icon name=\"chevron-down\" size=\"lg\" /></summary><p class=\"ds-acc__body\">{{ body }}</p></details>",
 })
 export class DsAccordion {
   /** Figma property "Open". */
@@ -29,10 +29,12 @@ export class DsAccordion {
   @Input() showSubtitle: boolean = true;
   /** Figma property "Body". */
   @Input() body: string = "Body text that explains the section. Replace with your own content.";
+  /** Figma property "Show action". */
+  @Input() showAction: boolean = false;
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
-    return { "Open": this.open, "State": this.state, "Tone": this.tone, "Title": this.title, "Subtitle": this.subtitle, "Show subtitle": this.showSubtitle, "Body": this.body };
+    return { "Open": this.open, "State": this.state, "Tone": this.tone, "Title": this.title, "Subtitle": this.subtitle, "Show subtitle": this.showSubtitle, "Body": this.body, "Show action": this.showAction };
   }
   protected get subtitleView() { const a = this.a; return a['Show subtitle'] ? a.Subtitle : ''; }
   protected get expanded() { const a = this.a; return a.Open === 'On'; }

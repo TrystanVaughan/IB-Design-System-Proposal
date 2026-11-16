@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-sidebar',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<nav class=\"ds-sb\" aria-label=\"Sidebar\"><p class=\"ds-sb__eyebrow\">Assessment</p><a class=\"ds-sb__item is-current\" href=\"#\" aria-current=\"page\" (click)=\"$event.preventDefault()\"><ds-icon name=\"layout-dashboard\" />Dashboard</a><a class=\"ds-sb__item\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"file-text\" />Scripts</a><a *ngIf=\"i3\" class=\"ds-sb__item\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"users\" />Candidates</a><a *ngIf=\"i4\" class=\"ds-sb__item\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"chart-column\" />Reports</a><a *ngIf=\"i5\" class=\"ds-sb__item is-disabled\" aria-disabled=\"true\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"settings\" />Settings</a><a *ngIf=\"footer\" class=\"ds-sb__item ds-sb__footer\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"circle-help\" />Help</a></nav>",
+  template: "<nav class=\"ds-sb\" aria-label=\"Sidebar\"><p class=\"ds-sb__eyebrow\">Assessment</p><a class=\"ds-sb__item is-current\" href=\"#\" aria-current=\"page\" (click)=\"$event.preventDefault()\"><ds-icon name=\"layout-dashboard\" />Dashboard</a><a class=\"ds-sb__item\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"file-text\" />Scripts</a><a *ngIf=\"i3\" class=\"ds-sb__item\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"users\" />Candidates</a><a *ngIf=\"i4\" class=\"ds-sb__item\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"chart-column\" />Reports</a><a *ngIf=\"i5\" class=\"ds-sb__item is-disabled\" aria-disabled=\"true\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"settings\" />Settings</a><span *ngIf=\"showSpacer\" class=\"ds-sb__spacer\"></span><a *ngIf=\"footer\" class=\"ds-sb__item ds-sb__footer\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon name=\"circle-help\" />Help</a></nav>",
 })
 export class DsSidebar {
   /** Figma property "Show item 3". */
@@ -21,12 +21,14 @@ export class DsSidebar {
   @Input() showItem4: boolean = true;
   /** Figma property "Show item 5". */
   @Input() showItem5: boolean = true;
+  /** Figma property "Show spacer". */
+  @Input() showSpacer: boolean = true;
   /** Figma property "Show footer item". */
   @Input() showFooterItem: boolean = true;
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
-    return { "Show item 3": this.showItem3, "Show item 4": this.showItem4, "Show item 5": this.showItem5, "Show footer item": this.showFooterItem };
+    return { "Show item 3": this.showItem3, "Show item 4": this.showItem4, "Show item 5": this.showItem5, "Show spacer": this.showSpacer, "Show footer item": this.showFooterItem };
   }
   protected get i3() { const a = this.a; return a['Show item 3']; }
   protected get i4() { const a = this.a; return a['Show item 4']; }

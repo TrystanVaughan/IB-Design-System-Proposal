@@ -12,16 +12,24 @@ let uidCount = 0;
   selector: 'ds-checkbox-group',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, CheckBoxDirective],
   host: { style: 'display: contents' },
-  template: "<fieldset class=\"ds-group\"><legend class=\"ds-group__legend\">Which subjects do you teach?</legend><p class=\"ds-group__hint\">Select all that apply.</p><p *ngIf=\"error\" class=\"ds-group__error\">Choose at least one subject</p><label *ngFor=\"let o of opts\" class=\"ds-choice-row\"><input type=\"checkbox\" kendoCheckBox [attr.aria-invalid]=\"error ? true : null\" /><span class=\"ds-choice-label\">{{ o }}</span></label></fieldset>",
+  template: "<fieldset class=\"ds-group\"><legend class=\"ds-group__legend\">{{ legend }}</legend><p class=\"ds-group__hint\">{{ hint }}</p><p *ngIf=\"error\" class=\"ds-group__error\">{{ errorMessage }}</p><label *ngFor=\"let o of opts\" class=\"ds-choice-row\"><input type=\"checkbox\" kendoCheckBox [attr.aria-invalid]=\"error ? true : null\" /><span class=\"ds-choice-label\">{{ o }}</span></label></fieldset>",
 })
 export class DsCheckboxGroup {
   /** Figma property "State". */
   @Input() state: "Default" | "Error" = "Default";
+  /** The checkbox options, in order. */
+  @Input() options: string[] = OPTS;
+  /** Group legend. */
+  @Input() legend: string = "Which subjects do you teach?";
+  /** Hint under the legend. */
+  @Input() hint: string = "Select all that apply.";
+  /** Message shown in the Error state. */
+  @Input() errorMessage: string = "Choose at least one subject";
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
     return { "State": this.state };
   }
   protected get error() { const a = this.a; return a.State === 'Error'; }
-  protected get opts() { const a = this.a; return OPTS; }
+  protected get opts() { const a = this.a; return this.options; }
 }

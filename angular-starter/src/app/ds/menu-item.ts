@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-menu-item',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-mn ds-mn--bare\" role=\"menu\"><button type=\"button\" role=\"menuitem\" class=\"ds-mn__item\" [class.is-destructive]=\"destructive\" [class.is-selected]=\"selected\" [disabled]=\"disabled\"><ds-icon *ngIf=\"icon\" name=\"pencil\" /><span class=\"ds-mn__label\">{{ label }}</span><ds-icon *ngIf=\"selected\" name=\"check\" size=\"sm\" /></button></div>",
+  template: "<div class=\"ds-mn ds-mn--bare\" role=\"menu\"><button type=\"button\" role=\"menuitem\" class=\"ds-mn__item\" [class.is-destructive]=\"destructive\" [class.is-selected]=\"selected\" [disabled]=\"disabled\"><ds-icon *ngIf=\"icon\" [name]=\"iconName\" /><span class=\"ds-mn__label\">{{ label }}</span><ds-icon *ngIf=\"selected\" name=\"check\" size=\"sm\" /></button></div>",
 })
 export class DsMenuItem {
   /** Figma property "Kind". */
@@ -23,6 +23,8 @@ export class DsMenuItem {
   @Input() label: string = "Menu item";
   /** Figma property "Show icon". */
   @Input() showIcon: boolean = true;
+  /** Icon name (Figma "Icon" swap). Shown when Show icon is on. */
+  @Input() iconName: string = "pencil";
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {

@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-resource-card',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<a class=\"ds-rcard\" href=\"#\" (click)=\"$event.preventDefault()\"><span class=\"ds-rcard__title\">{{ title }}</span><span class=\"ds-rcard__desc\">{{ desc }}</span><span *ngIf=\"file\" class=\"ds-rcard__file\">{{ file }}</span><span class=\"ds-rcard__tags\"><span *ngIf=\"type\" class=\"ds-pill ds-pill--link\">Workshop<ds-icon name=\"external-link\" class=\"ds-pill__icon\" /></span><span *ngIf=\"isNew\" class=\"ds-pill ds-pill--ok\">New</span></span></a>",
+  template: "<a class=\"ds-rcard\" href=\"#\" (click)=\"$event.preventDefault()\"><span class=\"ds-rcard__title\">{{ title }}</span><span class=\"ds-rcard__desc\">{{ desc }}</span><span *ngIf=\"file\" class=\"ds-rcard__file\">{{ file }}</span><span *ngIf=\"showTags\" class=\"ds-rcard__tags\"><span *ngIf=\"type\" class=\"ds-pill ds-pill--link\">Workshop<ds-icon name=\"external-link\" class=\"ds-pill__icon\" /></span><span *ngIf=\"isNew\" class=\"ds-pill ds-pill--ok\">New</span></span></a>",
 })
 export class DsResourceCard {
   /** Figma property "State". */
@@ -23,6 +23,8 @@ export class DsResourceCard {
   @Input() description: string = "Short description of the resource.";
   /** Figma property "Show new tag". */
   @Input() showNewTag: boolean = false;
+  /** Figma property "Show tags". */
+  @Input() showTags: boolean = true;
   /** Figma property "Show type tag". */
   @Input() showTypeTag: boolean = true;
   /** Figma property "Show file info". */
@@ -32,7 +34,7 @@ export class DsResourceCard {
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
-    return { "State": this.state, "Title": this.title, "Description": this.description, "Show new tag": this.showNewTag, "Show type tag": this.showTypeTag, "Show file info": this.showFileInfo, "File info": this.fileInfo };
+    return { "State": this.state, "Title": this.title, "Description": this.description, "Show new tag": this.showNewTag, "Show tags": this.showTags, "Show type tag": this.showTypeTag, "Show file info": this.showFileInfo, "File info": this.fileInfo };
   }
   protected get desc() { const a = this.a; return a.Description; }
   protected get isNew() { const a = this.a; return a['Show new tag']; }

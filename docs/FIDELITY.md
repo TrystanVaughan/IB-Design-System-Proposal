@@ -32,3 +32,12 @@ Four disabled-state stories fail colour contrast: Select, Switch, Text input and
 - **Educator toggles.** Figma ignores `Show section tabs` on Educator. Code honours it (`navItems=[]` or the toggle hides the nav). That is a superset of Figma, so Figma should gain the toggle.
 - **Mega menu is fluid.** It responds to its container width (container queries), so it is not a fixed-width frame.
 - **Known gaps.** No story for Mega menu "Narrow open". 242 stories cover 608 Figma variants (mostly interaction states). 41 of 298 Figma props are not exposed as inputs, mostly BOOLEAN and INSTANCE_SWAP.
+
+## Component inputs (what an agent can set)
+
+- **Every Figma BOOLEAN and VARIANT prop is an input**, plus TEXT props that are real text. Exceptions that are deliberate: *Page link titles* and *Fields/Content/Body* (Figma authoring notes and slots), *State* on Tab, Nav item, Badge link and Search field (hover/focus/pressed are not runtime state), App header *Menu button* (same as *Name opens menu*).
+- **INSTANCE_SWAP props are icon-name inputs** (a `ds-icon` name, for example `icon`, `trailingGlyph`, `leadingIcon`, `menuIcon`, `iconName`). Shown by the matching Show/Has toggle.
+- **Slots are content projection**: Form panel `[dsFields]`, Resource group card `[dsList]`, Page content and Modal (default slot). The Figma sample content is the fallback.
+- **Content inputs**: Select/Radio group/Checkbox group `options`, Footer `linkGroups`, Summary list `summaryRows`, Link list `links`, Breadcrumb `ancestors`, Menu `items`, Account menu `userName`/`userDetail`, App header `navItems`/`sectionTabs`/`utilityLinks`/`userLabel`.
+- **Audited vs not.** Defaults are audited (0 differences). Toggled-on states added in this pass (Button icons, Text input icons, Badge icons, Page header status tag and secondary action, Pagination page size, Accordion action, Tab menu icon) have no Figma-extracted stories yet, so their placement is best effort until audited.
+- Still hard-coded: Mega menu, Page shell, Search modal, Toolbar, Sidebar items, Footer legal links.

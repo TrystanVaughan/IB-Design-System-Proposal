@@ -1080,3 +1080,8 @@ kendo-buttongroup.ds-seg.k-button-group > button.k-button { width: auto; min-wid
   .ds-mg .ds-mg__links { flex: none; }
 }
 /* ===== end parity-batch13 ===== */
+/* icon-inputs: Text input with leading/trailing icons */
+.ds-field__iconbox{position:relative;display:flex;align-items:center}.ds-field__iconbox>input{width:100%}.ds-field__iconbox .ds-field__lead{position:absolute;left:12px;pointer-events:none;color:var(--color-text-muted)}.ds-field__iconbox .ds-field__trail{position:absolute;right:12px;pointer-events:none;color:var(--color-text-muted)}.ds-field__iconbox.has-lead>input{padding-left:40px}.ds-field__iconbox.has-trail>input{padding-right:40px}
+/* icon-inputs batch 2: spacer, action, size, status tag */
+.ds-sb{display:flex;flex-direction:column}.ds-sb__footer{margin-top:0}.ds-sb__spacer{flex:1 1 auto}.ds-ph .ds-badge{align-self:flex-start;margin-top:8px}.ds-pagination__size{font:var(--type-body-sm-weight,400) 14px/20px var(--font-sans);color:var(--color-text-muted)}.ds-acc__action{margin-left:auto;margin-right:16px;font:600 14px/20px var(--font-sans);color:var(--color-text-link)}
+.ds-field__iconbox .ds-field__lead,.ds-field__iconbox .ds-field__trail{z-index:1}

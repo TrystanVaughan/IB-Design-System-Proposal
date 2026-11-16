@@ -12,9 +12,13 @@ let uidCount = 0;
   selector: 'ds-account-menu',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-menu ds-account\" role=\"menu\"><div class=\"ds-account__who\"><span class=\"ds-account__name\">Alex Morgan</span><span class=\"ds-account__detail\">alex.morgan@example.org</span></div><hr><button type=\"button\" role=\"menuitem\" class=\"ds-menu-item\"><ds-icon name=\"user\" />Your profile</button><button type=\"button\" role=\"menuitem\" class=\"ds-menu-item\"><ds-icon name=\"settings\" />Settings</button><hr><button type=\"button\" role=\"menuitem\" class=\"ds-menu-item\"><ds-icon name=\"log-out\" />Sign out</button></div>",
+  template: "<div class=\"ds-menu ds-account\" role=\"menu\"><div class=\"ds-account__who\"><span class=\"ds-account__name\">{{ userName }}</span><span class=\"ds-account__detail\">{{ userDetail }}</span></div><hr><button type=\"button\" role=\"menuitem\" class=\"ds-menu-item\"><ds-icon name=\"user\" />Your profile</button><button type=\"button\" role=\"menuitem\" class=\"ds-menu-item\"><ds-icon name=\"settings\" />Settings</button><hr><button type=\"button\" role=\"menuitem\" class=\"ds-menu-item\"><ds-icon name=\"log-out\" />Sign out</button></div>",
 })
 export class DsAccountMenu {
+  /** Signed-in user name. */
+  @Input() userName: string = "Alex Morgan";
+  /** Detail line under the name (email or role). */
+  @Input() userDetail: string = "alex.morgan@example.org";
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {

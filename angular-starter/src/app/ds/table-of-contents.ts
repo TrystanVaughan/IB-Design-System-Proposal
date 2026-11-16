@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-table-of-contents',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<nav class=\"ds-toc2\" [class.is-inline]=\"inline\" aria-label=\"Table of contents\"><div class=\"ds-toc2__head\"><h2>{{ heading }}</h2><ds-icon *ngIf=\"inline\" name=\"chevron-up\" size=\"lg\" /></div><ul><li *ngFor=\"let t of items\"><a href=\"#\" class=\"ds-toc2__row\" [class.is-l2]=\"t.l === 2\" [class.is-current]=\"t.cur\" [attr.aria-current]=\"t.cur ? 'location' : null\" (click)=\"$event.preventDefault()\">{{ t.t }}</a></li></ul></nav>",
+  template: "<nav class=\"ds-toc2\" [class.is-inline]=\"inline\" aria-label=\"Table of contents\"><div class=\"ds-toc2__head\"><h2>{{ heading }}</h2><ds-icon *ngIf=\"inline\" [name]=\"expandedOn ? 'chevron-up' : 'chevron-down'\" size=\"lg\" /></div><ul *ngIf=\"expandedOn\"><li *ngFor=\"let t of items\"><a href=\"#\" class=\"ds-toc2__row\" [class.is-l2]=\"t.l === 2\" [class.is-current]=\"t.cur\" [attr.aria-current]=\"t.cur ? 'location' : null\" (click)=\"$event.preventDefault()\">{{ t.t }}</a></li></ul></nav>",
 })
 export class DsTableOfContents {
   /** Figma property "Layout". */
@@ -26,6 +26,7 @@ export class DsTableOfContents {
   protected get a(): any {
     return { "Layout": this.layout, "Expanded": this.expanded, "Heading": this.heading };
   }
+  protected get expandedOn() { const a = this.a; return a.Expanded === 'Yes'; }
   protected get inline() { const a = this.a; return a.Layout === 'Inline'; }
   protected get items() { const a = this.a; return TOC; }
 }

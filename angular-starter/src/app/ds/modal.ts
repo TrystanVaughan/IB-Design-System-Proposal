@@ -13,7 +13,7 @@ let uidCount = 0;
   selector: 'ds-modal',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent, ButtonComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-mdl\" role=\"dialog\" aria-modal=\"false\" aria-labelledby=\"ds-mdl-t\" [class.is-sheet]=\"sheet\" [style.width.px]=\"width\"><h2 class=\"ds-mdl__title\" id=\"ds-mdl-t\">{{ title }}</h2><button type=\"button\" class=\"ds-mdl__close\" aria-label=\"Close\"><ds-icon name=\"x\" size=\"md\" /></button><p class=\"ds-mdl__body\">{{ bodyView }}</p><div *ngIf=\"footer\" class=\"ds-mdl__footer\"><ng-container *ngIf=\"!sheet\"><button kendoButton type=\"button\" fillMode=\"outline\">Cancel</button><button kendoButton type=\"button\" themeColor=\"primary\">Save changes</button></ng-container><ng-container *ngIf=\"sheet\"><button kendoButton type=\"button\" themeColor=\"primary\">Save changes</button><button kendoButton type=\"button\" fillMode=\"outline\">Cancel</button></ng-container></div></div>",
+  template: "<div class=\"ds-mdl\" role=\"dialog\" aria-modal=\"false\" aria-labelledby=\"ds-mdl-t\" [class.is-sheet]=\"sheet\" [style.width.px]=\"width\"><h2 class=\"ds-mdl__title\" id=\"ds-mdl-t\">{{ title }}</h2><button type=\"button\" class=\"ds-mdl__close\" aria-label=\"Close\"><ds-icon name=\"x\" size=\"md\" /></button><div class=\"ds-mdl__body\"><ng-content>{{ body }}</ng-content></div><div *ngIf=\"footer\" class=\"ds-mdl__footer\"><ng-container *ngIf=\"!sheet\"><button kendoButton type=\"button\" fillMode=\"outline\">Cancel</button><button kendoButton type=\"button\" themeColor=\"primary\">Save changes</button></ng-container><ng-container *ngIf=\"sheet\"><button kendoButton type=\"button\" themeColor=\"primary\">Save changes</button><button kendoButton type=\"button\" fillMode=\"outline\">Cancel</button></ng-container></div></div>",
 })
 export class DsModal {
   /** Figma property "Size". */
@@ -22,14 +22,12 @@ export class DsModal {
   @Input() title: string = "Edit your details";
   /** Figma property "Show footer". */
   @Input() showFooter: boolean = true;
-  /** Figma property "Body". */
-  @Input() body: string = "Slot: the modal content";
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
-    return { "Size": this.size, "Title": this.title, "Show footer": this.showFooter, "Body": this.body };
+    return { "Size": this.size, "Title": this.title, "Show footer": this.showFooter };
   }
-  protected get bodyView() { const a = this.a; return 'Changes apply to every course you are enrolled on. You can change them again at any time.'; }
+  protected get body() { const a = this.a; return 'Changes apply to every course you are enrolled on. You can change them again at any time.'; }
   protected get footer() { const a = this.a; return a['Show footer']; }
   protected get width() { const a = this.a; return WIDTH[a.Size]; }
   protected get sheet() { const a = this.a; return a.Size === 'Sheet'; }

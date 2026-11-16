@@ -11,8 +11,8 @@ const meta: Meta<DsSidebar> = {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=108-604' },
     docs: { description: { component: "Primary navigation for a product with several areas: an overline group heading, Nav items and a footer item. Two items always show; turn items 3 to 5, the spacer and the footer item off to fit the product. Set the current item on its Nav item. Accessibility: A nav landmark with an aria-label. Below 1024px it becomes a drawer opened from the menu button, with focus trapped while open and Escape to close. Tailwind: w-(--layout-sidebar-width) bg-subtle. Kendo: kendo-drawer." } },
   },
-  argTypes: { showItem3: { control: 'boolean' }, showItem4: { control: 'boolean' }, showItem5: { control: 'boolean' }, showFooterItem: { control: 'boolean' } },
-  args: { showItem3: true, showItem4: true, showItem5: true, showFooterItem: true },
+  argTypes: { showItem3: { control: 'boolean' }, showItem4: { control: 'boolean' }, showItem5: { control: 'boolean' }, showSpacer: { control: 'boolean' }, showFooterItem: { control: 'boolean' } },
+  args: { showItem3: true, showItem4: true, showItem5: true, showSpacer: true, showFooterItem: true },
 };
 export default meta;
 type Story = StoryObj<DsSidebar>;

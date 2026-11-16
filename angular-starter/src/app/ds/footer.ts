@@ -16,11 +16,13 @@ let uidCount = 0;
 export class DsFooter {
   /** Figma property "Layout". */
   @Input() layout: "Wide" | "Narrow" = "Wide";
+  /** Link groups: heading (h) and links (l). */
+  @Input() linkGroups: { h: string; l: string[] }[] = GROUPS;
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
     return { "Layout": this.layout };
   }
   protected get wide() { const a = this.a; return a.Layout === 'Wide'; }
-  protected get groups() { const a = this.a; return GROUPS; }
+  protected get groups() { const a = this.a; return this.linkGroups; }
 }

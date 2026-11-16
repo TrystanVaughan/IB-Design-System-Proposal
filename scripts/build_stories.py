@@ -134,6 +134,7 @@ const CURRENT: Record<string, number> = { Start: 1, Middle: 5, End: 12 };""",
 
 from stories_extra import EXTRA
 REGISTRY.update(EXTRA)
+import stories_icons; stories_icons.apply(REGISTRY)
 
 def ident(n): return re.sub(r'[^A-Za-z0-9]', '', n.title())
 def js(v): return json.dumps(v)

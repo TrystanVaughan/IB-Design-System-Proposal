@@ -11,8 +11,8 @@ const meta: Meta<DsPageHeader> = {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=274-3476' },
     docs: { description: { component: "The top of a content page: breadcrumb, title (with an optional status tag), intro and last reviewed, all inside the 640px reading column, with up to two actions beside it. Turn off what a page does not need (Show actions removes the whole action area). The title wraps and the block shrinks with its container, up to 640px. On narrow screens the Table of contents follows the Last reviewed line. Accessibility: The only h1 on the page. The action, when present, is the page's Primary Button. Tailwind: max-w-article flex flex-col gap-stack-md. Kendo: none; plain markup." } },
   },
-  argTypes: { showLastReviewed: { control: 'boolean' }, showIntro: { control: 'boolean' }, showAction: { control: 'boolean' }, title: { control: 'text' }, intro: { control: 'text' } },
-  args: { showLastReviewed: true, showIntro: true, showAction: true, title: "Page title", intro: "One or two sentences that say what this page is for and who it is written for." },
+  argTypes: { showBreadcrumb: { control: 'boolean' }, showStatusTag: { control: 'boolean' }, showLastReviewed: { control: 'boolean' }, showIntro: { control: 'boolean' }, showSecondaryAction: { control: 'boolean' }, showAction: { control: 'boolean' }, showActions: { control: 'boolean' }, title: { control: 'text' }, intro: { control: 'text' } },
+  args: { showBreadcrumb: true, showStatusTag: false, showLastReviewed: true, showIntro: true, showSecondaryAction: false, showAction: true, showActions: true, title: "Page title", intro: "One or two sentences that say what this page is for and who it is written for." },
 };
 export default meta;
 type Story = StoryObj<DsPageHeader>;

@@ -14,7 +14,7 @@ let uidCount = 0;
   selector: 'ds-pagination',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, ButtonComponent, IconComponent],
   host: { style: 'display: contents' },
-  template: "<nav aria-label=\"Pagination\" class=\"ds-pagination\" [class.ds-pagination--document]=\"kind === 'Document'\"><ng-container *ngIf=\"kind !== 'Document'\"><p class=\"ds-pagination__summary\">{{ summary }}</p><button kendoButton type=\"button\" class=\"ds-page-nav\" size=\"small\" fillMode=\"outline\" aria-label=\"Previous page\" [disabled]=\"atStart\"><ds-icon name=\"chevron-left\" size=\"sm\" /></button><ng-container *ngIf=\"kind === 'Pages'\"><ng-container *ngFor=\"let p of items\"><span *ngIf=\"p === '\u2026'\" class=\"ds-page-ellipsis\" aria-hidden=\"true\">\u2026</span><button *ngIf=\"p !== '\u2026'\" type=\"button\" class=\"ds-page-item\" [attr.aria-current]=\"p === current ? 'page' : null\" [attr.aria-label]=\"'Page ' + p\">{{ p }}</button></ng-container></ng-container><button kendoButton type=\"button\" class=\"ds-page-nav\" size=\"small\" fillMode=\"outline\" aria-label=\"Next page\" [disabled]=\"atEnd\"><ds-icon name=\"chevron-right\" size=\"sm\" /></button></ng-container><ng-container *ngIf=\"kind === 'Document'\"><a *ngIf=\"!atStart\" href=\"#\" class=\"ds-page-link\" rel=\"prev\" (click)=\"$event.preventDefault()\"><span class=\"ds-page-link__dir\"><ds-icon name=\"chevron-left\" size=\"lg\" /><span>Previous</span></span><span class=\"ds-page-link__title\">Section 2: Planning your answer</span></a><a *ngIf=\"!atEnd\" href=\"#\" class=\"ds-page-link ds-page-link--next\" rel=\"next\" (click)=\"$event.preventDefault()\"><span class=\"ds-page-link__dir\"><span>Next</span><ds-icon name=\"chevron-right\" size=\"lg\" /></span><span class=\"ds-page-link__title\">Section 4: Checking your work</span></a></ng-container></nav>",
+  template: "<nav aria-label=\"Pagination\" class=\"ds-pagination\" [class.ds-pagination--document]=\"kind === 'Document'\"><ng-container *ngIf=\"kind !== 'Document'\"><p class=\"ds-pagination__summary\">{{ summary }}</p><span *ngIf=\"showPageSize\" class=\"ds-pagination__size\">Items per page: 10</span><button kendoButton type=\"button\" class=\"ds-page-nav\" size=\"small\" fillMode=\"outline\" aria-label=\"Previous page\" [disabled]=\"atStart\"><ds-icon name=\"chevron-left\" size=\"sm\" /></button><ng-container *ngIf=\"kind === 'Pages'\"><ng-container *ngFor=\"let p of items\"><span *ngIf=\"p === '\u2026'\" class=\"ds-page-ellipsis\" aria-hidden=\"true\">\u2026</span><button *ngIf=\"p !== '\u2026'\" type=\"button\" class=\"ds-page-item\" [attr.aria-current]=\"p === current ? 'page' : null\" [attr.aria-label]=\"'Page ' + p\">{{ p }}</button></ng-container></ng-container><button kendoButton type=\"button\" class=\"ds-page-nav\" size=\"small\" fillMode=\"outline\" aria-label=\"Next page\" [disabled]=\"atEnd\"><ds-icon name=\"chevron-right\" size=\"sm\" /></button></ng-container><ng-container *ngIf=\"kind === 'Document'\"><a *ngIf=\"!atStart\" href=\"#\" class=\"ds-page-link\" rel=\"prev\" (click)=\"$event.preventDefault()\"><span class=\"ds-page-link__dir\"><ds-icon name=\"chevron-left\" size=\"lg\" /><span>Previous</span></span><span class=\"ds-page-link__title\">Section 2: Planning your answer</span></a><a *ngIf=\"!atEnd\" href=\"#\" class=\"ds-page-link ds-page-link--next\" rel=\"next\" (click)=\"$event.preventDefault()\"><span class=\"ds-page-link__dir\"><span>Next</span><ds-icon name=\"chevron-right\" size=\"lg\" /></span><span class=\"ds-page-link__title\">Section 4: Checking your work</span></a></ng-container></nav>",
 })
 export class DsPagination {
   /** Figma property "Variant". */
@@ -23,10 +23,12 @@ export class DsPagination {
   @Input() position: "Start" | "Middle" | "End" = "Start";
   /** Figma property "Summary". */
   @Input() summary: string = "Showing 1 to 4 of 126 candidates";
+  /** Figma property "Show page size". */
+  @Input() showPageSize: boolean = false;
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
-    return { "Variant": this.variant, "Position": this.position, "Summary": this.summary };
+    return { "Variant": this.variant, "Position": this.position, "Summary": this.summary, "Show page size": this.showPageSize };
   }
   protected get kind() { const a = this.a; return a.Variant; }
   protected get items() { const a = this.a; return ITEMS[a.Position]; }

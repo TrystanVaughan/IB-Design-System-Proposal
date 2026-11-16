@@ -16,11 +16,13 @@ let uidCount = 0;
 export class DsSummaryList {
   /** Figma property "Breakpoint". */
   @Input() breakpoint: "Desktop" | "Mobile" = "Desktop";
+  /** Rows of [term, description]. */
+  @Input() summaryRows: string[][] = ROWS;
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
     return { "Breakpoint": this.breakpoint };
   }
   protected get mobile() { const a = this.a; return a.Breakpoint === 'Mobile'; }
-  protected get rows() { const a = this.a; return ROWS; }
+  protected get rows() { const a = this.a; return this.summaryRows; }
 }

@@ -11,8 +11,8 @@ const meta: Meta<DsButton> = {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=78-365' },
     docs: { description: { component: "Trigger an action. One Primary per surface (a page, a dialog or a form panel); Secondary for other actions; Tertiary for low-emphasis actions; Destructive only for deleting or discarding, and always confirm. Accessibility: Visible focus ring (border/focus, 2px, offset 2px). Icon-only buttons need an accessible name: use Icon button. Tailwind: bg-action-primary text-on-primary h-control-md px-inset-md rounded-control. Kendo: kendo-button, with an icon on either side." } },
   },
-  argTypes: { variant: { control: 'inline-radio', options: ["Primary", "Secondary", "Tertiary", "Destructive"] }, size: { control: 'inline-radio', options: ["SM", "MD", "LG"] }, state: { control: 'inline-radio', options: ["Default", "Disabled"] }, label: { control: 'text' } },
-  args: { variant: "Primary", size: "MD", state: "Default", label: "Button" },
+  argTypes: { variant: { control: 'inline-radio', options: ["Primary", "Secondary", "Tertiary", "Destructive"] }, size: { control: 'inline-radio', options: ["SM", "MD", "LG"] }, state: { control: 'inline-radio', options: ["Default", "Disabled"] }, label: { control: 'text' }, leadingIcon: { control: 'boolean' }, trailingIcon: { control: 'boolean' } },
+  args: { variant: "Primary", size: "MD", state: "Default", label: "Button", leadingIcon: false, trailingIcon: false },
 };
 export default meta;
 type Story = StoryObj<DsButton>;

@@ -13,15 +13,23 @@ let uidCount = 0;
   selector: 'ds-page-header',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, ButtonComponent, IconComponent],
   host: { style: 'display: contents' },
-  template: "<header class=\"ds-ph\"><div class=\"ds-ph__block\"><nav class=\"ds-bc\" aria-label=\"Breadcrumb\"><ol><li><a href=\"#\" aria-label=\"Home\" (click)=\"$event.preventDefault()\"><ds-icon name=\"house\" size=\"lg\" /></a></li><li class=\"ds-bc__item\"><ds-icon name=\"chevron-right\" size=\"lg\" /><a href=\"#\" (click)=\"$event.preventDefault()\">Section</a></li><li class=\"ds-bc__item\"><ds-icon name=\"chevron-right\" size=\"lg\" /><span aria-current=\"page\">Current page</span></li></ol></nav><h1>{{ title }}</h1><p *ngIf=\"introView\" class=\"ds-ph__intro\">{{ introView }}</p><p *ngIf=\"reviewed\" class=\"ds-ph__meta\">Last reviewed 14 November 2026</p></div><div *ngIf=\"action\" class=\"ds-ph__actions\"><button kendoButton type=\"button\" themeColor=\"primary\">Button</button></div></header>",
+  template: "<header class=\"ds-ph\"><div class=\"ds-ph__block\"><nav *ngIf=\"showBreadcrumb\" class=\"ds-bc\" aria-label=\"Breadcrumb\"><ol><li><a href=\"#\" aria-label=\"Home\" (click)=\"$event.preventDefault()\"><ds-icon name=\"house\" size=\"lg\" /></a></li><li class=\"ds-bc__item\"><ds-icon name=\"chevron-right\" size=\"lg\" /><a href=\"#\" (click)=\"$event.preventDefault()\">Section</a></li><li class=\"ds-bc__item\"><ds-icon name=\"chevron-right\" size=\"lg\" /><span aria-current=\"page\">Current page</span></li></ol></nav><h1>{{ title }}</h1><span *ngIf=\"showStatusTag\" class=\"ds-badge\" data-tone=\"info\">In review</span><p *ngIf=\"introView\" class=\"ds-ph__intro\">{{ introView }}</p><p *ngIf=\"reviewed\" class=\"ds-ph__meta\">Last reviewed 14 November 2026</p></div><div *ngIf=\"showActions && (action || showSecondaryAction)\" class=\"ds-ph__actions\"><button *ngIf=\"showSecondaryAction\" kendoButton type=\"button\" themeColor=\"base\" fillMode=\"outline\">Secondary</button><button *ngIf=\"action\" kendoButton type=\"button\" themeColor=\"primary\">Button</button></div></header>",
 })
 export class DsPageHeader {
+  /** Figma property "Show breadcrumb". */
+  @Input() showBreadcrumb: boolean = true;
+  /** Figma property "Show status tag". */
+  @Input() showStatusTag: boolean = false;
   /** Figma property "Show last reviewed". */
   @Input() showLastReviewed: boolean = true;
   /** Figma property "Show intro". */
   @Input() showIntro: boolean = true;
+  /** Figma property "Show secondary action". */
+  @Input() showSecondaryAction: boolean = false;
   /** Figma property "Show action". */
   @Input() showAction: boolean = true;
+  /** Figma property "Show actions". */
+  @Input() showActions: boolean = true;
   /** Figma property "Title". */
   @Input() title: string = "Page title";
   /** Figma property "Intro". */
@@ -29,7 +37,7 @@ export class DsPageHeader {
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
-    return { "Show last reviewed": this.showLastReviewed, "Show intro": this.showIntro, "Show action": this.showAction, "Title": this.title, "Intro": this.intro };
+    return { "Show breadcrumb": this.showBreadcrumb, "Show status tag": this.showStatusTag, "Show last reviewed": this.showLastReviewed, "Show intro": this.showIntro, "Show secondary action": this.showSecondaryAction, "Show action": this.showAction, "Show actions": this.showActions, "Title": this.title, "Intro": this.intro };
   }
   protected get introView() { const a = this.a; return a['Show intro'] ? a.Intro : null; }
   protected get reviewed() { const a = this.a; return a['Show last reviewed']; }

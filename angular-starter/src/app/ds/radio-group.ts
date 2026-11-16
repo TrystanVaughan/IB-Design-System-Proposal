@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-radio-group',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, RadioButtonDirective],
   host: { style: 'display: contents' },
-  template: "<fieldset class=\"ds-group\"><legend class=\"ds-group__legend\">{{ legend }}</legend><p class=\"ds-group__hint\">{{ hint }}</p><p *ngIf=\"error\" class=\"ds-group__error\">Select how the candidate will sit the paper</p><label *ngFor=\"let o of opts; let i = index\" class=\"ds-choice-row\"><input type=\"radio\" kendoRadioButton name=\"r\" [checked]=\"i === 0\" /><span class=\"ds-choice-label\">{{ o }}</span></label></fieldset>",
+  template: "<fieldset class=\"ds-group\"><legend class=\"ds-group__legend\">{{ legend }}</legend><p class=\"ds-group__hint\">{{ hint }}</p><p *ngIf=\"error\" class=\"ds-group__error\">{{ errorMessage }}</p><label *ngFor=\"let o of opts; let i = index\" class=\"ds-choice-row\"><input type=\"radio\" kendoRadioButton name=\"r\" [checked]=\"i === 0\" /><span class=\"ds-choice-label\">{{ o }}</span></label></fieldset>",
 })
 export class DsRadioGroup {
   /** Figma property "State". */
@@ -21,11 +21,15 @@ export class DsRadioGroup {
   @Input() legend: string = "How will the candidate sit the paper?";
   /** Figma property "Hint". */
   @Input() hint: string = "Select one option.";
+  /** The radio options, in order. The first is selected. */
+  @Input() options: string[] = OPTS;
+  /** Message shown in the Error state. */
+  @Input() errorMessage: string = "Select how the candidate will sit the paper";
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
     return { "State": this.state, "Legend": this.legend, "Hint": this.hint };
   }
   protected get error() { const a = this.a; return a.State === 'Error'; }
-  protected get opts() { const a = this.a; return OPTS; }
+  protected get opts() { const a = this.a; return this.options; }
 }

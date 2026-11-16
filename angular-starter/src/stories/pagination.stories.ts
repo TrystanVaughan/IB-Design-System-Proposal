@@ -11,8 +11,8 @@ const meta: Meta<DsPagination> = {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=186-1068' },
     docs: { description: { component: "Moves through a long list or table one page at a time. Compact is a count with Previous and Next; Pages adds the written count (Summary, shown on the left) and numbered pages with ellipses; Document is for multi-page editorial content, with Previous and Next as wide links that show the title of the page they lead to beneath the direction. The current page is shown by a heavier border and a bold number, not colour alone. Previous is disabled on the first page and Next on the last. Accessibility: A nav named Pagination. Arrows are named Previous page and Next page, each number is named Page n, and the current page has aria-current=page. A disabled arrow is not focusable. Announce the new range politely when it changes. Widen targets to 44px at 360px. Document: each block is one link named by direction and page title, with rel=prev and rel=next; at 360px stack the blocks, Next first. Document is a plain nav of links, not kendo-pager. Tailwind: flex items-center gap-stack-sm. Kendo: kendo-pager." } },
   },
-  argTypes: { variant: { control: 'inline-radio', options: ["Compact", "Pages", "Document"] }, position: { control: 'inline-radio', options: ["Start", "Middle", "End"] }, summary: { control: 'text' } },
-  args: { variant: "Compact", position: "Start", summary: "Showing 1 to 4 of 126 candidates" },
+  argTypes: { variant: { control: 'inline-radio', options: ["Compact", "Pages", "Document"] }, position: { control: 'inline-radio', options: ["Start", "Middle", "End"] }, summary: { control: 'text' }, showPageSize: { control: 'boolean' } },
+  args: { variant: "Compact", position: "Start", summary: "Showing 1 to 4 of 126 candidates", showPageSize: false },
 };
 export default meta;
 type Story = StoryObj<DsPagination>;

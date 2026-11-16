@@ -19,6 +19,8 @@ export class DsBreadcrumb {
   @Input() levels: "2" | "3" | "4" | "Collapsed" = "2";
   /** Figma property "Current page". */
   @Input() currentPage: string = "Current page";
+  /** Labels between Home and the current page; when null the Levels property decides how many sample levels show. */
+  @Input() ancestors: string[] | null = null;
   /** Collapsed: the ellipsis button was pressed; reveal the hidden levels. */
   @Output() showMore = new EventEmitter<void>();
   protected readonly uid = 'ds' + ++uidCount;
@@ -26,6 +28,6 @@ export class DsBreadcrumb {
   protected get a(): any {
     return { "Levels": this.levels, "Current page": this.currentPage };
   }
-  protected get mids() { const a = this.a; return a.Levels === 'Collapsed' ? ['…', 'Section'] : Array.from({ length: +a.Levels - 1 }, () => 'Section'); }
+  protected get mids() { const a = this.a; return this.ancestors ?? a.Levels === 'Collapsed' ? ['…', 'Section'] : Array.from({ length: +a.Levels - 1 }, () => 'Section'); }
   protected get cur() { const a = this.a; return a['Current page']; }
 }

@@ -1,0 +1,142 @@
+"""Exposes the Figma toggles and icon swaps the first-pass components hid.
+INSTANCE_SWAP props become icon-name inputs (string, a ds-icon name); BOOLEAN toggles become boolean inputs.
+Defaults reproduce the Figma defaults, so the audit is unchanged; toggled-on states render with ds-icon."""
+IC = ('IconComponent', '../app/icon')
+
+def _r(t, old, new):
+    if new in t: return t   # EXTRA entries are shared between module copies; patching is idempotent
+    assert old in t, old
+    return t.replace(old, new, 1)
+
+def apply(R):
+    def add_imp(s):
+        if IC not in s['imports']: s['imports'] = list(s['imports']) + [IC]
+    def swap(s, **c): s['content'] = [x for x in s.get('content', []) if x[0] not in c] + [(k, 'string', repr(v).replace("'", '"'), d) for k, (v, d) in c.items()]
+
+    s = R['Button']; add_imp(s); s['skip'] = []
+    swap(s, icon=('plus', 'Icon name for the leading icon (Figma "Icon" swap). Shown when Leading icon is on.'),
+            trailingGlyph=('chevron-right', 'Icon name for the trailing icon (Figma "Trailing glyph" swap). Shown when Trailing icon is on.'))
+    s['template'] = _r(s['template'], '>{{ label }}</button>', "><ds-icon *ngIf=\"leadingIcon\" [name]=\"icon\" [size]=\"s === 'small' ? 'sm' : 'md'\" />{{ label }}<ds-icon *ngIf=\"trailingIcon\" [name]=\"trailingGlyph\" [size]=\"s === 'small' ? 'sm' : 'md'\" /></button>")
+
+    s = R['Icon button']; swap(s, icon=('ellipsis', 'Icon name (Figma "Icon" swap).'))
+    s['template'] = _r(s['template'], '<ds-icon name="ellipsis" />', '<ds-icon [name]="icon" />')
+
+    s = R['Link']; swap(s, trailingGlyph=('external-link', 'Icon name for the trailing icon (Figma "Trailing glyph" swap).'))
+    s['template'] = _r(s['template'], 'name="external-link"', '[name]="trailingGlyph"')
+
+    s = R['Text input']; s['skip'] = []
+    swap(s, leadingIcon=('search', 'Icon name for the leading icon (Figma "Leading icon" swap). Shown when Show leading icon is on.'),
+            trailingIcon=('x', 'Icon name for the trailing icon (Figma "Trailing icon" swap). Shown when Show trailing icon is on.'))
+    t = s['template']
+    inp = '<input kendoTextBox id="f" aria-describedby="d" placeholder="Placeholder" [value]="value" [disabled]="disabled" [readonly]="readonly" [attr.aria-invalid]="error ? true : null" />'
+    wrapped = ('<div *ngIf="showLeadingIcon || showTrailingIcon; else plainInput" class="ds-field__iconbox" [class.has-lead]="showLeadingIcon" [class.has-trail]="showTrailingIcon">'
+               '<ds-icon *ngIf="showLeadingIcon" class="ds-field__lead" [name]="leadingIcon" /><input kendoTextBox id="f" aria-describedby="d" placeholder="Placeholder" [value]="value" [disabled]="disabled" [readonly]="readonly" [attr.aria-invalid]="error ? true : null" />'
+               '<ds-icon *ngIf="showTrailingIcon" class="ds-field__trail" [name]="trailingIcon" /></div><ng-template #plainInput>' + inp + '</ng-template>')
+    s['template'] = _r(t, inp, wrapped)
+
+    s = R['Badge']; add_imp(s); s['skip'] = []
+    swap(s, leadingGlyph=('tag', 'Icon name for the leading icon (Figma "Leading glyph" swap).'), trailingGlyph=('external-link', 'Icon name for the trailing icon (Figma "Trailing glyph" swap).'))
+    s['template'] = '<span class="ds-badge" [attr.data-tone]="tone"><ds-icon *ngIf="leadingIcon" [name]="leadingGlyph" size="sm" />{{ label }}<ds-icon *ngIf="trailingIcon" [name]="trailingGlyph" size="sm" /></span>'
+
+    s = R['Badge link']; s['skip'] = []
+    swap(s, leadingGlyph=('tag', 'Icon name for the leading icon (Figma "Leading glyph" swap).'), trailingGlyph=('external-link', 'Icon name for the trailing icon (Figma "Trailing glyph" swap).'))
+    s['template'] = _r(s['template'], '<span class="ds-badge__label">{{ label }}</span><ds-icon name="external-link" size="sm" />',
+        '<ds-icon *ngIf="leadingIcon" [name]="leadingGlyph" size="sm" /><span class="ds-badge__label">{{ label }}</span><ds-icon *ngIf="trailingIcon" [name]="trailingGlyph" size="sm" />')
+
+    s = R['Tab']; add_imp(s); s['skip'] = []
+    swap(s, menuIcon=('chevron-down', 'Icon name for the menu icon (Figma "Menu icon" swap). Shown when Has menu is on.'))
+    s['template'] = _r(s['template'], '{{ label }}</span>', '{{ label }}<ds-icon *ngIf="hasMenu" [name]="menuIcon" size="sm" /></span>')
+
+    s = R['Nav item']; swap(s, iconName=('list', 'Icon name (Figma "Icon" swap). Shown when Show icon is on.'))
+    s['template'] = _r(s['template'], 'name="list"', '[name]="iconName"')
+
+    s = R['Menu item']; swap(s, iconName=('pencil', 'Icon name (Figma "Icon" swap). Shown when Show icon is on.'))
+    s['template'] = _r(s['template'], 'name="pencil"', '[name]="iconName"')
+
+    # ---- toggles and slots --------------------------------------------------------------------------------------
+    # Slots (Figma TEXT props described as "Slot: ...") are Angular content projection with the sample content as fallback.
+    s = R['Form panel']
+    t = s['template']; a = '<div class="ds-form-panel__field"><label class="ds-field__label" for="fp1">'; b = '<div class="ds-form-panel__actions">'
+    i, j = t.index(a), t.index(b)
+    s['template'] = _r(t, t[i:j], '<ng-content select="[dsFields]">' + t[i:j] + '</ng-content>')
+
+    s = R['Page content']
+    s['template'] = _r(s['template'], '<div class="ds-pc__inner" [class.is-wide]="wide"></div>', '<div class="ds-pc__inner" [class.is-wide]="wide"><ng-content /></div>')
+
+    s = R['Modal']; s['skip'] = ['Body']
+    s['template'] = _r(s['template'], '<p class="ds-mdl__body">{{ body }}</p>', '<div class="ds-mdl__body"><ng-content>{{ body }}</ng-content></div>')
+
+    s = R['Resource group card']
+    t = s['template']; a = '<div *ngIf="open" class="ds-rgc2__list">'; i = t.index(a); j = t.index('</div></section>')
+    s['template'] = _r(t, t[i:j + 6], '<div *ngIf="open" class="ds-rgc2__list"><ng-content select="[dsList]">' + t[i + len(a):j] + '</ng-content></div>')
+
+    s = R['Page header']; s['skip'] = []
+    t = s['template']
+    t = _r(t, '<nav class="ds-bc" aria-label="Breadcrumb">', '<nav *ngIf="showBreadcrumb" class="ds-bc" aria-label="Breadcrumb">')
+    t = _r(t, '<h1>{{ title }}</h1>', '<h1>{{ title }}</h1><span *ngIf="showStatusTag" class="ds-badge" data-tone="info">In review</span>')
+    t = _r(t, '<div *ngIf="action" class="ds-ph__actions"><button kendoButton type="button" themeColor="primary">Button</button></div>',
+        '<div *ngIf="showActions && (action || showSecondaryAction)" class="ds-ph__actions"><button *ngIf="showSecondaryAction" kendoButton type="button" themeColor="base" fillMode="outline">Secondary</button><button *ngIf="action" kendoButton type="button" themeColor="primary">Button</button></div>')
+    s['template'] = t
+
+    s = R['Pagination']; s['skip'] = ['Page link titles']   # Figma authoring note, not a runtime prop
+    s['template'] = _r(s['template'], '<p class="ds-pagination__summary">{{ summary }}</p>', '<p class="ds-pagination__summary">{{ summary }}</p><span *ngIf="showPageSize" class="ds-pagination__size">Items per page: 10</span>')
+
+    s = R['Sidebar']; s['skip'] = []
+    s['template'] = _r(s['template'], '<a *ngIf="footer" class="ds-sb__item ds-sb__footer"', '<span *ngIf="showSpacer" class="ds-sb__spacer"></span><a *ngIf="footer" class="ds-sb__item ds-sb__footer"')
+
+    s = R['Accordion']; s['skip'] = []
+    s['template'] = _r(s['template'], '<ds-icon name="chevron-down" size="lg" /></summary>', '<a *ngIf="showAction" class="ds-acc__action" href="#" (click)="$event.preventDefault(); $event.stopPropagation()">Action</a><ds-icon name="chevron-down" size="lg" /></summary>')
+
+    s = R['Resource card']; s['skip'] = []
+    s['template'] = _r(s['template'], '<span class="ds-rcard__tags">', '<span *ngIf="showTags" class="ds-rcard__tags">')
+
+    s = R['Criterion sections']
+    s['template'] = _r(s['template'], '<div class="ds-ct"><button', '<div class="ds-ct" [class.is-stacked]="stacked"><button')
+    s['props'] = _r(s['props'], '{ open:', "{ stacked: a.Layout === 'Stacked', open:")
+
+    s = R['Table of contents']
+    s['props'] = _r(s['props'], '{ heading:', "{ expandedOn: a.Expanded === 'Yes', heading:")
+    s['template'] = _r(s['template'], '<ds-icon *ngIf="inline" name="chevron-up" size="lg" />', '<ds-icon *ngIf="inline" [name]="expandedOn ? \'chevron-up\' : \'chevron-down\'" size="lg" />')
+    s['template'] = _r(s['template'], '<ul><li *ngFor', '<ul *ngIf="expandedOn"><li *ngFor')
+
+    s = R['Menu link']; s['text_defaults'] = {'Label': 'Menu link'}
+    s['props'] = _r(s['props'], "label: 'Menu link'", 'label: a.Label')
+
+    # ---- content inputs: lists and labels agents need to supply -------------------------------------------------
+    def cont(s, name, ty, default, doc):
+        s['content'] = [x for x in s.get('content', []) if x[0] != name] + [(name, ty, default, doc)]
+
+    s = R['Select']; cont(s, 'options', 'string[]', 'ITEMS', 'The options in the list.')
+    s['props'] = _r(s['props'], 'items: ITEMS', 'items: this.options')
+
+    s = R['Radio group']; cont(s, 'options', 'string[]', 'OPTS', 'The radio options, in order. The first is selected.'); cont(s, 'errorMessage', 'string', '"Select how the candidate will sit the paper"', 'Message shown in the Error state.')
+    s['props'] = _r(s['props'], 'opts: OPTS', 'opts: this.options')
+    s['template'] = _r(s['template'], '>Select how the candidate will sit the paper<', '>{{ errorMessage }}<')
+
+    s = R['Checkbox group']; cont(s, 'options', 'string[]', 'OPTS', 'The checkbox options, in order.'); cont(s, 'legend', 'string', '"Which subjects do you teach?"', 'Group legend.'); cont(s, 'hint', 'string', '"Select all that apply."', 'Hint under the legend.'); cont(s, 'errorMessage', 'string', '"Choose at least one subject"', 'Message shown in the Error state.')
+    s['props'] = _r(s['props'], 'opts: OPTS', 'opts: this.options')
+    t = s['template']; t = _r(t, '>Which subjects do you teach?<', '>{{ legend }}<'); t = _r(t, '>Select all that apply.<', '>{{ hint }}<'); s['template'] = _r(t, '>Choose at least one subject<', '>{{ errorMessage }}<')
+
+    s = R['Footer']; cont(s, 'linkGroups', '{ h: string; l: string[] }[]', 'GROUPS', 'Link groups: heading (h) and links (l).')
+    s['props'] = _r(s['props'], 'groups: GROUPS', 'groups: this.linkGroups')
+
+    s = R['Summary list']; cont(s, 'summaryRows', 'string[][]', 'ROWS', 'Rows of [term, description].')
+    s['props'] = _r(s['props'], 'rows: ROWS', 'rows: this.summaryRows')
+
+    s = R['Link list']; cont(s, 'heading', 'string', '"Heading"', 'List heading.'); cont(s, 'links', 'string[] | null', 'null', 'Links; when null the Rows property decides how many sample links show.')
+    s['props'] = _r(s['props'], 'items: Array.from', 'items: this.links ?? Array.from')
+    s['template'] = _r(s['template'], '>Heading</p>', '>{{ heading }}</p>')
+
+    s = R['Breadcrumb']; cont(s, 'ancestors', 'string[] | null', 'null', 'Labels between Home and the current page; when null the Levels property decides how many sample levels show.')
+    s['props'] = _r(s['props'], 'mids: a.Levels', 'mids: this.ancestors ?? a.Levels')
+
+    s = R['Account menu']; cont(s, 'userName', 'string', '"Alex Morgan"', 'Signed-in user name.'); cont(s, 'userDetail', 'string', '"alex.morgan@example.org"', 'Detail line under the name (email or role).')
+    t = s['template']; t = _r(t, '>Alex Morgan<', '>{{ userName }}<'); s['template'] = _r(t, '>alex.morgan@example.org<', '>{{ userDetail }}<')
+
+    s = R['Menu']
+    cont(s, 'items', '{ label: string; icon: string; destructive?: boolean; divider?: boolean }[]',
+         "[{ label: 'Edit details', icon: 'pencil' }, { label: 'Duplicate', icon: 'copy' }, { label: 'Share', icon: 'share-2' }, { label: 'Delete course', icon: 'trash-2', destructive: true, divider: true }]", 'Items of the action menu (Kind = Action). A divider is drawn above any item with divider: true.')
+    t = s['template']
+    if 'let m of items' in t: return
+    i = t.index('<button type="button" role="menuitem" class="ds-mn__item">'); j = t.index('</div><div class="ds-mn" role="menu" aria-label="Sort by"')
+    s['template'] = _r(t, t[i:j], '<ng-container *ngFor="let m of items"><div *ngIf="m.divider" class="ds-mn__divider" role="separator"></div><button type="button" role="menuitem" class="ds-mn__item" [class.is-destructive]="m.destructive"><ds-icon [name]="m.icon" /><span class="ds-mn__label">{{ m.label }}</span></button></ng-container>')

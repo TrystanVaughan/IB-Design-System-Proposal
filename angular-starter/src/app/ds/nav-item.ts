@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-nav-item',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<a class=\"ds-nav-item\" [class.ds-nav-item--pill]=\"style === 'Pill'\" [class.ds-nav-item--menu]=\"style === 'Menu'\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon *ngIf=\"icon\" name=\"list\" /><span class=\"ds-nav-item__label\">{{ label }}</span><span *ngIf=\"countView\" class=\"ds-nav-item__count\">{{ countView }}</span><ds-icon *ngIf=\"chevron\" name=\"chevron-right\" size=\"md\" /></a>",
+  template: "<a class=\"ds-nav-item\" [class.ds-nav-item--pill]=\"style === 'Pill'\" [class.ds-nav-item--menu]=\"style === 'Menu'\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon *ngIf=\"icon\" [name]=\"iconName\" /><span class=\"ds-nav-item__label\">{{ label }}</span><span *ngIf=\"countView\" class=\"ds-nav-item__count\">{{ countView }}</span><ds-icon *ngIf=\"chevron\" name=\"chevron-right\" size=\"md\" /></a>",
 })
 export class DsNavItem {
   /** Figma property "Style". */
@@ -27,6 +27,8 @@ export class DsNavItem {
   @Input() showChevron: boolean = false;
   /** Figma property "Show icon". */
   @Input() showIcon: boolean = true;
+  /** Icon name (Figma "Icon" swap). Shown when Show icon is on. */
+  @Input() iconName: string = "list";
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {

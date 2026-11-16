@@ -2,6 +2,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 import { ButtonComponent } from '@progress/kendo-angular-buttons';
+import { IconComponent } from '../icon';
 
 const VARIANT: Record<string, any> = { Primary: { themeColor: 'primary', fillMode: 'solid' }, Secondary: { themeColor: 'base', fillMode: 'outline' }, Tertiary: { themeColor: 'base', fillMode: 'flat' }, Destructive: { themeColor: 'error', fillMode: 'solid' } };
 const SIZE: Record<string, any> = { SM: 'small', MD: 'medium', LG: 'large' };
@@ -11,9 +12,9 @@ let uidCount = 0;
 /** Trigger an action. One Primary per surface (a page, a dialog or a form panel); Secondary for other actions; Tertiary for low-emphasis actions; Destructive only for deleting or discarding, and always confirm. */
 @Component({
   selector: 'ds-button',
-  imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, ButtonComponent],
+  imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, ButtonComponent, IconComponent],
   host: { style: 'display: contents' },
-  template: "<button kendoButton type=\"button\" [themeColor]=\"v.themeColor\" [fillMode]=\"v.fillMode\" [size]=\"s\" [disabled]=\"disabled\">{{ label }}</button>",
+  template: "<button kendoButton type=\"button\" [themeColor]=\"v.themeColor\" [fillMode]=\"v.fillMode\" [size]=\"s\" [disabled]=\"disabled\"><ds-icon *ngIf=\"leadingIcon\" [name]=\"icon\" [size]=\"s === 'small' ? 'sm' : 'md'\" />{{ label }}<ds-icon *ngIf=\"trailingIcon\" [name]=\"trailingGlyph\" [size]=\"s === 'small' ? 'sm' : 'md'\" /></button>",
 })
 export class DsButton {
   /** Figma property "Variant". */
@@ -24,10 +25,18 @@ export class DsButton {
   @Input() state: "Default" | "Disabled" = "Default";
   /** Figma property "Label". */
   @Input() label: string = "Button";
+  /** Figma property "Leading icon". */
+  @Input() leadingIcon: boolean = false;
+  /** Figma property "Trailing icon". */
+  @Input() trailingIcon: boolean = false;
+  /** Icon name for the leading icon (Figma "Icon" swap). Shown when Leading icon is on. */
+  @Input() icon: string = "plus";
+  /** Icon name for the trailing icon (Figma "Trailing glyph" swap). Shown when Trailing icon is on. */
+  @Input() trailingGlyph: string = "chevron-right";
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
-    return { "Variant": this.variant, "Size": this.size, "State": this.state, "Label": this.label };
+    return { "Variant": this.variant, "Size": this.size, "State": this.state, "Label": this.label, "Leading icon": this.leadingIcon, "Trailing icon": this.trailingIcon };
   }
   protected get v() { const a = this.a; return VARIANT[a.Variant]; }
   protected get s() { const a = this.a; return SIZE[a.Size]; }

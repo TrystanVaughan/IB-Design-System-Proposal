@@ -30,12 +30,14 @@ export class DsSelect {
   @Input() state: "Default" | "Error" | "Disabled" = "Default";
   /** Figma property "Size". */
   @Input() size: "Default" | "Small" = "Default";
+  /** The options in the list. */
+  @Input() options: string[] = ITEMS;
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
     return { "Label": this.label, "Help text": this.helpText, "Error message": this.errorMessage, "Show optional": this.showOptional, "Value": this.value, "State": this.state, "Size": this.size };
   }
-  protected get items() { const a = this.a; return ITEMS; }
+  protected get items() { const a = this.a; return this.options; }
   protected get valueView() { const a = this.a; return a.Value === 'Filled' ? 'Option one' : null; }
   protected get empty() { const a = this.a; return a.Value !== 'Filled'; }
   protected get disabled() { const a = this.a; return a.State === 'Disabled'; }

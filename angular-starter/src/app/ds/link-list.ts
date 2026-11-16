@@ -11,15 +11,19 @@ let uidCount = 0;
   selector: 'ds-link-list',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-ll\"><p class=\"ds-ll__heading\">Heading</p><ul><li *ngFor=\"let l of items\"><a href=\"#\" (click)=\"$event.preventDefault()\">{{ l }}</a></li></ul></div>",
+  template: "<div class=\"ds-ll\"><p class=\"ds-ll__heading\">{{ heading }}</p><ul><li *ngFor=\"let l of items\"><a href=\"#\" (click)=\"$event.preventDefault()\">{{ l }}</a></li></ul></div>",
 })
 export class DsLinkList {
   /** Figma property "Rows". */
   @Input() rows: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" = "1";
+  /** List heading. */
+  @Input() heading: string = "Heading";
+  /** Links; when null the Rows property decides how many sample links show. */
+  @Input() links: string[] | null = null;
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
     return { "Rows": this.rows };
   }
-  protected get items() { const a = this.a; return Array.from({ length: +a.Rows - 1 }, (_, i) => 'Link ' + (i + 2)); }
+  protected get items() { const a = this.a; return this.links ?? Array.from({ length: +a.Rows - 1 }, (_, i) => 'Link ' + (i + 2)); }
 }

@@ -12,7 +12,7 @@ const meta: Meta<DsMenuLink> = {
     docs: { description: { component: "A link inside a navigation panel. It sits in a list within a nav and is never underlined, so it cannot be mistaken for the underlined links used in text. Hover turns it link blue (text/link) and adds a bg/action-faint tint behind the row, Pressed keeps the tint and uses text/link-pressed, and Focus draws the standard 2px ring 4px outside the row. The style sets the level: Strong is a heading (semibold, flush left); Standard is an item under a heading (regular, indented, with a thin left rule that joins its neighbours'). Any list can mix them: setting an item to Strong steps it out to heading level, setting it to Standard makes it a sub-item. Accessibility: A real a element with a descriptive name. When levels are mixed, mirror them in the markup: a Strong item is an li and the Standard items under it are a nested ul inside it. Hover and focus must be visible because there is no underline at rest. Tailwind: text-default hover:text-link hover:bg-action-faint rounded-control; sub-item: border-l border-soft pl-inset-md py-inset-xs. Kendo: none (plain markup)." } },
   },
   argTypes: { style: { control: 'inline-radio', options: ["Standard", "Strong"] }, state: { control: 'inline-radio', options: ["Default", "Disabled"] }, label: { control: 'text' } },
-  args: { style: "Standard", state: "Default", label: "Link" },
+  args: { style: "Standard", state: "Default", label: "Menu link" },
 };
 export default meta;
 type Story = StoryObj<DsMenuLink>;
