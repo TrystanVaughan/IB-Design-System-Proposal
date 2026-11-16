@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-page-content',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-pagecontent\" [class.ds-pagecontent--mobile]=\"mobile\"><div class=\"ds-pagecontent__inner\" [class.is-wide]=\"wide\">Page content goes here (max width {{ wide ? 'wide' : '40rem' }})</div></div>",
+  template: "<div class=\"ds-pc\" [class.is-mobile]=\"mobile\"><div class=\"ds-pc__inner\" [class.is-wide]=\"wide\"></div></div>",
 })
 export class DsPageContent {
   /** Figma property "Width". */

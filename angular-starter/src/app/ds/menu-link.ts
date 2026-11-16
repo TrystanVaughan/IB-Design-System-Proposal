@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-menu-link',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault],
   host: { style: 'display: contents' },
-  template: "<a class=\"ds-menu-link\" [class.is-strong]=\"strong\" [attr.aria-disabled]=\"disabled ? true : null\" [attr.href]=\"disabled ? null : '#'\" (click)=\"$event.preventDefault()\">{{ label }}</a>",
+  template: "<a class=\"ds-ml\" [class.is-strong]=\"strong\" [attr.aria-disabled]=\"disabled ? true : null\" [attr.href]=\"disabled ? null : '#'\" (click)=\"$event.preventDefault()\">{{ labelView }}</a>",
 })
 export class DsMenuLink {
   /** Figma property "Style". */
@@ -25,6 +25,7 @@ export class DsMenuLink {
   protected get a(): any {
     return { "Style": this.style, "State": this.state, "Label": this.label };
   }
+  protected get labelView() { const a = this.a; return 'Menu link'; }
   protected get strong() { const a = this.a; return a.Style === 'Strong'; }
   protected get disabled() { const a = this.a; return a.State === 'Disabled'; }
 }

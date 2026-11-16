@@ -3,7 +3,7 @@ import { Component, Input } from '@angular/core';
 import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 import { RadioButtonDirective } from '@progress/kendo-angular-inputs';
 
-const OPTS = ['In person', 'Online', 'At home'];
+const OPTS = ['On paper', 'On screen', 'With a reader'];
 
 let uidCount = 0;
 
@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-radio-group',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, RadioButtonDirective],
   host: { style: 'display: contents' },
-  template: "<fieldset class=\"ds-group\" [attr.aria-describedby]=\"'h'\"><legend class=\"ds-group__legend\">{{ legend }}</legend><p id=\"h\" class=\"ds-field__help\">{{ hint }}</p><label *ngFor=\"let o of opts; let i = index\" class=\"ds-choice\"><input type=\"radio\" kendoRadioButton name=\"r\" [checked]=\"i === 0\" />{{ o }}</label></fieldset>",
+  template: "<fieldset class=\"ds-group\"><legend class=\"ds-group__legend\">{{ legend }}</legend><p class=\"ds-group__hint\">{{ hint }}</p><p *ngIf=\"error\" class=\"ds-group__error\">Select how the candidate will sit the paper</p><label *ngFor=\"let o of opts; let i = index\" class=\"ds-choice-row\"><input type=\"radio\" kendoRadioButton name=\"r\" [checked]=\"i === 0\" /><span class=\"ds-choice-label\">{{ o }}</span></label></fieldset>",
 })
 export class DsRadioGroup {
   /** Figma property "State". */

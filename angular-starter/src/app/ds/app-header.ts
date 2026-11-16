@@ -13,7 +13,7 @@ let uidCount = 0;
   selector: 'ds-app-header',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent, ButtonComponent],
   host: { style: 'display: contents' },
-  template: "<header><nav *ngIf=\"utility\" class=\"ds-utility\" aria-label=\"Utility\"><a href=\"#\" (click)=\"$event.preventDefault()\">Main site</a><a href=\"#\" (click)=\"$event.preventDefault()\">News</a><a href=\"#\" (click)=\"$event.preventDefault()\">Events</a><a href=\"#\" (click)=\"$event.preventDefault()\">Support</a><a href=\"#\" (click)=\"$event.preventDefault()\">Contact us</a></nav><div class=\"ds-app-header\"><span class=\"ds-app-header__mark\" aria-hidden=\"true\"></span><strong class=\"ds-app-header__name\">{{ name }}</strong><nav class=\"ds-app-header__nav\" aria-label=\"Primary\"><a href=\"#\" (click)=\"$event.preventDefault()\">Teaching</a><a href=\"#\" (click)=\"$event.preventDefault()\">Professional learning</a><a href=\"#\" aria-current=\"page\" (click)=\"$event.preventDefault()\">School resources</a></nav><span class=\"ds-app-header__spacer\"></span><button kendoButton fillMode=\"flat\" type=\"button\" aria-label=\"Search\"><ds-icon name=\"search\" /></button><button *ngIf=\"user\" kendoButton type=\"button\" themeColor=\"primary\">Sign in</button></div></header>",
+  template: "<header class=\"ds-ah\"><span class=\"ds-ah__mark\" aria-hidden=\"true\"></span><strong class=\"ds-ah__name\">{{ name }}</strong><nav class=\"ds-ah__nav\" aria-label=\"Primary\"><a href=\"#\" (click)=\"$event.preventDefault()\">Teaching</a><a href=\"#\" (click)=\"$event.preventDefault()\">Professional learning</a><a href=\"#\" aria-current=\"page\" (click)=\"$event.preventDefault()\">School resources</a></nav><span class=\"ds-ah__spacer\"></span><button kendoButton fillMode=\"flat\" type=\"button\" aria-label=\"Search\" class=\"ds-ah__search\"><ds-icon name=\"search\" /></button><button *ngIf=\"user\" kendoButton type=\"button\" themeColor=\"primary\">Sign in</button></header>",
 })
 export class DsAppHeader {
   /** Figma property "Variant". */
@@ -22,14 +22,11 @@ export class DsAppHeader {
   @Input() productName: string = "Educator network";
   /** Figma property "Show user name". */
   @Input() showUserName: boolean = true;
-  /** Figma property "Show utility bar". */
-  @Input() showUtilityBar: boolean = true;
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
-    return { "Variant": this.variant, "Product name": this.productName, "Show user name": this.showUserName, "Show utility bar": this.showUtilityBar };
+    return { "Variant": this.variant, "Product name": this.productName, "Show user name": this.showUserName };
   }
   protected get name() { const a = this.a; return a['Product name']; }
   protected get user() { const a = this.a; return a['Show user name']; }
-  protected get utility() { const a = this.a; return a['Show utility bar']; }
 }

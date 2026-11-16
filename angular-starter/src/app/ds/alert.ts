@@ -2,9 +2,10 @@
 import { Component, Input } from '@angular/core';
 import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 import { NotificationComponent } from '@progress/kendo-angular-notification';
-import { ButtonComponent } from '@progress/kendo-angular-buttons';
+import { IconComponent } from '../icon';
 
 const STYLE: Record<string, string> = { Info: 'info', Success: 'success', Warning: 'warning', Error: 'error' };
+const GLYPH: Record<string, string> = { Info: 'info', Success: 'circle-check', Warning: 'triangle-alert', Error: 'circle-alert' };
 const TITLE: Record<string, string> = { Info: 'Information', Success: 'Saved', Warning: 'Check before you continue', Error: 'Something went wrong' };
 
 let uidCount = 0;
@@ -12,9 +13,9 @@ let uidCount = 0;
 /** An inline message about the state of the page or a task: what happened and what to do next. Also the treatment for a service notice (planned maintenance, an outage, a policy change): Info, or Warning when action is needed by a date, shown above any announcements list with its date in the message and never as a row in that list. For a transient message use a toast pattern. */
 @Component({
   selector: 'ds-alert',
-  imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, NotificationComponent, ButtonComponent],
+  imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, NotificationComponent, IconComponent],
   host: { style: 'display: contents' },
-  template: "<ng-template #t><div class=\"ds-alert__text\"><strong class=\"ds-alert__title\">{{ title }}</strong><span class=\"ds-alert__message\">{{ message }}</span><button *ngIf=\"action\" kendoButton type=\"button\" fillMode=\"flat\" class=\"ds-alert__action\">Undo</button></div></ng-template><kendo-notification [templateRef]=\"t\" [type]=\"type\" [closable]=\"closable\" [hideAfter]=\"0\" [notificationRole]=\"type.style === 'error' ? 'alert' : 'status'\" notificationLabel=\"Notification\" />",
+  template: "<ng-template #t><div class=\"ds-alert__row\"><ds-icon class=\"ds-alert__icon\" [name]=\"glyph\" size=\"md\" /><div class=\"ds-alert__text\"><strong class=\"ds-alert__title\">{{ title }}</strong><span class=\"ds-alert__message\">{{ message }}</span><a *ngIf=\"action\" href=\"#\" class=\"ds-alert__action\" (click)=\"$event.preventDefault()\">Review the details</a></div><button *ngIf=\"closable\" type=\"button\" class=\"ds-alert__close\" aria-label=\"Close\"><ds-icon name=\"x\" size=\"sm\" /></button></div></ng-template><kendo-notification [templateRef]=\"t\" [type]=\"type\" [closable]=\"false\" [hideAfter]=\"0\" [notificationRole]=\"type.style === 'error' ? 'alert' : 'status'\" notificationLabel=\"Notification\" />",
 })
 export class DsAlert {
   /** Figma property "Variant". */
@@ -30,7 +31,8 @@ export class DsAlert {
   protected get a(): any {
     return { "Variant": this.variant, "Message": this.message, "Dismissible": this.dismissible, "Action": this.action };
   }
-  protected get type() { const a = this.a; return { style: STYLE[a.Variant], icon: true }; }
+  protected get type() { const a = this.a; return { style: STYLE[a.Variant] as any, icon: false }; }
+  protected get glyph() { const a = this.a; return GLYPH[a.Variant]; }
   protected get title() { const a = this.a; return TITLE[a.Variant]; }
   protected get closable() { const a = this.a; return a.Dismissible; }
 }

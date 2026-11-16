@@ -2,6 +2,7 @@
 import { Component, Input } from '@angular/core';
 import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 import { ButtonComponent } from '@progress/kendo-angular-buttons';
+import { IconComponent } from '../icon';
 
 
 
@@ -10,9 +11,9 @@ let uidCount = 0;
 /** A row of actions for the content below it: filters and exports, or bulk actions on a selection. One Primary at most, on the right. To add search, put a Search field in the Start slot beside the filter Buttons. Place it directly above the content it acts on, filters and search on the left; it is not a page header, so the page title sits above it. In the Selection variant it replaces the filters with a count and bulk actions. */
 @Component({
   selector: 'ds-toolbar',
-  imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, ButtonComponent],
+  imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, ButtonComponent, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-toolbar\" role=\"toolbar\" aria-label=\"Table actions\"><span *ngIf=\"selection\" class=\"ds-toolbar__count\">3 selected</span><button kendoButton type=\"button\" fillMode=\"flat\">Export</button><button kendoButton type=\"button\" fillMode=\"flat\">Assign</button><button *ngIf=\"selection\" kendoButton type=\"button\" fillMode=\"flat\">Remove</button></div>",
+  template: "<div class=\"ds-tb\" role=\"toolbar\" aria-label=\"Table actions\" [class.is-selection]=\"selection\"><ng-container *ngIf=\"!selection\"><button kendoButton type=\"button\" fillMode=\"flat\" size=\"small\"><ds-icon name=\"funnel\" size=\"sm\" />Filter</button><button kendoButton type=\"button\" fillMode=\"flat\" size=\"small\"><ds-icon name=\"download\" size=\"sm\" />Export</button><span class=\"ds-tb__spacer\"></span><button kendoButton type=\"button\" themeColor=\"primary\" size=\"small\"><ds-icon name=\"plus\" size=\"sm\" />Add candidate</button></ng-container><ng-container *ngIf=\"selection\"><span class=\"ds-tb__count\">3 selected</span><button kendoButton type=\"button\" fillMode=\"flat\" size=\"small\">Clear selection</button><span class=\"ds-tb__spacer\"></span><button kendoButton type=\"button\" fillMode=\"outline\" size=\"small\"><ds-icon name=\"download\" size=\"sm\" />Download</button><button kendoButton type=\"button\" themeColor=\"error\" size=\"small\"><ds-icon name=\"trash-2\" size=\"sm\" />Delete</button></ng-container></div>",
 })
 export class DsToolbar {
   /** Figma property "Variant". */

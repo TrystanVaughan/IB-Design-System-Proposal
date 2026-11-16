@@ -11,11 +11,11 @@ const meta: Meta<DsAppHeader> = {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=115-656' },
     docs: { description: { component: "The bar across the top of every page: the product mark and name, then navigation and account actions. Educator is for public sites; Assessment is for the working tool; Programme is two tiers, a Utility bar above a main bar with the mark, name, section tabs and an account button. The name can open a Mega menu for that programme (Name opens menu; Name state has Default, Hover, Open and Focus for Programme. Open turns the chevron up and clears the current tab's underline so the menu does not look as if it sits under a tab); the tabs are plain links to catalogue pages. Accessibility: A header landmark. Section links sit in a nav with an aria-label; the current link has aria-current=page and is semibold, not only a different colour. Tailwind: h-(--layout-header-height) px-(--layout-margin-lg) gap-stack-lg. Kendo: kendo-appbar." } },
   },
-  argTypes: { variant: { control: 'inline-radio', options: ["Educator", "Assessment", "Programme"] }, productName: { control: 'text' }, showUserName: { control: 'boolean' }, showUtilityBar: { control: 'boolean' } },
-  args: { variant: "Educator", productName: "Educator network", showUserName: true, showUtilityBar: true },
+  argTypes: { variant: { control: 'inline-radio', options: ["Educator", "Assessment", "Programme"] }, productName: { control: 'text' }, showUserName: { control: 'boolean' } },
+  args: { variant: "Educator", productName: "Educator network", showUserName: true },
 };
 export default meta;
 type Story = StoryObj<DsAppHeader>;
 
-export const Educator: Story = { name: "Educator", args: {"showUtilityBar": false} };
+export const Educator: Story = { name: "Educator", args: {} };
 export const WithUtilityBar: Story = { name: "With utility bar", args: {} };

@@ -3,7 +3,8 @@ import { Component, Input } from '@angular/core';
 import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 import { IconComponent } from '../icon';
 
-
+const TONE: Record<string, string> = { Neutral: 'neutral', Success: 'success', Error: 'error', DP: 'dp' };
+const TEXT: Record<string, string> = { Neutral: 'Draft', Success: 'Marked', Error: 'Overdue', DP: 'DP' };
 
 let uidCount = 0;
 
@@ -12,7 +13,7 @@ let uidCount = 0;
   selector: 'ds-badge-link',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<a class=\"ds-badge-link\" href=\"#\" (click)=\"$event.preventDefault()\">{{ label }}<ds-icon name=\"chevron-right\" size=\"sm\" /></a>",
+  template: "<a class=\"ds-badge ds-badge--link\" [attr.data-tone]=\"tone\" href=\"#\" (click)=\"$event.preventDefault()\"><span class=\"ds-badge__label\">{{ label }}</span><ds-icon name=\"external-link\" size=\"sm\" /></a>",
 })
 export class DsBadgeLink {
   /** Figma property "Variant". */
@@ -22,5 +23,6 @@ export class DsBadgeLink {
   protected get a(): any {
     return { "Variant": this.variant };
   }
-  protected get label() { const a = this.a; return a.Variant; }
+  protected get tone() { const a = this.a; return TONE[a.Variant]; }
+  protected get label() { const a = this.a; return TEXT[a.Variant]; }
 }

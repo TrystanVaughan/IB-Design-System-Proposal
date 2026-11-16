@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-resource-group-card',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<section class=\"ds-rgc\"><button type=\"button\" class=\"ds-rgc__head\" [attr.aria-expanded]=\"open\"><span class=\"ds-rgc__text\"><span class=\"ds-rgc__title\">{{ title }}</span><span *ngIf=\"desc\" class=\"ds-rgc__desc\">{{ desc }}</span></span><ds-icon name=\"chevron\" [style.transform]=\"open ? 'rotate(180deg)' : 'none'\" /></button><div *ngIf=\"open\" class=\"ds-rgc__list\"><a class=\"ds-link\" href=\"#\" (click)=\"$event.preventDefault()\">Getting started guide</a><a class=\"ds-link\" href=\"#\" (click)=\"$event.preventDefault()\">Glossary of terms</a></div></section>",
+  template: "<section class=\"ds-rgc2\"><button type=\"button\" class=\"ds-rgc2__head\" [attr.aria-expanded]=\"open\"><span class=\"ds-rgc2__text\"><span class=\"ds-rgc2__title\">{{ title }}</span><span *ngIf=\"desc\" class=\"ds-rgc2__desc\">{{ desc }}</span></span><ds-icon name=\"chevron-down\" size=\"lg\" [style.transform]=\"open ? 'rotate(180deg)' : 'none'\" /></button><div *ngIf=\"open\" class=\"ds-rgc2__list\"><h4 class=\"ds-rgc2__heading\">Heading</h4><a class=\"ds-rgc2__row\" href=\"#\" (click)=\"$event.preventDefault()\">Link 2</a><a class=\"ds-rgc2__row\" href=\"#\" (click)=\"$event.preventDefault()\">Link 3</a><a class=\"ds-rgc2__row\" href=\"#\" (click)=\"$event.preventDefault()\">Link 4</a></div></section>",
 })
 export class DsResourceGroupCard {
   /** Figma property "Expanded". */

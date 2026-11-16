@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-toc-item',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault],
   host: { style: 'display: contents' },
-  template: "<a class=\"ds-toc-item\" [class.ds-toc-item--l2]=\"levelView === 2\" [class.is-current]=\"current\" [attr.aria-current]=\"current ? 'location' : null\" href=\"#\" (click)=\"$event.preventDefault()\">{{ label }}</a>",
+  template: "<a class=\"ds-toc2__row\" [class.is-l2]=\"levelView === 2\" [class.is-current]=\"current\" [attr.aria-current]=\"current ? 'location' : null\" href=\"#\" (click)=\"$event.preventDefault()\">{{ label }}</a>",
 })
 export class DsTocItem {
   /** Figma property "Level". */

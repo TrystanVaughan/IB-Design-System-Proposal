@@ -2,6 +2,7 @@
 import { Component, Input } from '@angular/core';
 import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 import { ButtonComponent } from '@progress/kendo-angular-buttons';
+import { IconComponent } from '../icon';
 
 
 
@@ -10,9 +11,9 @@ let uidCount = 0;
 /** The top of a content page: breadcrumb, title (with an optional status tag), intro and last reviewed, all inside the 640px reading column, with up to two actions beside it. Turn off what a page does not need (Show actions removes the whole action area). The title wraps and the block shrinks with its container, up to 640px. On narrow screens the Table of contents follows the Last reviewed line. */
 @Component({
   selector: 'ds-page-header',
-  imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, ButtonComponent],
+  imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, ButtonComponent, IconComponent],
   host: { style: 'display: contents' },
-  template: "<header class=\"ds-page-header\"><div class=\"ds-page-header__block\"><nav class=\"ds-page-header__crumbs\" aria-label=\"Breadcrumb\">Home \u203a Section \u203a Current page</nav><h1>{{ title }}</h1><p *ngIf=\"introView\" class=\"ds-page-header__intro\">{{ introView }}</p><p *ngIf=\"reviewed\" class=\"ds-page-header__meta\">Last reviewed 14 November 2026</p></div><div *ngIf=\"action\" class=\"ds-page-header__actions\"><button kendoButton type=\"button\" themeColor=\"primary\">Start</button></div></header>",
+  template: "<header class=\"ds-ph\"><div class=\"ds-ph__block\"><nav class=\"ds-bc\" aria-label=\"Breadcrumb\"><ol><li><a href=\"#\" aria-label=\"Home\" (click)=\"$event.preventDefault()\"><ds-icon name=\"house\" size=\"lg\" /></a></li><li class=\"ds-bc__item\"><ds-icon name=\"chevron-right\" size=\"lg\" /><a href=\"#\" (click)=\"$event.preventDefault()\">Section</a></li><li class=\"ds-bc__item\"><ds-icon name=\"chevron-right\" size=\"lg\" /><span aria-current=\"page\">Current page</span></li></ol></nav><h1>{{ title }}</h1><p *ngIf=\"introView\" class=\"ds-ph__intro\">{{ introView }}</p><p *ngIf=\"reviewed\" class=\"ds-ph__meta\">Last reviewed 14 November 2026</p></div><div *ngIf=\"action\" class=\"ds-ph__actions\"><button kendoButton type=\"button\" themeColor=\"primary\">Button</button></div></header>",
 })
 export class DsPageHeader {
   /** Figma property "Show last reviewed". */

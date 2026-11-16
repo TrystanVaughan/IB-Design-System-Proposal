@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-resource-list',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<nav class=\"ds-reslist\" [attr.aria-label]=\"title\"><div class=\"ds-reslist__title\"><ds-icon name=\"file\" />{{ title }}</div><a *ngFor=\"let i of items\" href=\"#\" (click)=\"$event.preventDefault()\">{{ i }}</a></nav>",
+  template: "<nav class=\"ds-rl\" [attr.aria-label]=\"title\"><div class=\"ds-rl__title\"><ds-icon name=\"award\" size=\"lg\" />{{ title }}</div><a *ngFor=\"let i of items\" class=\"ds-rl__row\" href=\"#\" (click)=\"$event.preventDefault()\">{{ i }}</a></nav>",
 })
 export class DsResourceList {
   /** Figma property "Layout". */

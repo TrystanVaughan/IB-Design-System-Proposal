@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-clarifications',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<section class=\"ds-clar\"><h3 class=\"ds-clar__title\">{{ title }}</h3><p *ngIf=\"open\" class=\"ds-clar__body\">{{ body }}</p></section>",
+  template: "<section class=\"ds-clar\" [class.is-expanded]=\"expanded\"><div class=\"ds-clar__head\"><h3 class=\"ds-clar__title\">{{ title }}</h3><ds-icon *ngIf=\"!note\" [name]=\"expanded ? 'x' : 'chevron-down'\" size=\"lg\" /></div><p *ngIf=\"open\" class=\"ds-clar__body\">{{ body }}</p></section>",
 })
 export class DsClarifications {
   /** Figma property "State". */
@@ -28,4 +28,5 @@ export class DsClarifications {
   }
   protected get open() { const a = this.a; return a.State !== 'Collapsed'; }
   protected get note() { const a = this.a; return a.State === 'Note'; }
+  protected get expanded() { const a = this.a; return a.State === 'Expanded'; }
 }

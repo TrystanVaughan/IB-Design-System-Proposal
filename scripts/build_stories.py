@@ -17,8 +17,10 @@ FIELD = '''<div class="ds-field">
       <div class="ds-field__label-row"><label class="ds-field__label" for="f">{{ label }}</label><span *ngIf="showOptional" class="ds-field__optional">(optional)</span></div>
       %CONTROL%
       <p *ngIf="!error" id="d" class="ds-field__help">{{ helpText }}</p>
-      <p *ngIf="error" id="d" class="ds-field__error"><ds-icon name="info" size="sm" />{{ errorMessage }}</p>
+      <p *ngIf="error" id="d" class="ds-field__error"><ds-icon name="circle-alert" size="sm" />{{ errorMessage }}</p>
     </div>'''
+
+FIELD_BOTH = FIELD.replace('<p *ngIf="!error" id="d" class="ds-field__help">','<p id="d" class="ds-field__help">')  # Figma's Select shows the help text and the error message together
 
 REGISTRY = {
   'Button': dict(imports=[('ButtonComponent', '@progress/kendo-angular-buttons')],
@@ -31,27 +33,27 @@ const SIZE: Record<string, any> = { SM: 'small', MD: 'medium', LG: 'large' };'''
     maps='''const VARIANT: Record<string, any> = { Primary: { themeColor: 'primary', fillMode: 'solid' }, Secondary: { themeColor: 'base', fillMode: 'outline' }, Tertiary: { themeColor: 'base', fillMode: 'flat' } };
 const SIZE: Record<string, any> = { SM: 'small', MD: 'medium', LG: 'large' };''',
     props='{ v: VARIANT[a.Variant], s: SIZE[a.Size], disabled: a.State === \'Disabled\' }',
-    template='<button kendoButton type="button" aria-label="Search" [themeColor]="v.themeColor" [fillMode]="v.fillMode" [size]="s" [disabled]="disabled"><ds-icon name="search" /></button>',
+    template='<button kendoButton type="button" aria-label="Search" [themeColor]="v.themeColor" [fillMode]="v.fillMode" [size]="s" [disabled]="disabled"><ds-icon name="ellipsis" /></button>',
     stories={'Primary': {}, 'Secondary': {'Variant': 'Secondary'}, 'Tertiary': {'Variant': 'Tertiary'}, 'Disabled': {'State': 'Disabled'}}, defaults={'Size': 'MD'}),
   'Text input': dict(imports=[('TextBoxDirective', '@progress/kendo-angular-inputs'), ('IconComponent', '../app/icon')], skip=['Show leading icon', 'Show trailing icon'],
-    maps="", props="{ label: a.Label, helpText: a['Help text'], errorMessage: a['Error message'], showOptional: a['Show optional'], value: a.Value === 'Filled' ? 'Maple Grove' : '', disabled: a.State === 'Disabled', readonly: a.State === 'Read-only', error: a.State === 'Error' }",
-    template=FIELD.replace('%CONTROL%', '<input kendoTextBox id="f" aria-describedby="d" [value]="value" [disabled]="disabled" [readonly]="readonly" [attr.aria-invalid]="error ? true : null" />'),
+    maps="", props="{ label: a.Label, helpText: a['Help text'], errorMessage: a['Error message'], showOptional: a['Show optional'], value: a.Value === 'Filled' ? 'Entered text' : '', disabled: a.State === 'Disabled', readonly: a.State === 'Read-only', error: a.State === 'Error' }",
+    template=FIELD.replace('%CONTROL%', '<input kendoTextBox id="f" aria-describedby="d" placeholder="Placeholder" [value]="value" [disabled]="disabled" [readonly]="readonly" [attr.aria-invalid]="error ? true : null" />'),
     stories={'Default': {}, 'Filled': {'Value': 'Filled'}, 'Error': {'State': 'Error', 'Value': 'Filled'}, 'Disabled': {'State': 'Disabled'}, 'ReadOnly': {'State': 'Read-only', 'Value': 'Filled'}}),
   'Textarea': dict(imports=[('TextAreaDirective', '@progress/kendo-angular-inputs'), ('IconComponent', '../app/icon')],
-    maps="", props="{ label: a.Label, helpText: a['Help text'], errorMessage: a['Error message'], showOptional: a['Show optional'], value: a.Value === 'Filled' ? 'A short paragraph of example text.' : '', disabled: a.State === 'Disabled', readonly: a.State === 'Read-only', error: a.State === 'Error' }",
-    template=FIELD.replace('%CONTROL%', '<textarea kendoTextArea id="f" rows="4" aria-describedby="d" [value]="value" [disabled]="disabled" [readonly]="readonly" [attr.aria-invalid]="error ? true : null"></textarea>'),
+    maps="", props="{ label: a.Label, helpText: a['Help text'], errorMessage: a['Error message'], showOptional: a['Show optional'], value: a.Value === 'Filled' ? 'Answer entered by the candidate' : '', disabled: a.State === 'Disabled', readonly: a.State === 'Read-only', error: a.State === 'Error' }",
+    template=FIELD.replace('%CONTROL%', '<textarea kendoTextArea id="f" rows="3" aria-describedby="d" placeholder="Placeholder" [value]="value" [disabled]="disabled" [readonly]="readonly" [attr.aria-invalid]="error ? true : null"></textarea>'),
     stories={'Default': {}, 'Filled': {'Value': 'Filled'}, 'Error': {'State': 'Error', 'Value': 'Filled'}, 'Disabled': {'State': 'Disabled'}}),
   'Checkbox': dict(imports=[('CheckBoxDirective', '@progress/kendo-angular-inputs')],
     maps="", props="{ label: a.Label, checked: a.Checked === 'On', indeterminate: a.Checked === 'Mixed', disabled: a.State === 'Disabled', error: a.State === 'Error' }",
-    template='<div style="display:flex;align-items:center;gap:var(--spacing-stack-md)"><input kendoCheckBox type="checkbox" id="f" [checked]="checked" [indeterminate]="indeterminate" [disabled]="disabled" [attr.aria-invalid]="error ? true : null" /><label for="f" style="color:var(--color-text-default)">{{ label }}</label></div>',
+    template='<div class="ds-choice-row"><input kendoCheckBox type="checkbox" id="f" [checked]="checked" [indeterminate]="indeterminate" [disabled]="disabled" [attr.aria-invalid]="error ? true : null" /><label for="f" class="ds-choice-label">{{ label }}</label></div>',
     stories={'Off': {}, 'On': {'Checked': 'On'}, 'Mixed': {'Checked': 'Mixed'}, 'Disabled': {'State': 'Disabled'}, 'Error': {'State': 'Error'}}),
   'Radio': dict(imports=[('RadioButtonDirective', '@progress/kendo-angular-inputs')],
     maps="", props="{ label: a.Label, checked: a.Selected === 'On', disabled: a.State === 'Disabled', error: a.State === 'Error' }",
-    template='<div style="display:flex;align-items:center;gap:var(--spacing-stack-md)"><input kendoRadioButton type="radio" name="r" id="f" [checked]="checked" [disabled]="disabled" [attr.aria-invalid]="error ? true : null" /><label for="f" style="color:var(--color-text-default)">{{ label }}</label></div>',
+    template='<div class="ds-choice-row"><input kendoRadioButton type="radio" name="r" id="f" [checked]="checked" [disabled]="disabled" [attr.aria-invalid]="error ? true : null" /><label for="f" class="ds-choice-label">{{ label }}</label></div>',
     stories={'Off': {}, 'On': {'Selected': 'On'}, 'Disabled': {'State': 'Disabled'}, 'Error': {'State': 'Error'}}),
   'Switch': dict(imports=[('SwitchComponent', '@progress/kendo-angular-inputs')],
     maps="", props="{ label: a.Label, on: a.On === 'On', disabled: a.State === 'Disabled' }",
-    template='<div style="display:flex;align-items:center;gap:var(--spacing-stack-md)"><kendo-switch [attr.aria-label]="label" [checked]="on" [disabled]="disabled" /><span style="color:var(--color-text-default)">{{ label }}</span></div>',
+    template='<div class="ds-choice-row"><kendo-switch [attr.aria-label]="label" [checked]="on" [disabled]="disabled" /><span class="ds-choice-label">{{ label }}</span></div>',
     stories={'Off': {}, 'On': {'On': 'On'}, 'Disabled': {'State': 'Disabled'}}),
   'Badge': dict(imports=[('ChipComponent', '@progress/kendo-angular-buttons')], skip=['Leading icon', 'Trailing icon'],
     maps="const TONE: Record<string, any> = { Neutral: 'base', Info: 'info', Success: 'success', Warning: 'warning', Error: 'error', PYP: 'primary', MYP: 'primary', DP: 'primary', CP: 'primary' };",
@@ -82,9 +84,9 @@ const SIZE: Record<string, any> = { SM: 'small', MD: 'medium', LG: 'large' };'''
     template='<kendo-breadcrumb [items]="items" [style.width]="width" collapseMode="auto" />',
     stories={'ThreeLevels': {'Levels': '3'}, 'FourLevels': {'Levels': '4'}, 'Collapsed': {'Levels': 'Collapsed'}}),
   'Select': dict(imports=[('DropDownListComponent', '@progress/kendo-angular-dropdowns'), ('IconComponent', '../app/icon')], skip=['Show label', 'Show help text'], drop={'State': ['Read-only']},
-    maps="const ITEMS = ['Mathematics', 'Science', 'Languages', 'Humanities'];",
-    props="{ label: a.Label, helpText: a['Help text'], errorMessage: a['Error message'], showOptional: a['Show optional'], items: ITEMS, value: a.Value === 'Filled' ? 'Science' : null, disabled: a.State === 'Disabled', error: a.State === 'Error', size: a.Size === 'Small' ? 'small' : 'medium' }",
-    template=FIELD.replace('%CONTROL%', '<kendo-dropdownlist [data]="items" [value]="value" [disabled]="disabled" [size]="size" [attr.aria-label]="label" [class.k-invalid]="error" aria-describedby="d" />'),
+    maps="const ITEMS = ['Option one', 'Option two', 'Option three'];",
+    props="{ label: a.Label, helpText: a['Help text'], errorMessage: a['Error message'], showOptional: a['Show optional'], items: ITEMS, value: a.Value === 'Filled' ? 'Option one' : null, empty: a.Value !== 'Filled', disabled: a.State === 'Disabled', error: a.State === 'Error', size: a.Size === 'Small' ? 'small' : 'medium' }",
+    template=FIELD_BOTH.replace('%CONTROL%', '<kendo-dropdownlist [data]="items" [value]="value" defaultItem="Choose an option" [valuePrimitive]="true" [disabled]="disabled" [size]="size" [attr.aria-label]="label" [class.k-invalid]="error" [class.is-empty]="empty" aria-describedby="d" />'),
     stories={'Empty': {}, 'Filled': {'Value': 'Filled'}, 'Error': {'State': 'Error'}, 'Disabled': {'State': 'Disabled'}, 'Small': {'Size': 'Small', 'Value': 'Filled'}}),
   'Tab': dict(imports=[('TabStripComponent', '@progress/kendo-angular-layout'), ('TabStripTabComponent', '@progress/kendo-angular-layout'), ('TabContentDirective', '@progress/kendo-angular-layout')], skip=['Has menu'], drop={'State': ['Default', 'Disabled']},
     maps="",
@@ -123,10 +125,10 @@ const CURRENT: Record<string, number> = { Start: 1, Middle: 5, End: 12 };""",
     props="{ title: a.Title, body: 'Changes apply to every course you are enrolled on. You can change them again at any time.', footer: a['Show footer'], width: WIDTH[a.Size] }",
     template='<kendo-dialog class="ds-modal" [title]="title" [width]="width"><p style="margin:0">{{ body }}</p><kendo-dialog-actions *ngIf="footer" layout="end"><button kendoButton type="button" fillMode="outline">Cancel</button><button kendoButton type="button" themeColor="primary">Save changes</button></kendo-dialog-actions></kendo-dialog>',
     stories={'MD': {'Size': 'MD'}, 'SM': {'Size': 'SM'}, 'LG': {'Size': 'LG'}, 'Sheet': {'Size': 'Sheet'}, 'NoFooter': {'Show footer': False}}),
-  'Alert': dict(imports=[('NotificationComponent', '@progress/kendo-angular-notification'), ('ButtonComponent', '@progress/kendo-angular-buttons')],
-    maps="const STYLE: Record<string, string> = { Info: 'info', Success: 'success', Warning: 'warning', Error: 'error' };\nconst TITLE: Record<string, string> = { Info: 'Information', Success: 'Saved', Warning: 'Check before you continue', Error: 'Something went wrong' };",
-    props='{ type: { style: STYLE[a.Variant], icon: true }, title: TITLE[a.Variant], message: a.Message, closable: a.Dismissible, action: a.Action }',
-    template='<ng-template #t><div class="ds-alert__text"><strong class="ds-alert__title">{{ title }}</strong><span class="ds-alert__message">{{ message }}</span><button *ngIf="action" kendoButton type="button" fillMode="flat" class="ds-alert__action">Undo</button></div></ng-template><kendo-notification [templateRef]="t" [type]="type" [closable]="closable" [hideAfter]="0" [notificationRole]="type.style === \'error\' ? \'alert\' : \'status\'" notificationLabel="Notification" />',
+  'Alert': dict(imports=[('NotificationComponent', '@progress/kendo-angular-notification'), ('IconComponent', '../app/icon')],
+    maps="const STYLE: Record<string, string> = { Info: 'info', Success: 'success', Warning: 'warning', Error: 'error' };\nconst GLYPH: Record<string, string> = { Info: 'info', Success: 'circle-check', Warning: 'triangle-alert', Error: 'circle-alert' };\nconst TITLE: Record<string, string> = { Info: 'Information', Success: 'Saved', Warning: 'Check before you continue', Error: 'Something went wrong' };",
+    props="{ type: { style: STYLE[a.Variant] as any, icon: false }, glyph: GLYPH[a.Variant], title: TITLE[a.Variant], message: a.Message, closable: a.Dismissible, action: a.Action }",
+    template='<ng-template #t><div class="ds-alert__row"><ds-icon class="ds-alert__icon" [name]="glyph" size="md" /><div class="ds-alert__text"><strong class="ds-alert__title">{{ title }}</strong><span class="ds-alert__message">{{ message }}</span><a *ngIf="action" href="#" class="ds-alert__action" (click)="$event.preventDefault()">Review the details</a></div><button *ngIf="closable" type="button" class="ds-alert__close" aria-label="Close"><ds-icon name="x" size="sm" /></button></div></ng-template><kendo-notification [templateRef]="t" [type]="type" [closable]="false" [hideAfter]="0" [notificationRole]="type.style === \'error\' ? \'alert\' : \'status\'" notificationLabel="Notification" />',
     stories={'Info': {'Variant': 'Info'}, 'Success': {'Variant': 'Success'}, 'Warning': {'Variant': 'Warning'}, 'Error': {'Variant': 'Error'}, 'WithAction': {'Action': True}}),
 }
 

@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-page-link',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<a href=\"#\" class=\"ds-page-link\" [class.ds-page-link--next]=\"!prev\" (click)=\"$event.preventDefault()\"><span class=\"ds-page-link__dir\"><ds-icon *ngIf=\"prev\" name=\"chevron-left\" />{{ prev ? 'Previous' : 'Next' }}<ds-icon *ngIf=\"!prev\" name=\"chevron-right\" /></span><span class=\"ds-page-link__title\">{{ title }}</span></a>",
+  template: "<a href=\"#\" class=\"ds-page-link\" [class.ds-page-link--next]=\"!prev\" (click)=\"$event.preventDefault()\"><span class=\"ds-page-link__dir\"><ds-icon *ngIf=\"prev\" name=\"chevron-left\" size=\"lg\" />{{ prev ? 'Previous' : 'Next' }}<ds-icon *ngIf=\"!prev\" name=\"chevron-right\" size=\"lg\" /></span><span class=\"ds-page-link__title\">{{ title }}</span></a>",
 })
 export class DsPageLink {
   /** Figma property "Direction". */

@@ -17,7 +17,7 @@ const meta: Meta<DsSearchModal> = {
 export default meta;
 type Story = StoryObj<DsSearchModal>;
 
-export const Recent: Story = { name: "Recent", args: {} };
+export const Recent: Story = { name: "Recent", args: {"state": "Recent"} };
 export const Results: Story = { name: "Results", args: {"state": "Results"} };
 export const NoResults: Story = { name: "No results", args: {"state": "No results"} };
-export const Mobile: Story = { name: "Mobile", args: {"breakpoint": "Mobile"} };
+export const Mobile: Story = { name: "Mobile", args: {"state": "Recent", "breakpoint": "Mobile"} };

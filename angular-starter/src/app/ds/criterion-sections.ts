@@ -3,7 +3,7 @@ import { Component, Input } from '@angular/core';
 import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 import { IconComponent } from '../icon';
 
-
+const MORE: string[] = ['', '\n\nCapable: Link ideas with connecting words.\n\nProficient: Plan and adjust the order of ideas for clarity.', '\n\nCapable: Present on a topic they know well.\n\nProficient: Give a short, reasoned talk.', '\n\nThinking: Structure an argument.\n\nSelf-management: Plan and rehearse.'];
 
 let uidCount = 0;
 
@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-criterion-sections',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-criteria\"><button type=\"button\" class=\"ds-criteria__row\" [attr.aria-expanded]=\"open\"><strong>{{ q }}</strong><span>{{ crit }}</span><ds-icon name=\"chevron\" [style.transform]=\"open ? 'rotate(180deg)' : 'none'\" /></button><div *ngIf=\"open\" class=\"ds-criteria__sections\"><section *ngFor=\"let s of sections\"><h3>{{ s[0] }}</h3><p>{{ s[1] }}</p></section></div></div>",
+  template: "<div class=\"ds-ct\"><button type=\"button\" class=\"ds-ct__row\" [attr.aria-expanded]=\"open\"><strong>{{ q }}</strong><span>{{ crit }}</span><ds-icon [name]=\"open ? 'chevron-up' : 'chevron-down'\" size=\"lg\" /></button><div *ngIf=\"open\" class=\"ds-ct__sections\"><section *ngFor=\"let s of sections\"><h3>{{ s[0] }}</h3><p>{{ s[1] }}</p></section></div></div>",
 })
 export class DsCriterionSections {
   /** Figma property "Layout". */
@@ -44,9 +44,8 @@ export class DsCriterionSections {
   protected get a(): any {
     return { "Layout": this.layout, "Expanded": this.expanded, "Question": this.question, "Criterion": this.criterion, "Heading 1": this.heading1, "Body 1": this.body1, "Heading 2": this.heading2, "Body 2": this.body2, "Heading 3": this.heading3, "Body 3": this.body3, "Heading 4": this.heading4, "Body 4": this.body4 };
   }
-  protected get stacked() { const a = this.a; return a.Layout === 'Stacked'; }
   protected get open() { const a = this.a; return a.Expanded === 'Yes'; }
   protected get q() { const a = this.a; return a.Question; }
   protected get crit() { const a = this.a; return a.Criterion; }
-  protected get sections() { const a = this.a; return [[a['Heading 1'], a['Body 1']], [a['Heading 2'], a['Body 2']], [a['Heading 3'], a['Body 3']], [a['Heading 4'], a['Body 4']]]; }
+  protected get sections() { const a = this.a; return [[a['Heading 1'], a['Body 1'] + MORE[0]], [a['Heading 2'], a['Body 2'] + MORE[1]], [a['Heading 3'], a['Body 3'] + MORE[2]], [a['Heading 4'], a['Body 4'] + MORE[3]]]; }
 }

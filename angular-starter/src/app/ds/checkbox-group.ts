@@ -3,7 +3,7 @@ import { Component, Input } from '@angular/core';
 import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 import { CheckBoxDirective } from '@progress/kendo-angular-inputs';
 
-const OPTS = ['Large print', 'Extra time', 'Reader'];
+const OPTS = ['Mathematics', 'Sciences', 'Languages'];
 
 let uidCount = 0;
 
@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-checkbox-group',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, CheckBoxDirective],
   host: { style: 'display: contents' },
-  template: "<fieldset class=\"ds-group\"><legend class=\"ds-group__legend\">Access arrangements</legend><p class=\"ds-field__help\">Select all that apply.</p><label *ngFor=\"let o of opts\" class=\"ds-choice\"><input type=\"checkbox\" kendoCheckBox />{{ o }}</label></fieldset>",
+  template: "<fieldset class=\"ds-group\"><legend class=\"ds-group__legend\">Which subjects do you teach?</legend><p class=\"ds-group__hint\">Select all that apply.</p><p *ngIf=\"error\" class=\"ds-group__error\">Choose at least one subject</p><label *ngFor=\"let o of opts\" class=\"ds-choice-row\"><input type=\"checkbox\" kendoCheckBox [attr.aria-invalid]=\"error ? true : null\" /><span class=\"ds-choice-label\">{{ o }}</span></label></fieldset>",
 })
 export class DsCheckboxGroup {
   /** Figma property "State". */

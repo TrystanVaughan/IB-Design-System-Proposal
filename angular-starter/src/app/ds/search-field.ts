@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-search-field',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<label class=\"ds-search\" [class.ds-search--sm]=\"small\" [class.ds-search--disabled]=\"disabled\"><ds-icon name=\"search\" /><input type=\"search\" [placeholder]=\"placeholder\" [value]=\"filled ? textView : ''\" [disabled]=\"disabled\" aria-label=\"Search\" /><kbd *ngIf=\"shortcutView\" class=\"ds-search__kbd\">{{ shortcutView }}</kbd></label>",
+  template: "<label class=\"ds-search\" [class.ds-search--sm]=\"small\" [class.ds-search--disabled]=\"disabled\"><ds-icon name=\"search\" size=\"lg\" /><input type=\"search\" [placeholder]=\"placeholder\" [value]=\"filled ? textView : ''\" [disabled]=\"disabled\" aria-label=\"Search\" /><kbd *ngIf=\"shortcutView\" class=\"ds-search__kbd\">{{ shortcutView }}</kbd></label>",
 })
 export class DsSearchField {
   /** Figma property "Size". */

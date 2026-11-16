@@ -2,7 +2,7 @@
 import { Component, Input } from '@angular/core';
 import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 
-const LINKS = ['Marking guidance', 'Past papers', 'Subject reports', 'Specimen papers', 'Teacher support', 'Contact us', 'Events', 'News', 'Policies', 'Glossary'];
+
 
 let uidCount = 0;
 
@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-link-list',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault],
   host: { style: 'display: contents' },
-  template: "<ul class=\"ds-link-list\"><li *ngFor=\"let l of items\"><a class=\"ds-link\" href=\"#\" (click)=\"$event.preventDefault()\">{{ l }}</a></li></ul>",
+  template: "<div class=\"ds-ll\"><p class=\"ds-ll__heading\">Heading</p><ul><li *ngFor=\"let l of items\"><a href=\"#\" (click)=\"$event.preventDefault()\">{{ l }}</a></li></ul></div>",
 })
 export class DsLinkList {
   /** Figma property "Rows". */
@@ -21,5 +21,5 @@ export class DsLinkList {
   protected get a(): any {
     return { "Rows": this.rows };
   }
-  protected get items() { const a = this.a; return LINKS.slice(0, +a.Rows); }
+  protected get items() { const a = this.a; return Array.from({ length: +a.Rows - 1 }, (_, i) => 'Link ' + (i + 2)); }
 }

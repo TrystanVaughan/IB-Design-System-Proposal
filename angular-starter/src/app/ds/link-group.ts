@@ -2,7 +2,7 @@
 import { Component, Input } from '@angular/core';
 import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 
-const LINKS = ['Marking guidance', 'Past papers', 'Subject reports', 'Specimen papers', 'Teacher support', 'Contact us', 'Events', 'News', 'Policies', 'Glossary'];
+
 
 let uidCount = 0;
 
@@ -25,7 +25,7 @@ export class DsLinkGroup {
   protected get a(): any {
     return { "Links": this.links, "Heading": this.heading, "Heading text": this.headingText };
   }
-  protected get items() { const a = this.a; return LINKS.slice(0, +a.Links); }
+  protected get items() { const a = this.a; return ['Overview', 'Guidance', 'Examples', 'Resources', 'Support', 'Contact'].slice(0, +a.Links); }
   protected get headingView() { const a = this.a; return a.Heading === 'Yes'; }
   protected get title() { const a = this.a; return a['Heading text']; }
 }

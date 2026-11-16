@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-table-row',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault],
   host: { style: 'display: contents' },
-  template: "<table class=\"ds-trow\"><thead *ngIf=\"kind === 'Header'\"><tr><th *ngFor=\"let c of cells\" scope=\"col\">{{ c }}</th></tr></thead><tbody *ngIf=\"kind !== 'Header'\"><tr [class.is-hover]=\"kind === 'Hover'\" [class.is-selected]=\"kind === 'Selected'\"><td>A. Okafor</td><td>Paper 2</td><td>68</td><td>Submitted</td></tr></tbody></table>",
+  template: "<table class=\"ds-tr1\" [class.is-hover]=\"kind === 'Hover'\" [class.is-selected]=\"kind === 'Selected'\" [class.is-header]=\"kind === 'Header'\"><colgroup><col style=\"width:184px\"><col style=\"width:184px\"><col style=\"width:184px\"><col style=\"width:200px\"></colgroup><thead *ngIf=\"kind === 'Header'\"><tr><th *ngFor=\"let c of cells\" scope=\"col\">{{ c }}</th></tr></thead><tbody *ngIf=\"kind !== 'Header'\"><tr><td>A. Okafor</td><td>Paper 2</td><td>68</td><td>Marked</td></tr></tbody></table>",
 })
 export class DsTableRow {
   /** Figma property "Row". */

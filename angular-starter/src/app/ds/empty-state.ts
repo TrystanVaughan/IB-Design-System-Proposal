@@ -13,11 +13,11 @@ let uidCount = 0;
   selector: 'ds-empty-state',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent, ButtonComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-empty\"><ds-icon *ngIf=\"icon\" name=\"search\" size=\"lg\" /><h3 class=\"ds-empty__title\">{{ title }}</h3><p class=\"ds-empty__body\">{{ body }}</p><button *ngIf=\"action\" kendoButton type=\"button\" themeColor=\"base\" fillMode=\"outline\">Clear search</button></div>",
+  template: "<div class=\"ds-empty\"><ds-icon *ngIf=\"icon\" name=\"search\" size=\"xl\" /><h3 class=\"ds-empty__title\">{{ title }}</h3><p class=\"ds-empty__body\">{{ body }}</p><button *ngIf=\"action\" kendoButton type=\"button\" themeColor=\"base\" fillMode=\"outline\">Button</button></div>",
 })
 export class DsEmptyState {
   /** Figma property "Title". */
-  @Input() title: string = "No results for 'parking permit'";
+  @Input() title: string = "No results for \u201cparking permit\u201d";
   /** Figma property "Body". */
   @Input() body: string = "Check the spelling, try fewer or different words, or browse the handbook sections.";
   /** Figma property "Show icon". */

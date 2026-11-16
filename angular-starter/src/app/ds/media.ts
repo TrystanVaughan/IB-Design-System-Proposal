@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-media',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<figure class=\"ds-media\"><div class=\"ds-media__frame\" [style.aspect-ratio]=\"ratio\" role=\"img\" [attr.aria-label]=\"video ? 'Video placeholder' : 'Image placeholder'\"><ds-icon name=\"file\" size=\"lg\" /></div><figcaption *ngIf=\"captionView || creditView\"><span *ngIf=\"captionView\">{{ captionView }}</span><span *ngIf=\"creditView\" class=\"ds-media__credit\">{{ creditView }}</span></figcaption></figure>",
+  template: "<figure class=\"ds-media\"><div class=\"ds-media__frame\" [style.aspect-ratio]=\"ratio\" role=\"img\" [attr.aria-label]=\"video ? 'Video placeholder' : 'Image placeholder'\"><ds-icon *ngIf=\"!video\" name=\"image\" class=\"ds-media__glyph\" /><span *ngIf=\"video\" class=\"ds-media__play\"><ds-icon name=\"play\" size=\"md\" /></span><span *ngIf=\"video\" class=\"ds-media__dur\">4:12</span></div><figcaption *ngIf=\"captionView || creditView\"><span *ngIf=\"captionView\">{{ captionView }}</span><span *ngIf=\"creditView\" class=\"ds-media__credit\">{{ creditView }}</span></figcaption></figure>",
 })
 export class DsMedia {
   /** Figma property "Type". */

@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-date-input',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, TextBoxDirective],
   host: { style: 'display: contents' },
-  template: "<fieldset class=\"ds-group\"><legend class=\"ds-group__legend\">{{ legend }}</legend><p class=\"ds-field__help\">{{ hint }}</p><div class=\"ds-date\"><label>Day<input kendoTextBox inputmode=\"numeric\" style=\"width:4rem\" /></label><label>Month<input kendoTextBox inputmode=\"numeric\" style=\"width:4rem\" /></label><label>Year<input kendoTextBox inputmode=\"numeric\" style=\"width:6rem\" /></label></div></fieldset>",
+  template: "<fieldset class=\"ds-group ds-group--date\"><legend class=\"ds-group__legend\">{{ legend }}</legend><p class=\"ds-group__hint\">{{ hint }}</p><div class=\"ds-date\"><label class=\"ds-date__part\">Day<input kendoTextBox inputmode=\"numeric\" style=\"width:72px\" /></label><label class=\"ds-date__part\">Month<input kendoTextBox inputmode=\"numeric\" style=\"width:72px\" /></label><label class=\"ds-date__part\">Year<input kendoTextBox inputmode=\"numeric\" style=\"width:112px\" /></label></div></fieldset>",
 })
 export class DsDateInput {
   /** Figma property "Legend". */

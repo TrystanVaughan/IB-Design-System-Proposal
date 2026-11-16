@@ -21,4 +21,4 @@ export const Md: Story = { name: "MD", args: {"size": "MD"} };
 export const Sm: Story = { name: "SM", args: {"size": "SM"} };
 export const Lg: Story = { name: "LG", args: {"size": "LG"} };
 export const Sheet: Story = { name: "Sheet", args: {"size": "Sheet"} };
-export const Nofooter: Story = { name: "NoFooter", args: {"showFooter": false} };
+export const Nofooter: Story = { name: "NoFooter", args: {"size": "SM", "showFooter": false} };

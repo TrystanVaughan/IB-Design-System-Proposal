@@ -13,7 +13,7 @@ let uidCount = 0;
   selector: 'ds-number-stepper',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent, ButtonComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-stepper\" [class.ds-stepper--error]=\"error\"><button kendoButton type=\"button\" fillMode=\"outline\" aria-label=\"Decrease\" [disabled]=\"disabled\">\u2212</button><input type=\"text\" inputmode=\"numeric\" [value]=\"value\" [disabled]=\"disabled\" [attr.aria-invalid]=\"error ? true : null\" aria-label=\"Quantity\" /><button kendoButton type=\"button\" fillMode=\"outline\" aria-label=\"Increase\" [disabled]=\"disabled\">+</button></div>",
+  template: "<div class=\"ds-stepper\" [class.ds-stepper--error]=\"error\" [class.ds-stepper--disabled]=\"disabled\"><button kendoButton type=\"button\" fillMode=\"outline\" aria-label=\"Decrease\" [disabled]=\"disabled\"><ds-icon name=\"minus\" /></button><input type=\"text\" inputmode=\"numeric\" [value]=\"value\" [disabled]=\"disabled\" [attr.aria-invalid]=\"error ? true : null\" aria-label=\"Quantity\" /><button kendoButton type=\"button\" fillMode=\"outline\" aria-label=\"Increase\" [disabled]=\"disabled\"><ds-icon name=\"plus\" /></button></div>",
 })
 export class DsNumberStepper {
   /** Figma property "State". */

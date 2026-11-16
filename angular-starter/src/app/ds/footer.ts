@@ -2,7 +2,7 @@
 import { Component, Input } from '@angular/core';
 import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 
-const GROUPS = [{ h: 'About', l: ['About us', 'Careers', 'Press'] }, { h: 'Support', l: ['Help centre', 'Contact', 'Status'] }, { h: 'Resources', l: ['Guides', 'Research', 'Events'] }];
+const GROUPS = [{ h: 'About', l: ['Our approach', 'Governance', 'Careers'] }, { h: 'Support', l: ['Help centre', 'Contact us', 'Accessibility help'] }, { h: 'Resources', l: ['Guidance', 'Publications', 'Training'] }];
 
 let uidCount = 0;
 
@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-footer',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault],
   host: { style: 'display: contents' },
-  template: "<footer class=\"ds-footer\" [class.ds-footer--narrow]=\"!wide\"><div class=\"ds-footer__groups\"><nav *ngFor=\"let g of groups\" [attr.aria-label]=\"g.h\"><h3>{{ g.h }}</h3><ul><li *ngFor=\"let l of g.l\"><a href=\"#\" (click)=\"$event.preventDefault()\">{{ l }}</a></li></ul></nav></div><div class=\"ds-footer__legal\"><span class=\"ds-footer__id\"><span class=\"ds-footer__mark\" aria-hidden=\"true\"></span>\u00a9 2026 Organisation name. All rights reserved.</span><span class=\"ds-footer__legal-links\"><a href=\"#\" (click)=\"$event.preventDefault()\">Privacy</a><a href=\"#\" (click)=\"$event.preventDefault()\">Accessibility</a><a href=\"#\" (click)=\"$event.preventDefault()\">Terms</a></span></div></footer>",
+  template: "<footer class=\"ds-footer\" [class.ds-footer--narrow]=\"!wide\"><div class=\"ds-footer__groups\"><nav *ngFor=\"let g of groups\" [attr.aria-label]=\"g.h\"><h3>{{ g.h }}</h3><ul><li *ngFor=\"let l of g.l\"><a href=\"#\" (click)=\"$event.preventDefault()\">{{ l }}</a></li></ul></nav></div><div class=\"ds-footer__divider\"></div><div class=\"ds-footer__legal\"><span class=\"ds-footer__id\"><span class=\"ds-footer__mark\" aria-hidden=\"true\"></span><span class=\"ds-footer__copy\">\u00a9 2026 Organisation name. All rights reserved.</span></span><span class=\"ds-footer__legal-links\"><a href=\"#\" (click)=\"$event.preventDefault()\">Privacy</a><a href=\"#\" (click)=\"$event.preventDefault()\">Accessibility statement</a><a href=\"#\" (click)=\"$event.preventDefault()\">Cookies</a></span></div></footer>",
 })
 export class DsFooter {
   /** Figma property "Layout". */

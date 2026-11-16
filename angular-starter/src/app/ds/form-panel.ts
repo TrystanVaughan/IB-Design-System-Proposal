@@ -13,7 +13,7 @@ let uidCount = 0;
   selector: 'ds-form-panel',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, TextBoxDirective, ButtonComponent],
   host: { style: 'display: contents' },
-  template: "<form class=\"ds-form-panel\"><h2>{{ title }}</h2><label class=\"ds-field__label\">Full name<input kendoTextBox /></label><button kendoButton type=\"button\" themeColor=\"primary\">Save</button></form>",
+  template: "<form class=\"ds-form-panel\"><h2>{{ title }}</h2><div class=\"ds-form-panel__field\"><label class=\"ds-field__label\" for=\"fp1\">First name</label><input kendoTextBox id=\"fp1\" placeholder=\"Placeholder\" /><p class=\"ds-field__help\">Help text</p></div><div class=\"ds-form-panel__field\"><label class=\"ds-field__label\" for=\"fp2\">Last name</label><input kendoTextBox id=\"fp2\" placeholder=\"Placeholder\" /><p class=\"ds-field__help\">Help text</p></div><div class=\"ds-form-panel__actions\"><button kendoButton type=\"button\" themeColor=\"primary\">Save</button><button kendoButton type=\"button\" themeColor=\"base\" fillMode=\"flat\">Cancel</button></div></form>",
 })
 export class DsFormPanel {
   /** Figma property "Title". */

@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-tooltip',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault],
   host: { style: 'display: contents' },
-  template: "<div style=\"padding:2rem\"><span class=\"ds-tooltip\" role=\"tooltip\">{{ text }}</span></div>",
+  template: "<span class=\"ds-tooltip\" role=\"tooltip\">{{ text }}</span>",
 })
 export class DsTooltip {
   /** Figma property "Text". */

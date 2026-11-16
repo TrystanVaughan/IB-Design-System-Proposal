@@ -11,7 +11,7 @@ const meta: Meta<DsMenuItem> = {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=342-2871' },
     docs: { description: { component: "One row in a Menu. Default is a normal choice; Destructive is red text and icon and is only for deleting or discarding, always last. Selected shows a check and a tint, for the current choice in a Selectable menu. Disabled stays in the list. Accessibility: role=menuitem (menuitemradio with aria-checked when it is a choice). Focus draws the standard 2px ring inside the row so the panel never clips it. A disabled item uses aria-disabled and stays in the list. Destructive is never the only cue: the label says what it does. Tailwind: flex items-center gap-stack-sm h-control-md px-inset-md type-body text-default hover:bg-hover focus:bg-hover focus:outline-2 focus:-outline-offset-2 focus:outline-focus; destructive: text-error; disabled: text-disabled. Kendo: kendo-menu item." } },
   },
-  argTypes: { kind: { control: 'inline-radio', options: ["Default", "Destructive"] }, state: { control: 'inline-radio', options: ["Default", "Disabled"] }, label: { control: 'text' }, showIcon: { control: 'boolean' } },
+  argTypes: { kind: { control: 'inline-radio', options: ["Default", "Destructive"] }, state: { control: 'inline-radio', options: ["Default", "Disabled", "Selected"] }, label: { control: 'text' }, showIcon: { control: 'boolean' } },
   args: { kind: "Default", state: "Default", label: "Menu item", showIcon: true },
 };
 export default meta;

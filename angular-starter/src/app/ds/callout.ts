@@ -3,7 +3,7 @@ import { Component, Input } from '@angular/core';
 import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 import { IconComponent } from '../icon';
 
-const ICONS: Record<string, string> = { 'Key point': 'info', Example: 'file', Definition: 'info', Caution: 'info' };
+const ICONS: Record<string, string> = { 'Key point': 'check', Example: 'list', Definition: 'graduation-cap', Caution: 'triangle-alert' }; const TITLES: Record<string, string> = { 'Key point': 'Key point', Example: 'Worked example', Definition: 'Definition', Caution: 'Common mistake' };
 
 let uidCount = 0;
 
@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-callout',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<aside class=\"ds-callout\" [class.ds-callout--caution]=\"caution\"><ds-icon *ngIf=\"icon\" [name]=\"icon\" /><div><p class=\"ds-callout__title\">{{ kind }}</p><p class=\"ds-callout__body\">{{ body }}</p></div></aside>",
+  template: "<aside class=\"ds-callout\" [class.ds-callout--example]=\"tone === 'example'\" [class.ds-callout--definition]=\"tone === 'definition'\" [class.ds-callout--caution]=\"tone === 'caution'\"><div class=\"ds-callout__head\"><ds-icon *ngIf=\"icon\" [name]=\"icon\" size=\"lg\" /><p class=\"ds-callout__title\">{{ title }}</p></div><p class=\"ds-callout__body\">{{ body }}</p></aside>",
 })
 export class DsCallout {
   /** Figma property "Variant". */
@@ -27,6 +27,7 @@ export class DsCallout {
     return { "Variant": this.variant, "Body": this.body, "Show icon": this.showIcon };
   }
   protected get kind() { const a = this.a; return a.Variant; }
+  protected get title() { const a = this.a; return TITLES[a.Variant]; }
   protected get icon() { const a = this.a; return a['Show icon'] ? ICONS[a.Variant] : null; }
-  protected get caution() { const a = this.a; return a.Variant === 'Caution'; }
+  protected get tone() { const a = this.a; return String(a.Variant).toLowerCase().replace(' ', '-'); }
 }

@@ -4966,7 +4966,7 @@
    "props": {
     "Title": {
      "type": "TEXT",
-     "default": "No results for 'parking permit'"
+     "default": "No results for \u201cparking permit\u201d"
     },
     "Body": {
      "type": "TEXT",

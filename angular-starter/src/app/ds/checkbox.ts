@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-checkbox',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, CheckBoxDirective],
   host: { style: 'display: contents' },
-  template: "<div style=\"display:flex;align-items:center;gap:var(--spacing-stack-md)\"><input kendoCheckBox type=\"checkbox\" [id]=\"uid + '-f'\" [checked]=\"checkedView\" [indeterminate]=\"indeterminate\" [disabled]=\"disabled\" [attr.aria-invalid]=\"error ? true : null\" /><label [attr.for]=\"uid + '-f'\" style=\"color:var(--color-text-default)\">{{ label }}</label></div>",
+  template: "<div class=\"ds-choice-row\"><input kendoCheckBox type=\"checkbox\" [id]=\"uid + '-f'\" [checked]=\"checkedView\" [indeterminate]=\"indeterminate\" [disabled]=\"disabled\" [attr.aria-invalid]=\"error ? true : null\" /><label [attr.for]=\"uid + '-f'\" class=\"ds-choice-label\">{{ label }}</label></div>",
 })
 export class DsCheckbox {
   /** Figma property "Checked". */

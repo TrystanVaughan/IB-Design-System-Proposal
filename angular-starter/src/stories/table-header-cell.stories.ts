@@ -11,8 +11,8 @@ const meta: Meta<DsTableHeaderCell> = {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=103-494' },
     docs: { description: { component: "A column heading, optionally sortable. Right-align headings of numeric columns and centre headings of columns that hold an editable control (such as a Number stepper); always match the cells below. Turn Show sort icon off on a column that cannot be sorted, such as the Action column. Accessibility: A sortable header is a button inside th with aria-sort (ascending, descending or none). The direction is announced as text, not only shown by the arrow. Tailwind: text-start data-[align=end]:text-end. Kendo: kendo-grid sortable column header." } },
   },
-  argTypes: { sort: { control: 'inline-radio', options: ["None", "Ascending", "Descending"] }, align: { control: 'inline-radio', options: ["Left", "Right", "Center"] }, label: { control: 'text' } },
-  args: { sort: "None", align: "Left", label: "Marks" },
+  argTypes: { sort: { control: 'inline-radio', options: ["None", "Ascending", "Descending"] }, align: { control: 'inline-radio', options: ["Left", "Right", "Center"] }, label: { control: 'text' }, showSortIcon: { control: 'boolean' } },
+  args: { sort: "None", align: "Left", label: "Marks", showSortIcon: true },
 };
 export default meta;
 type Story = StoryObj<DsTableHeaderCell>;

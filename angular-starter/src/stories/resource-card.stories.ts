@@ -11,8 +11,8 @@ const meta: Meta<DsResourceCard> = {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=162-1918' },
     docs: { description: { component: "A compact card for one resource in a grid: title, one line, and tags for its type and whether it is new. For a download, turn Show tags off and Show file info on: it adds the file type and size, for example PDF \u00b7 2.4 MB, in Caption text/subtle, so people know what they are getting before they open it. The whole card is the link. Accessibility: One link wraps the card; external links say they open in a new tab. Tailwind: rounded-surface border border-soft p-inset-md hover:shadow-1 hover:bg-action-faint hover:border-action-soft. Kendo: none; plain anchor." } },
   },
-  argTypes: { state: { control: 'inline-radio', options: ["Default"] }, title: { control: 'text' }, description: { control: 'text' }, showNewTag: { control: 'boolean' }, showTags: { control: 'boolean' }, showTypeTag: { control: 'boolean' }, showFileInfo: { control: 'boolean' }, fileInfo: { control: 'text' } },
-  args: { state: "Default", title: "Resource title", description: "Short description of the resource.", showNewTag: false, showTags: true, showTypeTag: true, showFileInfo: false, fileInfo: "PDF \u00b7 2.4 MB" },
+  argTypes: { state: { control: 'inline-radio', options: ["Default"] }, title: { control: 'text' }, description: { control: 'text' }, showNewTag: { control: 'boolean' }, showTypeTag: { control: 'boolean' }, showFileInfo: { control: 'boolean' }, fileInfo: { control: 'text' } },
+  args: { state: "Default", title: "Resource title", description: "Short description of the resource.", showNewTag: false, showTypeTag: true, showFileInfo: false, fileInfo: "PDF \u00b7 2.4 MB" },
 };
 export default meta;
 type Story = StoryObj<DsResourceCard>;

@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-table-header-cell',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<table class=\"ds-table\"><thead><tr><th scope=\"col\" [style.text-align]=\"alignView\" [attr.aria-sort]=\"sort === 'None' ? null : sort.toLowerCase()\">{{ label }} <span *ngIf=\"sort !== 'None'\">{{ sort === 'Ascending' ? '\u25b2' : '\u25bc' }}</span></th></tr></thead></table>",
+  template: "<table class=\"ds-th1\"><thead><tr><th scope=\"col\" [style.text-align]=\"alignView\" [attr.aria-sort]=\"sort === 'None' ? null : sort.toLowerCase()\"><span class=\"ds-th1__in\" [class.is-right]=\"alignView === 'right'\" [class.is-sorted]=\"sort !== 'None'\">{{ label }}<ds-icon *ngIf=\"icon\" size=\"sm\" [name]=\"sort === 'Ascending' ? 'chevron-up' : sort === 'Descending' ? 'chevron-down' : 'arrow-up-down'\" /></span></th></tr></thead></table>",
 })
 export class DsTableHeaderCell {
   /** Figma property "Sort". */
@@ -21,10 +21,13 @@ export class DsTableHeaderCell {
   @Input() align: "Left" | "Right" | "Center" = "Left";
   /** Figma property "Label". */
   @Input() label: string = "Marks";
+  /** Figma property "Show sort icon". */
+  @Input() showSortIcon: boolean = true;
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
-    return { "Sort": this.sort, "Align": this.align, "Label": this.label };
+    return { "Sort": this.sort, "Align": this.align, "Label": this.label, "Show sort icon": this.showSortIcon };
   }
   protected get alignView() { const a = this.a; return a.Align.toLowerCase(); }
+  protected get icon() { const a = this.a; return a['Show sort icon']; }
 }

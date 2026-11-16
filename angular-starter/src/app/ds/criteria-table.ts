@@ -3,7 +3,13 @@ import { Component, Input } from '@angular/core';
 import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 import { IconComponent } from '../icon';
 
-
+const ROWS = [
+  { n: 1, l: '0', s: 'The work does not reach a standard described by any of the descriptors below.', t: 'The work does not reach a standard described by any of the descriptors below.' },
+  { n: 2, l: '1–2', s: 'Identifies a technique or textual meaning.', t: 'Identifies a technique or textual meaning.' },
+  { n: 3, l: '3–4', s: 'Analyses by describing the meaning of techniques and identifying an implication for the text or audience, using some appropriate evidence.', t: 'Analyses by describing the meaning of techniques and identifying an implication for the task, using some appropriate evidence.' },
+  { n: 4, l: '5–6', s: 'Analyses by explaining the meaning of techniques and describing implications for the text or audience, using appropriate evidence.', t: 'Analyses by explaining the meaning of techniques and describing implications for the task, using appropriate evidence.' },
+  { n: 5, l: '7–8', s: 'Analyses by explaining the meaning of the technique and discussing a range of implications for the text or audience, using appropriate evidence.', t: 'Analyses by explaining the meaning of the technique and discussing a range of implications for the task, using appropriate evidence.' },
+];
 
 let uidCount = 0;
 
@@ -12,7 +18,7 @@ let uidCount = 0;
   selector: 'ds-criteria-table',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-criteria\"><button type=\"button\" class=\"ds-criteria__row\" [attr.aria-expanded]=\"open\"><strong>{{ q }}</strong><span>{{ crit }}</span><ds-icon name=\"chevron\" [style.transform]=\"open ? 'rotate(180deg)' : 'none'\" /></button><table *ngIf=\"open\" class=\"ds-criteria__table\" [class.is-stacked]=\"stacked\"><thead><tr><th scope=\"col\">Level</th><th scope=\"col\">Descriptor</th><th *ngIf=\"two\" scope=\"col\">Descriptor (SL)</th></tr></thead><tbody><tr *ngFor=\"let l of ['Emergent', 'Developing', 'Mastering', 'Extending']\"><th scope=\"row\">{{ l }}</th><td>Uses a simple structure to express an idea.</td><td *ngIf=\"two\">Uses a clear structure with support.</td></tr></tbody></table></div>",
+  template: "<div class=\"ds-ct\" [class.is-stacked]=\"stacked\"><button type=\"button\" class=\"ds-ct__row\" [attr.aria-expanded]=\"open\"><strong>{{ q }}</strong><span>{{ crit }}</span><ds-icon [name]=\"open ? 'chevron-up' : 'chevron-down'\" size=\"lg\" /></button><table *ngIf=\"open\" class=\"ds-ct__table\"><thead><tr><th scope=\"col\" class=\"ds-ct__lvl\">Level</th><th scope=\"col\"><span class=\"ds-ct__vd\" aria-hidden=\"true\"></span>Subject criteria</th><th *ngIf=\"two\" scope=\"col\"><span class=\"ds-ct__vd\" aria-hidden=\"true\"></span>Task criteria</th></tr></thead><tbody><ng-container *ngFor=\"let r of rows\"><tr class=\"ds-ct__hr\" aria-hidden=\"true\"><td [attr.colspan]=\"two ? 3 : 2\"></td></tr><tr><th scope=\"row\" class=\"ds-ct__lvl\"><span class=\"ds-ct__badge\" [style.border-color]=\"'var(--color-level-' + r.n + ')'\">{{ r.l }}</span></th><td><span class=\"ds-ct__vd\" aria-hidden=\"true\"></span>{{ r.s }}</td><td *ngIf=\"two\"><span class=\"ds-ct__vd\" aria-hidden=\"true\"></span>{{ r.t }}</td></tr></ng-container></tbody></table></div>",
 })
 export class DsCriteriaTable {
   /** Figma property "Columns". */
@@ -37,4 +43,5 @@ export class DsCriteriaTable {
   protected get open() { const a = this.a; return a.Expanded === 'Yes'; }
   protected get q() { const a = this.a; return a.Question; }
   protected get crit() { const a = this.a; return a.Criterion; }
+  protected get rows() { const a = this.a; return ROWS; }
 }

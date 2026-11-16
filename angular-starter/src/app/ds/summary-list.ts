@@ -2,7 +2,7 @@
 import { Component, Input } from '@angular/core';
 import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 
-
+const ROWS = [['Candidate', 'Candidate 1042'], ['Arrangement', '25% extra time'], ['Reason', 'Documented processing difficulty']];
 
 let uidCount = 0;
 
@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-summary-list',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault],
   host: { style: 'display: contents' },
-  template: "<dl class=\"ds-summary\" [class.ds-summary--stacked]=\"mobile\"><div><dt>Candidate</dt><dd>A. Okafor</dd></div><div><dt>Session</dt><dd>May 2026</dd></div><div><dt>Status</dt><dd>Submitted</dd></div></dl>",
+  template: "<dl class=\"ds-sl\" [class.ds-sl--mobile]=\"mobile\"><div *ngFor=\"let r of rows\" class=\"ds-sl__row\"><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd><dd class=\"ds-sl__action\"><a href=\"#\" (click)=\"$event.preventDefault()\">Change</a></dd></div></dl>",
 })
 export class DsSummaryList {
   /** Figma property "Breakpoint". */
@@ -22,4 +22,5 @@ export class DsSummaryList {
     return { "Breakpoint": this.breakpoint };
   }
   protected get mobile() { const a = this.a; return a.Breakpoint === 'Mobile'; }
+  protected get rows() { const a = this.a; return ROWS; }
 }

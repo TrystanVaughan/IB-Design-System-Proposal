@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-radio',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, RadioButtonDirective],
   host: { style: 'display: contents' },
-  template: "<div style=\"display:flex;align-items:center;gap:var(--spacing-stack-md)\"><input kendoRadioButton type=\"radio\" name=\"r\" [id]=\"uid + '-f'\" [checked]=\"checked\" [disabled]=\"disabled\" [attr.aria-invalid]=\"error ? true : null\" /><label [attr.for]=\"uid + '-f'\" style=\"color:var(--color-text-default)\">{{ label }}</label></div>",
+  template: "<div class=\"ds-choice-row\"><input kendoRadioButton type=\"radio\" name=\"r\" [id]=\"uid + '-f'\" [checked]=\"checked\" [disabled]=\"disabled\" [attr.aria-invalid]=\"error ? true : null\" /><label [attr.for]=\"uid + '-f'\" class=\"ds-choice-label\">{{ label }}</label></div>",
 })
 export class DsRadio {
   /** Figma property "Selected". */

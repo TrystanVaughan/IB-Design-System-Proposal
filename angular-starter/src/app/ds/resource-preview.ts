@@ -2,18 +2,17 @@
 import { Component, Input } from '@angular/core';
 import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 import { IconComponent } from '../icon';
-import { ChipComponent } from '@progress/kendo-angular-buttons';
 
-
+const META: any = { 'Document page': ['PDF', 'Page 1 of 12 · 2.4 MB'], 'Text excerpt': ['Guide', 'Reading time 6 min'], 'No preview': ['Slides', '18 slides · 6.1 MB'] };
 
 let uidCount = 0;
 
 /** Shows what a resource contains before the person opens or downloads it. Document page is an image of the first page of a PDF or slide deck; Text excerpt is the opening of a text resource; No preview is for files that cannot be previewed. It sits in the Body slot of a Modal (LG), with Download (Secondary) and Open resource (Primary) in the footer. */
 @Component({
   selector: 'ds-resource-preview',
-  imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent, ChipComponent],
+  imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-rpreview\"><div class=\"ds-rpreview__surface\"><div class=\"ds-rpreview__page\" [class.is-text]=\"kind === 'Text excerpt'\"><ng-container [ngSwitch]=\"kind\"><ng-container *ngSwitchCase=\"'Text excerpt'\"><p>Moderation is the process by which marks awarded by different examiners are brought into line.</p></ng-container><ng-container *ngSwitchCase=\"'No preview'\"><ds-icon name=\"file\" size=\"lg\" /><span>No preview available</span></ng-container><ng-container *ngSwitchDefault><ds-icon name=\"file\" size=\"lg\" /><span>First page image goes here</span></ng-container></ng-container></div></div><div class=\"ds-rpreview__meta\"><kendo-chip label=\"PDF\" themeColor=\"base\" size=\"small\" /><span>Page 1 of 12 \u00b7 2.4 MB</span></div></div>",
+  template: "<div class=\"ds-rp\"><div class=\"ds-rp__surface\" [class.is-centred]=\"kind === 'No preview'\"><ng-container [ngSwitch]=\"kind\"><ng-container *ngSwitchCase=\"'Text excerpt'\"><div class=\"ds-rp__excerpt\"><h3>Marking with confidence</h3><p>Read the whole response before you award any marks. Then return to each part of the answer and compare it with the indicative content in the mark scheme. Award a mark only where the response shows the point clearly; do not reward points that are implied but not stated. When two descriptors seem to fit, choose the one that matches the most important evidence in the answer, and record the reason in the comment box so a moderator can follow it.</p><span class=\"ds-rp__more\">\u2026</span></div></ng-container><ng-container *ngSwitchCase=\"'No preview'\"><div class=\"ds-rp__nopreview\"><ds-icon name=\"file\" size=\"xl\" /><h3>No preview available</h3><p>This kind of file cannot be previewed. Open the resource to read it.</p></div></ng-container><ng-container *ngSwitchDefault><div class=\"ds-rp__page\"><ds-icon name=\"file\" size=\"xl\" /><span>First page image goes here</span></div></ng-container></ng-container></div><div class=\"ds-rp__meta\"><span class=\"ds-rp__badge\">{{ meta[0] }}</span><span>{{ meta[1] }}</span></div></div>",
 })
 export class DsResourcePreview {
   /** Figma property "Kind". */
@@ -23,4 +22,5 @@ export class DsResourcePreview {
   protected get a(): any {
     return { "Kind": this.kind };
   }
+  protected get meta() { const a = this.a; return META[a.Kind]; }
 }

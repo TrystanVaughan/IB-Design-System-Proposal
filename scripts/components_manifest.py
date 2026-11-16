@@ -372,7 +372,7 @@ COMPONENTS = [
   a11y="A modal (see Modal). The field has role=searchbox or type=search with a visible label (the placeholder is not a label). Results are links in a list; arrow keys may move through them, Enter opens the highlighted one. Announce the result count politely (role=status). Open it from the search button and the shortcut, and return focus there on close."),
  dict(name="Empty state", group="Feedback", figma_node="297:6631", variants=1,
   purpose="What to show when a list, table or search has nothing to display. Always centred in its container, with a title that says what is empty, a hint on what to do next and one action. For a page that does not exist (404) use the same layout with an h1 as the page's only heading. Not for system errors, which use an Alert or an Error summary.",
-  props={"Title": txt("No results for 'parking permit'"), "Body": txt("Check the spelling, try fewer or different words, or browse the handbook sections."), "Show icon": boo(True), "Show action": boo(True)}, sizes_px=dict(width=560),
+  props={"Title": txt("No results for “parking permit”"), "Body": txt("Check the spelling, try fewer or different words, or browse the handbook sections."), "Show icon": boo(True), "Show action": boo(True)}, sizes_px=dict(width=560),
   tokens=["icon/default", "text/default", "text/subtle", "space/section/md", "space/stack/md", "space/inset/lg"],
   text_styles=["Heading/4", "Body/Default"], tailwind="mx-auto max-w-article text-center py-section-md flex flex-col items-center gap-stack-md", kendo="none; plain markup",
   a11y="role=status so the empty result is announced politely. The action is a real button or link. The icon is decorative (aria-hidden)."),

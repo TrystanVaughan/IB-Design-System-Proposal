@@ -12,13 +12,13 @@ let uidCount = 0;
   selector: 'ds-link',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<a class=\"ds-link\" [class.ds-link--sm]=\"small\" [attr.aria-disabled]=\"disabled ? true : null\" [attr.href]=\"disabled ? null : '#'\" (click)=\"$event.preventDefault()\">{{ label }}<ds-icon *ngIf=\"ext\" name=\"chevron-right\" size=\"sm\" /></a>",
+  template: "<a class=\"ds-link\" [class.ds-link--sm]=\"small\" [attr.aria-disabled]=\"disabled ? true : null\" [attr.href]=\"disabled ? null : '#'\" (click)=\"$event.preventDefault()\">{{ label }}<ds-icon *ngIf=\"ext\" name=\"external-link\" size=\"sm\" /></a>",
 })
 export class DsLink {
   /** Figma property "Size". */
   @Input() size: "Default" | "Small" = "Default";
   /** Figma property "State". */
-  @Input() state: "Disabled" = "Disabled";
+  @Input() state: "Default" | "Disabled" = "Default";
   /** Figma property "Label". */
   @Input() label: string = "Read the marking guidance";
   /** Figma property "Trailing icon". */

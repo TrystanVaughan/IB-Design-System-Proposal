@@ -13,7 +13,7 @@ let uidCount = 0;
   selector: 'ds-table-empty',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent, ButtonComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-tempty\"><ds-icon name=\"search\" size=\"lg\" /><h3>{{ title }}</h3><p>{{ message }}</p><button *ngIf=\"action\" kendoButton type=\"button\" fillMode=\"outline\">Clear filters</button></div>",
+  template: "<div class=\"ds-te\"><ds-icon name=\"files\" size=\"xl\" /><h3>{{ title }}</h3><p>{{ message }}</p><button *ngIf=\"action\" kendoButton type=\"button\" fillMode=\"outline\">Clear filters</button></div>",
 })
 export class DsTableEmpty {
   /** Figma property "Action". */

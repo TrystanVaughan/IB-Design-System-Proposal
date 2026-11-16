@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-table-note',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault],
   host: { style: 'display: contents' },
-  template: "<p class=\"ds-table-note\">{{ text }}</p>",
+  template: "<p class=\"ds-tn\">{{ text }}</p>",
 })
 export class DsTableNote {
   /** Figma property "Text". */

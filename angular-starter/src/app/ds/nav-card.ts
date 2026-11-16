@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-nav-card',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<a class=\"ds-card-link\" href=\"#\" (click)=\"$event.preventDefault()\"><span class=\"ds-card-link__top\"><span class=\"ds-card-link__title\">{{ title }}</span><ds-icon name=\"chevron-right\" /></span><span class=\"ds-card-link__desc\">{{ desc }}</span></a>",
+  template: "<a class=\"ds-nc\" href=\"#\" (click)=\"$event.preventDefault()\"><span class=\"ds-nc__title\">{{ title }}</span><ds-icon name=\"chevron-right\" size=\"lg\" /><span class=\"ds-nc__desc\">{{ desc }}</span></a>",
 })
 export class DsNavCard {
   /** Figma property "State". */

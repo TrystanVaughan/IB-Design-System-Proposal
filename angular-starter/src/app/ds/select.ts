@@ -4,7 +4,7 @@ import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/c
 import { DropDownListComponent } from '@progress/kendo-angular-dropdowns';
 import { IconComponent } from '../icon';
 
-const ITEMS = ['Mathematics', 'Science', 'Languages', 'Humanities'];
+const ITEMS = ['Option one', 'Option two', 'Option three'];
 
 let uidCount = 0;
 
@@ -13,7 +13,7 @@ let uidCount = 0;
   selector: 'ds-select',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, DropDownListComponent, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-field\">\n      <div class=\"ds-field__label-row\"><label class=\"ds-field__label\" [attr.for]=\"uid + '-f'\">{{ label }}</label><span *ngIf=\"showOptional\" class=\"ds-field__optional\">(optional)</span></div>\n      <kendo-dropdownlist [data]=\"items\" [value]=\"valueView\" [disabled]=\"disabled\" [size]=\"sizeView\" [attr.aria-label]=\"label\" [class.k-invalid]=\"error\" [attr.aria-describedby]=\"uid + '-d'\" />\n      <p *ngIf=\"!error\" [id]=\"uid + '-d'\" class=\"ds-field__help\">{{ helpText }}</p>\n      <p *ngIf=\"error\" [id]=\"uid + '-d'\" class=\"ds-field__error\"><ds-icon name=\"info\" size=\"sm\" />{{ errorMessage }}</p>\n    </div>",
+  template: "<div class=\"ds-field\">\n      <div class=\"ds-field__label-row\"><label class=\"ds-field__label\" [attr.for]=\"uid + '-f'\">{{ label }}</label><span *ngIf=\"showOptional\" class=\"ds-field__optional\">(optional)</span></div>\n      <kendo-dropdownlist [data]=\"items\" [value]=\"valueView\" defaultItem=\"Choose an option\" [valuePrimitive]=\"true\" [disabled]=\"disabled\" [size]=\"sizeView\" [attr.aria-label]=\"label\" [class.k-invalid]=\"error\" [class.is-empty]=\"empty\" [attr.aria-describedby]=\"uid + '-d'\" />\n      <p [id]=\"uid + '-d'\" class=\"ds-field__help\">{{ helpText }}</p>\n      <p *ngIf=\"error\" [id]=\"uid + '-d'\" class=\"ds-field__error\"><ds-icon name=\"circle-alert\" size=\"sm\" />{{ errorMessage }}</p>\n    </div>",
 })
 export class DsSelect {
   /** Figma property "Label". */
@@ -36,7 +36,8 @@ export class DsSelect {
     return { "Label": this.label, "Help text": this.helpText, "Error message": this.errorMessage, "Show optional": this.showOptional, "Value": this.value, "State": this.state, "Size": this.size };
   }
   protected get items() { const a = this.a; return ITEMS; }
-  protected get valueView() { const a = this.a; return a.Value === 'Filled' ? 'Science' : null; }
+  protected get valueView() { const a = this.a; return a.Value === 'Filled' ? 'Option one' : null; }
+  protected get empty() { const a = this.a; return a.Value !== 'Filled'; }
   protected get disabled() { const a = this.a; return a.State === 'Disabled'; }
   protected get error() { const a = this.a; return a.State === 'Error'; }
   protected get sizeView() { const a = this.a; return a.Size === 'Small' ? 'small' : 'medium'; }

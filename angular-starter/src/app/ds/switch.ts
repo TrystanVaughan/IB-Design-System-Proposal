@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-switch',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, SwitchComponent],
   host: { style: 'display: contents' },
-  template: "<div style=\"display:flex;align-items:center;gap:var(--spacing-stack-md)\"><kendo-switch [attr.aria-label]=\"label\" [checked]=\"onView\" [disabled]=\"disabled\" /><span style=\"color:var(--color-text-default)\">{{ label }}</span></div>",
+  template: "<div class=\"ds-choice-row\"><kendo-switch [attr.aria-label]=\"label\" [checked]=\"onView\" [disabled]=\"disabled\" /><span class=\"ds-choice-label\">{{ label }}</span></div>",
 })
 export class DsSwitch {
   /** Figma property "On". */

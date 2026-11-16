@@ -12,13 +12,13 @@ let uidCount = 0;
   selector: 'ds-menu-item',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-menu\" role=\"menu\"><button type=\"button\" role=\"menuitem\" class=\"ds-menu-item\" [class.is-destructive]=\"destructive\" [disabled]=\"disabled\"><ds-icon *ngIf=\"icon\" name=\"file\" />{{ label }}</button></div>",
+  template: "<div class=\"ds-mn ds-mn--bare\" role=\"menu\"><button type=\"button\" role=\"menuitem\" class=\"ds-mn__item\" [class.is-destructive]=\"destructive\" [class.is-selected]=\"selected\" [disabled]=\"disabled\"><ds-icon *ngIf=\"icon\" name=\"pencil\" /><span class=\"ds-mn__label\">{{ label }}</span><ds-icon *ngIf=\"selected\" name=\"check\" size=\"sm\" /></button></div>",
 })
 export class DsMenuItem {
   /** Figma property "Kind". */
   @Input() kind: "Default" | "Destructive" = "Default";
   /** Figma property "State". */
-  @Input() state: "Default" | "Disabled" = "Default";
+  @Input() state: "Default" | "Disabled" | "Selected" = "Default";
   /** Figma property "Label". */
   @Input() label: string = "Menu item";
   /** Figma property "Show icon". */
@@ -31,4 +31,5 @@ export class DsMenuItem {
   protected get icon() { const a = this.a; return a['Show icon']; }
   protected get destructive() { const a = this.a; return a.Kind === 'Destructive'; }
   protected get disabled() { const a = this.a; return a.State === 'Disabled'; }
+  protected get selected() { const a = this.a; return a.State === 'Selected'; }
 }

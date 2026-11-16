@@ -3,17 +3,18 @@ import { Component, Input } from '@angular/core';
 import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 import { ButtonGroupComponent } from '@progress/kendo-angular-buttons';
 import { ButtonComponent } from '@progress/kendo-angular-buttons';
+import { IconComponent } from '../icon';
 
-const LABELS = ['Day', 'Week', 'Month', 'Year'];
+const LABELS = ['Automatic', 'Manual', 'Custom', 'Other'];
 
 let uidCount = 0;
 
 /** Switches between two to four ways of viewing or doing the same thing, for example automatic or manual. One option is always selected and the change is immediate. Use Tabs for pages of content and Switch for a single on or off setting. */
 @Component({
   selector: 'ds-segmented-control',
-  imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, ButtonGroupComponent, ButtonComponent],
+  imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, ButtonGroupComponent, ButtonComponent, IconComponent],
   host: { style: 'display: contents' },
-  template: "<kendo-buttongroup selection=\"single\"><button kendoButton *ngFor=\"let l of items; let i = index\" [toggleable]=\"true\" [selected]=\"i === sel\">{{ l }}</button></kendo-buttongroup>",
+  template: "<kendo-buttongroup selection=\"single\" class=\"ds-seg\"><button kendoButton *ngFor=\"let l of items; let i = index\" [toggleable]=\"true\" [selected]=\"i === sel\"><ds-icon *ngIf=\"i === sel\" name=\"check\" size=\"sm\" />{{ l }}</button></kendo-buttongroup>",
 })
 export class DsSegmentedControl {
   /** Figma property "Options". */
