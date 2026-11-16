@@ -32,19 +32,28 @@
 <kendo-contextmenu #menu [items]="menuItems" (select)="onMenuSelect($event)" (popupClose)="onMenuClose()" />
 
 @if (searchOpen()) {
-  <kendo-dialog title="Search" (close)="closeAll()" [width]="640" [minHeight]="320">
-    <div role="search" class="flex flex-col gap-stack-md">
-      <label class="sr-only" for="q">Search resources</label>
-      <input #qInput id="q" type="search" class="min-h-control-md px-inset-md rounded-control border border-interactive bg-default type-body text-default" placeholder="Search resources" (input)="query.set($any($event.target).value)" (keydown.escape)="$event.preventDefault(); closeAll()" />
+  <kendo-dialog title="Search" (close)="closeAll()" [width]="640" class="ds-search-dlg">
+    <div role="search" class="ds-sm__wrap">
+      <div class="ds-sm__head">
+        <div class="ds-sm__field">
+          <ds-icon name="search" size="lg" />
+          <label class="sr-only" for="q">Search resources</label>
+          <input #qInput id="q" type="search" class="ds-sm__q ds-sm__input" placeholder="Search resources" autocomplete="off" [value]="query()" (input)="query.set($any($event.target).value)" (keydown.escape)="$event.preventDefault(); closeAll()" />
+          @if (query()) { <button type="button" class="ds-sm__clear ds-sm__clearbtn" aria-label="Clear search" (click)="query.set(''); qInput.focus()"><ds-icon name="x" size="lg" /></button> }
+        </div>
+        <button type="button" class="ds-sm__close" (click)="closeAll()">Close</button>
+      </div>
       @if (query().trim()) {
         @if (results().length) {
-          <ul class="flex flex-col">
-            @for (r of results(); track r.id) { <li><a href="#" class="flex items-center gap-stack-md min-h-control-md px-inset-md rounded-control text-default hover:bg-hover" (click)="$event.preventDefault()"><ds-icon name="file" />{{ r.title }}</a></li> }
-          </ul>
+          <div class="ds-sm__body">
+            <h3 class="ds-sm__group">Resources</h3>
+            @for (r of results(); track r.id) { <a href="#" class="ds-sm__row" (click)="$event.preventDefault()"><ds-icon name="file-text" size="lg" /><span class="ds-sm__t">{{ r.title }}</span><span class="ds-pill">{{ r.type }}</span></a> }
+          </div>
         } @else {
-          <div role="status" class="text-center py-section-sm"><h3 class="type-heading-4 text-default">No results for “{{ query() }}”</h3><p class="type-body text-subtle">Check the spelling or try fewer words.</p></div>
+          <div role="status" class="ds-sm__empty"><ds-icon name="search" size="xl" /><h3 class="ds-sm__etitle">No results for “{{ query() }}”</h3><p class="ds-sm__ebody">Check the spelling, try fewer or different words, or browse all resources.</p><button kendoButton type="button" fillMode="outline" (click)="query.set(''); qInput.focus()">Clear search</button></div>
         }
       }
+      <div class="ds-sm__hints">Enter to open · Arrow keys to move · Esc to close</div>
     </div>
   </kendo-dialog>
 }
@@ -62,7 +71,7 @@
 }
 
 @if (deleteRow(); as r) {
-  <kendo-dialog title="Delete this resource?" (close)="closeAll()" [width]="440">
+  <kendo-dialog title="Delete this resource?" (close)="closeAll()" [width]="480" class="ds-dlg-confirm">
     <p class="type-body text-default">You cannot undo this. “{{ r.title }}” is removed for everyone who can see it.</p>
     <kendo-dialog-actions layout="end"><button kendoButton type="button" fillMode="outline" (click)="closeAll()">Cancel</button><button kendoButton type="button" themeColor="error" (click)="confirmDelete()">Delete resource</button></kendo-dialog-actions>
   </kendo-dialog>

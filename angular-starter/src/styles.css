@@ -64,9 +64,22 @@ body { background: var(--color-bg-default); color: var(--color-text-default); fo
 .k-card-header, .k-card-footer { padding: var(--spacing-inset-lg); }
 .k-dialog { border-radius: 12px; box-shadow: var(--shadow-4); }
 .k-window { border-radius: 12px; box-shadow: var(--shadow-4); }
-.k-dialog-titlebar, .k-window-titlebar { padding: var(--spacing-inset-lg) var(--spacing-inset-lg) var(--spacing-inset-sm); }
-.k-dialog-content { padding: 0 var(--spacing-inset-lg) var(--spacing-inset-lg); }
-.k-dialog-actions { padding: var(--spacing-inset-md) var(--spacing-inset-lg) var(--spacing-inset-lg); gap: var(--spacing-inset-sm); }
+.k-window-titlebar { padding: var(--spacing-inset-lg) var(--spacing-inset-lg) var(--spacing-inset-sm); }
+/* Modal anatomy (Figma Modal): 16/24 titlebar, 32 to body, footer rule with 16/24 padding. */
+.k-dialog .k-dialog-titlebar { padding: 16px 24px 0; border: 0; }
+.k-dialog .k-dialog-content { padding: 32px 24px 16px; }
+.k-dialog .k-dialog-actions { padding: 16px 24px; gap: 8px; border: 0; border-top: 1px solid var(--color-border-subtle); }
+.k-dialog .k-dialog-title { font: 600 20px/28px var(--font-sans); margin: 0; }
+.k-dialog .k-dialog-titlebar-action .k-svg-icon { width: 20px; height: 20px; font-size: 20px; }
+.k-dialog .k-dialog-actions .k-button { min-width: 0; }
+.k-dialog .k-window-titlebar-actions { margin: 0; }
+.k-dialog .k-dialog-titlebar-action.k-button { gap: 0; }
+/* Dialog anatomy (Figma Dialog, cssClass ds-dlg-confirm): 24 padding inside a 1px edge, no footer rule. */
+.ds-dlg-confirm .k-dialog { border: 1px solid transparent; }
+.ds-dlg-confirm .k-dialog .k-dialog-titlebar { padding: 24px 24px 0; align-items: flex-start; }
+.ds-dlg-confirm .k-dialog .k-dialog-title { font: 600 24px/32px var(--font-sans); min-height: 32px; align-items: flex-start; }
+.ds-dlg-confirm .k-dialog .k-dialog-content { padding: 16px 24px 0; }
+.ds-dlg-confirm .k-dialog .k-dialog-actions { padding: 16px 24px 24px; gap: 12px; border-top: 0; }
 .k-notification { padding: var(--spacing-inset-md); gap: var(--spacing-stack-md); min-width: 0; }
 .k-notification { max-width: 560px; }
 
@@ -168,7 +181,7 @@ body { background: var(--color-bg-default); color: var(--color-text-default); fo
 .k-notification .k-notification-actions { align-self: flex-start; }
 .k-notification .k-notification-close-action { width: 32px; height: 32px; margin: -6px -6px -6px 0; display: grid; place-items: center; border-radius: 4px; }
 .k-notification .k-notification-status { width: 20px; height: 20px; }
-.k-dialog .k-dialog-title { padding: 0; line-height: 32px; display: flex; align-items: center; min-height: 40px; }
+.k-dialog .k-dialog-title { padding: 0; display: flex; align-items: center; min-height: 40px; }
 .k-dialog .k-dialog-titlebar-action.k-button { width: 40px; height: 40px; min-height: 40px; padding: 0; }
 .k-dialog .k-dialog-titlebar { align-items: center; gap: var(--spacing-stack-md); }
 .k-dialog .k-dialog-titlebar { height: auto; min-height: 0; flex: none; }
@@ -1102,3 +1115,16 @@ kendo-buttongroup.ds-seg.k-button-group > button.k-button { width: auto; min-wid
 .ds-tbl:last-child { margin-bottom: -1px; }
 .ds-tbl__empty { width: calc(100% + 2px); margin: 0 -1px -1px; border: 0; }
 .ds-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Search in the starter: Kendo Dialog as the shell, the audited ds-sm anatomy inside. */
+.ds-search-dlg .k-dialog-titlebar { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.ds-search-dlg .k-dialog { overflow: hidden; }
+.ds-search-dlg .k-dialog-content { padding: 0; flex: none; height: auto; overflow: visible; }
+.ds-sm__wrap { display: flex; flex-direction: column; }
+.ds-sm__input { border: 0; background: none; outline: 0; padding: 0; min-width: 0; }
+.ds-sm__input::placeholder { color: var(--color-text-subtle); }
+.ds-sm__clearbtn { display: flex; padding: 0; border: 0; background: none; cursor: pointer; }
+.ds-sm__field:focus-within { border: 2px solid var(--color-border-focus); }
+.ds-sm__row { text-decoration: none; }
+.ds-sm__row:hover { background: var(--color-bg-hover); border-radius: var(--radius-control); }
+.ds-sm__close:focus-visible, .ds-sm__clearbtn:focus-visible, .ds-sm__row:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }

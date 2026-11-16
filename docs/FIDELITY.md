@@ -41,3 +41,7 @@ Four disabled-state stories fail colour contrast: Select, Switch, Text input and
 - **Content inputs**: Select/Radio group/Checkbox group `options`, Footer `linkGroups`, Summary list `summaryRows`, Link list `links`, Breadcrumb `ancestors`, Menu `items`, Account menu `userName`/`userDetail`, App header `navItems`/`sectionTabs`/`utilityLinks`/`userLabel`.
 - **Audited.** Defaults and the toggled-on states (Button, Text input and Badge icons, Page header status tag and secondary action, Pagination page size, Accordion action, Tab menu icon, Sidebar spacer, Resource card tags) are all audited against Figma-extracted stories: 257 stories, 0 differences.
 - Content inputs now cover Mega menu (categories, top resources, programmes), Page shell (product and user name), Search modal (placeholder, empty-state text), Toolbar (labels), Sidebar (eyebrow, item and help labels) and Footer (copyright, legal links). Defaults equal the Figma sample content.
+
+## Kendo dialogs in the starter
+
+`angular-starter/tests/dialogs.py` measures the real Kendo Dialog against the Figma truth: Dialog (480, 24 padding inside a 1px edge, class `ds-dlg-confirm`), Modal (560, footer rule) and Search (640, using the audited `ds-sm__*` anatomy inside a Kendo shell). Run it with the starter served on port 8770.
