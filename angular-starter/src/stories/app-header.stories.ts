@@ -17,5 +17,5 @@ const meta: Meta<DsAppHeader> = {
 export default meta;
 type Story = StoryObj<DsAppHeader>;
 
-export const Educator: Story = { name: "Educator", args: {} };
-export const NoUtilityBar: Story = { name: "No utility bar", args: {"showUtilityBar": false} };
+export const Educator: Story = { name: "Educator", args: {"showUtilityBar": false} };
+export const WithUtilityBar: Story = { name: "With utility bar", args: {} };

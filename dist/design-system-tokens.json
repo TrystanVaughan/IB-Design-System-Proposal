@@ -886,7 +886,7 @@
       "light": "{base-white}",
       "dark": "{base-white}"
     },
-    "usage": "Icon on action.destructive.* fills. CSS: var(--color-icon-on-action)."
+    "usage": "Icon on action.destructive.* fills only. Icons on action.primary.* fills use icon.on-primary. CSS: var(--color-icon-on-action)."
   },
   {
     "name": "icon-on-primary",

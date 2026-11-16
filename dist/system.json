@@ -638,7 +638,7 @@
    ],
    "light": "#FFFFFF",
    "dark": "#FFFFFF",
-   "usage": "Icon on action.destructive.* fills."
+   "usage": "Icon on action.destructive.* fills only. Icons on action.primary.* fills use icon.on-primary."
   },
   {
    "figma": "icon/on-primary",

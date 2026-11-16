@@ -164,7 +164,7 @@ sem("icon.success", "green.110", "green.100", "Success icons. Always pair with a
 sem("icon.error",   "red.110",   "red.40",    "Error icons. Always pair with a label or shape, never colour alone.")
 sem("icon.warning", "amber.110", "amber.100", "Warning icons. Always pair with a label or shape, never colour alone.")
 sem("icon.info",    "blue.100",  "blue.60",   "Info icons. Always pair with a label or shape, never colour alone.")
-sem("icon.on-action","base.white","base.white","Icon on action.destructive.* fills.")
+sem("icon.on-action","base.white","base.white","Icon on action.destructive.* fills only. Icons on action.primary.* fills use icon.on-primary.")
 sem("icon.on-primary","base.white","blue.dark","Icon on action.primary.* fills.")
 sem("icon.disabled", "gray.50",   "gray.50",   "Disabled icon. Same value as text.disabled and action.disabled.text.")
 

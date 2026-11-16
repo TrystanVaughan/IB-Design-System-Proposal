@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-step-indicator',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault],
   host: { style: 'display: contents' },
-  template: "<ol class=\"ds-steps\" aria-label=\"Progress\"><li *ngFor=\"let s of steps\" class=\"ds-steps__item\" [class.is-done]=\"s < stepView\" [class.is-current]=\"s === stepView\" [attr.aria-current]=\"s === stepView ? 'step' : null\"><span class=\"ds-steps__dot\">{{ s }}</span>Step {{ s }}</li></ol>",
+  template: "<div class=\"ds-progress ds-stepindicator\" role=\"progressbar\" aria-label=\"Progress\" aria-valuemin=\"1\" [attr.aria-valuemax]=\"steps\" [attr.aria-valuenow]=\"stepView\" [attr.aria-valuetext]=\"'Step ' + stepView + ' of ' + steps\"><div class=\"ds-progress__head\"><span>Step {{ stepView }} of {{ steps }}</span></div><div class=\"ds-progress__track\"><div class=\"ds-progress__fill\" [style.width.%]=\"stepView / steps * 100\"></div></div></div>",
 })
 export class DsStepIndicator {
   /** Figma property "Step". */
@@ -22,5 +22,5 @@ export class DsStepIndicator {
     return { "Step": this.step };
   }
   protected get stepView() { const a = this.a; return +a.Step; }
-  protected get steps() { const a = this.a; return [1, 2, 3]; }
+  protected get steps() { const a = this.a; return 3; }
 }

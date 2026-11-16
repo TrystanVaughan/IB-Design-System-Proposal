@@ -82,7 +82,7 @@ Naming follows `--color-{category}-{role}-{state}`:
 @use 'tokens' as t;
 .btn-primary {
   background: t.$color-action-primary-bg;
-  color: t.$color-text-on-action;
+  color: t.$color-text-on-primary;
   &:hover  { background: t.$color-action-primary-bg-hover; }
   &:active { background: t.$color-action-primary-bg-pressed; border-color: t.$color-action-primary-border-pressed; }
   &:focus-visible { outline: 2px solid t.$color-border-focus; outline-offset: 2px; }

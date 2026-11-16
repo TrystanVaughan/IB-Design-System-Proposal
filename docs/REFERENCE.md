@@ -247,7 +247,7 @@ Every colour token and primitive with its resolved value, as a static reference.
 | icon/error | var(--color-icon-error) | text-icon-error | #911212 | #FF8A8A | Error icons. Always pair with a label or shape, never colour alone. |
 | icon/warning | var(--color-icon-warning) | text-icon-warning | #764906 | #EDA63B | Warning icons. Always pair with a label or shape, never colour alone. |
 | icon/info | var(--color-icon-info) | text-icon-info | #004A8D | #2ED1FF | Info icons. Always pair with a label or shape, never colour alone. |
-| icon/on-action | var(--color-icon-on-action) | text-icon-on-action | #FFFFFF | #FFFFFF | Icon on action.destructive.* fills. |
+| icon/on-action | var(--color-icon-on-action) | text-icon-on-action | #FFFFFF | #FFFFFF | Icon on action.destructive.* fills only. Icons on action.primary.* fills use icon.on-primary. |
 | icon/on-primary | var(--color-icon-on-primary) | text-icon-on-primary | #FFFFFF | #010E2B | Icon on action.primary.* fills. |
 | icon/disabled | var(--color-icon-disabled) | text-icon-disabled | #808080 | #808080 | Disabled icon. Same value as text.disabled and action.disabled.text. |
 | text/body | var(--color-text-body) | text-body | #171717 | #FAFAFA | Long-form body copy. Off-white in dark mode to reduce glare on thin strokes (CJK, Arabic, Devanagari). |

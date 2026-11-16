@@ -1311,7 +1311,7 @@
         {
           "name": "icon/on-action",
           "type": "COLOR",
-          "description": "Icon on action.destructive.* fills.",
+          "description": "Icon on action.destructive.* fills only. Icons on action.primary.* fills use icon.on-primary.",
           "values": {
             "light": {
               "alias": "_Primitives (hidden)/base/white"
