@@ -17,6 +17,9 @@
     { const dt = e.closest('details:not([open])'); if (dt && e !== dt && !e.closest('summary')) continue; }
     const b = e.getBoundingClientRect();
     const tag = e.tagName.toLowerCase();
+    { const ps = getComputedStyle(e, '::after'); const mi = ps.maskImage && ps.maskImage !== 'none' ? ps.maskImage : ps.webkitMaskImage;
+      if (mi && mi !== 'none' && ps.opacity !== '0' && ps.display !== 'none' && parseFloat(ps.width) > 0) {   // icon drawn as a CSS mask (Select chevron)
+        const w = parseFloat(ps.width), h = parseFloat(ps.height), r0 = rel(b); out.icons.push({ ...r0, x: r1(r0.x + (r0.w - w) / 2), y: r1(r0.y + (r0.h - h) / 2), w: r1(w), h: r1(h), stroke: hex(ps.backgroundColor), fill: null, color: hex(ps.backgroundColor), sw: '', cls: 'mask-icon', glyph: null }); } }
     if (tag === 'svg' || e.closest('svg') && tag !== 'svg') {
       if (tag === 'svg') {
         const p = e.querySelector('path,circle,rect,line,polyline,polygon');

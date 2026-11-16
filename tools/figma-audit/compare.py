@@ -47,7 +47,7 @@ def run(theme):
                 x,y,w,h=map(float,p[1:5]); rad=p[5]; sw=p[6]; fl=p[7]; st=p[8]
                 cands=[b for b in d['boxes'] if near(b['x'],x) and near(b['y'],y) and near(b['w'],w) and near(b['h'],h)]
                 name=p[-1] if p[-1] else p[-2]
-                inside_kendo=[b for b in d['boxes'] if ('k-checkbox' in b['cls'] or 'k-radio' in b['cls'] or 'k-input-button' in b['cls']) and b['x']-1<=x and b['y']-1<=y and b['x']+b['w']+1>=x+w and b['y']+b['h']+1>=y+h]
+                inside_kendo=[b for b in d['boxes'] if ('k-checkbox' in b['cls'] or 'k-radio' in b['cls'] or False) and b['x']-1<=x and b['y']-1<=y and b['x']+b['w']+1>=x+w and b['y']+b['h']+1>=y+h]
                 if name in('Vector','Dot') and inside_kendo: continue
                 if name=='Vector':
                     sm=resolve(st,theme)

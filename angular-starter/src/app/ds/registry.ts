@@ -99,7 +99,7 @@ export const DS_COMPONENTS: Record<string, DsEntry> = {
   "Card": { type: DsCard, inputs: {"Variant": "variant", "Eyebrow": "eyebrow", "Title": "title", "Body": "body"} },
   "Accordion": { type: DsAccordion, inputs: {"Open": "open", "State": "state", "Tone": "tone", "Title": "title", "Subtitle": "subtitle", "Show subtitle": "showSubtitle", "Body": "body", "Show action": "showAction"} },
   "Breadcrumb": { type: DsBreadcrumb, inputs: {"Levels": "levels", "Current page": "currentPage"} },
-  "Select": { type: DsSelect, inputs: {"Label": "label", "Help text": "helpText", "Error message": "errorMessage", "Show optional": "showOptional", "Value": "value", "State": "state", "Size": "size"} },
+  "Select": { type: DsSelect, inputs: {"Label": "label", "Help text": "helpText", "Error message": "errorMessage", "Show optional": "showOptional", "Value": "value", "State": "state", "Show help text": "showHelpText", "Size": "size"} },
   "Tab": { type: DsTab, inputs: {"Selected": "selected", "Label": "label", "Has menu": "hasMenu"} },
   "Pagination": { type: DsPagination, inputs: {"Variant": "variant", "Position": "position", "Summary": "summary", "Show page size": "showPageSize"} },
   "Dialog": { type: DsDialog, inputs: {"Type": "type"} },

@@ -19,12 +19,8 @@
   <section aria-labelledby="all-h" class="flex flex-col gap-stack-md">
     <h2 id="all-h" class="type-heading-3 text-default">All resources</h2>
     <div role="group" aria-label="Filter and sort" class="flex flex-col md:flex-row md:items-center gap-stack-md rounded-surface border border-default bg-subtle p-inset-md">
-      <label class="flex items-center gap-stack-sm type-label text-default">Subject
-        <kendo-dropdownlist [data]="subjects" [value]="subject()" (valueChange)="subject.set($event)" aria-label="Subject" class="w-56" />
-      </label>
-      <label class="flex items-center gap-stack-sm type-label text-default">Sort by
-        <kendo-dropdownlist [data]="sorts" [value]="sort()" (valueChange)="sort.set($event)" aria-label="Sort by" class="w-56" />
-      </label>
+      <ds-select label="Subject" value="Filled" [options]="subjects" [selected]="subject()" (selectedChange)="subject.set($event)" [showHelpText]="false" />
+      <ds-select label="Sort by" value="Filled" [options]="sorts" [selected]="sort()" (selectedChange)="sort.set($event)" [showHelpText]="false" />
       <p class="type-body-sm text-subtle md:ms-auto" role="status">{{ rows().length }} resources</p>
     </div>
 
