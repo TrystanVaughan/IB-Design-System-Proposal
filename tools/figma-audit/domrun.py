@@ -23,7 +23,7 @@ for e in m_:
             W[e['id']]=float(F_[k][0].split(' ')[1]); break
 res={}
 with sync_playwright() as p:
-    b=p.chromium.launch(); pg=b.new_page(viewport={'width':1400,'height':900})
+    b=p.chromium.launch(args=['--font-render-hinting=none','--disable-lcd-text']); pg=b.new_page(viewport={'width':1400,'height':900})
     for sid in ids:
         try:
             pg.goto(f'http://127.0.0.1:{port}/iframe.html?id={sid}&viewMode=story&globals=theme:{theme}')

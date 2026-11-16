@@ -22,7 +22,7 @@ jobs:
           git diff --exit-code -- dist/system.json angular-starter/src/app/ds angular-starter/src/stories || { echo 'Generated files are out of date: run the build scripts and commit the result.'; exit 1; }
           cd angular-starter && npm ci && npm run sync-ds && npm run build-storybook
       - name: Install the browser
-        run: pip install playwright && python3 -m playwright install --with-deps chromium
+        run: pip install playwright==1.63.0 && python3 -m playwright install --with-deps chromium
       - name: Compare every story with Figma
         run: bash tools/figma-audit/runall.sh
       - name: Keep the report
