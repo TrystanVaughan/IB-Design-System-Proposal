@@ -28,9 +28,9 @@ def apply(R):
     swap(s, leadingIcon=('search', 'Icon name for the leading icon (Figma "Leading icon" swap). Shown when Show leading icon is on.'),
             trailingIcon=('x', 'Icon name for the trailing icon (Figma "Trailing icon" swap). Shown when Show trailing icon is on.'))
     t = s['template']
-    inp = '<input kendoTextBox id="f" aria-describedby="d" placeholder="Placeholder" [value]="value" [disabled]="disabled" [readonly]="readonly" [attr.aria-invalid]="error ? true : null" />'
+    inp = '<input kendoTextBox id="f" aria-describedby="d" [placeholder]="placeholder" [value]="value" [disabled]="disabled" [readonly]="readonly" [attr.aria-invalid]="error ? true : null" />'
     wrapped = ('<div *ngIf="showLeadingIcon || showTrailingIcon; else plainInput" class="ds-field__iconbox" [class.has-lead]="showLeadingIcon" [class.has-trail]="showTrailingIcon">'
-               '<ds-icon *ngIf="showLeadingIcon" class="ds-field__lead" size="lg" [name]="leadingIcon" /><input kendoTextBox id="f" aria-describedby="d" placeholder="Placeholder" [value]="value" [disabled]="disabled" [readonly]="readonly" [attr.aria-invalid]="error ? true : null" />'
+               '<ds-icon *ngIf="showLeadingIcon" class="ds-field__lead" size="lg" [name]="leadingIcon" /><input kendoTextBox id="f" aria-describedby="d" [placeholder]="placeholder" [value]="value" [disabled]="disabled" [readonly]="readonly" [attr.aria-invalid]="error ? true : null" />'
                '<ds-icon *ngIf="showTrailingIcon" class="ds-field__trail" size="lg" [name]="trailingIcon" /></div><ng-template #plainInput>' + inp + '</ng-template>')
     s['template'] = _r(t, inp, wrapped)
 

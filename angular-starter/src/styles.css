@@ -514,7 +514,7 @@ body { background: var(--color-bg-default); color: var(--color-text-default); fo
 .ds-footer__groups { display: flex; gap: 24px; }
 .ds-footer--narrow .ds-footer__groups { flex-direction: column; }
 .ds-footer nav { flex: 1 1 0; display: flex; flex-direction: column; gap: 8px; }
-.ds-footer h3 { margin: 0; font: 600 16px/24px var(--font-sans); color: var(--color-text-default); }
+.ds-footer h2 { margin: 0; font: 600 16px/24px var(--font-sans); color: var(--color-text-default); }
 .ds-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .ds-footer a { font: 400 16px/24px var(--font-sans); color: var(--color-text-link); text-decoration: underline; }
 .ds-footer__divider { height: 1px; background: var(--color-border-soft); }
@@ -1146,3 +1146,8 @@ kendo-buttongroup.ds-seg.k-button-group > button.k-button { width: auto; min-wid
 .ds-fluid .ds-tbl { min-width: 560px; }
 @media (max-width: 640px) { .ds-fluid .ds-footer__legal { flex-direction: column; align-items: flex-start; } .ds-fluid .ds-footer__legal-links { flex-wrap: wrap; } }
 .ds-fluid .ds-ahw { width: 100%; }
+.ia-go { display: contents; }
+.ds-fluid .ia-stack .ds-card, .ds-fluid .ia-stack .ds-clar { width: 100%; box-sizing: border-box; }
+.ds-fluid .ia-grid .ds-stat, .ds-fluid .ia-grid .ds-nc { width: 100%; box-sizing: border-box; }
+.ds-fluid .ia-grid > * { display: flex; }
+.ds-fluid .ia-grid > * > .ds-stat, .ds-fluid .ia-grid > * > .ds-nc { flex: 1; }

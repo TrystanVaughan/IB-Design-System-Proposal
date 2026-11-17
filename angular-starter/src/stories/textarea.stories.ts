@@ -11,8 +11,8 @@ const meta: Meta<DsTextarea> = {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=79-368' },
     docs: { description: { component: "Multi-line text such as extended responses and comments. Match visible height to expected length and allow resizing. Accessibility: As Text input. Tailwind: rounded-control border-interactive. Kendo: kendo-textarea." } },
   },
-  argTypes: { label: { control: 'text' }, helpText: { control: 'text' }, errorMessage: { control: 'text' }, showOptional: { control: 'boolean' }, value: { control: 'inline-radio', options: ["Empty", "Filled"] }, state: { control: 'inline-radio', options: ["Default", "Error", "Disabled", "Read-only"] } },
-  args: { label: "Label", helpText: "Help text", errorMessage: "Error message", showOptional: false, value: "Empty", state: "Default" },
+  argTypes: { label: { control: 'text' }, helpText: { control: 'text' }, errorMessage: { control: 'text' }, showOptional: { control: 'boolean' }, value: { control: 'inline-radio', options: ["Empty", "Filled"] }, state: { control: 'inline-radio', options: ["Default", "Error", "Disabled", "Read-only"] }, placeholder: { control: 'text' }, enteredText: { control: 'text' } },
+  args: { label: "Label", helpText: "Help text", errorMessage: "Error message", showOptional: false, value: "Empty", state: "Default", placeholder: "Placeholder", enteredText: "Answer entered by the candidate" },
 };
 export default meta;
 type Story = StoryObj<DsTextarea>;

@@ -6,7 +6,7 @@ import { IconComponent } from '../icon';
 
 const STYLE: Record<string, string> = { Info: 'info', Success: 'success', Warning: 'warning', Error: 'error' };
 const GLYPH: Record<string, string> = { Info: 'info', Success: 'circle-check', Warning: 'triangle-alert', Error: 'circle-alert' };
-const TITLE: Record<string, string> = { Info: 'Information', Success: 'Saved', Warning: 'Check before you continue', Error: 'There is a problem' };
+const TITLE: Record<string, string> = { Info: 'Information', Success: 'Success', Warning: 'Check before you continue', Error: 'There is a problem' };
 
 let uidCount = 0;
 

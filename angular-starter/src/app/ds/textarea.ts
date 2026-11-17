@@ -13,7 +13,7 @@ let uidCount = 0;
   selector: 'ds-textarea',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, TextAreaDirective, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-field\">\n      <div class=\"ds-field__label-row\"><label class=\"ds-field__label\" [attr.for]=\"uid + '-f'\">{{ label }}</label><span *ngIf=\"showOptional\" class=\"ds-field__optional\">(optional)</span></div>\n      <textarea kendoTextArea [id]=\"uid + '-f'\" rows=\"3\" [attr.aria-describedby]=\"uid + '-d'\" placeholder=\"Placeholder\" [value]=\"valueView\" [disabled]=\"disabled\" [readonly]=\"readonly\" [attr.aria-invalid]=\"error ? true : null\"></textarea>\n      <p *ngIf=\"!error\" [id]=\"uid + '-d'\" class=\"ds-field__help\">{{ helpText }}</p>\n      <p *ngIf=\"error\" [id]=\"uid + '-d'\" class=\"ds-field__error\"><ds-icon name=\"circle-alert\" size=\"sm\" />{{ errorMessage }}</p>\n    </div>",
+  template: "<div class=\"ds-field\">\n      <div class=\"ds-field__label-row\"><label class=\"ds-field__label\" [attr.for]=\"uid + '-f'\">{{ label }}</label><span *ngIf=\"showOptional\" class=\"ds-field__optional\">(optional)</span></div>\n      <textarea kendoTextArea [id]=\"uid + '-f'\" rows=\"3\" [attr.aria-describedby]=\"uid + '-d'\" [placeholder]=\"placeholder\" [value]=\"valueView\" [disabled]=\"disabled\" [readonly]=\"readonly\" [attr.aria-invalid]=\"error ? true : null\"></textarea>\n      <p *ngIf=\"!error\" [id]=\"uid + '-d'\" class=\"ds-field__help\">{{ helpText }}</p>\n      <p *ngIf=\"error\" [id]=\"uid + '-d'\" class=\"ds-field__error\"><ds-icon name=\"circle-alert\" size=\"sm\" />{{ errorMessage }}</p>\n    </div>",
 })
 export class DsTextarea {
   /** Figma property "Label". */
@@ -28,12 +28,16 @@ export class DsTextarea {
   @Input() value: "Empty" | "Filled" = "Empty";
   /** Figma property "State". */
   @Input() state: "Default" | "Error" | "Disabled" | "Read-only" = "Default";
+  /** Figma property "Placeholder". */
+  @Input() placeholder: string = "Placeholder";
+  /** Figma property "Entered text". */
+  @Input() enteredText: string = "Answer entered by the candidate";
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
-    return { "Label": this.label, "Help text": this.helpText, "Error message": this.errorMessage, "Show optional": this.showOptional, "Value": this.value, "State": this.state };
+    return { "Label": this.label, "Help text": this.helpText, "Error message": this.errorMessage, "Show optional": this.showOptional, "Value": this.value, "State": this.state, "Placeholder": this.placeholder, "Entered text": this.enteredText };
   }
-  protected get valueView() { const a = this.a; return a.Value === 'Filled' ? 'Answer entered by the candidate' : ''; }
+  protected get valueView() { const a = this.a; return a.Value === 'Filled' ? a['Entered text'] : ''; }
   protected get disabled() { const a = this.a; return a.State === 'Disabled'; }
   protected get readonly() { const a = this.a; return a.State === 'Read-only'; }
   protected get error() { const a = this.a; return a.State === 'Error'; }

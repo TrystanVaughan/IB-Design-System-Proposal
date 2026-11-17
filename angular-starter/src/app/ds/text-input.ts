@@ -13,7 +13,7 @@ let uidCount = 0;
   selector: 'ds-text-input',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, TextBoxDirective, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-field\">\n      <div class=\"ds-field__label-row\"><label class=\"ds-field__label\" [attr.for]=\"uid + '-f'\">{{ label }}</label><span *ngIf=\"showOptional\" class=\"ds-field__optional\">(optional)</span></div>\n      <div *ngIf=\"showLeadingIcon || showTrailingIcon; else plainInput\" class=\"ds-field__iconbox\" [class.has-lead]=\"showLeadingIcon\" [class.has-trail]=\"showTrailingIcon\"><ds-icon *ngIf=\"showLeadingIcon\" class=\"ds-field__lead\" size=\"lg\" [name]=\"leadingIcon\" /><input kendoTextBox [id]=\"uid + '-f'\" [attr.aria-describedby]=\"uid + '-d'\" placeholder=\"Placeholder\" [value]=\"valueView\" [disabled]=\"disabled\" [readonly]=\"readonly\" [attr.aria-invalid]=\"error ? true : null\" /><ds-icon *ngIf=\"showTrailingIcon\" class=\"ds-field__trail\" size=\"lg\" [name]=\"trailingIcon\" /></div><ng-template #plainInput><input kendoTextBox [id]=\"uid + '-f'\" [attr.aria-describedby]=\"uid + '-d'\" placeholder=\"Placeholder\" [value]=\"valueView\" [disabled]=\"disabled\" [readonly]=\"readonly\" [attr.aria-invalid]=\"error ? true : null\" /></ng-template>\n      <p *ngIf=\"!error\" [id]=\"uid + '-d'\" class=\"ds-field__help\">{{ helpText }}</p>\n      <p *ngIf=\"error\" [id]=\"uid + '-d'\" class=\"ds-field__error\"><ds-icon name=\"circle-alert\" size=\"sm\" />{{ errorMessage }}</p>\n    </div>",
+  template: "<div class=\"ds-field\">\n      <div class=\"ds-field__label-row\"><label class=\"ds-field__label\" [attr.for]=\"uid + '-f'\">{{ label }}</label><span *ngIf=\"showOptional\" class=\"ds-field__optional\">(optional)</span></div>\n      <div *ngIf=\"showLeadingIcon || showTrailingIcon; else plainInput\" class=\"ds-field__iconbox\" [class.has-lead]=\"showLeadingIcon\" [class.has-trail]=\"showTrailingIcon\"><ds-icon *ngIf=\"showLeadingIcon\" class=\"ds-field__lead\" size=\"lg\" [name]=\"leadingIcon\" /><input kendoTextBox [id]=\"uid + '-f'\" [attr.aria-describedby]=\"uid + '-d'\" [placeholder]=\"placeholder\" [value]=\"valueView\" [disabled]=\"disabled\" [readonly]=\"readonly\" [attr.aria-invalid]=\"error ? true : null\" /><ds-icon *ngIf=\"showTrailingIcon\" class=\"ds-field__trail\" size=\"lg\" [name]=\"trailingIcon\" /></div><ng-template #plainInput><input kendoTextBox [id]=\"uid + '-f'\" [attr.aria-describedby]=\"uid + '-d'\" [placeholder]=\"placeholder\" [value]=\"valueView\" [disabled]=\"disabled\" [readonly]=\"readonly\" [attr.aria-invalid]=\"error ? true : null\" /></ng-template>\n      <p *ngIf=\"!error\" [id]=\"uid + '-d'\" class=\"ds-field__help\">{{ helpText }}</p>\n      <p *ngIf=\"error\" [id]=\"uid + '-d'\" class=\"ds-field__error\"><ds-icon name=\"circle-alert\" size=\"sm\" />{{ errorMessage }}</p>\n    </div>",
 })
 export class DsTextInput {
   /** Figma property "Label". */
@@ -28,6 +28,10 @@ export class DsTextInput {
   @Input() value: "Empty" | "Filled" = "Empty";
   /** Figma property "State". */
   @Input() state: "Default" | "Error" | "Disabled" | "Read-only" = "Default";
+  /** Figma property "Placeholder". */
+  @Input() placeholder: string = "Placeholder";
+  /** Figma property "Entered text". */
+  @Input() enteredText: string = "Entered text";
   /** Figma property "Size". */
   @Input() size: "Default" | "Small" = "Default";
   /** Figma property "Show leading icon". */
@@ -41,9 +45,9 @@ export class DsTextInput {
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
-    return { "Label": this.label, "Help text": this.helpText, "Error message": this.errorMessage, "Show optional": this.showOptional, "Value": this.value, "State": this.state, "Size": this.size, "Show leading icon": this.showLeadingIcon, "Show trailing icon": this.showTrailingIcon };
+    return { "Label": this.label, "Help text": this.helpText, "Error message": this.errorMessage, "Show optional": this.showOptional, "Value": this.value, "State": this.state, "Placeholder": this.placeholder, "Entered text": this.enteredText, "Size": this.size, "Show leading icon": this.showLeadingIcon, "Show trailing icon": this.showTrailingIcon };
   }
-  protected get valueView() { const a = this.a; return a.Value === 'Filled' ? 'Entered text' : ''; }
+  protected get valueView() { const a = this.a; return a.Value === 'Filled' ? a['Entered text'] : ''; }
   protected get disabled() { const a = this.a; return a.State === 'Disabled'; }
   protected get readonly() { const a = this.a; return a.State === 'Read-only'; }
   protected get error() { const a = this.a; return a.State === 'Error'; }

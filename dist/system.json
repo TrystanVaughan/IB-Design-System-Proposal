@@ -1986,6 +1986,14 @@
      ],
      "default": "Default"
     },
+    "Placeholder": {
+     "type": "TEXT",
+     "default": "Placeholder"
+    },
+    "Entered text": {
+     "type": "TEXT",
+     "default": "Entered text"
+    },
     "Size": {
      "type": "VARIANT",
      "options": [
@@ -2092,6 +2100,14 @@
       "Read-only"
      ],
      "default": "Default"
+    },
+    "Placeholder": {
+     "type": "TEXT",
+     "default": "Placeholder"
+    },
+    "Entered text": {
+     "type": "TEXT",
+     "default": "Answer entered by the candidate"
     }
    },
    "tokens": [

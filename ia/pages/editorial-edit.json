@@ -1,0 +1,109 @@
+{
+  "id": "editorial-edit",
+  "title": "Editorial journey 2 of 4: Edit an item",
+  "purpose": "The editor writes the question and its mark scheme, then sends the item for review.",
+  "root": {
+    "layout": "stack",
+    "gap": "none",
+    "children": [
+      {
+        "component": "App header",
+        "props": {
+          "Variant": "Assessment",
+          "Product name": "Item bank",
+          "Show utility bar": false,
+          "Show section tabs": false
+        }
+      },
+      {
+        "layout": "stack",
+        "gap": "lg",
+        "role": "main",
+        "children": [
+          {
+            "component": "Step indicator",
+            "props": {
+              "Step": "1"
+            }
+          },
+          {
+            "component": "Page header",
+            "props": {
+              "Title": "Edit item 2.3",
+              "Intro": "Write the question and the mark scheme. A reviewer sees both when you send the item.",
+              "Show breadcrumb": false,
+              "Show last reviewed": false,
+              "Show action": false
+            }
+          },
+          {
+            "component": "Callout",
+            "props": {
+              "Variant": "Key point",
+              "Body": "Each mark in the scheme must be earned by one thing a candidate does or writes."
+            }
+          },
+          {
+            "component": "Text input",
+            "props": {
+              "Label": "Item title",
+              "Help text": "Shown to reviewers and in the item bank.",
+              "Show optional": false,
+              "Value": "Filled",
+              "Entered text": "Quadratic equations"
+            }
+          },
+          {
+            "component": "Textarea",
+            "props": {
+              "Label": "Question text",
+              "Help text": "Write it as the candidate will see it.",
+              "Show optional": false,
+              "Value": "Filled",
+              "Entered text": "Solve x squared minus 5x plus 6 equals 0. Show each step of your working."
+            }
+          },
+          {
+            "component": "Textarea",
+            "props": {
+              "Label": "Mark scheme",
+              "Help text": "Each mark is awarded for one thing the candidate does.",
+              "Show optional": false,
+              "Placeholder": "1 mark for factorising correctly"
+            }
+          },
+          {
+            "layout": "row",
+            "gap": "md",
+            "children": [
+              {
+                "component": "Button",
+                "props": {
+                  "Variant": "Primary",
+                  "Size": "MD",
+                  "Label": "Send for review"
+                },
+                "to": "editorial-review"
+              },
+              {
+                "component": "Button",
+                "props": {
+                  "Variant": "Secondary",
+                  "Size": "MD",
+                  "Label": "Back to items"
+                },
+                "to": "editorial-queue"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "component": "Footer",
+        "props": {
+          "Layout": "Wide"
+        }
+      }
+    ]
+  }
+}

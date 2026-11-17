@@ -10,11 +10,16 @@ import json, os, sys, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sysj = {c['name']: c for c in json.load(open(os.path.join(ROOT, 'dist', 'system.json')))['components']}
 errs = []
+NAVIGABLE = {'Button', 'Link', 'Nav card', 'Page link'}
+LINKS = []  # (path, target)
 
 def walk(n, path):
     if 'component' in n:
         c = sysj.get(n['component'])
         if not c: errs.append(f"{path}: unknown component '{n['component']}'"); return
+        if 'to' in n:
+            if n['component'] not in NAVIGABLE: errs.append(f"{path}: '{n['component']}' cannot navigate; 'to' is only for {', '.join(sorted(NAVIGABLE))}")
+            LINKS.append((path, n['to']))
         for k, v in (n.get('props') or {}).items():
             p = c['props'].get(k)
             if not p or p['type'] == 'INSTANCE_SWAP': errs.append(f"{path}: '{n['component']}' has no property '{k}' (has: {', '.join(x for x, q in c['props'].items() if q['type'] != 'INSTANCE_SWAP')})"); continue
@@ -30,6 +35,9 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'ia', 'pages', '*.json'))):
     pg = json.load(open(f)); pages.append(pg)
     if not all(k in pg for k in ('id', 'title', 'root')): errs.append(f"{f}: needs id, title, root")
     else: walk(pg['root'], os.path.basename(f) + ':root')
+ids = {p['id'] for p in pages}
+for path, t in LINKS:
+    if t not in ids: errs.append(f"{path}: 'to' points at unknown page '{t}'")
 try:
     import jsonschema
     schema = json.load(open(os.path.join(ROOT, 'ia', 'ia.schema.json')))

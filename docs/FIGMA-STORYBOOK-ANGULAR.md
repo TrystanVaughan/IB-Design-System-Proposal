@@ -1,6 +1,6 @@
 # Figma, Storybook and Angular: the flow
 
-Status: all 81 components in `system.json` have stories (236 stories), all passing axe in Light and Dark. Anatomy (size, padding, gap, radius, type) was read from Figma and checked against the built Storybook for Button, Pagination, form controls, Alert, Card, Dialog, Modal, Badge, Progress, Skeleton, Accordion and the composites added in batch 3. Batches 1 and 2 (the 43 plain-markup components) are built from `system.json` tokens and have not been compared with Figma yet.
+Status: all 83 components in `system.json` have stories, all passing axe in Light and Dark. Anatomy (size, padding, gap, radius, type) was read from Figma and checked against the built Storybook for Button, Pagination, form controls, Alert, Card, Dialog, Modal, Badge, Progress, Skeleton, Accordion and the composites added in batch 3. Batches 1 and 2 (the 43 plain-markup components) are built from `system.json` tokens and have not been compared with Figma yet.
 
 ## The flow
 

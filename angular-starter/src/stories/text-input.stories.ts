@@ -11,8 +11,8 @@ const meta: Meta<DsTextInput> = {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=79-253' },
     docs: { description: { component: "A single line of free text. Always show a visible label; placeholder is a hint, never the label. Accessibility: Error shown in text and with an icon, not only a red border. Label programmatically associated. Tailwind: h-control-md data-[size=sm]:h-control-sm rounded-control border-interactive. Kendo: kendo-textbox." } },
   },
-  argTypes: { label: { control: 'text' }, helpText: { control: 'text' }, errorMessage: { control: 'text' }, showOptional: { control: 'boolean' }, value: { control: 'inline-radio', options: ["Empty", "Filled"] }, state: { control: 'inline-radio', options: ["Default", "Error", "Disabled", "Read-only"] }, size: { control: 'inline-radio', options: ["Default", "Small"] }, showLeadingIcon: { control: 'boolean' }, showTrailingIcon: { control: 'boolean' } },
-  args: { label: "Label", helpText: "Help text", errorMessage: "Error message", showOptional: false, value: "Empty", state: "Default", size: "Default", showLeadingIcon: false, showTrailingIcon: false },
+  argTypes: { label: { control: 'text' }, helpText: { control: 'text' }, errorMessage: { control: 'text' }, showOptional: { control: 'boolean' }, value: { control: 'inline-radio', options: ["Empty", "Filled"] }, state: { control: 'inline-radio', options: ["Default", "Error", "Disabled", "Read-only"] }, placeholder: { control: 'text' }, enteredText: { control: 'text' }, size: { control: 'inline-radio', options: ["Default", "Small"] }, showLeadingIcon: { control: 'boolean' }, showTrailingIcon: { control: 'boolean' } },
+  args: { label: "Label", helpText: "Help text", errorMessage: "Error message", showOptional: false, value: "Empty", state: "Default", placeholder: "Placeholder", enteredText: "Entered text", size: "Default", showLeadingIcon: false, showTrailingIcon: false },
 };
 export default meta;
 type Story = StoryObj<DsTextInput>;

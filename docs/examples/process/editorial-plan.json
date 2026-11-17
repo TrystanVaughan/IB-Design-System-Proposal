@@ -1,0 +1,194 @@
+{
+ "title": "Edit an item (editorial journey, desktop and tablet)",
+ "ia": {
+  "nodes": [
+   {
+    "id": "queue",
+    "title": "Items to edit",
+    "route": "#/editorial-queue",
+    "type": "page",
+    "roles": [
+     "Item editor"
+    ],
+    "components": [
+     "App header",
+     "Page header",
+     "Stat",
+     "Section heading",
+     "Nav card",
+     "Footer"
+    ]
+   },
+   {
+    "id": "edit",
+    "title": "Edit an item",
+    "route": "#/editorial-edit",
+    "type": "step",
+    "parent": "queue",
+    "roles": [
+     "Item editor"
+    ],
+    "components": [
+     "Step indicator",
+     "Page header",
+     "Callout",
+     "Text input",
+     "Textarea",
+     "Button"
+    ]
+   },
+   {
+    "id": "review",
+    "title": "Review an item",
+    "route": "#/editorial-review",
+    "type": "step",
+    "parent": "queue",
+    "roles": [
+     "Reviewer"
+    ],
+    "components": [
+     "Step indicator",
+     "Page header",
+     "Status",
+     "Card",
+     "Clarifications",
+     "Textarea",
+     "Button"
+    ]
+   },
+   {
+    "id": "signoff",
+    "title": "Signed off",
+    "route": "#/editorial-signoff",
+    "type": "step",
+    "parent": "queue",
+    "roles": [
+     "Item editor",
+     "Reviewer"
+    ],
+    "components": [
+     "Step indicator",
+     "Alert",
+     "Page header",
+     "Status",
+     "Stat",
+     "Button"
+    ]
+   }
+  ]
+ },
+ "journeys": [
+  {
+   "name": "From draft to signed off",
+   "persona": "Item editor and reviewer",
+   "goal": "Get an item from draft to signed off without chasing anyone",
+   "stages": [
+    {
+     "name": "Pick up",
+     "goal": "See what is waiting and open the next item",
+     "actions": [
+      "Scan the three counts",
+      "Open the item due first"
+     ],
+     "touchpoints": [
+      {
+       "label": "Items to edit",
+       "ref": "queue",
+       "components": [
+        "Stat",
+        "Nav card"
+       ]
+      }
+     ],
+     "thinking": "Which one is due first?",
+     "feeling": 3,
+     "pain": [
+      "Today the stage of each item lives in a spreadsheet"
+     ],
+     "opportunities": [
+      "Counts and due dates on one page"
+     ]
+    },
+    {
+     "name": "Write",
+     "goal": "Write the question and mark scheme, then send it",
+     "actions": [
+      "Check the item title",
+      "Write the question",
+      "Write one line for each mark",
+      "Send for review"
+     ],
+     "touchpoints": [
+      {
+       "label": "Edit an item",
+       "ref": "edit",
+       "components": [
+        "Step indicator",
+        "Text input",
+        "Textarea",
+        "Button"
+       ]
+      }
+     ],
+     "thinking": "Is every mark earned by one thing?",
+     "feeling": 4,
+     "pain": [],
+     "opportunities": []
+    },
+    {
+     "name": "Check",
+     "goal": "Read the item, then approve it or return it with a comment",
+     "actions": [
+      "Read the item as submitted",
+      "Read the editor's note",
+      "Approve, or return with a comment"
+     ],
+     "touchpoints": [
+      {
+       "label": "Review an item",
+       "ref": "review",
+       "components": [
+        "Card",
+        "Clarifications",
+        "Textarea",
+        "Button"
+       ]
+      }
+     ],
+     "thinking": "Does it do what the scheme says?",
+     "feeling": 3,
+     "pain": [
+      "Returned items used to arrive by email, late"
+     ],
+     "opportunities": [
+      "Return goes straight back to the editor's page"
+     ]
+    },
+    {
+     "name": "Done",
+     "goal": "See the item signed off and go back to the list",
+     "actions": [
+      "Read the confirmation",
+      "Go back to the list"
+     ],
+     "touchpoints": [
+      {
+       "label": "Signed off",
+       "ref": "signoff",
+       "components": [
+        "Alert",
+        "Status",
+        "Stat",
+        "Button"
+       ]
+      }
+     ],
+     "thinking": "That is one fewer.",
+     "feeling": 5,
+     "pain": [],
+     "opportunities": []
+    }
+   ]
+  }
+ ]
+}

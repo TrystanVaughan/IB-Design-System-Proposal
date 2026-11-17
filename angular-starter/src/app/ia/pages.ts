@@ -2,6 +2,433 @@
 import type { IaPageDef } from './ia-page';
 
 export const IA_PAGES: Record<string, IaPageDef> = {
+  "editorial-edit": {
+    "id": "editorial-edit",
+    "title": "Editorial journey 2 of 4: Edit an item",
+    "purpose": "The editor writes the question and its mark scheme, then sends the item for review.",
+    "root": {
+      "layout": "stack",
+      "gap": "none",
+      "children": [
+        {
+          "component": "App header",
+          "props": {
+            "Variant": "Assessment",
+            "Product name": "Item bank",
+            "Show utility bar": false,
+            "Show section tabs": false
+          }
+        },
+        {
+          "layout": "stack",
+          "gap": "lg",
+          "role": "main",
+          "children": [
+            {
+              "component": "Step indicator",
+              "props": {
+                "Step": "1"
+              }
+            },
+            {
+              "component": "Page header",
+              "props": {
+                "Title": "Edit item 2.3",
+                "Intro": "Write the question and the mark scheme. A reviewer sees both when you send the item.",
+                "Show breadcrumb": false,
+                "Show last reviewed": false,
+                "Show action": false
+              }
+            },
+            {
+              "component": "Callout",
+              "props": {
+                "Variant": "Key point",
+                "Body": "Each mark in the scheme must be earned by one thing a candidate does or writes."
+              }
+            },
+            {
+              "component": "Text input",
+              "props": {
+                "Label": "Item title",
+                "Help text": "Shown to reviewers and in the item bank.",
+                "Show optional": false,
+                "Value": "Filled",
+                "Entered text": "Quadratic equations"
+              }
+            },
+            {
+              "component": "Textarea",
+              "props": {
+                "Label": "Question text",
+                "Help text": "Write it as the candidate will see it.",
+                "Show optional": false,
+                "Value": "Filled",
+                "Entered text": "Solve x squared minus 5x plus 6 equals 0. Show each step of your working."
+              }
+            },
+            {
+              "component": "Textarea",
+              "props": {
+                "Label": "Mark scheme",
+                "Help text": "Each mark is awarded for one thing the candidate does.",
+                "Show optional": false,
+                "Placeholder": "1 mark for factorising correctly"
+              }
+            },
+            {
+              "layout": "row",
+              "gap": "md",
+              "children": [
+                {
+                  "component": "Button",
+                  "props": {
+                    "Variant": "Primary",
+                    "Size": "MD",
+                    "Label": "Send for review"
+                  },
+                  "to": "editorial-review"
+                },
+                {
+                  "component": "Button",
+                  "props": {
+                    "Variant": "Secondary",
+                    "Size": "MD",
+                    "Label": "Back to items"
+                  },
+                  "to": "editorial-queue"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "component": "Footer",
+          "props": {
+            "Layout": "Wide"
+          }
+        }
+      ]
+    }
+  },
+  "editorial-queue": {
+    "id": "editorial-queue",
+    "title": "Editorial journey 1 of 4: Items to edit",
+    "purpose": "An item editor sees what is waiting at each stage and opens the next item to edit.",
+    "root": {
+      "layout": "stack",
+      "gap": "none",
+      "children": [
+        {
+          "component": "App header",
+          "props": {
+            "Variant": "Assessment",
+            "Product name": "Item bank",
+            "Show utility bar": false,
+            "Show section tabs": false
+          }
+        },
+        {
+          "layout": "stack",
+          "gap": "lg",
+          "role": "main",
+          "children": [
+            {
+              "component": "Page header",
+              "props": {
+                "Title": "Items to edit",
+                "Intro": "Paper 2 items assigned to you, with the oldest due date first.",
+                "Show breadcrumb": false,
+                "Show last reviewed": false,
+                "Show action": false
+              }
+            },
+            {
+              "layout": "grid",
+              "columns": 3,
+              "gap": "md",
+              "label": "Item bank totals",
+              "role": "group",
+              "children": [
+                {
+                  "component": "Stat",
+                  "props": {
+                    "Label": "To edit",
+                    "Value": "7",
+                    "Trend": "None"
+                  }
+                },
+                {
+                  "component": "Stat",
+                  "props": {
+                    "Label": "In review",
+                    "Value": "4",
+                    "Trend": "None"
+                  }
+                },
+                {
+                  "component": "Stat",
+                  "props": {
+                    "Label": "Signed off this week",
+                    "Value": "12",
+                    "Trend": "None"
+                  }
+                }
+              ]
+            },
+            {
+              "component": "Section heading",
+              "props": {
+                "Title": "Assigned to you",
+                "Link": "Off"
+              }
+            },
+            {
+              "layout": "grid",
+              "columns": 3,
+              "gap": "md",
+              "label": "Items to edit",
+              "role": "group",
+              "children": [
+                {
+                  "component": "Nav card",
+                  "props": {
+                    "Title": "Item 2.3: Quadratic equations",
+                    "Description": "Paper 2, 6 marks, due 20 November"
+                  },
+                  "to": "editorial-edit"
+                },
+                {
+                  "component": "Nav card",
+                  "props": {
+                    "Title": "Item 2.4: Simultaneous equations",
+                    "Description": "Paper 2, 5 marks, due 21 November"
+                  },
+                  "to": "editorial-edit"
+                },
+                {
+                  "component": "Nav card",
+                  "props": {
+                    "Title": "Item 3.1: Sequences",
+                    "Description": "Paper 2, 4 marks, due 24 November"
+                  },
+                  "to": "editorial-edit"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "component": "Footer",
+          "props": {
+            "Layout": "Wide"
+          }
+        }
+      ]
+    }
+  },
+  "editorial-review": {
+    "id": "editorial-review",
+    "title": "Editorial journey 3 of 4: Review an item",
+    "purpose": "A reviewer reads the item as submitted, leaves a comment and either approves it or returns it to the editor.",
+    "root": {
+      "layout": "stack",
+      "gap": "none",
+      "children": [
+        {
+          "component": "App header",
+          "props": {
+            "Variant": "Assessment",
+            "Product name": "Item bank",
+            "Show utility bar": false,
+            "Show section tabs": false
+          }
+        },
+        {
+          "layout": "stack",
+          "gap": "lg",
+          "role": "main",
+          "children": [
+            {
+              "component": "Step indicator",
+              "props": {
+                "Step": "2"
+              }
+            },
+            {
+              "component": "Page header",
+              "props": {
+                "Title": "Review item 2.3",
+                "Intro": "Read the item as the editor submitted it, then approve it or return it with a comment.",
+                "Show breadcrumb": false,
+                "Show last reviewed": false,
+                "Show action": false
+              }
+            },
+            {
+              "component": "Status",
+              "props": {
+                "Variant": "Info",
+                "Label": "In review"
+              }
+            },
+            {
+              "component": "Card",
+              "props": {
+                "Variant": "Outlined",
+                "Eyebrow": "QUESTION 2.3, 6 MARKS",
+                "Title": "Solve the equation",
+                "Body": "Solve x squared minus 5x plus 6 equals 0. Show each step of your working."
+              }
+            },
+            {
+              "component": "Clarifications",
+              "props": {
+                "State": "Note",
+                "Title": "Editor's note",
+                "Body": "The mark scheme gives one mark for each root and two for correct factorising."
+              }
+            },
+            {
+              "component": "Textarea",
+              "props": {
+                "Label": "Reviewer comment",
+                "Help text": "Say what must change if you return the item.",
+                "Show optional": true,
+                "Placeholder": "What must change?"
+              }
+            },
+            {
+              "layout": "row",
+              "gap": "md",
+              "children": [
+                {
+                  "component": "Button",
+                  "props": {
+                    "Variant": "Primary",
+                    "Size": "MD",
+                    "Label": "Approve item"
+                  },
+                  "to": "editorial-signoff"
+                },
+                {
+                  "component": "Button",
+                  "props": {
+                    "Variant": "Secondary",
+                    "Size": "MD",
+                    "Label": "Return to editor"
+                  },
+                  "to": "editorial-edit"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "component": "Footer",
+          "props": {
+            "Layout": "Wide"
+          }
+        }
+      ]
+    }
+  },
+  "editorial-signoff": {
+    "id": "editorial-signoff",
+    "title": "Editorial journey 4 of 4: Signed off",
+    "purpose": "The item is approved. The editor sees where it went and returns to the queue.",
+    "root": {
+      "layout": "stack",
+      "gap": "none",
+      "children": [
+        {
+          "component": "App header",
+          "props": {
+            "Variant": "Assessment",
+            "Product name": "Item bank",
+            "Show utility bar": false,
+            "Show section tabs": false
+          }
+        },
+        {
+          "layout": "stack",
+          "gap": "lg",
+          "role": "main",
+          "children": [
+            {
+              "component": "Step indicator",
+              "props": {
+                "Step": "3"
+              }
+            },
+            {
+              "component": "Alert",
+              "props": {
+                "Variant": "Success",
+                "Message": "Item 2.3 has been approved and added to the Paper 2 build.",
+                "Dismissible": false,
+                "Action": false
+              }
+            },
+            {
+              "component": "Page header",
+              "props": {
+                "Title": "Item 2.3 signed off",
+                "Intro": "Nothing more to do on this item. It is locked until the next review round.",
+                "Show breadcrumb": false,
+                "Show last reviewed": false,
+                "Show action": false
+              }
+            },
+            {
+              "component": "Status",
+              "props": {
+                "Variant": "Success",
+                "Label": "Signed off"
+              }
+            },
+            {
+              "component": "Stat",
+              "props": {
+                "Label": "Items still to edit",
+                "Value": "6",
+                "Trend": "None"
+              }
+            },
+            {
+              "layout": "row",
+              "gap": "md",
+              "children": [
+                {
+                  "component": "Button",
+                  "props": {
+                    "Variant": "Primary",
+                    "Size": "MD",
+                    "Label": "Back to items"
+                  },
+                  "to": "editorial-queue"
+                },
+                {
+                  "component": "Button",
+                  "props": {
+                    "Variant": "Tertiary",
+                    "Size": "MD",
+                    "Label": "Open item history"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "component": "Footer",
+          "props": {
+            "Layout": "Wide"
+          }
+        }
+      ]
+    }
+  },
   "mark-response-error": {
     "id": "mark-response-error",
     "title": "Mark a response: mark out of range",

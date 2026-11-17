@@ -1,0 +1,11 @@
+flowchart TD
+  queue["Items to edit<br/>#/editorial-queue"]
+  edit["Edit an item<br/>#/editorial-edit"]
+  review["Review an item<br/>#/editorial-review"]
+  signoff["Signed off<br/>#/editorial-signoff"]
+  queue --> edit
+  queue --> review
+  queue --> signoff
+  queue -.-> edit
+  edit -.-> review
+  review -.-> signoff

@@ -1,0 +1,106 @@
+{
+  "id": "editorial-review",
+  "title": "Editorial journey 3 of 4: Review an item",
+  "purpose": "A reviewer reads the item as submitted, leaves a comment and either approves it or returns it to the editor.",
+  "root": {
+    "layout": "stack",
+    "gap": "none",
+    "children": [
+      {
+        "component": "App header",
+        "props": {
+          "Variant": "Assessment",
+          "Product name": "Item bank",
+          "Show utility bar": false,
+          "Show section tabs": false
+        }
+      },
+      {
+        "layout": "stack",
+        "gap": "lg",
+        "role": "main",
+        "children": [
+          {
+            "component": "Step indicator",
+            "props": {
+              "Step": "2"
+            }
+          },
+          {
+            "component": "Page header",
+            "props": {
+              "Title": "Review item 2.3",
+              "Intro": "Read the item as the editor submitted it, then approve it or return it with a comment.",
+              "Show breadcrumb": false,
+              "Show last reviewed": false,
+              "Show action": false
+            }
+          },
+          {
+            "component": "Status",
+            "props": {
+              "Variant": "Info",
+              "Label": "In review"
+            }
+          },
+          {
+            "component": "Card",
+            "props": {
+              "Variant": "Outlined",
+              "Eyebrow": "QUESTION 2.3, 6 MARKS",
+              "Title": "Solve the equation",
+              "Body": "Solve x squared minus 5x plus 6 equals 0. Show each step of your working."
+            }
+          },
+          {
+            "component": "Clarifications",
+            "props": {
+              "State": "Note",
+              "Title": "Editor's note",
+              "Body": "The mark scheme gives one mark for each root and two for correct factorising."
+            }
+          },
+          {
+            "component": "Textarea",
+            "props": {
+              "Label": "Reviewer comment",
+              "Help text": "Say what must change if you return the item.",
+              "Show optional": true,
+              "Placeholder": "What must change?"
+            }
+          },
+          {
+            "layout": "row",
+            "gap": "md",
+            "children": [
+              {
+                "component": "Button",
+                "props": {
+                  "Variant": "Primary",
+                  "Size": "MD",
+                  "Label": "Approve item"
+                },
+                "to": "editorial-signoff"
+              },
+              {
+                "component": "Button",
+                "props": {
+                  "Variant": "Secondary",
+                  "Size": "MD",
+                  "Label": "Return to editor"
+                },
+                "to": "editorial-edit"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "component": "Footer",
+        "props": {
+          "Layout": "Wide"
+        }
+      }
+    ]
+  }
+}

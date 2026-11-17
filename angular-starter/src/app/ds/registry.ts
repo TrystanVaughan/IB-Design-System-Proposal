@@ -90,8 +90,8 @@ export interface DsEntry { type: Type<unknown>; inputs: Record<string, string> }
 export const DS_COMPONENTS: Record<string, DsEntry> = {
   "Button": { type: DsButton, inputs: {"Variant": "variant", "Size": "size", "State": "state", "Label": "label", "Leading icon": "leadingIcon", "Trailing icon": "trailingIcon"} },
   "Icon button": { type: DsIconButton, inputs: {"Variant": "variant", "Size": "size", "State": "state"} },
-  "Text input": { type: DsTextInput, inputs: {"Label": "label", "Help text": "helpText", "Error message": "errorMessage", "Show optional": "showOptional", "Value": "value", "State": "state", "Size": "size", "Show leading icon": "showLeadingIcon", "Show trailing icon": "showTrailingIcon"} },
-  "Textarea": { type: DsTextarea, inputs: {"Label": "label", "Help text": "helpText", "Error message": "errorMessage", "Show optional": "showOptional", "Value": "value", "State": "state"} },
+  "Text input": { type: DsTextInput, inputs: {"Label": "label", "Help text": "helpText", "Error message": "errorMessage", "Show optional": "showOptional", "Value": "value", "State": "state", "Placeholder": "placeholder", "Entered text": "enteredText", "Size": "size", "Show leading icon": "showLeadingIcon", "Show trailing icon": "showTrailingIcon"} },
+  "Textarea": { type: DsTextarea, inputs: {"Label": "label", "Help text": "helpText", "Error message": "errorMessage", "Show optional": "showOptional", "Value": "value", "State": "state", "Placeholder": "placeholder", "Entered text": "enteredText"} },
   "Mark entry": { type: DsMarkEntry, inputs: {"Label": "label", "Help text": "helpText", "Error message": "errorMessage", "Show optional": "showOptional", "Max marks": "maxMarks", "Mark": "mark", "Value": "value", "State": "state"} },
   "Checkbox": { type: DsCheckbox, inputs: {"Checked": "checked", "State": "state", "Label": "label"} },
   "Radio": { type: DsRadio, inputs: {"Selected": "selected", "State": "state", "Label": "label"} },

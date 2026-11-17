@@ -1,0 +1,96 @@
+{
+  "id": "editorial-signoff",
+  "title": "Editorial journey 4 of 4: Signed off",
+  "purpose": "The item is approved. The editor sees where it went and returns to the queue.",
+  "root": {
+    "layout": "stack",
+    "gap": "none",
+    "children": [
+      {
+        "component": "App header",
+        "props": {
+          "Variant": "Assessment",
+          "Product name": "Item bank",
+          "Show utility bar": false,
+          "Show section tabs": false
+        }
+      },
+      {
+        "layout": "stack",
+        "gap": "lg",
+        "role": "main",
+        "children": [
+          {
+            "component": "Step indicator",
+            "props": {
+              "Step": "3"
+            }
+          },
+          {
+            "component": "Alert",
+            "props": {
+              "Variant": "Success",
+              "Message": "Item 2.3 has been approved and added to the Paper 2 build.",
+              "Dismissible": false,
+              "Action": false
+            }
+          },
+          {
+            "component": "Page header",
+            "props": {
+              "Title": "Item 2.3 signed off",
+              "Intro": "Nothing more to do on this item. It is locked until the next review round.",
+              "Show breadcrumb": false,
+              "Show last reviewed": false,
+              "Show action": false
+            }
+          },
+          {
+            "component": "Status",
+            "props": {
+              "Variant": "Success",
+              "Label": "Signed off"
+            }
+          },
+          {
+            "component": "Stat",
+            "props": {
+              "Label": "Items still to edit",
+              "Value": "6",
+              "Trend": "None"
+            }
+          },
+          {
+            "layout": "row",
+            "gap": "md",
+            "children": [
+              {
+                "component": "Button",
+                "props": {
+                  "Variant": "Primary",
+                  "Size": "MD",
+                  "Label": "Back to items"
+                },
+                "to": "editorial-queue"
+              },
+              {
+                "component": "Button",
+                "props": {
+                  "Variant": "Tertiary",
+                  "Size": "MD",
+                  "Label": "Open item history"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "component": "Footer",
+        "props": {
+          "Layout": "Wide"
+        }
+      }
+    ]
+  }
+}
