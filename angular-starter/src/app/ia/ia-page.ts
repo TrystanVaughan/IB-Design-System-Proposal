@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { NgComponentOutlet, NgFor, NgIf, NgTemplateOutlet } from '@angular/common';
 import { DS_COMPONENTS } from '../ds/registry';
 
-export interface IaComponentNode { component: string; props?: Record<string, unknown>; note?: string; to?: string }
+export interface IaComponentNode { component: string; props?: Record<string, unknown>; note?: string; to?: string; on?: string }
 export interface IaLayoutNode { layout: 'stack' | 'row' | 'grid'; gap?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'; columns?: number; role?: string; label?: string; children: IaNode[] }
 export type IaNode = IaComponentNode | IaLayoutNode;
 export interface IaPageDef { id: string; title: string; purpose?: string; root: IaLayoutNode }
@@ -15,7 +15,7 @@ export interface IaPageDef { id: string; title: string; purpose?: string; root: 
   template: `
     <ng-template #node let-n>
       <ng-container *ngIf="n.component; else lay">
-        <span *ngIf="n.to; else plain" class="ia-go" (click)="go(n.to)"><ng-container *ngComponentOutlet="entry(n).type; inputs: inputs(n)" /></span>
+        <span *ngIf="n.to; else plain" class="ia-go" (click)="go(n.to, $event, n.on)"><ng-container *ngComponentOutlet="entry(n).type; inputs: inputs(n)" /></span>
         <ng-template #plain><ng-container *ngComponentOutlet="entry(n).type; inputs: inputs(n)" /></ng-template>
       </ng-container>
       <ng-template #lay>
@@ -32,7 +32,10 @@ export class IaPage {
   @Input({ required: true }) page!: IaPageDef;
 
   /** Navigate to another IA page (the app routes are the page ids). */
-  go(to: string) { location.hash = '#/' + to; window.scrollTo(0, 0); }
+  go(to: string, e?: Event, on?: string) {
+    if (on && !(e?.target as Element | null)?.closest(on)) return; // only the named inner element navigates (e.g. a header's name button)
+    location.hash = '#/' + to; window.scrollTo(0, 0);
+  }
 
   entry(n: IaComponentNode) {
     const e = DS_COMPONENTS[n.component];

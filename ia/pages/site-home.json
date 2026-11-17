@@ -1,0 +1,151 @@
+{
+  "id": "site-home",
+  "title": "Learning hub site 1 of 5: Home",
+  "purpose": "A visitor arrives on the home page, sees what is new and opens the menu or the catalogue.",
+  "root": {
+    "layout": "stack",
+    "gap": "none",
+    "children": [
+      {
+        "component": "App header",
+        "props": {
+          "Variant": "Programme",
+          "Product name": "Learning hub",
+          "Show user name": false,
+          "Show utility bar": true,
+          "Show section tabs": true,
+          "Name opens menu": true,
+          "Name state": "Default"
+        },
+        "to": "site-menu",
+        "on": ".ds-ah__namebtn"
+      },
+      {
+        "layout": "stack",
+        "gap": "lg",
+        "role": "main",
+        "children": [
+          {
+            "component": "Page header",
+            "props": {
+              "Title": "Learning hub",
+              "Intro": "Guidance, examples and training for teachers and coordinators, written by practitioners.",
+              "Show breadcrumb": false,
+              "Show last reviewed": false,
+              "Show action": false
+            }
+          },
+          {
+            "component": "Search field",
+            "props": {
+              "Text": "Search guidance and resources",
+              "Show shortcut": false
+            }
+          },
+          {
+            "component": "Section heading",
+            "props": {
+              "Title": "New this month",
+              "Link": "Off"
+            }
+          },
+          {
+            "layout": "grid",
+            "columns": 3,
+            "gap": "md",
+            "label": "New resources",
+            "role": "group",
+            "children": [
+              {
+                "component": "Resource card",
+                "props": {
+                  "Title": "Planning a unit of inquiry",
+                  "Description": "A step-by-step guide to planning, with a worked example from a Grade 6 science unit.",
+                  "Show new tag": true,
+                  "Show tags": true,
+                  "Show type tag": false
+                },
+                "to": "site-article-1"
+              },
+              {
+                "component": "Resource card",
+                "props": {
+                  "Title": "Assessing conceptual understanding",
+                  "Description": "How to design tasks that show what students understand, not only what they recall.",
+                  "Show new tag": false,
+                  "Show tags": true,
+                  "Show type tag": false
+                },
+                "to": "site-catalogue"
+              },
+              {
+                "component": "Resource card",
+                "props": {
+                  "Title": "Supporting multilingual learners",
+                  "Description": "Practical routines for classrooms where students learn in more than one language.",
+                  "Show new tag": false,
+                  "Show tags": true,
+                  "Show type tag": false
+                },
+                "to": "site-catalogue"
+              }
+            ]
+          },
+          {
+            "component": "Section heading",
+            "props": {
+              "Title": "Browse by topic",
+              "Link": "Off"
+            }
+          },
+          {
+            "layout": "grid",
+            "columns": 3,
+            "gap": "md",
+            "label": "Topics",
+            "role": "group",
+            "children": [
+              {
+                "component": "Nav card",
+                "props": {
+                  "Title": "Teaching",
+                  "Description": "Planning, pedagogy and classroom practice."
+                },
+                "to": "site-catalogue"
+              },
+              {
+                "component": "Nav card",
+                "props": {
+                  "Title": "Assessment",
+                  "Description": "Designing and moderating assessment."
+                },
+                "to": "site-catalogue"
+              },
+              {
+                "component": "Nav card",
+                "props": {
+                  "Title": "Support",
+                  "Description": "Help for students with different needs."
+                },
+                "to": "site-catalogue"
+              }
+            ]
+          },
+          {
+            "component": "Callout",
+            "props": {
+              "Variant": "Key point",
+              "Body": "Every guide has been reviewed by at least two teachers who use it in their own school."
+            }
+          }
+        ]
+      },
+      {
+        "component": "Footer",
+        "props": {
+          "Layout": "Wide"
+        }
+      }
+    ]
+  }
+}

@@ -967,5 +967,521 @@ export const IA_PAGES: Record<string, IaPageDef> = {
         }
       ]
     }
+  },
+  "site-article-1": {
+    "id": "site-article-1",
+    "title": "Learning hub site 4 of 5: Article, page 1",
+    "purpose": "The first page of a two-part guide, with a link to the next page.",
+    "root": {
+      "layout": "stack",
+      "gap": "none",
+      "children": [
+        {
+          "component": "App header",
+          "props": {
+            "Variant": "Programme",
+            "Product name": "Learning hub",
+            "Show user name": false,
+            "Show utility bar": true,
+            "Show section tabs": true,
+            "Name opens menu": true,
+            "Name state": "Default"
+          },
+          "to": "site-menu",
+          "on": ".ds-ah__namebtn"
+        },
+        {
+          "layout": "stack",
+          "gap": "lg",
+          "role": "main",
+          "children": [
+            {
+              "component": "Page header",
+              "props": {
+                "Title": "Planning a unit of inquiry",
+                "Intro": "Part 1 of 2: start with the big idea, then work back to the learning.",
+                "Show breadcrumb": true,
+                "Show last reviewed": true,
+                "Show action": false
+              }
+            },
+            {
+              "component": "Prose",
+              "props": {
+                "Heading": "Start with the big idea",
+                "Body 1": "A unit of inquiry begins with a statement of what students should come to understand. Write it as a sentence that could be true in more than one subject, then test it against the learning you want to see.",
+                "Body 2": "Keep the statement short enough that students can say it back in their own words by the end of the first week."
+              }
+            },
+            {
+              "component": "Media",
+              "props": {
+                "Type": "Image",
+                "Aspect": "16:9",
+                "Caption": "A planning board for a Grade 6 unit, with the big idea at the centre.",
+                "Show caption": true,
+                "Show credit": false
+              }
+            },
+            {
+              "component": "Callout",
+              "props": {
+                "Variant": "Example",
+                "Body": "Big idea: systems stay stable when the parts that sense change are connected to the parts that respond."
+              }
+            },
+            {
+              "component": "Prose",
+              "props": {
+                "Heading": "Work back to the learning",
+                "Body 1": "Once the idea is clear, list the evidence you would accept that a student understands it. Then choose the activities that give students a chance to produce that evidence.",
+                "Show second paragraph": false
+              }
+            },
+            {
+              "component": "Page link",
+              "props": {
+                "Direction": "Next",
+                "Title": "Part 2: Checking understanding"
+              },
+              "to": "site-article-2"
+            }
+          ]
+        },
+        {
+          "component": "Footer",
+          "props": {
+            "Layout": "Wide"
+          }
+        }
+      ]
+    }
+  },
+  "site-article-2": {
+    "id": "site-article-2",
+    "title": "Learning hub site 5 of 5: Article, page 2",
+    "purpose": "The second page of the guide, with a way back to the first page and to the catalogue.",
+    "root": {
+      "layout": "stack",
+      "gap": "none",
+      "children": [
+        {
+          "component": "App header",
+          "props": {
+            "Variant": "Programme",
+            "Product name": "Learning hub",
+            "Show user name": false,
+            "Show utility bar": true,
+            "Show section tabs": true,
+            "Name opens menu": true,
+            "Name state": "Default"
+          },
+          "to": "site-menu",
+          "on": ".ds-ah__namebtn"
+        },
+        {
+          "layout": "stack",
+          "gap": "lg",
+          "role": "main",
+          "children": [
+            {
+              "component": "Page header",
+              "props": {
+                "Title": "Planning a unit of inquiry",
+                "Intro": "Part 2 of 2: check that students have understood.",
+                "Show breadcrumb": true,
+                "Show last reviewed": true,
+                "Show action": false
+              }
+            },
+            {
+              "component": "Prose",
+              "props": {
+                "Heading": "Check understanding early",
+                "Body 1": "Ask students to explain the big idea using an example you have not used. A short written answer after the first lesson shows you where to spend the next one.",
+                "Body 2": "Return the answers with one question each, not a grade. The aim is to move thinking forward."
+              }
+            },
+            {
+              "component": "Callout",
+              "props": {
+                "Variant": "Caution",
+                "Body": "Do not wait for the end of the unit to find out that the big idea was not understood."
+              }
+            },
+            {
+              "component": "Prose",
+              "props": {
+                "Heading": "Plan the next unit",
+                "Body 1": "Keep the evidence you gathered. It will tell you which big ideas need more time when you plan the next unit.",
+                "Show second paragraph": false
+              }
+            },
+            {
+              "layout": "stack",
+              "gap": "md",
+              "children": [
+                {
+                  "component": "Page link",
+                  "props": {
+                    "Direction": "Previous",
+                    "Title": "Part 1: Start with the big idea"
+                  },
+                  "to": "site-article-1"
+                },
+                {
+                  "component": "Link",
+                  "props": {
+                    "Label": "Back to teaching resources",
+                    "Size": "Default",
+                    "Trailing icon": false
+                  },
+                  "to": "site-catalogue"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "component": "Footer",
+          "props": {
+            "Layout": "Wide"
+          }
+        }
+      ]
+    }
+  },
+  "site-catalogue": {
+    "id": "site-catalogue",
+    "title": "Learning hub site 3 of 5: Catalogue",
+    "purpose": "Resources can be searched; opening a card reads the article.",
+    "root": {
+      "layout": "stack",
+      "gap": "none",
+      "children": [
+        {
+          "component": "App header",
+          "props": {
+            "Variant": "Programme",
+            "Product name": "Learning hub",
+            "Show user name": false,
+            "Show utility bar": true,
+            "Show section tabs": true,
+            "Name opens menu": true,
+            "Name state": "Default"
+          },
+          "to": "site-menu",
+          "on": ".ds-ah__namebtn"
+        },
+        {
+          "layout": "stack",
+          "gap": "lg",
+          "role": "main",
+          "children": [
+            {
+              "component": "Page header",
+              "props": {
+                "Title": "Teaching resources",
+                "Intro": "126 guides, examples and templates. Filter by type or search by keyword.",
+                "Show breadcrumb": true,
+                "Show last reviewed": false,
+                "Show action": false
+              }
+            },
+            {
+              "component": "Search field",
+              "props": {
+                "Text": "Search teaching resources",
+                "Show shortcut": false
+              }
+            },
+            {
+              "layout": "grid",
+              "columns": 3,
+              "gap": "md",
+              "label": "Resources",
+              "role": "group",
+              "children": [
+                {
+                  "component": "Resource card",
+                  "props": {
+                    "Title": "Planning a unit of inquiry",
+                    "Description": "A step-by-step guide to planning, with a worked example from a Grade 6 science unit.",
+                    "Show new tag": true,
+                    "Show tags": true,
+                    "Show type tag": false
+                  },
+                  "to": "site-article-1"
+                },
+                {
+                  "component": "Resource card",
+                  "props": {
+                    "Title": "Assessing conceptual understanding",
+                    "Description": "How to design tasks that show what students understand, not only what they recall.",
+                    "Show new tag": false,
+                    "Show tags": true,
+                    "Show type tag": false
+                  }
+                },
+                {
+                  "component": "Resource card",
+                  "props": {
+                    "Title": "Supporting multilingual learners",
+                    "Description": "Practical routines for classrooms where students learn in more than one language.",
+                    "Show new tag": false,
+                    "Show tags": true,
+                    "Show type tag": false
+                  }
+                },
+                {
+                  "component": "Resource card",
+                  "props": {
+                    "Title": "Planning a unit of inquiry",
+                    "Description": "A step-by-step guide to planning, with a worked example from a Grade 6 science unit.",
+                    "Show new tag": true,
+                    "Show tags": true,
+                    "Show type tag": false
+                  },
+                  "to": "site-article-1"
+                },
+                {
+                  "component": "Resource card",
+                  "props": {
+                    "Title": "Assessing conceptual understanding",
+                    "Description": "How to design tasks that show what students understand, not only what they recall.",
+                    "Show new tag": false,
+                    "Show tags": true,
+                    "Show type tag": false
+                  }
+                },
+                {
+                  "component": "Resource card",
+                  "props": {
+                    "Title": "Supporting multilingual learners",
+                    "Description": "Practical routines for classrooms where students learn in more than one language.",
+                    "Show new tag": false,
+                    "Show tags": true,
+                    "Show type tag": false
+                  }
+                }
+              ]
+            },
+            {
+              "component": "Pagination",
+              "props": {
+                "Variant": "Pages",
+                "Position": "Start",
+                "Summary": "Showing 1 to 6 of 126 resources"
+              }
+            }
+          ]
+        },
+        {
+          "component": "Footer",
+          "props": {
+            "Layout": "Wide"
+          }
+        }
+      ]
+    }
+  },
+  "site-home": {
+    "id": "site-home",
+    "title": "Learning hub site 1 of 5: Home",
+    "purpose": "A visitor arrives on the home page, sees what is new and opens the menu or the catalogue.",
+    "root": {
+      "layout": "stack",
+      "gap": "none",
+      "children": [
+        {
+          "component": "App header",
+          "props": {
+            "Variant": "Programme",
+            "Product name": "Learning hub",
+            "Show user name": false,
+            "Show utility bar": true,
+            "Show section tabs": true,
+            "Name opens menu": true,
+            "Name state": "Default"
+          },
+          "to": "site-menu",
+          "on": ".ds-ah__namebtn"
+        },
+        {
+          "layout": "stack",
+          "gap": "lg",
+          "role": "main",
+          "children": [
+            {
+              "component": "Page header",
+              "props": {
+                "Title": "Learning hub",
+                "Intro": "Guidance, examples and training for teachers and coordinators, written by practitioners.",
+                "Show breadcrumb": false,
+                "Show last reviewed": false,
+                "Show action": false
+              }
+            },
+            {
+              "component": "Search field",
+              "props": {
+                "Text": "Search guidance and resources",
+                "Show shortcut": false
+              }
+            },
+            {
+              "component": "Section heading",
+              "props": {
+                "Title": "New this month",
+                "Link": "Off"
+              }
+            },
+            {
+              "layout": "grid",
+              "columns": 3,
+              "gap": "md",
+              "label": "New resources",
+              "role": "group",
+              "children": [
+                {
+                  "component": "Resource card",
+                  "props": {
+                    "Title": "Planning a unit of inquiry",
+                    "Description": "A step-by-step guide to planning, with a worked example from a Grade 6 science unit.",
+                    "Show new tag": true,
+                    "Show tags": true,
+                    "Show type tag": false
+                  },
+                  "to": "site-article-1"
+                },
+                {
+                  "component": "Resource card",
+                  "props": {
+                    "Title": "Assessing conceptual understanding",
+                    "Description": "How to design tasks that show what students understand, not only what they recall.",
+                    "Show new tag": false,
+                    "Show tags": true,
+                    "Show type tag": false
+                  },
+                  "to": "site-catalogue"
+                },
+                {
+                  "component": "Resource card",
+                  "props": {
+                    "Title": "Supporting multilingual learners",
+                    "Description": "Practical routines for classrooms where students learn in more than one language.",
+                    "Show new tag": false,
+                    "Show tags": true,
+                    "Show type tag": false
+                  },
+                  "to": "site-catalogue"
+                }
+              ]
+            },
+            {
+              "component": "Section heading",
+              "props": {
+                "Title": "Browse by topic",
+                "Link": "Off"
+              }
+            },
+            {
+              "layout": "grid",
+              "columns": 3,
+              "gap": "md",
+              "label": "Topics",
+              "role": "group",
+              "children": [
+                {
+                  "component": "Nav card",
+                  "props": {
+                    "Title": "Teaching",
+                    "Description": "Planning, pedagogy and classroom practice."
+                  },
+                  "to": "site-catalogue"
+                },
+                {
+                  "component": "Nav card",
+                  "props": {
+                    "Title": "Assessment",
+                    "Description": "Designing and moderating assessment."
+                  },
+                  "to": "site-catalogue"
+                },
+                {
+                  "component": "Nav card",
+                  "props": {
+                    "Title": "Support",
+                    "Description": "Help for students with different needs."
+                  },
+                  "to": "site-catalogue"
+                }
+              ]
+            },
+            {
+              "component": "Callout",
+              "props": {
+                "Variant": "Key point",
+                "Body": "Every guide has been reviewed by at least two teachers who use it in their own school."
+              }
+            }
+          ]
+        },
+        {
+          "component": "Footer",
+          "props": {
+            "Layout": "Wide"
+          }
+        }
+      ]
+    }
+  },
+  "site-menu": {
+    "id": "site-menu",
+    "title": "Learning hub site 2 of 5: Mega menu",
+    "purpose": "The menu is open; choosing a link goes to the catalogue.",
+    "root": {
+      "layout": "stack",
+      "gap": "none",
+      "children": [
+        {
+          "component": "App header",
+          "props": {
+            "Variant": "Programme",
+            "Product name": "Learning hub",
+            "Show user name": false,
+            "Show utility bar": true,
+            "Show section tabs": true,
+            "Name opens menu": true,
+            "Name state": "Open"
+          },
+          "to": "site-home",
+          "on": ".ds-ah__namebtn"
+        },
+        {
+          "layout": "stack",
+          "gap": "lg",
+          "role": "main",
+          "children": [
+            {
+              "component": "Mega menu",
+              "props": {
+                "Layout": "Wide",
+                "Menu title": "Learning hub",
+                "Category title": "Overview"
+              },
+              "to": "site-catalogue",
+              "on": "a.ds-mg__h"
+            }
+          ]
+        },
+        {
+          "component": "Footer",
+          "props": {
+            "Layout": "Wide"
+          }
+        }
+      ]
+    }
   }
 };

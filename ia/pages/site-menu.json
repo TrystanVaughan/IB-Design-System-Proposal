@@ -1,0 +1,48 @@
+{
+  "id": "site-menu",
+  "title": "Learning hub site 2 of 5: Mega menu",
+  "purpose": "The menu is open; choosing a link goes to the catalogue.",
+  "root": {
+    "layout": "stack",
+    "gap": "none",
+    "children": [
+      {
+        "component": "App header",
+        "props": {
+          "Variant": "Programme",
+          "Product name": "Learning hub",
+          "Show user name": false,
+          "Show utility bar": true,
+          "Show section tabs": true,
+          "Name opens menu": true,
+          "Name state": "Open"
+        },
+        "to": "site-home",
+        "on": ".ds-ah__namebtn"
+      },
+      {
+        "layout": "stack",
+        "gap": "lg",
+        "role": "main",
+        "children": [
+          {
+            "component": "Mega menu",
+            "props": {
+              "Layout": "Wide",
+              "Menu title": "Learning hub",
+              "Category title": "Overview"
+            },
+            "to": "site-catalogue",
+            "on": "a.ds-mg__h"
+          }
+        ]
+      },
+      {
+        "component": "Footer",
+        "props": {
+          "Layout": "Wide"
+        }
+      }
+    ]
+  }
+}

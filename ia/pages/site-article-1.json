@@ -1,0 +1,89 @@
+{
+  "id": "site-article-1",
+  "title": "Learning hub site 4 of 5: Article, page 1",
+  "purpose": "The first page of a two-part guide, with a link to the next page.",
+  "root": {
+    "layout": "stack",
+    "gap": "none",
+    "children": [
+      {
+        "component": "App header",
+        "props": {
+          "Variant": "Programme",
+          "Product name": "Learning hub",
+          "Show user name": false,
+          "Show utility bar": true,
+          "Show section tabs": true,
+          "Name opens menu": true,
+          "Name state": "Default"
+        },
+        "to": "site-menu",
+        "on": ".ds-ah__namebtn"
+      },
+      {
+        "layout": "stack",
+        "gap": "lg",
+        "role": "main",
+        "children": [
+          {
+            "component": "Page header",
+            "props": {
+              "Title": "Planning a unit of inquiry",
+              "Intro": "Part 1 of 2: start with the big idea, then work back to the learning.",
+              "Show breadcrumb": true,
+              "Show last reviewed": true,
+              "Show action": false
+            }
+          },
+          {
+            "component": "Prose",
+            "props": {
+              "Heading": "Start with the big idea",
+              "Body 1": "A unit of inquiry begins with a statement of what students should come to understand. Write it as a sentence that could be true in more than one subject, then test it against the learning you want to see.",
+              "Body 2": "Keep the statement short enough that students can say it back in their own words by the end of the first week."
+            }
+          },
+          {
+            "component": "Media",
+            "props": {
+              "Type": "Image",
+              "Aspect": "16:9",
+              "Caption": "A planning board for a Grade 6 unit, with the big idea at the centre.",
+              "Show caption": true,
+              "Show credit": false
+            }
+          },
+          {
+            "component": "Callout",
+            "props": {
+              "Variant": "Example",
+              "Body": "Big idea: systems stay stable when the parts that sense change are connected to the parts that respond."
+            }
+          },
+          {
+            "component": "Prose",
+            "props": {
+              "Heading": "Work back to the learning",
+              "Body 1": "Once the idea is clear, list the evidence you would accept that a student understands it. Then choose the activities that give students a chance to produce that evidence.",
+              "Show second paragraph": false
+            }
+          },
+          {
+            "component": "Page link",
+            "props": {
+              "Direction": "Next",
+              "Title": "Part 2: Checking understanding"
+            },
+            "to": "site-article-2"
+          }
+        ]
+      },
+      {
+        "component": "Footer",
+        "props": {
+          "Layout": "Wide"
+        }
+      }
+    ]
+  }
+}

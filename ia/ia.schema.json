@@ -22,7 +22,8 @@
         "component": { "type": "string", "description": "A component name from system.json, e.g. \"Resource card\"." },
         "props": { "type": "object", "description": "Figma property name -> value. Omitted properties take the Figma default." },
         "note": { "type": "string", "description": "Why this component is here (not rendered)." },
-        "to": { "type": "string", "description": "Id of the page this component navigates to (hash route). Only on components that are links or buttons: Button, Link, Nav card, Page link." }
+        "to": { "type": "string", "description": "Id of the page this component navigates to (hash route). Only on components that are links or buttons: Button, Link, Nav card, Page link, Resource card; or App header and Mega menu together with \"on\"." },
+        "on": { "type": "string", "description": "CSS selector for the inner element that navigates, for a composite such as App header (.ds-ah__namebtn) or Mega menu (a)." }
       }
     },
     "layout": {

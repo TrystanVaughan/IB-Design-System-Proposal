@@ -1,0 +1,203 @@
+{
+ "title": "Learning hub site (homepage, mega menu, catalogue, article)",
+ "ia": {
+  "nodes": [
+   {
+    "id": "home",
+    "title": "Home",
+    "route": "#/site-home",
+    "type": "page",
+    "roles": [
+     "Teacher"
+    ],
+    "components": [
+     "App header",
+     "Page header",
+     "Search field",
+     "Section heading",
+     "Resource card",
+     "Nav card",
+     "Callout",
+     "Footer"
+    ]
+   },
+   {
+    "id": "menu",
+    "title": "Mega menu",
+    "route": "#/site-menu",
+    "type": "modal",
+    "roles": [
+     "Teacher"
+    ],
+    "components": [
+     "App header",
+     "Mega menu",
+     "Footer"
+    ],
+    "parent": "home"
+   },
+   {
+    "id": "catalogue",
+    "title": "Teaching resources",
+    "route": "#/site-catalogue",
+    "type": "page",
+    "roles": [
+     "Teacher"
+    ],
+    "components": [
+     "App header",
+     "Page header",
+     "Search field",
+     "Resource card",
+     "Pagination",
+     "Footer"
+    ],
+    "parent": "home"
+   },
+   {
+    "id": "article-1",
+    "title": "Article, page 1",
+    "route": "#/site-article-1",
+    "type": "page",
+    "roles": [
+     "Teacher"
+    ],
+    "components": [
+     "App header",
+     "Page header",
+     "Prose",
+     "Media",
+     "Callout",
+     "Page link",
+     "Footer"
+    ],
+    "parent": "catalogue"
+   },
+   {
+    "id": "article-2",
+    "title": "Article, page 2",
+    "route": "#/site-article-2",
+    "type": "page",
+    "roles": [
+     "Teacher"
+    ],
+    "components": [
+     "App header",
+     "Page header",
+     "Prose",
+     "Callout",
+     "Page link",
+     "Link",
+     "Footer"
+    ],
+    "parent": "catalogue"
+   }
+  ]
+ },
+ "journeys": [
+  {
+   "name": "From home to the end of a guide",
+   "persona": "Teacher planning a unit",
+   "goal": "Find a planning guide and read it through",
+   "stages": [
+    {
+     "name": "Arrive",
+     "goal": "See what is new and where things are",
+     "actions": [
+      "Read the new guides",
+      "Open the menu to see the topics"
+     ],
+     "touchpoints": [
+      {
+       "label": "Home",
+       "ref": "home",
+       "components": [
+        "Resource card",
+        "Nav card"
+       ]
+      },
+      {
+       "label": "Mega menu",
+       "ref": "menu",
+       "components": [
+        "Mega menu"
+       ]
+      }
+     ],
+     "thinking": "Is there something on planning?",
+     "feeling": 3,
+     "pain": [
+      "Guidance is spread over several sites"
+     ],
+     "opportunities": [
+      "New and topic entry points on one page"
+     ]
+    },
+    {
+     "name": "Find",
+     "goal": "Narrow to the guide wanted",
+     "actions": [
+      "Search the catalogue",
+      "Open the new planning guide"
+     ],
+     "touchpoints": [
+      {
+       "label": "Teaching resources",
+       "ref": "catalogue",
+       "components": [
+        "Search field",
+        "Resource card",
+        "Pagination"
+       ]
+      }
+     ],
+     "thinking": "Which one is right for my grade?",
+     "feeling": 4,
+     "pain": [
+      "Long lists with no description"
+     ],
+     "opportunities": [
+      "A description and a New tag on every card"
+     ]
+    },
+    {
+     "name": "Read",
+     "goal": "Read the guide in order and finish",
+     "actions": [
+      "Read page 1",
+      "Go to page 2",
+      "Return to the catalogue"
+     ],
+     "touchpoints": [
+      {
+       "label": "Article, page 1",
+       "ref": "article-1",
+       "components": [
+        "Prose",
+        "Media",
+        "Page link"
+       ]
+      },
+      {
+       "label": "Article, page 2",
+       "ref": "article-2",
+       "components": [
+        "Prose",
+        "Callout",
+        "Page link"
+       ]
+      }
+     ],
+     "thinking": "Where does this end?",
+     "feeling": 4,
+     "pain": [
+      "Long pages with no clear next step"
+     ],
+     "opportunities": [
+      "Short pages with a Next and Previous link"
+     ]
+    }
+   ]
+  }
+ ]
+}

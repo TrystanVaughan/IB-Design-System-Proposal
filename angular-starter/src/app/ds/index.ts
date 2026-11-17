@@ -25,6 +25,7 @@ export { DsStatus } from './status';
 export { DsCallout } from './callout';
 export { DsStat } from './stat';
 export { DsEmptyState } from './empty-state';
+export { DsProse } from './prose';
 export { DsSectionHeading } from './section-heading';
 export { DsSearchField } from './search-field';
 export { DsNavItem } from './nav-item';

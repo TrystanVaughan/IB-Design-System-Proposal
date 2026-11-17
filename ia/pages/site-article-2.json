@@ -1,0 +1,94 @@
+{
+  "id": "site-article-2",
+  "title": "Learning hub site 5 of 5: Article, page 2",
+  "purpose": "The second page of the guide, with a way back to the first page and to the catalogue.",
+  "root": {
+    "layout": "stack",
+    "gap": "none",
+    "children": [
+      {
+        "component": "App header",
+        "props": {
+          "Variant": "Programme",
+          "Product name": "Learning hub",
+          "Show user name": false,
+          "Show utility bar": true,
+          "Show section tabs": true,
+          "Name opens menu": true,
+          "Name state": "Default"
+        },
+        "to": "site-menu",
+        "on": ".ds-ah__namebtn"
+      },
+      {
+        "layout": "stack",
+        "gap": "lg",
+        "role": "main",
+        "children": [
+          {
+            "component": "Page header",
+            "props": {
+              "Title": "Planning a unit of inquiry",
+              "Intro": "Part 2 of 2: check that students have understood.",
+              "Show breadcrumb": true,
+              "Show last reviewed": true,
+              "Show action": false
+            }
+          },
+          {
+            "component": "Prose",
+            "props": {
+              "Heading": "Check understanding early",
+              "Body 1": "Ask students to explain the big idea using an example you have not used. A short written answer after the first lesson shows you where to spend the next one.",
+              "Body 2": "Return the answers with one question each, not a grade. The aim is to move thinking forward."
+            }
+          },
+          {
+            "component": "Callout",
+            "props": {
+              "Variant": "Caution",
+              "Body": "Do not wait for the end of the unit to find out that the big idea was not understood."
+            }
+          },
+          {
+            "component": "Prose",
+            "props": {
+              "Heading": "Plan the next unit",
+              "Body 1": "Keep the evidence you gathered. It will tell you which big ideas need more time when you plan the next unit.",
+              "Show second paragraph": false
+            }
+          },
+          {
+            "layout": "stack",
+            "gap": "md",
+            "children": [
+              {
+                "component": "Page link",
+                "props": {
+                  "Direction": "Previous",
+                  "Title": "Part 1: Start with the big idea"
+                },
+                "to": "site-article-1"
+              },
+              {
+                "component": "Link",
+                "props": {
+                  "Label": "Back to teaching resources",
+                  "Size": "Default",
+                  "Trailing icon": false
+                },
+                "to": "site-catalogue"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "component": "Footer",
+        "props": {
+          "Layout": "Wide"
+        }
+      }
+    ]
+  }
+}

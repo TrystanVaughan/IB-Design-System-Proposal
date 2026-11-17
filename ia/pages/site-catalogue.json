@@ -1,0 +1,134 @@
+{
+  "id": "site-catalogue",
+  "title": "Learning hub site 3 of 5: Catalogue",
+  "purpose": "Resources can be searched; opening a card reads the article.",
+  "root": {
+    "layout": "stack",
+    "gap": "none",
+    "children": [
+      {
+        "component": "App header",
+        "props": {
+          "Variant": "Programme",
+          "Product name": "Learning hub",
+          "Show user name": false,
+          "Show utility bar": true,
+          "Show section tabs": true,
+          "Name opens menu": true,
+          "Name state": "Default"
+        },
+        "to": "site-menu",
+        "on": ".ds-ah__namebtn"
+      },
+      {
+        "layout": "stack",
+        "gap": "lg",
+        "role": "main",
+        "children": [
+          {
+            "component": "Page header",
+            "props": {
+              "Title": "Teaching resources",
+              "Intro": "126 guides, examples and templates. Filter by type or search by keyword.",
+              "Show breadcrumb": true,
+              "Show last reviewed": false,
+              "Show action": false
+            }
+          },
+          {
+            "component": "Search field",
+            "props": {
+              "Text": "Search teaching resources",
+              "Show shortcut": false
+            }
+          },
+          {
+            "layout": "grid",
+            "columns": 3,
+            "gap": "md",
+            "label": "Resources",
+            "role": "group",
+            "children": [
+              {
+                "component": "Resource card",
+                "props": {
+                  "Title": "Planning a unit of inquiry",
+                  "Description": "A step-by-step guide to planning, with a worked example from a Grade 6 science unit.",
+                  "Show new tag": true,
+                  "Show tags": true,
+                  "Show type tag": false
+                },
+                "to": "site-article-1"
+              },
+              {
+                "component": "Resource card",
+                "props": {
+                  "Title": "Assessing conceptual understanding",
+                  "Description": "How to design tasks that show what students understand, not only what they recall.",
+                  "Show new tag": false,
+                  "Show tags": true,
+                  "Show type tag": false
+                }
+              },
+              {
+                "component": "Resource card",
+                "props": {
+                  "Title": "Supporting multilingual learners",
+                  "Description": "Practical routines for classrooms where students learn in more than one language.",
+                  "Show new tag": false,
+                  "Show tags": true,
+                  "Show type tag": false
+                }
+              },
+              {
+                "component": "Resource card",
+                "props": {
+                  "Title": "Planning a unit of inquiry",
+                  "Description": "A step-by-step guide to planning, with a worked example from a Grade 6 science unit.",
+                  "Show new tag": true,
+                  "Show tags": true,
+                  "Show type tag": false
+                },
+                "to": "site-article-1"
+              },
+              {
+                "component": "Resource card",
+                "props": {
+                  "Title": "Assessing conceptual understanding",
+                  "Description": "How to design tasks that show what students understand, not only what they recall.",
+                  "Show new tag": false,
+                  "Show tags": true,
+                  "Show type tag": false
+                }
+              },
+              {
+                "component": "Resource card",
+                "props": {
+                  "Title": "Supporting multilingual learners",
+                  "Description": "Practical routines for classrooms where students learn in more than one language.",
+                  "Show new tag": false,
+                  "Show tags": true,
+                  "Show type tag": false
+                }
+              }
+            ]
+          },
+          {
+            "component": "Pagination",
+            "props": {
+              "Variant": "Pages",
+              "Position": "Start",
+              "Summary": "Showing 1 to 6 of 126 resources"
+            }
+          }
+        ]
+      },
+      {
+        "component": "Footer",
+        "props": {
+          "Layout": "Wide"
+        }
+      }
+    ]
+  }
+}

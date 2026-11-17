@@ -1,0 +1,14 @@
+flowchart TD
+  home["Home<br/>#/site-home"]
+  menu{{"Mega menu<br/>#/site-menu"}}
+  catalogue["Teaching resources<br/>#/site-catalogue"]
+  article_1["Article, page 1<br/>#/site-article-1"]
+  article_2["Article, page 2<br/>#/site-article-2"]
+  home --> menu
+  home --> catalogue
+  catalogue --> article_1
+  catalogue --> article_2
+  home -.-> menu
+  menu -.-> catalogue
+  catalogue -.-> article_1
+  article_1 -.-> article_2

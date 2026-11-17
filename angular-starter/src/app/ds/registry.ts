@@ -26,6 +26,7 @@ import { DsStatus } from './status';
 import { DsCallout } from './callout';
 import { DsStat } from './stat';
 import { DsEmptyState } from './empty-state';
+import { DsProse } from './prose';
 import { DsSectionHeading } from './section-heading';
 import { DsSearchField } from './search-field';
 import { DsNavItem } from './nav-item';
@@ -114,6 +115,7 @@ export const DS_COMPONENTS: Record<string, DsEntry> = {
   "Callout": { type: DsCallout, inputs: {"Variant": "variant", "Body": "body", "Show icon": "showIcon"} },
   "Stat": { type: DsStat, inputs: {"Trend": "trend", "Label": "label", "Value": "value"} },
   "Empty state": { type: DsEmptyState, inputs: {"Title": "title", "Body": "body", "Show icon": "showIcon", "Show action": "showAction", "Action label": "actionLabel"} },
+  "Prose": { type: DsProse, inputs: {"Heading": "heading", "Show heading": "showHeading", "Body 1": "body1", "Body 2": "body2", "Show second paragraph": "showSecondParagraph"} },
   "Section heading": { type: DsSectionHeading, inputs: {"Link": "link", "Title": "title"} },
   "Search field": { type: DsSearchField, inputs: {"Size": "size", "Text": "text", "Shortcut": "shortcut", "Show shortcut": "showShortcut"} },
   "Nav item": { type: DsNavItem, inputs: {"Style": "style", "Label": "label", "Show count": "showCount", "Count": "count", "Show chevron": "showChevron", "Show icon": "showIcon"} },

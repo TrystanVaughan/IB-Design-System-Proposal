@@ -10,7 +10,8 @@ import json, os, sys, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sysj = {c['name']: c for c in json.load(open(os.path.join(ROOT, 'dist', 'system.json')))['components']}
 errs = []
-NAVIGABLE = {'Button', 'Link', 'Nav card', 'Page link'}
+NAVIGABLE = {'Button', 'Link', 'Nav card', 'Page link', 'Resource card'}
+COMPOSITE = {'App header', 'Mega menu'}  # navigate only through an inner element named by 'on'
 LINKS = []  # (path, target)
 
 def walk(n, path):
@@ -18,7 +19,8 @@ def walk(n, path):
         c = sysj.get(n['component'])
         if not c: errs.append(f"{path}: unknown component '{n['component']}'"); return
         if 'to' in n:
-            if n['component'] not in NAVIGABLE: errs.append(f"{path}: '{n['component']}' cannot navigate; 'to' is only for {', '.join(sorted(NAVIGABLE))}")
+            if n['component'] in COMPOSITE and not n.get('on'): errs.append(f"{path}: '{n['component']}' needs 'on' (the inner element that navigates)")
+            elif n['component'] not in NAVIGABLE | COMPOSITE: errs.append(f"{path}: '{n['component']}' cannot navigate; 'to' is only for {', '.join(sorted(NAVIGABLE | COMPOSITE))}")
             LINKS.append((path, n['to']))
         for k, v in (n.get('props') or {}).items():
             p = c['props'].get(k)
