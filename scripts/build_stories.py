@@ -186,7 +186,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):
         fp = os.path.join(OUT, f)
-        if f.endswith('.stories.ts') and open(fp).readline().startswith('// Generated'): os.remove(fp)   # hand-written stories (ia-pages) stay
+        if f.endswith('.stories.ts') and open(fp).readline().startswith('// Generated'): os.remove(fp)   # hand-written stories stay
     for name, spec in REGISTRY.items():
         c = by[name]
         fn = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-') + '.stories.ts'

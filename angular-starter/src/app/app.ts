@@ -24,7 +24,7 @@ interface Resource { id: number; title: string; type: string; subject: string; u
 })
 export class App {
   /** Worked example (docs/examples/process): a page assembled from ia/pages/saved-resources.json alone. */
-  iaPage = computed(() => IA_PAGES[this.route().replace('#/', '')]);
+  iaPage = computed(() => IA_PAGES[this.route().replace(/^#\/?/, '')]);
   route = signal(typeof location === 'undefined' ? '' : location.hash);
   onHash() { this.route.set(location.hash); }
   subjects = ['All subjects', 'Mathematics', 'Science', 'Languages', 'Humanities', 'Arts', 'Technology'];
@@ -69,7 +69,12 @@ export class App {
 
   columns = [{ label: 'Title', kind: 'two-line' as const, sortable: true }, { label: 'Type', width: 120 }, { label: 'Subject', width: 160 }, { label: 'Updated', width: 140, sortable: true }, { label: 'Actions', width: 72, kind: 'action' as const }];
   tableRows = computed(() => this.rows().map((r) => [[r.title, r.detail], r.type, r.subject, r.updated, null]));
-  openRowMenu(i: number) { const row = this.rows()[i]; if (row) this.openMenu(document.activeElement as HTMLElement, row); }
+  openRowMenu(i: number) {
+    const row = this.rows()[i]; if (!row) return;
+    // Anchor to the row's own trigger. Do not trust document.activeElement: a click may not move focus (Safari, embedded frames), so it can still be <body> or the previously opened trigger.
+    const btn = document.querySelectorAll<HTMLElement>('table.ds-tbl tbody tr')[i]?.querySelector<HTMLElement>('[aria-label^="Actions for"]') ?? (document.activeElement as HTMLElement | null);
+    if (btn) this.openMenu(btn as HTMLElement, row);
+  }
   openMenu(el: HTMLElement, row: Resource) {
     this.menuRow.set(row);
     this.trigger = el; const r = el.getBoundingClientRect();

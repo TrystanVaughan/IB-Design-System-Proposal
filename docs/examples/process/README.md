@@ -8,7 +8,7 @@ Four builds that show the intended process. In each, a page is one JSON file in 
 | IA pages | `saved-resources.json` | `mark-response.json` | `editorial-queue`, `-edit`, `-review`, `-signoff` (four files) | `site-home`, `-menu`, `-catalogue`, `-article-1`, `-article-2` |
 | New component | none | **Mark entry** (Forms), designed in Figma mid-process | none: 15 existing components. Text input and Textarea gained properties | **Prose** (Content): article text in a 640px column, added mid-process |
 | Figma | page 13, `saved-resources/` | page 13, `mark-response/` | page 13, `journey/`: four linked frames with a prototype flow, dark, tablet | page 13, `site/`: five linked frames with a prototype flow, plus dark |
-| App routes | `#/saved-resources` | `#/mark-response` | `#/editorial-queue` to `#/editorial-signoff`, linked | `#/site-home` to `#/site-article-2`, linked |
+| App routes | `#saved-resources` | `#mark-response` | `#editorial-queue` to `#editorial-signoff`, linked | `#site-home` to `#site-article-2`, linked |
 
 1. **Brief and plan.** Claude turns the brief into an IA map and a journey map (`scripts/planmaps.py`; outputs sit in `*-plan/`).
 2. **Design in Figma.** Claude generates the page from the IA JSON using existing components and variables. The designer reviews and edits.

@@ -15,6 +15,6 @@ Figma (components, tokens)
 - **Names are Figma's.** `"component": "Resource card"`, `"props": { "Show new tag": true }`. The renderer maps each Figma property to the component input.
 - **Layout nodes** are `stack`, `row` or `grid`, with `gap` (a `--spacing-stack-*` token), optional `role` and `label`.
 - **Validation:** `python3 scripts/validate_ia.py` rejects unknown components, unknown properties, variant values that are not options, and landmark roles without a label. It also writes `src/app/ia/pages.ts`.
-- **Viewing:** Storybook, Pages / IA pages.
+- **Viewing:** the starter app, at `#<page-id>` (for example `#site-home`). IA pages are not in Storybook, which documents components only.
 
 Limits today: components carry sample content in their templates (nav links, chip labels, breadcrumb), so a page can set Figma properties and text properties but not supply lists. Projecting real content into components is the next step.

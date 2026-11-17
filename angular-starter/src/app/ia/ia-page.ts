@@ -45,7 +45,7 @@ export class IaPage {
   /** Navigate to another IA page (the app routes are the page ids). */
   go(to: string, e?: Event, on?: string) {
     if (on && !(e?.target as Element | null)?.closest(on)) return; // only the named inner element navigates (e.g. a header's name button)
-    location.hash = '#/' + to; window.scrollTo(0, 0);
+    location.hash = '#' + to; window.scrollTo(0, 0);
   }
 
   entry(n: IaComponentNode) {

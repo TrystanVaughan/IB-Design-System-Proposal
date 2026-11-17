@@ -36,6 +36,7 @@ bash tools/figma-audit/runall.sh          # must print FIDELITY PASS (0 diffs vs
 5. **Tests.**
    - Axe: `cd tests/a11y && ONLY='<story-id regex>' python3 stories.py` (full run is long; run in chunks). Exemptions live in the `EXEMPT` dict with a reason.
    - Starter: `npx ng build`, serve `angular-starter/dist/angular-starter/browser` on port 8770, then `python3 angular-starter/tests/starter.py` (behaviour) and `python3 angular-starter/tests/dialogs.py` (Kendo dialog geometry against Figma).
+   - Layout and embedding regressions: `python3 angular-starter/tests/layout.py` (header and footer span the page, nothing scrolls sideways, row menus anchor to the clicked trigger, plain `#page-id` deep links). Run it before every publish of the live site.
    - Storybook static build is served on port 8771 for the audit and axe.
 6. **Commit** only when the user confirms. Commit messages end with the Co-Authored-By and Claude-Session lines.
 
@@ -58,3 +59,5 @@ bash tools/figma-audit/runall.sh          # must print FIDELITY PASS (0 diffs vs
 ## Where to read more
 
 `README.md` (package map), `CONTRIBUTING.md` (checklists and definition of done), `docs/FIDELITY.md` (what the audit covers), `docs/KENDO.md` (component to Kendo mapping), `docs/MARKUP.md` (reference markup), `docs/VERIFICATION.md` (what was tested), `FOUNDATIONS.md`, `CONTRAST.md`.
+- Published artifacts run in a sandboxed frame. The live site must use relative asset URLs (`<base href="./">`, not `/`), plain `#page-id` hashes (the frame drops `#/path`), and must never assume a click moves focus: anchor popups to the clicked element, not `document.activeElement`.
+- Do not hand-write IA pages into Storybook. Storybook documents components only; IA pages are viewed in the starter app (`#<page-id>`).

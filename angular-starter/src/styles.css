@@ -1168,3 +1168,12 @@ kendo-buttongroup.ds-seg.k-button-group > button.k-button { width: auto; min-wid
 .ds-page-link--next .ds-page-link__title { text-align: right; }
 .ia-row[data-justify=end] { justify-content: flex-end; }
 .ia-row[data-justify=between] { justify-content: space-between; }
+
+/* Page chrome spans the viewport; content stays on the 1194 measure. */
+.ds-fluid .ia-stack[role="main"] { width: 100%; max-width: 1194px; margin-inline: auto; box-sizing: border-box; }
+@media (min-width: 1195px) {
+  .ds-fluid .ds-ah, .ds-fluid .ds-footer { padding-inline: calc((100% - 1194px) / 2 + 32px); }
+}
+/* Table: the -1px border overlap must not create a 1px horizontal scrollbar. */
+.ds-fluid .ds-tbl { width: calc(100% + 1px); margin: -1px 0 0 -1px; }
+.ds-fluid .ia-columns .ds-section-heading { width: 100%; max-width: 100%; box-sizing: border-box; }
