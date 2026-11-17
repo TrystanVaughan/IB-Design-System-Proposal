@@ -1,0 +1,141 @@
+{
+ "title": "Saved resources (small example)",
+ "ia": {
+  "nodes": [
+   {
+    "id": "home",
+    "title": "Educator network home",
+    "route": "/",
+    "type": "page",
+    "roles": [
+     "Educator"
+    ],
+    "components": [
+     "App header",
+     "Footer"
+    ]
+   },
+   {
+    "id": "library",
+    "title": "Resource library",
+    "route": "/library",
+    "type": "page",
+    "parent": "home",
+    "roles": [
+     "Educator"
+    ],
+    "components": [
+     "Search field",
+     "Resource card",
+     "Pagination"
+    ]
+   },
+   {
+    "id": "saved",
+    "title": "Saved resources (new page)",
+    "route": "/saved",
+    "type": "page",
+    "parent": "home",
+    "roles": [
+     "Educator"
+    ],
+    "components": [
+     "Page header",
+     "Alert",
+     "Section heading",
+     "Resource card",
+     "Pagination"
+    ]
+   },
+   {
+    "id": "resource",
+    "title": "Resource",
+    "route": "/library/:id",
+    "type": "page",
+    "parent": "library",
+    "roles": [
+     "Educator"
+    ],
+    "components": [
+     "Breadcrumb",
+     "File attachment row"
+    ]
+   }
+  ]
+ },
+ "journeys": [
+  {
+   "name": "Return to a saved resource",
+   "persona": "Educator",
+   "goal": "Find a resource I saved last week and open it",
+   "stages": [
+    {
+     "name": "Arrive",
+     "goal": "Reach the saved list",
+     "actions": [
+      "Open Saved resources from the header"
+     ],
+     "touchpoints": [
+      {
+       "label": "Educator network home",
+       "ref": "home",
+       "components": [
+        "App header"
+       ]
+      }
+     ],
+     "thinking": "Where did I put that worksheet?",
+     "feeling": 3,
+     "pain": [
+      "Saved items are only reachable by searching again"
+     ],
+     "opportunities": [
+      "A Saved resources page one click from the header"
+     ]
+    },
+    {
+     "name": "Scan",
+     "goal": "Recognise the right resource",
+     "actions": [
+      "Scan titles and file info",
+      "Notice the update notice"
+     ],
+     "touchpoints": [
+      {
+       "label": "Saved resources",
+       "ref": "saved",
+       "components": [
+        "Alert",
+        "Resource card"
+       ]
+      }
+     ],
+     "thinking": "Has this changed since I saved it?",
+     "feeling": 4,
+     "pain": [],
+     "opportunities": []
+    },
+    {
+     "name": "Use",
+     "goal": "Open or remove it",
+     "actions": [
+      "Open the resource"
+     ],
+     "touchpoints": [
+      {
+       "label": "Resource",
+       "ref": "resource",
+       "components": [
+        "File attachment row"
+       ]
+      }
+     ],
+     "thinking": "I have what I need.",
+     "feeling": 5,
+     "pain": [],
+     "opportunities": []
+    }
+   ]
+  }
+ ]
+}

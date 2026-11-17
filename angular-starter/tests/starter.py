@@ -50,6 +50,8 @@ with sync_playwright() as p:
         pg.evaluate(f"document.documentElement.setAttribute('data-theme','{th}')"); pg.wait_for_timeout(300)
         c = pg.evaluate("(()=>{const s=getComputedStyle(document.body);return [s.backgroundColor,s.color]})()")
         check(f'{th}: page colours come from the tokens (bg {c[0]}, text {c[1]})', c[0] != c[1])
+    pg.evaluate("document.documentElement.removeAttribute('data-theme')"); pg.goto(B + '#/saved-resources'); pg.wait_for_selector('ia-page'); pg.wait_for_timeout(300)
+    check('Saved resources route renders the IA page: heading, 3 resource cards, one main landmark', pg.locator('ia-page h1').inner_text().strip() == 'Saved resources' and pg.locator('ia-page .ds-rcard').count() == 3 and pg.locator('ia-page [role=main]').count() == 1)
     pg.screenshot(path='tests/starter-dark.png')
     check('no page errors', not errs, str(errs[:2]))
     print(f"\n{sum(res)} of {len(res)} checks passed"); b.close()

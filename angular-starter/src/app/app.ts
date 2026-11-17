@@ -4,6 +4,8 @@ import { DsSelect } from './ds/select';
 import { DsTable } from './ds/table';
 import { DsFooter } from './ds/footer';
 import { DsAppHeader } from './ds/app-header';
+import { IaPage } from './ia/ia-page';
+import { IA_PAGES } from './ia/pages';
 import { Component, ElementRef, effect, signal, viewChild, computed } from '@angular/core';
 import { ButtonComponent } from '@progress/kendo-angular-buttons';
 import { DropDownListComponent } from '@progress/kendo-angular-dropdowns';
@@ -16,10 +18,15 @@ interface Resource { id: number; title: string; type: string; subject: string; u
 
 @Component({
   selector: 'app-root',
-  imports: [ButtonComponent, DropDownListComponent, DialogComponent, DialogActionsComponent, GridComponent, ColumnComponent, CellTemplateDirective, ContextMenuComponent, IconComponent, DsAlert, DsPageHeader, DsSelect, DsTable, DsFooter, DsAppHeader],
+  imports: [ButtonComponent, DropDownListComponent, DialogComponent, DialogActionsComponent, GridComponent, ColumnComponent, CellTemplateDirective, ContextMenuComponent, IconComponent, DsAlert, DsPageHeader, DsSelect, DsTable, DsFooter, DsAppHeader, IaPage],
   templateUrl: './app.html',
+  host: { '(window:hashchange)': 'onHash()' },
 })
 export class App {
+  /** Worked example (docs/examples/process): a page assembled from ia/pages/saved-resources.json alone. */
+  savedPage = IA_PAGES['saved-resources'];
+  route = signal(typeof location === 'undefined' ? '' : location.hash);
+  onHash() { this.route.set(location.hash); }
   subjects = ['All subjects', 'Mathematics', 'Science', 'Languages', 'Humanities', 'Arts', 'Technology'];
   sorts = ['Recently updated', 'Title A to Z', 'Subject'];
   subject = signal('All subjects');

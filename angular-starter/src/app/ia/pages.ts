@@ -108,5 +108,109 @@ export const IA_PAGES: Record<string, IaPageDef> = {
         }
       ]
     }
+  },
+  "saved-resources": {
+    "id": "saved-resources",
+    "title": "Saved resources",
+    "purpose": "Educators return to the resources they saved, see which have changed since, and open or remove them.",
+    "root": {
+      "layout": "stack",
+      "gap": "none",
+      "children": [
+        {
+          "component": "App header",
+          "props": {
+            "Variant": "Educator",
+            "Product name": "Educator network",
+            "Show utility bar": true
+          }
+        },
+        {
+          "layout": "stack",
+          "gap": "lg",
+          "role": "main",
+          "children": [
+            {
+              "component": "Page header",
+              "props": {
+                "Title": "Saved resources",
+                "Intro": "Everything you have saved from the resource library, newest first.",
+                "Show last reviewed": false,
+                "Show action": false,
+                "Show breadcrumb": false
+              }
+            },
+            {
+              "component": "Alert",
+              "props": {
+                "Variant": "Info",
+                "Message": "Two saved resources have been updated since you saved them.",
+                "Dismissible": false
+              },
+              "note": "Tells the educator something changed without interrupting the task"
+            },
+            {
+              "component": "Section heading",
+              "props": {
+                "Title": "Your saved resources",
+                "Link": "Off"
+              }
+            },
+            {
+              "layout": "grid",
+              "columns": 3,
+              "gap": "md",
+              "label": "Saved resources",
+              "role": "group",
+              "children": [
+                {
+                  "component": "Resource card",
+                  "props": {
+                    "Title": "Fractions and ratios: teacher guide",
+                    "Description": "Sequenced activities for building fluency with ratio reasoning.",
+                    "Show new tag": true,
+                    "Show file info": true,
+                    "File info": "PDF \u00b7 2.4 MB",
+                    "Show type tag": false
+                  }
+                },
+                {
+                  "component": "Resource card",
+                  "props": {
+                    "Title": "Investigating forces: practical worksheet",
+                    "Description": "A hands-on investigation with a recording sheet.",
+                    "Show file info": true,
+                    "File info": "PDF \u00b7 0.8 MB",
+                    "Show type tag": false
+                  }
+                },
+                {
+                  "component": "Resource card",
+                  "props": {
+                    "Title": "Reading across texts: classroom activities",
+                    "Description": "Comparing perspectives in two or more texts.",
+                    "Show type tag": false
+                  }
+                }
+              ]
+            },
+            {
+              "component": "Pagination",
+              "props": {
+                "Variant": "Pages",
+                "Position": "Start",
+                "Summary": "Showing 1 to 3 of 12 saved resources"
+              }
+            }
+          ]
+        },
+        {
+          "component": "Footer",
+          "props": {
+            "Layout": "Wide"
+          }
+        }
+      ]
+    }
   }
 };

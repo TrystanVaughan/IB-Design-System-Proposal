@@ -262,6 +262,9 @@ body { background: var(--color-bg-default); color: var(--color-text-default); fo
 .ia-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--ia-gap); }
 .ia-grid { display: grid; grid-template-columns: repeat(var(--ia-cols, 3), minmax(0, 1fr)); gap: var(--ia-gap); }
 .ia-stack[role="main"] { padding-inline: var(--spacing-inset-xl); max-width: 1194px; }
+.ds-fluid .ia-stack[role="main"] { padding-block: var(--spacing-section-sm); }
+.ds-fluid .ds-rcard { box-sizing: border-box; width: 100%; }
+.ds-fluid .ia-stack .k-notification, .ds-fluid .ia-stack .ds-pagination { width: 100%; }
 
 /* ===== parity-1 ===== */
 /* Callout */

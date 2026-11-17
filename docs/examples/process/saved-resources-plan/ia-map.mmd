@@ -1,0 +1,10 @@
+flowchart TD
+  home["Educator network home<br/>/"]
+  library["Resource library<br/>/library"]
+  saved["Saved resources (new page)<br/>/saved"]
+  resource["Resource<br/>/library/:id"]
+  home --> library
+  home --> saved
+  library --> resource
+  home -.-> saved
+  saved -.-> resource

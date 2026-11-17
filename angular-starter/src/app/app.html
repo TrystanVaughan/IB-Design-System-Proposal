@@ -1,3 +1,6 @@
+@if (route() === '#/saved-resources') {
+<div class="mx-auto max-w-[1194px]"><ia-page class="ds-fluid" [page]="savedPage" /></div>
+} @else {
 <div class="mx-auto max-w-[1194px]">
 <ds-app-header class="ds-fluid" variant="Educator" productName="Example Programme" [showUserName]="false" [showUtilityBar]="false" [navItems]="[]" (searchClick)="remember(); searchOpen.set(true)" />
 
@@ -24,6 +27,7 @@
 
 <ds-footer class="ds-fluid" layout="Wide" [linkGroups]="footerGroups" copyright="© 2026 Example Programme. All rights reserved." [legalLinks]="['Privacy', 'Accessibility statement', 'Cookies']" />
 </div>
+}
 
 <kendo-contextmenu #menu [items]="menuItems" (select)="onMenuSelect($event)" (popupClose)="onMenuClose()" />
 

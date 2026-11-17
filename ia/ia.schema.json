@@ -30,7 +30,7 @@
       "additionalProperties": false,
       "properties": {
         "layout": { "enum": ["stack", "row", "grid"], "description": "stack: vertical; row: horizontal, wraps; grid: equal columns." },
-        "gap": { "enum": ["xs", "sm", "md", "lg", "xl"], "description": "A --spacing-stack-* token." },
+        "gap": { "enum": ["none", "xs", "sm", "md", "lg", "xl"], "description": "A --spacing-stack-* token." },
         "columns": { "type": "integer", "minimum": 1, "maximum": 6 },
         "role": { "enum": ["banner", "main", "navigation", "contentinfo", "region", "group"] },
         "label": { "type": "string", "description": "Accessible name; required for role region, group and navigation." },

@@ -3,7 +3,7 @@ import { NgComponentOutlet, NgFor, NgIf, NgTemplateOutlet } from '@angular/commo
 import { DS_COMPONENTS } from '../ds/registry';
 
 export interface IaComponentNode { component: string; props?: Record<string, unknown>; note?: string }
-export interface IaLayoutNode { layout: 'stack' | 'row' | 'grid'; gap?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'; columns?: number; role?: string; label?: string; children: IaNode[] }
+export interface IaLayoutNode { layout: 'stack' | 'row' | 'grid'; gap?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'; columns?: number; role?: string; label?: string; children: IaNode[] }
 export type IaNode = IaComponentNode | IaLayoutNode;
 export interface IaPageDef { id: string; title: string; purpose?: string; root: IaLayoutNode }
 
@@ -18,7 +18,7 @@ export interface IaPageDef { id: string; title: string; purpose?: string; root: 
         <ng-container *ngComponentOutlet="entry(n).type; inputs: inputs(n)" />
       </ng-container>
       <ng-template #lay>
-        <div [class]="'ia-' + n.layout" [style.--ia-gap]="'var(--spacing-stack-' + (n.gap || 'md') + ')'" [style.--ia-cols]="n.columns || null"
+        <div [class]="'ia-' + n.layout" [style.--ia-gap]="n.gap === 'none' ? '0px' : 'var(--spacing-stack-' + (n.gap || 'md') + ')'" [style.--ia-cols]="n.columns || null"
              [attr.role]="n.role || null" [attr.aria-label]="n.label || null">
           <ng-container *ngFor="let c of n.children"><ng-container *ngTemplateOutlet="node; context: { $implicit: c }" /></ng-container>
         </div>
