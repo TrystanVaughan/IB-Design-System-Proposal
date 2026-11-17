@@ -121,7 +121,7 @@ COMPONENTS = [
   tokens=["bg/default", "bg/selected", "border/default", "border/selected", "radius/surface", "shadow/ambient", "shadow/edge", "shadow/key", "space/inset/lg", "space/stack/md", "text/brand", "text/default"],
   text_styles=["Overline", "Heading/4", "Body/Small"], tailwind="rounded-surface p-inset-lg shadow-1", kendo="kendo-card",
   a11y="Raised has a 1px edge (shadow/edge) so it stays visible in Dark."),
- dict(name="Table", group="Data display", figma_node="446:14207", variants=2,
+ dict(name="Table", group="Data display", figma_node="460:3003", variants=2,
   purpose="A data table: a header row of Table header cells over body rows of Table cells. Use it for records people compare, sort or act on. Left-align text and right-align numbers. Row actions sit in the last column as an Icon button. State=Empty replaces the rows with a Table empty block when nothing matches; say why and offer a way out.",
   props={"State": var("Default", "Empty")}, sizes_px=dict(width=880),
   tokens=["bg/default", "bg/muted", "border/default", "border/soft", "space/inset/md", "text/default", "text/subtle"],

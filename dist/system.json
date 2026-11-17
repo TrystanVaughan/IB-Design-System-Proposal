@@ -2858,7 +2858,7 @@
   {
    "name": "Table",
    "group": "Data display",
-   "figma_node": "446:14207",
+   "figma_node": "460:3003",
    "variants": 2,
    "purpose": "A data table: a header row of Table header cells over body rows of Table cells. Use it for records people compare, sort or act on. Left-align text and right-align numbers. Row actions sit in the last column as an Icon button. State=Empty replaces the rows with a Table empty block when nothing matches; say why and offer a way out.",
    "props": {

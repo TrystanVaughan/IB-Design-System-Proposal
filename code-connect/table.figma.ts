@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/IB-Design-System-Proposal?node-id=446-14207
+// url=https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/IB-Design-System-Proposal?node-id=460-3003
 // source=angular-starter/src/app/ds/table.ts
 // component=DsTable
 import figma from 'figma'

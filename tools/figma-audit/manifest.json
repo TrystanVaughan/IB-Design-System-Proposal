@@ -3113,7 +3113,7 @@
  {
   "id": "data-display-table--default",
   "component": "Table",
-  "node": "446:14207",
+  "node": "460:3003",
   "story": "Default",
   "props": {
    "State": "Default"
@@ -3122,7 +3122,7 @@
  {
   "id": "data-display-table--empty",
   "component": "Table",
-  "node": "446:14207",
+  "node": "460:3003",
   "story": "Empty",
   "props": {
    "State": "Empty"
