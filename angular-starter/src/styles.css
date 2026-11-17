@@ -333,6 +333,12 @@ body { background: var(--color-bg-default); color: var(--color-text-default); fo
 .k-button .k-button-text { display: inline-flex; align-items: center; justify-content: center; }
 .k-button-outline { border-color: var(--color-border-interactive); color: var(--color-text-default); }
 .k-button-outline:disabled, .k-button-outline.k-disabled { border-color: var(--color-action-disabled-border); color: var(--color-text-disabled); }
+/* Kendo fills an outline button with its on-base colour on hover, which our theme maps to near-black. The Figma Button states: Secondary and Tertiary use bg/hover on hover and bg/selected when pressed. */
+.k-button-outline:not(:disabled):not(.k-disabled):hover, .k-button.k-button-outline.k-hover { background-color: var(--color-bg-hover); border-color: var(--color-border-interactive); color: var(--color-text-default); }
+.k-button-outline:not(:disabled):not(.k-disabled):active, .k-button.k-button-outline.k-active { background-color: var(--color-bg-selected); border-color: var(--color-border-interactive); color: var(--color-text-default); }
+/* Kendo flat buttons draw hover and pressed as a currentColor overlay, with the background forced to none. Paint the same two surfaces on the overlay. */
+.k-button-flat.k-button-base:not(:disabled):not(.k-disabled):hover::before { background: var(--color-bg-hover); opacity: 1; }
+.k-button-flat.k-button-base:not(:disabled):not(.k-disabled):active::before { background: var(--color-bg-selected); opacity: 1; }
 /* ===== end parity-global ===== */
 
 /* ===== parity-forms ===== */

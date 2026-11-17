@@ -54,6 +54,10 @@ with sync_playwright() as p:
     check('Saved resources route renders the IA page: heading, 3 resource cards, one main landmark', pg.locator('ia-page h1').inner_text().strip() == 'Saved resources' and pg.locator('ia-page .ds-rcard').count() == 3 and pg.locator('ia-page [role=main]').count() == 1)
     pg.goto(B + '#mark-response'); pg.wait_for_selector('ia-page'); pg.wait_for_timeout(300)
     check('Mark a response route renders three Mark entry fields with their maximums', pg.locator('ia-page .ds-mark').count() == 3 and [t.strip() for t in pg.locator('.ds-mark__out').all_inner_texts()] == ['out of 2', 'out of 3', 'out of 1'] and 'A rectangular garden' in pg.locator('ia-page').inner_text() and pg.locator('ia-page .ds-card').count() == 3 and all(pg.locator('ia-page .ds-card').nth(i).bounding_box()['y'] - pg.locator('ia-page .ds-mark').nth(i).bounding_box()['y'] < 20 for i in range(3)))
+    pg.reload(); pg.wait_for_selector('ia-page'); pg.wait_for_timeout(500)  # a dialog from an earlier check can leave its overlay open
+    sec = pg.locator('ia-page button.k-button-outline', has_text='Back to queue'); sec.wait_for(); sec.scroll_into_view_if_needed(); bb = sec.bounding_box(); pg.wait_for_timeout(500); bb = sec.bounding_box(); pg.mouse.move(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2, steps=5); pg.wait_for_timeout(600)
+    hv = sec.evaluate("e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.color]}"); pg.mouse.move(0, 0)
+    check('Secondary button hover uses the light hover surface, not black', hv[0] == 'rgb(242, 242, 242)' and hv[1] == 'rgb(23, 23, 23)', str(hv))
     pg.goto(B + '#mark-response-error'); pg.wait_for_selector('ia-page'); pg.wait_for_timeout(300)
     check('Out-of-range mark: field is invalid and the page alert says what is allowed', pg.locator('ia-page .ds-mark input[aria-invalid=true]').count() == 1 and 'whole number from 0 to 3' in pg.locator('ia-page').inner_text())
     pg.goto(B + '#saved-resources-empty'); pg.wait_for_selector('ia-page'); pg.wait_for_timeout(300)
