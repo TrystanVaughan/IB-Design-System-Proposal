@@ -452,10 +452,17 @@ export const IA_PAGES: Record<string, IaPageDef> = {
           "role": "main",
           "children": [
             {
+              "component": "Breadcrumb",
+              "props": {
+                "Levels": "3",
+                "Current page": "Response 14"
+              }
+            },
+            {
               "component": "Page header",
               "props": {
-                "Title": "Mark response 14 of 40",
-                "Intro": "Paper 2, question 3. Award marks for each part, then save and move to the next response.",
+                "Title": "Paper 2, question 3",
+                "Intro": "Candidate 1042. Response 14 of 40. Read each part and the response, then record a mark against the scheme.",
                 "Show breadcrumb": false,
                 "Show last reviewed": false,
                 "Show action": false
@@ -465,7 +472,7 @@ export const IA_PAGES: Record<string, IaPageDef> = {
               "component": "Alert",
               "props": {
                 "Variant": "Error",
-                "Message": "Question 3b has a mark of 5 but is worth 3. Enter a whole number from 0 to 3.",
+                "Message": "Part (b) has a mark of 5 but is worth 3. Enter a whole number from 0 to 3.",
                 "Dismissible": false
               }
             },
@@ -478,86 +485,160 @@ export const IA_PAGES: Record<string, IaPageDef> = {
               }
             },
             {
-              "component": "Callout",
-              "props": {
-                "Variant": "Key point",
-                "Body": "Award a mark for each correct step shown, even where the final answer is wrong."
-              }
-            },
-            {
-              "component": "Section heading",
-              "props": {
-                "Title": "Marks for this response",
-                "Link": "Off"
-              }
-            },
-            {
-              "layout": "grid",
-              "columns": 3,
+              "layout": "stack",
               "gap": "md",
-              "label": "Marks for each part",
-              "role": "group",
               "children": [
                 {
-                  "component": "Mark entry",
+                  "component": "Section heading",
                   "props": {
-                    "Label": "Question 3a",
-                    "Help text": "Award whole marks only.",
-                    "Max marks": "2",
-                    "Value": "Filled",
-                    "Mark": "2"
+                    "Title": "The question",
+                    "Link": "Off"
                   }
                 },
                 {
-                  "component": "Mark entry",
+                  "component": "Prose",
                   "props": {
-                    "Label": "Question 3b",
-                    "Help text": "Award whole marks only.",
-                    "Max marks": "3",
-                    "Value": "Filled",
-                    "Mark": "5",
-                    "State": "Error",
-                    "Error message": "Enter a whole number from 0 to 3."
-                  }
-                },
-                {
-                  "component": "Mark entry",
-                  "props": {
-                    "Label": "Question 3c",
-                    "Help text": "Award whole marks only.",
-                    "Max marks": "1",
-                    "Value": "Empty"
+                    "Show heading": false,
+                    "Body 1": "A rectangular garden has an area of 24 m\u00b2. Its length is 2 m more than its width, x metres.",
+                    "Show second paragraph": false
                   }
                 }
               ]
             },
             {
-              "component": "Textarea",
-              "props": {
-                "Label": "Marker note",
-                "Help text": "Visible to moderators.",
-                "Show optional": true
-              }
-            },
-            {
-              "layout": "row",
+              "layout": "stack",
               "gap": "md",
               "children": [
                 {
-                  "component": "Button",
+                  "component": "Section heading",
                   "props": {
-                    "Variant": "Primary",
-                    "Label": "Save and next",
-                    "Size": "MD"
+                    "Title": "Candidate response and marks",
+                    "Link": "Off"
                   }
                 },
                 {
-                  "component": "Button",
+                  "layout": "columns",
+                  "widths": [
+                    640,
+                    420
+                  ],
+                  "gap": "xl",
+                  "children": [
+                    {
+                      "component": "Card",
+                      "props": {
+                        "Variant": "Outlined",
+                        "Eyebrow": "Part (a) \u00b7 2 marks \u00b7 Candidate response",
+                        "Title": "x(x + 2) = 24, so x\u00b2 + 2x = 24 and x\u00b2 + 2x \u2212 24 = 0.",
+                        "Body": "Question: Show that x\u00b2 + 2x \u2212 24 = 0."
+                      }
+                    },
+                    {
+                      "component": "Mark entry",
+                      "props": {
+                        "Label": "Mark for part (a)",
+                        "Help text": "1 mark for a correct area equation. 1 mark for rearranging to x\u00b2 + 2x \u2212 24 = 0.",
+                        "Max marks": "2",
+                        "Value": "Filled",
+                        "Mark": "2"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "layout": "columns",
+                  "widths": [
+                    640,
+                    420
+                  ],
+                  "gap": "xl",
+                  "children": [
+                    {
+                      "component": "Card",
+                      "props": {
+                        "Variant": "Outlined",
+                        "Eyebrow": "Part (b) \u00b7 3 marks \u00b7 Candidate response",
+                        "Title": "(x + 6)(x \u2212 4) = 0, so x = 4.",
+                        "Body": "Question: Solve the equation."
+                      }
+                    },
+                    {
+                      "component": "Mark entry",
+                      "props": {
+                        "Label": "Mark for part (b)",
+                        "Help text": "1 mark for factorising. 1 mark for both roots. 1 mark for rejecting x = \u22126.",
+                        "Max marks": "3",
+                        "Value": "Filled",
+                        "Mark": "5",
+                        "State": "Error",
+                        "Error message": "Enter a whole number from 0 to 3."
+                      }
+                    }
+                  ]
+                },
+                {
+                  "layout": "columns",
+                  "widths": [
+                    640,
+                    420
+                  ],
+                  "gap": "xl",
+                  "children": [
+                    {
+                      "component": "Card",
+                      "props": {
+                        "Variant": "Outlined",
+                        "Eyebrow": "Part (c) \u00b7 1 mark \u00b7 Candidate response",
+                        "Title": "6 m",
+                        "Body": "Question: State the length of the garden."
+                      }
+                    },
+                    {
+                      "component": "Mark entry",
+                      "props": {
+                        "Label": "Mark for part (c)",
+                        "Help text": "1 mark for a length of 6 m.",
+                        "Max marks": "1",
+                        "Value": "Empty"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "layout": "stack",
+              "gap": "md",
+              "children": [
+                {
+                  "component": "Textarea",
                   "props": {
-                    "Variant": "Secondary",
-                    "Label": "Back to queue",
-                    "Size": "MD"
+                    "Label": "Marker note",
+                    "Help text": "Visible to moderators.",
+                    "Show optional": true
                   }
+                },
+                {
+                  "layout": "row",
+                  "gap": "md",
+                  "children": [
+                    {
+                      "component": "Button",
+                      "props": {
+                        "Variant": "Primary",
+                        "Label": "Save and next",
+                        "Size": "MD"
+                      }
+                    },
+                    {
+                      "component": "Button",
+                      "props": {
+                        "Variant": "Secondary",
+                        "Label": "Back to queue",
+                        "Size": "MD"
+                      }
+                    }
+                  ]
                 }
               ]
             }
@@ -575,7 +656,7 @@ export const IA_PAGES: Record<string, IaPageDef> = {
   "mark-response": {
     "id": "mark-response",
     "title": "Mark a response",
-    "purpose": "A marker records a whole-number mark for each part of one question, adds an optional note and moves to the next response.",
+    "purpose": "A marker reads each part of the question with the candidate's response, records a whole-number mark against the scheme, adds an optional note and moves on.",
     "root": {
       "layout": "stack",
       "gap": "none",
@@ -595,10 +676,17 @@ export const IA_PAGES: Record<string, IaPageDef> = {
           "role": "main",
           "children": [
             {
+              "component": "Breadcrumb",
+              "props": {
+                "Levels": "3",
+                "Current page": "Response 14"
+              }
+            },
+            {
               "component": "Page header",
               "props": {
-                "Title": "Mark response 14 of 40",
-                "Intro": "Paper 2, question 3. Award marks for each part, then save and move to the next response.",
+                "Title": "Paper 2, question 3",
+                "Intro": "Candidate 1042. Response 14 of 40. Read each part and the response, then record a mark against the scheme.",
                 "Show breadcrumb": false,
                 "Show last reviewed": false,
                 "Show action": false
@@ -613,84 +701,158 @@ export const IA_PAGES: Record<string, IaPageDef> = {
               }
             },
             {
-              "component": "Callout",
-              "props": {
-                "Variant": "Key point",
-                "Body": "Award a mark for each correct step shown, even where the final answer is wrong."
-              }
-            },
-            {
-              "component": "Section heading",
-              "props": {
-                "Title": "Marks for this response",
-                "Link": "Off"
-              }
-            },
-            {
-              "layout": "grid",
-              "columns": 3,
+              "layout": "stack",
               "gap": "md",
-              "label": "Marks for each part",
-              "role": "group",
               "children": [
                 {
-                  "component": "Mark entry",
+                  "component": "Section heading",
                   "props": {
-                    "Label": "Question 3a",
-                    "Help text": "Award whole marks only.",
-                    "Max marks": "2",
-                    "Value": "Filled",
-                    "Mark": "2"
+                    "Title": "The question",
+                    "Link": "Off"
                   }
                 },
                 {
-                  "component": "Mark entry",
+                  "component": "Prose",
                   "props": {
-                    "Label": "Question 3b",
-                    "Help text": "Award whole marks only.",
-                    "Max marks": "3",
-                    "Value": "Filled",
-                    "Mark": "1"
-                  }
-                },
-                {
-                  "component": "Mark entry",
-                  "props": {
-                    "Label": "Question 3c",
-                    "Help text": "Award whole marks only.",
-                    "Max marks": "1",
-                    "Value": "Empty"
+                    "Show heading": false,
+                    "Body 1": "A rectangular garden has an area of 24 m\u00b2. Its length is 2 m more than its width, x metres.",
+                    "Show second paragraph": false
                   }
                 }
               ]
             },
             {
-              "component": "Textarea",
-              "props": {
-                "Label": "Marker note",
-                "Help text": "Visible to moderators.",
-                "Show optional": true
-              }
-            },
-            {
-              "layout": "row",
+              "layout": "stack",
               "gap": "md",
               "children": [
                 {
-                  "component": "Button",
+                  "component": "Section heading",
                   "props": {
-                    "Variant": "Primary",
-                    "Label": "Save and next",
-                    "Size": "MD"
+                    "Title": "Candidate response and marks",
+                    "Link": "Off"
                   }
                 },
                 {
-                  "component": "Button",
+                  "layout": "columns",
+                  "widths": [
+                    640,
+                    420
+                  ],
+                  "gap": "xl",
+                  "children": [
+                    {
+                      "component": "Card",
+                      "props": {
+                        "Variant": "Outlined",
+                        "Eyebrow": "Part (a) \u00b7 2 marks \u00b7 Candidate response",
+                        "Title": "x(x + 2) = 24, so x\u00b2 + 2x = 24 and x\u00b2 + 2x \u2212 24 = 0.",
+                        "Body": "Question: Show that x\u00b2 + 2x \u2212 24 = 0."
+                      }
+                    },
+                    {
+                      "component": "Mark entry",
+                      "props": {
+                        "Label": "Mark for part (a)",
+                        "Help text": "1 mark for a correct area equation. 1 mark for rearranging to x\u00b2 + 2x \u2212 24 = 0.",
+                        "Max marks": "2",
+                        "Value": "Filled",
+                        "Mark": "2"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "layout": "columns",
+                  "widths": [
+                    640,
+                    420
+                  ],
+                  "gap": "xl",
+                  "children": [
+                    {
+                      "component": "Card",
+                      "props": {
+                        "Variant": "Outlined",
+                        "Eyebrow": "Part (b) \u00b7 3 marks \u00b7 Candidate response",
+                        "Title": "(x + 6)(x \u2212 4) = 0, so x = 4.",
+                        "Body": "Question: Solve the equation."
+                      }
+                    },
+                    {
+                      "component": "Mark entry",
+                      "props": {
+                        "Label": "Mark for part (b)",
+                        "Help text": "1 mark for factorising. 1 mark for both roots. 1 mark for rejecting x = \u22126.",
+                        "Max marks": "3",
+                        "Value": "Filled",
+                        "Mark": "1"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "layout": "columns",
+                  "widths": [
+                    640,
+                    420
+                  ],
+                  "gap": "xl",
+                  "children": [
+                    {
+                      "component": "Card",
+                      "props": {
+                        "Variant": "Outlined",
+                        "Eyebrow": "Part (c) \u00b7 1 mark \u00b7 Candidate response",
+                        "Title": "6 m",
+                        "Body": "Question: State the length of the garden."
+                      }
+                    },
+                    {
+                      "component": "Mark entry",
+                      "props": {
+                        "Label": "Mark for part (c)",
+                        "Help text": "1 mark for a length of 6 m.",
+                        "Max marks": "1",
+                        "Value": "Empty"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "layout": "stack",
+              "gap": "md",
+              "children": [
+                {
+                  "component": "Textarea",
                   "props": {
-                    "Variant": "Secondary",
-                    "Label": "Back to queue",
-                    "Size": "MD"
+                    "Label": "Marker note",
+                    "Help text": "Visible to moderators.",
+                    "Show optional": true
                   }
+                },
+                {
+                  "layout": "row",
+                  "gap": "md",
+                  "children": [
+                    {
+                      "component": "Button",
+                      "props": {
+                        "Variant": "Primary",
+                        "Label": "Save and next",
+                        "Size": "MD"
+                      }
+                    },
+                    {
+                      "component": "Button",
+                      "props": {
+                        "Variant": "Secondary",
+                        "Label": "Back to queue",
+                        "Size": "MD"
+                      }
+                    }
+                  ]
                 }
               ]
             }
@@ -970,8 +1132,8 @@ export const IA_PAGES: Record<string, IaPageDef> = {
   },
   "site-article-1": {
     "id": "site-article-1",
-    "title": "Learning hub site 4 of 5: Article, page 1",
-    "purpose": "The first page of a two-part guide, with a link to the next page.",
+    "title": "Learning hub site: Article, page 1",
+    "purpose": "A guide in two pages, with contents on the left, related resources on the right and a Next link.",
     "root": {
       "layout": "stack",
       "gap": "none",
@@ -996,55 +1158,180 @@ export const IA_PAGES: Record<string, IaPageDef> = {
           "role": "main",
           "children": [
             {
-              "component": "Page header",
+              "component": "Breadcrumb",
               "props": {
-                "Title": "Planning a unit of inquiry",
-                "Intro": "Part 1 of 2: start with the big idea, then work back to the learning.",
-                "Show breadcrumb": true,
-                "Show last reviewed": true,
-                "Show action": false
+                "Levels": "3",
+                "Current page": "Planning a unit of inquiry"
               }
             },
             {
-              "component": "Prose",
-              "props": {
-                "Heading": "Start with the big idea",
-                "Body 1": "A unit of inquiry begins with a statement of what students should come to understand. Write it as a sentence that could be true in more than one subject, then test it against the learning you want to see.",
-                "Body 2": "Keep the statement short enough that students can say it back in their own words by the end of the first week."
-              }
-            },
-            {
-              "component": "Media",
-              "props": {
-                "Type": "Image",
-                "Aspect": "16:9",
-                "Caption": "A planning board for a Grade 6 unit, with the big idea at the centre.",
-                "Show caption": true,
-                "Show credit": false
-              }
-            },
-            {
-              "component": "Callout",
-              "props": {
-                "Variant": "Example",
-                "Body": "Big idea: systems stay stable when the parts that sense change are connected to the parts that respond."
-              }
-            },
-            {
-              "component": "Prose",
-              "props": {
-                "Heading": "Work back to the learning",
-                "Body 1": "Once the idea is clear, list the evidence you would accept that a student understands it. Then choose the activities that give students a chance to produce that evidence.",
-                "Show second paragraph": false
-              }
-            },
-            {
-              "component": "Page link",
-              "props": {
-                "Direction": "Next",
-                "Title": "Part 2: Checking understanding"
-              },
-              "to": "site-article-2"
+              "layout": "columns",
+              "widths": [
+                200,
+                640,
+                240
+              ],
+              "gap": "xl",
+              "children": [
+                {
+                  "component": "Table of contents",
+                  "props": {
+                    "Layout": "Sidebar",
+                    "Expanded": "Yes",
+                    "Heading": "In this guide"
+                  },
+                  "content": {
+                    "entries": [
+                      {
+                        "t": "Planning a unit of inquiry",
+                        "l": 1,
+                        "cur": true
+                      },
+                      {
+                        "t": "Start with the big idea",
+                        "l": 2
+                      },
+                      {
+                        "t": "Work back to the learning",
+                        "l": 2
+                      },
+                      {
+                        "t": "Checking understanding",
+                        "l": 1,
+                        "cur": false
+                      },
+                      {
+                        "t": "Check understanding early",
+                        "l": 2
+                      },
+                      {
+                        "t": "Plan the next unit",
+                        "l": 2
+                      }
+                    ]
+                  }
+                },
+                {
+                  "layout": "stack",
+                  "gap": "lg",
+                  "children": [
+                    {
+                      "component": "Page header",
+                      "props": {
+                        "Title": "Planning a unit of inquiry",
+                        "Intro": "Part 1 of 2: start with the big idea, then work back to the learning.",
+                        "Show breadcrumb": false,
+                        "Show last reviewed": true,
+                        "Show action": false
+                      }
+                    },
+                    {
+                      "component": "Prose",
+                      "props": {
+                        "Heading": "Start with the big idea",
+                        "Body 1": "A unit of inquiry begins with a statement of what students should come to understand. Write it as a sentence that could be true in more than one subject, then test it against the learning you want to see.",
+                        "Body 2": "Keep the statement short enough that students can say it back in their own words by the end of the first week."
+                      }
+                    },
+                    {
+                      "component": "Media",
+                      "props": {
+                        "Type": "Image",
+                        "Aspect": "16:9",
+                        "Caption": "A planning board for a Grade 6 unit, with the big idea at the centre.",
+                        "Show caption": true,
+                        "Show credit": false
+                      }
+                    },
+                    {
+                      "component": "Callout",
+                      "props": {
+                        "Variant": "Example",
+                        "Body": "Big idea: systems stay stable when the parts that sense change are connected to the parts that respond."
+                      }
+                    },
+                    {
+                      "component": "Prose",
+                      "props": {
+                        "Heading": "Work back to the learning",
+                        "Body 1": "Once the idea is clear, list the evidence you would accept that a student understands it. Then choose the activities that give students a chance to produce that evidence.",
+                        "Show second paragraph": false
+                      }
+                    },
+                    {
+                      "layout": "row",
+                      "justify": "end",
+                      "gap": "md",
+                      "children": [
+                        {
+                          "component": "Page link",
+                          "props": {
+                            "Direction": "Next",
+                            "Title": "Checking understanding"
+                          },
+                          "to": "site-article-2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "layout": "stack",
+                  "gap": "md",
+                  "children": [
+                    {
+                      "component": "Section heading",
+                      "props": {
+                        "Title": "Related resources",
+                        "Link": "Off"
+                      }
+                    },
+                    {
+                      "component": "Resource card",
+                      "props": {
+                        "State": "Default",
+                        "Title": "Unit planner template",
+                        "Description": "A blank planner with prompts for each stage.",
+                        "Show new tag": false,
+                        "Show tags": true,
+                        "Show type tag": true,
+                        "Show file info": false
+                      }
+                    },
+                    {
+                      "component": "Resource card",
+                      "props": {
+                        "State": "Default",
+                        "Title": "Assessing conceptual understanding",
+                        "Description": "How to gather evidence of understanding.",
+                        "Show new tag": true,
+                        "Show tags": true,
+                        "Show type tag": true,
+                        "Show file info": false
+                      }
+                    },
+                    {
+                      "component": "Resource group card",
+                      "props": {
+                        "Expanded": "Yes",
+                        "State": "Default",
+                        "Show header": true,
+                        "Show description": true,
+                        "Title": "More on unit planning",
+                        "Description": "Guides in this series"
+                      },
+                      "content": {
+                        "links": [
+                          "Worked examples by subject",
+                          "Planning with colleagues",
+                          "Reviewing a unit"
+                        ],
+                        "linksHeading": ""
+                      }
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -1059,7 +1346,7 @@ export const IA_PAGES: Record<string, IaPageDef> = {
   },
   "site-article-2": {
     "id": "site-article-2",
-    "title": "Learning hub site 5 of 5: Article, page 2",
+    "title": "Learning hub site: Article, page 2",
     "purpose": "The second page of the guide, with a way back to the first page and to the catalogue.",
     "root": {
       "layout": "stack",
@@ -1085,58 +1372,177 @@ export const IA_PAGES: Record<string, IaPageDef> = {
           "role": "main",
           "children": [
             {
-              "component": "Page header",
+              "component": "Breadcrumb",
               "props": {
-                "Title": "Planning a unit of inquiry",
-                "Intro": "Part 2 of 2: check that students have understood.",
-                "Show breadcrumb": true,
-                "Show last reviewed": true,
-                "Show action": false
+                "Levels": "3",
+                "Current page": "Checking understanding"
               }
             },
             {
-              "component": "Prose",
-              "props": {
-                "Heading": "Check understanding early",
-                "Body 1": "Ask students to explain the big idea using an example you have not used. A short written answer after the first lesson shows you where to spend the next one.",
-                "Body 2": "Return the answers with one question each, not a grade. The aim is to move thinking forward."
-              }
-            },
-            {
-              "component": "Callout",
-              "props": {
-                "Variant": "Caution",
-                "Body": "Do not wait for the end of the unit to find out that the big idea was not understood."
-              }
-            },
-            {
-              "component": "Prose",
-              "props": {
-                "Heading": "Plan the next unit",
-                "Body 1": "Keep the evidence you gathered. It will tell you which big ideas need more time when you plan the next unit.",
-                "Show second paragraph": false
-              }
-            },
-            {
-              "layout": "stack",
-              "gap": "md",
+              "layout": "columns",
+              "widths": [
+                200,
+                640,
+                240
+              ],
+              "gap": "xl",
               "children": [
                 {
-                  "component": "Page link",
+                  "component": "Table of contents",
                   "props": {
-                    "Direction": "Previous",
-                    "Title": "Part 1: Start with the big idea"
+                    "Layout": "Sidebar",
+                    "Expanded": "Yes",
+                    "Heading": "In this guide"
                   },
-                  "to": "site-article-1"
+                  "content": {
+                    "entries": [
+                      {
+                        "t": "Planning a unit of inquiry",
+                        "l": 1,
+                        "cur": false
+                      },
+                      {
+                        "t": "Start with the big idea",
+                        "l": 2
+                      },
+                      {
+                        "t": "Work back to the learning",
+                        "l": 2
+                      },
+                      {
+                        "t": "Checking understanding",
+                        "l": 1,
+                        "cur": true
+                      },
+                      {
+                        "t": "Check understanding early",
+                        "l": 2
+                      },
+                      {
+                        "t": "Plan the next unit",
+                        "l": 2
+                      }
+                    ]
+                  }
                 },
                 {
-                  "component": "Link",
-                  "props": {
-                    "Label": "Back to teaching resources",
-                    "Size": "Default",
-                    "Trailing icon": false
-                  },
-                  "to": "site-catalogue"
+                  "layout": "stack",
+                  "gap": "lg",
+                  "children": [
+                    {
+                      "component": "Page header",
+                      "props": {
+                        "Title": "Checking understanding",
+                        "Intro": "Part 2 of 2: check that students have understood.",
+                        "Show breadcrumb": false,
+                        "Show last reviewed": true,
+                        "Show action": false
+                      }
+                    },
+                    {
+                      "component": "Prose",
+                      "props": {
+                        "Heading": "Check understanding early",
+                        "Body 1": "Ask students to explain the big idea using an example you have not used. A short written answer after the first lesson shows you where to spend the next one.",
+                        "Body 2": "Return the answers with one question each, not a grade. The aim is to move thinking forward."
+                      }
+                    },
+                    {
+                      "component": "Callout",
+                      "props": {
+                        "Variant": "Caution",
+                        "Body": "Do not wait for the end of the unit to find out that the big idea was not understood."
+                      }
+                    },
+                    {
+                      "component": "Prose",
+                      "props": {
+                        "Heading": "Plan the next unit",
+                        "Body 1": "Keep the evidence you gathered. It will tell you which big ideas need more time when you plan the next unit.",
+                        "Show second paragraph": false
+                      }
+                    },
+                    {
+                      "layout": "row",
+                      "justify": "between",
+                      "gap": "md",
+                      "children": [
+                        {
+                          "component": "Page link",
+                          "props": {
+                            "Direction": "Previous",
+                            "Title": "Planning a unit of inquiry"
+                          },
+                          "to": "site-article-1"
+                        },
+                        {
+                          "component": "Link",
+                          "props": {
+                            "Label": "Back to teaching resources",
+                            "Size": "Default",
+                            "Trailing icon": false
+                          },
+                          "to": "site-catalogue"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "layout": "stack",
+                  "gap": "md",
+                  "children": [
+                    {
+                      "component": "Section heading",
+                      "props": {
+                        "Title": "Related resources",
+                        "Link": "Off"
+                      }
+                    },
+                    {
+                      "component": "Resource card",
+                      "props": {
+                        "State": "Default",
+                        "Title": "Unit planner template",
+                        "Description": "A blank planner with prompts for each stage.",
+                        "Show new tag": false,
+                        "Show tags": true,
+                        "Show type tag": true,
+                        "Show file info": false
+                      }
+                    },
+                    {
+                      "component": "Resource card",
+                      "props": {
+                        "State": "Default",
+                        "Title": "Assessing conceptual understanding",
+                        "Description": "How to gather evidence of understanding.",
+                        "Show new tag": true,
+                        "Show tags": true,
+                        "Show type tag": true,
+                        "Show file info": false
+                      }
+                    },
+                    {
+                      "component": "Resource group card",
+                      "props": {
+                        "Expanded": "Yes",
+                        "State": "Default",
+                        "Show header": true,
+                        "Show description": true,
+                        "Title": "More on unit planning",
+                        "Description": "Guides in this series"
+                      },
+                      "content": {
+                        "links": [
+                          "Worked examples by subject",
+                          "Planning with colleagues",
+                          "Reviewing a unit"
+                        ],
+                        "linksHeading": ""
+                      }
+                    }
+                  ]
                 }
               ]
             }
@@ -1153,7 +1559,7 @@ export const IA_PAGES: Record<string, IaPageDef> = {
   },
   "site-catalogue": {
     "id": "site-catalogue",
-    "title": "Learning hub site 3 of 5: Catalogue",
+    "title": "Learning hub site: Catalogue",
     "purpose": "Resources can be searched; opening a card reads the article.",
     "root": {
       "layout": "stack",
@@ -1287,7 +1693,7 @@ export const IA_PAGES: Record<string, IaPageDef> = {
   },
   "site-home": {
     "id": "site-home",
-    "title": "Learning hub site 1 of 5: Home",
+    "title": "Learning hub site: Home",
     "purpose": "A visitor arrives on the home page, sees what is new and opens the menu or the catalogue.",
     "root": {
       "layout": "stack",
@@ -1438,8 +1844,8 @@ export const IA_PAGES: Record<string, IaPageDef> = {
   },
   "site-menu": {
     "id": "site-menu",
-    "title": "Learning hub site 2 of 5: Mega menu",
-    "purpose": "The menu is open; choosing a link goes to the catalogue.",
+    "title": "Learning hub site: Mega menu",
+    "purpose": "The menu opens over the home page, which is dimmed. A link goes to the catalogue; Escape or the dimmed page closes it.",
     "root": {
       "layout": "stack",
       "gap": "none",
@@ -1459,10 +1865,141 @@ export const IA_PAGES: Record<string, IaPageDef> = {
           "on": ".ds-ah__namebtn"
         },
         {
-          "layout": "stack",
-          "gap": "lg",
-          "role": "main",
+          "layout": "overlay",
+          "dismiss": "site-home",
           "children": [
+            {
+              "layout": "stack",
+              "gap": "none",
+              "children": [
+                {
+                  "layout": "stack",
+                  "gap": "lg",
+                  "role": "main",
+                  "children": [
+                    {
+                      "component": "Page header",
+                      "props": {
+                        "Title": "Learning hub",
+                        "Intro": "Guidance, examples and training for teachers and coordinators, written by practitioners.",
+                        "Show breadcrumb": false,
+                        "Show last reviewed": false,
+                        "Show action": false
+                      }
+                    },
+                    {
+                      "component": "Search field",
+                      "props": {
+                        "Text": "Search guidance and resources",
+                        "Show shortcut": false
+                      }
+                    },
+                    {
+                      "component": "Section heading",
+                      "props": {
+                        "Title": "New this month",
+                        "Link": "Off"
+                      }
+                    },
+                    {
+                      "layout": "grid",
+                      "columns": 3,
+                      "gap": "md",
+                      "label": "New resources",
+                      "role": "group",
+                      "children": [
+                        {
+                          "component": "Resource card",
+                          "props": {
+                            "Title": "Planning a unit of inquiry",
+                            "Description": "A step-by-step guide to planning, with a worked example from a Grade 6 science unit.",
+                            "Show new tag": true,
+                            "Show tags": true,
+                            "Show type tag": false
+                          },
+                          "to": "site-article-1"
+                        },
+                        {
+                          "component": "Resource card",
+                          "props": {
+                            "Title": "Assessing conceptual understanding",
+                            "Description": "How to design tasks that show what students understand, not only what they recall.",
+                            "Show new tag": false,
+                            "Show tags": true,
+                            "Show type tag": false
+                          },
+                          "to": "site-catalogue"
+                        },
+                        {
+                          "component": "Resource card",
+                          "props": {
+                            "Title": "Supporting multilingual learners",
+                            "Description": "Practical routines for classrooms where students learn in more than one language.",
+                            "Show new tag": false,
+                            "Show tags": true,
+                            "Show type tag": false
+                          },
+                          "to": "site-catalogue"
+                        }
+                      ]
+                    },
+                    {
+                      "component": "Section heading",
+                      "props": {
+                        "Title": "Browse by topic",
+                        "Link": "Off"
+                      }
+                    },
+                    {
+                      "layout": "grid",
+                      "columns": 3,
+                      "gap": "md",
+                      "label": "Topics",
+                      "role": "group",
+                      "children": [
+                        {
+                          "component": "Nav card",
+                          "props": {
+                            "Title": "Teaching",
+                            "Description": "Planning, pedagogy and classroom practice."
+                          },
+                          "to": "site-catalogue"
+                        },
+                        {
+                          "component": "Nav card",
+                          "props": {
+                            "Title": "Assessment",
+                            "Description": "Designing and moderating assessment."
+                          },
+                          "to": "site-catalogue"
+                        },
+                        {
+                          "component": "Nav card",
+                          "props": {
+                            "Title": "Support",
+                            "Description": "Help for students with different needs."
+                          },
+                          "to": "site-catalogue"
+                        }
+                      ]
+                    },
+                    {
+                      "component": "Callout",
+                      "props": {
+                        "Variant": "Key point",
+                        "Body": "Every guide has been reviewed by at least two teachers who use it in their own school."
+                      }
+                    }
+                  ]
+                },
+                {
+                  "component": "Footer",
+                  "props": {
+                    "Layout": "Wide"
+                  }
+                }
+              ]
+            },
             {
               "component": "Mega menu",
               "props": {
@@ -1474,12 +2011,6 @@ export const IA_PAGES: Record<string, IaPageDef> = {
               "on": "a.ds-mg__h"
             }
           ]
-        },
-        {
-          "component": "Footer",
-          "props": {
-            "Layout": "Wide"
-          }
         }
       ]
     }

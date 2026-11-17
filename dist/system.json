@@ -5916,7 +5916,7 @@
    "group": "Content",
    "figma_node": "506:2950",
    "variants": 1,
-   "purpose": "The running text of an article, guide or news item: an optional heading and one or two paragraphs in a reading column about 680px wide. Compose a page from several, with Media, Callout and Section heading between them.",
+   "purpose": "The running text of an article, guide or news item: an optional heading and one or two paragraphs in a reading column 640px wide. Compose a page from several, with Media, Callout and Section heading between them.",
    "props": {
     "Heading": {
      "type": "TEXT",
@@ -5928,7 +5928,7 @@
     },
     "Body 1": {
      "type": "TEXT",
-     "default": "Write the article text here. A paragraph reads best at around 70 characters a line, so Prose keeps to a 680px column."
+     "default": "Write the article text here. A paragraph reads best at around 70 characters a line, so Prose keeps to a 640px column."
     },
     "Body 2": {
      "type": "TEXT",
@@ -5940,7 +5940,7 @@
     }
    },
    "sizes_px": {
-    "width": 680
+    "width": 640
    },
    "tokens": [
     "space/stack/md",
@@ -5950,7 +5950,7 @@
     "Body/Large",
     "Heading/3"
    ],
-   "tailwind": "max-w-[680px] flex flex-col gap-stack-md",
+   "tailwind": "max-w-article flex flex-col gap-stack-md",
    "kendo": "none",
    "a11y": "Render the heading as a real heading at the level the page needs, under the page h1, and never skip a level. The column keeps about 70 characters a line.",
    "text_layers": []

@@ -6,7 +6,7 @@ import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/c
 
 let uidCount = 0;
 
-/** The running text of an article, guide or news item: an optional heading and one or two paragraphs in a reading column about 680px wide. Compose a page from several, with Media, Callout and Section heading between them. */
+/** The running text of an article, guide or news item: an optional heading and one or two paragraphs in a reading column 640px wide. Compose a page from several, with Media, Callout and Section heading between them. */
 @Component({
   selector: 'ds-prose',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault],
@@ -19,7 +19,7 @@ export class DsProse {
   /** Figma property "Show heading". */
   @Input() showHeading: boolean = true;
   /** Figma property "Body 1". */
-  @Input() body1: string = "Write the article text here. A paragraph reads best at around 70 characters a line, so Prose keeps to a 680px column.";
+  @Input() body1: string = "Write the article text here. A paragraph reads best at around 70 characters a line, so Prose keeps to a 640px column.";
   /** Figma property "Body 2". */
   @Input() body2: string = "A second paragraph follows with the standard gap between paragraphs.";
   /** Figma property "Show second paragraph". */

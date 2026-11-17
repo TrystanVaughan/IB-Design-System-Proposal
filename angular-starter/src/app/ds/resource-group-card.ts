@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-resource-group-card',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<section class=\"ds-rgc2\"><button type=\"button\" class=\"ds-rgc2__head\" [attr.aria-expanded]=\"open\"><span class=\"ds-rgc2__text\"><span class=\"ds-rgc2__title\">{{ title }}</span><span *ngIf=\"desc\" class=\"ds-rgc2__desc\">{{ desc }}</span></span><ds-icon name=\"chevron-down\" size=\"lg\" [style.transform]=\"open ? 'rotate(180deg)' : 'none'\" /></button><div *ngIf=\"open\" class=\"ds-rgc2__list\"><ng-content select=\"[dsList]\"><h4 class=\"ds-rgc2__heading\">Heading</h4><a class=\"ds-rgc2__row\" href=\"#\" (click)=\"$event.preventDefault()\">Link 2</a><a class=\"ds-rgc2__row\" href=\"#\" (click)=\"$event.preventDefault()\">Link 3</a><a class=\"ds-rgc2__row\" href=\"#\" (click)=\"$event.preventDefault()\">Link 4</a></ng-content></div></section>",
+  template: "<section class=\"ds-rgc2\"><button type=\"button\" class=\"ds-rgc2__head\" [attr.aria-expanded]=\"open\"><span class=\"ds-rgc2__text\"><span class=\"ds-rgc2__title\">{{ title }}</span><span *ngIf=\"desc\" class=\"ds-rgc2__desc\">{{ desc }}</span></span><ds-icon name=\"chevron-down\" size=\"lg\" [style.transform]=\"open ? 'rotate(180deg)' : 'none'\" /></button><div *ngIf=\"open\" class=\"ds-rgc2__list\"><ng-content select=\"[dsList]\"><h4 *ngIf=\"heading\" class=\"ds-rgc2__heading\">{{ heading }}</h4><a *ngFor=\"let r of rows\" class=\"ds-rgc2__row\" href=\"#\" (click)=\"$event.preventDefault()\">{{ r }}</a></ng-content></div></section>",
 })
 export class DsResourceGroupCard {
   /** Figma property "Expanded". */
@@ -27,6 +27,10 @@ export class DsResourceGroupCard {
   @Input() title: string = "Resource group title";
   /** Figma property "Description". */
   @Input() description: string = "Short description of what the group holds";
+  /** The link titles in the list, three to five. Empty shows the sample list. */
+  @Input() links: string[] = [];
+  /** Optional heading above the links. Empty shows none when links are set. */
+  @Input() linksHeading: string = '';
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
@@ -35,4 +39,6 @@ export class DsResourceGroupCard {
   protected get desc() { const a = this.a; return a['Show description'] ? a.Description : null; }
   protected get header() { const a = this.a; return a['Show header']; }
   protected get open() { const a = this.a; return a.Expanded === 'Yes'; }
+  protected get rows() { const a = this.a; return this.links.length ? this.links : ['Link 2', 'Link 3', 'Link 4']; }
+  protected get heading() { const a = this.a; return this.links.length ? this.linksHeading : 'Heading'; }
 }

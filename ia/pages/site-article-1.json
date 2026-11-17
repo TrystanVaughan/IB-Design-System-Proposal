@@ -1,7 +1,7 @@
 {
   "id": "site-article-1",
-  "title": "Learning hub site 4 of 5: Article, page 1",
-  "purpose": "The first page of a two-part guide, with a link to the next page.",
+  "title": "Learning hub site: Article, page 1",
+  "purpose": "A guide in two pages, with contents on the left, related resources on the right and a Next link.",
   "root": {
     "layout": "stack",
     "gap": "none",
@@ -26,55 +26,180 @@
         "role": "main",
         "children": [
           {
-            "component": "Page header",
+            "component": "Breadcrumb",
             "props": {
-              "Title": "Planning a unit of inquiry",
-              "Intro": "Part 1 of 2: start with the big idea, then work back to the learning.",
-              "Show breadcrumb": true,
-              "Show last reviewed": true,
-              "Show action": false
+              "Levels": "3",
+              "Current page": "Planning a unit of inquiry"
             }
           },
           {
-            "component": "Prose",
-            "props": {
-              "Heading": "Start with the big idea",
-              "Body 1": "A unit of inquiry begins with a statement of what students should come to understand. Write it as a sentence that could be true in more than one subject, then test it against the learning you want to see.",
-              "Body 2": "Keep the statement short enough that students can say it back in their own words by the end of the first week."
-            }
-          },
-          {
-            "component": "Media",
-            "props": {
-              "Type": "Image",
-              "Aspect": "16:9",
-              "Caption": "A planning board for a Grade 6 unit, with the big idea at the centre.",
-              "Show caption": true,
-              "Show credit": false
-            }
-          },
-          {
-            "component": "Callout",
-            "props": {
-              "Variant": "Example",
-              "Body": "Big idea: systems stay stable when the parts that sense change are connected to the parts that respond."
-            }
-          },
-          {
-            "component": "Prose",
-            "props": {
-              "Heading": "Work back to the learning",
-              "Body 1": "Once the idea is clear, list the evidence you would accept that a student understands it. Then choose the activities that give students a chance to produce that evidence.",
-              "Show second paragraph": false
-            }
-          },
-          {
-            "component": "Page link",
-            "props": {
-              "Direction": "Next",
-              "Title": "Part 2: Checking understanding"
-            },
-            "to": "site-article-2"
+            "layout": "columns",
+            "widths": [
+              200,
+              640,
+              240
+            ],
+            "gap": "xl",
+            "children": [
+              {
+                "component": "Table of contents",
+                "props": {
+                  "Layout": "Sidebar",
+                  "Expanded": "Yes",
+                  "Heading": "In this guide"
+                },
+                "content": {
+                  "entries": [
+                    {
+                      "t": "Planning a unit of inquiry",
+                      "l": 1,
+                      "cur": true
+                    },
+                    {
+                      "t": "Start with the big idea",
+                      "l": 2
+                    },
+                    {
+                      "t": "Work back to the learning",
+                      "l": 2
+                    },
+                    {
+                      "t": "Checking understanding",
+                      "l": 1,
+                      "cur": false
+                    },
+                    {
+                      "t": "Check understanding early",
+                      "l": 2
+                    },
+                    {
+                      "t": "Plan the next unit",
+                      "l": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "layout": "stack",
+                "gap": "lg",
+                "children": [
+                  {
+                    "component": "Page header",
+                    "props": {
+                      "Title": "Planning a unit of inquiry",
+                      "Intro": "Part 1 of 2: start with the big idea, then work back to the learning.",
+                      "Show breadcrumb": false,
+                      "Show last reviewed": true,
+                      "Show action": false
+                    }
+                  },
+                  {
+                    "component": "Prose",
+                    "props": {
+                      "Heading": "Start with the big idea",
+                      "Body 1": "A unit of inquiry begins with a statement of what students should come to understand. Write it as a sentence that could be true in more than one subject, then test it against the learning you want to see.",
+                      "Body 2": "Keep the statement short enough that students can say it back in their own words by the end of the first week."
+                    }
+                  },
+                  {
+                    "component": "Media",
+                    "props": {
+                      "Type": "Image",
+                      "Aspect": "16:9",
+                      "Caption": "A planning board for a Grade 6 unit, with the big idea at the centre.",
+                      "Show caption": true,
+                      "Show credit": false
+                    }
+                  },
+                  {
+                    "component": "Callout",
+                    "props": {
+                      "Variant": "Example",
+                      "Body": "Big idea: systems stay stable when the parts that sense change are connected to the parts that respond."
+                    }
+                  },
+                  {
+                    "component": "Prose",
+                    "props": {
+                      "Heading": "Work back to the learning",
+                      "Body 1": "Once the idea is clear, list the evidence you would accept that a student understands it. Then choose the activities that give students a chance to produce that evidence.",
+                      "Show second paragraph": false
+                    }
+                  },
+                  {
+                    "layout": "row",
+                    "justify": "end",
+                    "gap": "md",
+                    "children": [
+                      {
+                        "component": "Page link",
+                        "props": {
+                          "Direction": "Next",
+                          "Title": "Checking understanding"
+                        },
+                        "to": "site-article-2"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "layout": "stack",
+                "gap": "md",
+                "children": [
+                  {
+                    "component": "Section heading",
+                    "props": {
+                      "Title": "Related resources",
+                      "Link": "Off"
+                    }
+                  },
+                  {
+                    "component": "Resource card",
+                    "props": {
+                      "State": "Default",
+                      "Title": "Unit planner template",
+                      "Description": "A blank planner with prompts for each stage.",
+                      "Show new tag": false,
+                      "Show tags": true,
+                      "Show type tag": true,
+                      "Show file info": false
+                    }
+                  },
+                  {
+                    "component": "Resource card",
+                    "props": {
+                      "State": "Default",
+                      "Title": "Assessing conceptual understanding",
+                      "Description": "How to gather evidence of understanding.",
+                      "Show new tag": true,
+                      "Show tags": true,
+                      "Show type tag": true,
+                      "Show file info": false
+                    }
+                  },
+                  {
+                    "component": "Resource group card",
+                    "props": {
+                      "Expanded": "Yes",
+                      "State": "Default",
+                      "Show header": true,
+                      "Show description": true,
+                      "Title": "More on unit planning",
+                      "Description": "Guides in this series"
+                    },
+                    "content": {
+                      "links": [
+                        "Worked examples by subject",
+                        "Planning with colleagues",
+                        "Reviewing a unit"
+                      ],
+                      "linksHeading": ""
+                    }
+                  }
+                ]
+              }
+            ]
           }
         ]
       },

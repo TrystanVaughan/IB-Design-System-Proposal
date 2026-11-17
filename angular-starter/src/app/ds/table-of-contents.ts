@@ -21,6 +21,8 @@ export class DsTableOfContents {
   @Input() expanded: "Yes" | "No" = "Yes";
   /** Figma property "Heading". */
   @Input() heading: string = "On this page";
+  /** Entries, in order: t is the heading, l the level (1 or 2), cur marks the current one. Empty shows the sample list. */
+  @Input() entries: { t: string; l?: number; cur?: boolean }[] = [];
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
@@ -28,5 +30,5 @@ export class DsTableOfContents {
   }
   protected get expandedOn() { const a = this.a; return a.Expanded === 'Yes'; }
   protected get inline() { const a = this.a; return a.Layout === 'Inline'; }
-  protected get items() { const a = this.a; return TOC; }
+  protected get items() { const a = this.a; return this.entries.length ? this.entries : TOC; }
 }

@@ -19,10 +19,12 @@ export class DsResourceList {
   @Input() layout: "Panel" = "Panel";
   /** Figma property "Title". */
   @Input() title: string = "Top resources";
+  /** The link titles, three to five. Empty shows the sample list. */
+  @Input() entries: string[] = [];
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
     return { "Layout": this.layout, "Title": this.title };
   }
-  protected get items() { const a = this.a; return ['Getting started guide', 'Glossary of terms', 'Programme overview']; }
+  protected get items() { const a = this.a; return this.entries.length ? this.entries : ['Getting started guide', 'Glossary of terms', 'Programme overview']; }
 }

@@ -2,12 +2,12 @@
 
 Four builds that show the intended process. In each, a page is one JSON file in `ia/pages/` that names design-system components and their Figma properties; the same file generates the Figma frames and renders the Angular route.
 
-| | Small: Saved resources | Fuller: Mark a response | Journey: Edit an item | Editorial: Learning hub site |
+| | Small: Saved resources | Fuller: Mark a response | Journey: Edit an item | Site: Learning hub |
 |---|---|---|---|---|
-| Brief | `saved-resources-plan.json` | `mark-response-brief.md`, `mark-response-plan.json` | `editorial-brief.md`, `editorial-plan.json` | `site-brief.md`, `site-plan.json` |
+| Brief | `saved-resources-plan.json` | `mark-response-brief.md`, `mark-response-plan.json` | `journey-brief.md`, `journey-plan.json` | `site-brief.md`, `site-plan.json` |
 | IA pages | `saved-resources.json` | `mark-response.json` | `editorial-queue`, `-edit`, `-review`, `-signoff` (four files) | `site-home`, `-menu`, `-catalogue`, `-article-1`, `-article-2` |
-| New component | none | **Mark entry** (Forms), designed in Figma mid-process | none: 15 existing components. Text input and Textarea gained properties | **Prose** (Content): article text in a 680px column, added mid-process |
-| Figma | page 13, `saved-resources/` | page 13, `mark-response/` | page 13, `editorial/`: four linked frames with a prototype flow, dark, tablet | page 13, `site/`: five linked frames with a prototype flow, plus dark |
+| New component | none | **Mark entry** (Forms), designed in Figma mid-process | none: 15 existing components. Text input and Textarea gained properties | **Prose** (Content): article text in a 640px column, added mid-process |
+| Figma | page 13, `saved-resources/` | page 13, `mark-response/` | page 13, `journey/`: four linked frames with a prototype flow, dark, tablet | page 13, `site/`: five linked frames with a prototype flow, plus dark |
 | App routes | `#/saved-resources` | `#/mark-response` | `#/editorial-queue` to `#/editorial-signoff`, linked | `#/site-home` to `#/site-article-2`, linked |
 
 1. **Brief and plan.** Claude turns the brief into an IA map and a journey map (`scripts/planmaps.py`; outputs sit in `*-plan/`).
@@ -21,14 +21,27 @@ Each example also has, in Figma page 13 and the repo: the brief, an IA map, the 
 
 Four pages in one flow: Items to edit, Edit an item, Review an item, Signed off. A component node in an IA page can carry `"to": "<page id>"` when it is a Button, Link, Nav card or Page link. The validator checks the target exists, the app navigates on it (the page ids are the routes), and the Figma frames carry the same links as prototype reactions (open the journey Section in Present mode). `tests/starter.py` clicks through the whole loop, including the return path, with the keyboard and the mouse.
 
-## The editorial example
+## The site example
 
-Home, mega menu, catalogue and a two-page article. The new part is navigation from inside a composite: a component node can carry `"on": "<css selector>"` next to `"to"`, so an App header navigates only from its name button (`.ds-ah__namebtn`) and a Mega menu only from its heading links (`a.ds-mg__h`). Resource card can now carry `to` as well. In Figma the same links are reactions on the nested Name button and the Mega menu rows. **Prose** was added mid-process because an article had no body-text component: one Figma component (Heading, Body 1, Body 2 and two show toggles, Heading/3 and Body/Large), a manifest entry, a story spec and three stories, and the generators made the Angular component. The fidelity audit covers it (`fx_prose.json`). Self-links are left out of the IA because Figma will not prototype a frame to itself.
+Home, mega menu, catalogue and a two-page article. Four things are new in the IA format:
+- **Navigation from inside a composite.** A node can carry `"on": "<css selector>"` next to `"to"`, so an App header navigates only from its name button (`.ds-ah__namebtn`) and a Mega menu only from its heading links (`a.ds-mg__h`). In Figma the same links are reactions on the nested Name button and the Mega menu rows. Resource card can carry `to` too.
+- **`overlay` layout.** The mega menu is a panel over the dimmed home page, not a page of its own. Escape or a click on the scrim goes to `dismiss`.
+- **`columns` layout** with `widths`. The article page is the system's content pattern: contents on the left (200), article in the centre (640), related cards on the right (240); the breadcrumb sits above all three, full width. `row` also takes `justify` (Next sits at the right, Previous and Back are split apart).
+- **`content`.** Inputs that are text lists, not Figma properties, are set from the IA: Table of contents `entries`, Resource list `entries`, Resource group card `links`, App header `navItems`. Defaults show the sample list.
+
+**Prose** was added mid-process because an article had no body-text component: one Figma component (Heading, Body 1, Body 2 and two show toggles), a manifest entry, a story spec and three stories, and the generators made the Angular component. The fidelity audit covers it (`fx_prose.json`). Self-links are left out because Figma will not prototype a frame to itself.
+
+Checking it caught an app bug, not a design one: the Next link title was left-aligned in the app and right-aligned in Figma. The audit compares boxes and text, not text alignment, so it passed. Fixed in CSS.
+
+## Mark a response, rebuilt
+
+The first version asked a marker for marks with no question or response on screen, and the second put the response in one column and the marks in another so nothing lined up. The rebuilt page reads top to bottom: breadcrumb, title, progress, the question, then one row per part. Each row has the part's question and the candidate's response on the left (a Card) and the mark entry for that part on the right, with the scheme line as its help text. The note and the buttons come last. Rows stack on a tablet.
 
 ## Found while building
 
-- **Table of contents, Breadcrumb, Mega menu and Segmented control** have fixed content (their entries, middle breadcrumb label, link lists and option labels cannot be set), so the editorial pages leave out the first and last and the others show their placeholder text. They each need content properties.
+- **Breadcrumb, Mega menu and Segmented control** still have fixed content (middle breadcrumb label, link lists, option labels), so the pages show their placeholder text. Table of contents, Resource list and Resource group card were fixed with `content` inputs.
 - **Resource card** has a fixed "Workshop" type tag.
+- **Resource group card** showed a fixed link list. Fixed: `links`.
 
 - **Empty state** had no property for its action label. Fixed: Action label, with the nested Button's label overridden.
 - **Alert** titles were generic ("Something went wrong", "Saved"). Now "There is a problem" and "Success".

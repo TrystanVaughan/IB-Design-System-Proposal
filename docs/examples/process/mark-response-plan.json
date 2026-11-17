@@ -26,12 +26,15 @@
      "Marker"
     ],
     "components": [
+     "Breadcrumb",
+     "Button",
+     "Card",
+     "Mark entry (new)",
      "Page header",
      "Progress",
-     "Callout",
-     "Mark entry (new)",
-     "Textarea",
-     "Button"
+     "Prose",
+     "Section heading",
+     "Textarea"
     ]
    },
    {

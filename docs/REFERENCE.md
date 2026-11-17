@@ -722,7 +722,7 @@ GENERATED from scripts/components_manifest.py and checked against the token data
 | Segment | Forms | Selected (variant: Off, On); State (variant: Default, Hover, Focus); Label (text) | none | px-inset-md |
 | Segmented control | Forms | Options (variant: 2, 3, 4) | Kendo ButtonGroup (selection single) | inline-flex rounded-control border border-interactive overflow-hidden |
 | Section heading | Content | Link (variant: On, Off); Title (text) | none | flex items-center justify-between gap-stack-md |
-| Prose | Content | Heading (text); Show heading (boolean); Body 1 (text); Body 2 (text); Show second paragraph (boolean) | none | max-w-[680px] flex flex-col gap-stack-md |
+| Prose | Content | Heading (text); Show heading (boolean); Body 1 (text); Body 2 (text); Show second paragraph (boolean) | none | max-w-article flex flex-col gap-stack-md |
 | Breadcrumb | Navigation | Levels (variant: 2, 3, 4, Collapsed); Current page (text) | kendo-breadcrumb | flex flex-wrap items-center gap-stack-sm |
 | Search field | Forms | State (variant: Default, Hover, Focus, Filled, Disabled); Size (variant: Default, Small); Text (text); Shortcut (text); Show shortcut (boolean) | kendo-textbox with a prefix icon | h-control-md data-[size=sm]:h-control-sm rounded-control border-interactive |
 | Skeleton | Feedback | Shape (variant: Line, Block, Card) | kendo-skeleton | bg-muted rounded-control |

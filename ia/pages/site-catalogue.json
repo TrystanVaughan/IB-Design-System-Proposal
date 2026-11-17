@@ -1,6 +1,6 @@
 {
   "id": "site-catalogue",
-  "title": "Learning hub site 3 of 5: Catalogue",
+  "title": "Learning hub site: Catalogue",
   "purpose": "Resources can be searched; opening a card reads the article.",
   "root": {
     "layout": "stack",

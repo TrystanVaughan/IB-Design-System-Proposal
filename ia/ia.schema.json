@@ -23,6 +23,7 @@
         "props": { "type": "object", "description": "Figma property name -> value. Omitted properties take the Figma default." },
         "note": { "type": "string", "description": "Why this component is here (not rendered)." },
         "to": { "type": "string", "description": "Id of the page this component navigates to (hash route). Only on components that are links or buttons: Button, Link, Nav card, Page link, Resource card; or App header and Mega menu together with \"on\"." },
+        "content": { "type": "object", "description": "Content that is not a Figma property: Table of contents and Resource list take entries; App header takes navItems and sectionTabs." },
         "on": { "type": "string", "description": "CSS selector for the inner element that navigates, for a composite such as App header (.ds-ah__namebtn) or Mega menu (a)." }
       }
     },
@@ -31,7 +32,10 @@
       "required": ["layout", "children"],
       "additionalProperties": false,
       "properties": {
-        "layout": { "enum": ["stack", "row", "grid"], "description": "stack: vertical; row: horizontal, wraps; grid: equal columns." },
+        "layout": { "enum": ["stack", "row", "grid", "columns", "overlay"], "description": "stack: vertical; row: horizontal, wraps; grid: equal columns; columns: fixed-width columns (see widths), the content-page pattern; overlay: children[0] is the page, children[1] a panel above it over a scrim." },
+        "justify": { "enum": ["start", "end", "between"], "description": "row only: where the children sit on the line." },
+        "widths": { "type": "array", "items": { "type": "number" }, "description": "columns only: the width of each column in px." },
+        "dismiss": { "type": "string", "description": "overlay only: the page id to go to when the scrim is clicked or Escape is pressed." },
         "gap": { "enum": ["none", "xs", "sm", "md", "lg", "xl"], "description": "A --spacing-stack-* token." },
         "columns": { "type": "integer", "minimum": 1, "maximum": 6 },
         "role": { "enum": ["banner", "main", "navigation", "contentinfo", "region", "group"] },

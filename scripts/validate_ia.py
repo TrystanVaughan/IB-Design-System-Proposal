@@ -13,6 +13,7 @@ errs = []
 NAVIGABLE = {'Button', 'Link', 'Nav card', 'Page link', 'Resource card'}
 COMPOSITE = {'App header', 'Mega menu'}  # navigate only through an inner element named by 'on'
 LINKS = []  # (path, target)
+CONTENT = {'Table of contents': {'entries'}, 'Resource list': {'entries'}, 'Resource group card': {'links', 'linksHeading'}, 'App header': {'navItems', 'sectionTabs'}}  # inputs that are content, not Figma properties
 
 def walk(n, path):
     if 'component' in n:
@@ -22,6 +23,8 @@ def walk(n, path):
             if n['component'] in COMPOSITE and not n.get('on'): errs.append(f"{path}: '{n['component']}' needs 'on' (the inner element that navigates)")
             elif n['component'] not in NAVIGABLE | COMPOSITE: errs.append(f"{path}: '{n['component']}' cannot navigate; 'to' is only for {', '.join(sorted(NAVIGABLE | COMPOSITE))}")
             LINKS.append((path, n['to']))
+        for k in (n.get('content') or {}):
+            if k not in CONTENT.get(n['component'], set()): errs.append(f"{path}: '{n['component']}' has no content input '{k}' (has: {', '.join(sorted(CONTENT.get(n['component'], []))) or 'none'})")
         for k, v in (n.get('props') or {}).items():
             p = c['props'].get(k)
             if not p or p['type'] == 'INSTANCE_SWAP': errs.append(f"{path}: '{n['component']}' has no property '{k}' (has: {', '.join(x for x, q in c['props'].items() if q['type'] != 'INSTANCE_SWAP')})"); continue
@@ -29,6 +32,10 @@ def walk(n, path):
             if p['type'] == 'BOOLEAN' and not isinstance(v, bool): errs.append(f"{path}: '{n['component']}.{k}' must be true or false")
             if p['type'] == 'TEXT' and not isinstance(v, str): errs.append(f"{path}: '{n['component']}.{k}' must be text")
     else:
+        if n.get('layout') == 'overlay':
+            if len(n.get('children', [])) != 2: errs.append(f"{path}: an overlay needs exactly two children (the page, then the panel)")
+            if n.get('dismiss'): LINKS.append((path + '.dismiss', n['dismiss']))
+        if n.get('layout') == 'columns' and len(n.get('widths', [])) != len(n.get('children', [])): errs.append(f"{path}: columns needs one width per child")
         if n.get('role') in ('region', 'group', 'navigation') and not n.get('label'): errs.append(f"{path}: role '{n['role']}' needs a label")
         for i, ch in enumerate(n.get('children', [])): walk(ch, f"{path}.children[{i}]")
 

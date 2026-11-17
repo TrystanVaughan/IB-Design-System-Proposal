@@ -1,7 +1,7 @@
 {
   "id": "mark-response",
   "title": "Mark a response",
-  "purpose": "A marker records a whole-number mark for each part of one question, adds an optional note and moves to the next response.",
+  "purpose": "A marker reads each part of the question with the candidate's response, records a whole-number mark against the scheme, adds an optional note and moves on.",
   "root": {
     "layout": "stack",
     "gap": "none",
@@ -21,10 +21,17 @@
         "role": "main",
         "children": [
           {
+            "component": "Breadcrumb",
+            "props": {
+              "Levels": "3",
+              "Current page": "Response 14"
+            }
+          },
+          {
             "component": "Page header",
             "props": {
-              "Title": "Mark response 14 of 40",
-              "Intro": "Paper 2, question 3. Award marks for each part, then save and move to the next response.",
+              "Title": "Paper 2, question 3",
+              "Intro": "Candidate 1042. Response 14 of 40. Read each part and the response, then record a mark against the scheme.",
               "Show breadcrumb": false,
               "Show last reviewed": false,
               "Show action": false
@@ -39,84 +46,158 @@
             }
           },
           {
-            "component": "Callout",
-            "props": {
-              "Variant": "Key point",
-              "Body": "Award a mark for each correct step shown, even where the final answer is wrong."
-            }
-          },
-          {
-            "component": "Section heading",
-            "props": {
-              "Title": "Marks for this response",
-              "Link": "Off"
-            }
-          },
-          {
-            "layout": "grid",
-            "columns": 3,
+            "layout": "stack",
             "gap": "md",
-            "label": "Marks for each part",
-            "role": "group",
             "children": [
               {
-                "component": "Mark entry",
+                "component": "Section heading",
                 "props": {
-                  "Label": "Question 3a",
-                  "Help text": "Award whole marks only.",
-                  "Max marks": "2",
-                  "Value": "Filled",
-                  "Mark": "2"
+                  "Title": "The question",
+                  "Link": "Off"
                 }
               },
               {
-                "component": "Mark entry",
+                "component": "Prose",
                 "props": {
-                  "Label": "Question 3b",
-                  "Help text": "Award whole marks only.",
-                  "Max marks": "3",
-                  "Value": "Filled",
-                  "Mark": "1"
-                }
-              },
-              {
-                "component": "Mark entry",
-                "props": {
-                  "Label": "Question 3c",
-                  "Help text": "Award whole marks only.",
-                  "Max marks": "1",
-                  "Value": "Empty"
+                  "Show heading": false,
+                  "Body 1": "A rectangular garden has an area of 24 m\u00b2. Its length is 2 m more than its width, x metres.",
+                  "Show second paragraph": false
                 }
               }
             ]
           },
           {
-            "component": "Textarea",
-            "props": {
-              "Label": "Marker note",
-              "Help text": "Visible to moderators.",
-              "Show optional": true
-            }
-          },
-          {
-            "layout": "row",
+            "layout": "stack",
             "gap": "md",
             "children": [
               {
-                "component": "Button",
+                "component": "Section heading",
                 "props": {
-                  "Variant": "Primary",
-                  "Label": "Save and next",
-                  "Size": "MD"
+                  "Title": "Candidate response and marks",
+                  "Link": "Off"
                 }
               },
               {
-                "component": "Button",
+                "layout": "columns",
+                "widths": [
+                  640,
+                  420
+                ],
+                "gap": "xl",
+                "children": [
+                  {
+                    "component": "Card",
+                    "props": {
+                      "Variant": "Outlined",
+                      "Eyebrow": "Part (a) \u00b7 2 marks \u00b7 Candidate response",
+                      "Title": "x(x + 2) = 24, so x\u00b2 + 2x = 24 and x\u00b2 + 2x \u2212 24 = 0.",
+                      "Body": "Question: Show that x\u00b2 + 2x \u2212 24 = 0."
+                    }
+                  },
+                  {
+                    "component": "Mark entry",
+                    "props": {
+                      "Label": "Mark for part (a)",
+                      "Help text": "1 mark for a correct area equation. 1 mark for rearranging to x\u00b2 + 2x \u2212 24 = 0.",
+                      "Max marks": "2",
+                      "Value": "Filled",
+                      "Mark": "2"
+                    }
+                  }
+                ]
+              },
+              {
+                "layout": "columns",
+                "widths": [
+                  640,
+                  420
+                ],
+                "gap": "xl",
+                "children": [
+                  {
+                    "component": "Card",
+                    "props": {
+                      "Variant": "Outlined",
+                      "Eyebrow": "Part (b) \u00b7 3 marks \u00b7 Candidate response",
+                      "Title": "(x + 6)(x \u2212 4) = 0, so x = 4.",
+                      "Body": "Question: Solve the equation."
+                    }
+                  },
+                  {
+                    "component": "Mark entry",
+                    "props": {
+                      "Label": "Mark for part (b)",
+                      "Help text": "1 mark for factorising. 1 mark for both roots. 1 mark for rejecting x = \u22126.",
+                      "Max marks": "3",
+                      "Value": "Filled",
+                      "Mark": "1"
+                    }
+                  }
+                ]
+              },
+              {
+                "layout": "columns",
+                "widths": [
+                  640,
+                  420
+                ],
+                "gap": "xl",
+                "children": [
+                  {
+                    "component": "Card",
+                    "props": {
+                      "Variant": "Outlined",
+                      "Eyebrow": "Part (c) \u00b7 1 mark \u00b7 Candidate response",
+                      "Title": "6 m",
+                      "Body": "Question: State the length of the garden."
+                    }
+                  },
+                  {
+                    "component": "Mark entry",
+                    "props": {
+                      "Label": "Mark for part (c)",
+                      "Help text": "1 mark for a length of 6 m.",
+                      "Max marks": "1",
+                      "Value": "Empty"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "layout": "stack",
+            "gap": "md",
+            "children": [
+              {
+                "component": "Textarea",
                 "props": {
-                  "Variant": "Secondary",
-                  "Label": "Back to queue",
-                  "Size": "MD"
+                  "Label": "Marker note",
+                  "Help text": "Visible to moderators.",
+                  "Show optional": true
                 }
+              },
+              {
+                "layout": "row",
+                "gap": "md",
+                "children": [
+                  {
+                    "component": "Button",
+                    "props": {
+                      "Variant": "Primary",
+                      "Label": "Save and next",
+                      "Size": "MD"
+                    }
+                  },
+                  {
+                    "component": "Button",
+                    "props": {
+                      "Variant": "Secondary",
+                      "Label": "Back to queue",
+                      "Size": "MD"
+                    }
+                  }
+                ]
               }
             ]
           }

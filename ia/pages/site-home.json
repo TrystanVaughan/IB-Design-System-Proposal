@@ -1,6 +1,6 @@
 {
   "id": "site-home",
-  "title": "Learning hub site 1 of 5: Home",
+  "title": "Learning hub site: Home",
   "purpose": "A visitor arrives on the home page, sees what is new and opens the menu or the catalogue.",
   "root": {
     "layout": "stack",
