@@ -1,5 +1,5 @@
-@if (route() === '#/saved-resources') {
-<div class="mx-auto max-w-[1194px]"><ia-page class="ds-fluid" [page]="savedPage" /></div>
+@if (iaPage(); as p) {
+<div class="mx-auto max-w-[1194px]"><ia-page class="ds-fluid" [page]="p" /></div>
 } @else {
 <div class="mx-auto max-w-[1194px]">
 <ds-app-header class="ds-fluid" variant="Educator" productName="Example Programme" [showUserName]="false" [showUtilityBar]="false" [navItems]="[]" (searchClick)="remember(); searchOpen.set(true)" />

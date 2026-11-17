@@ -4,6 +4,7 @@ import { DsButton } from './button';
 import { DsIconButton } from './icon-button';
 import { DsTextInput } from './text-input';
 import { DsTextarea } from './textarea';
+import { DsMarkEntry } from './mark-entry';
 import { DsCheckbox } from './checkbox';
 import { DsRadio } from './radio';
 import { DsSwitch } from './switch';
@@ -91,6 +92,7 @@ export const DS_COMPONENTS: Record<string, DsEntry> = {
   "Icon button": { type: DsIconButton, inputs: {"Variant": "variant", "Size": "size", "State": "state"} },
   "Text input": { type: DsTextInput, inputs: {"Label": "label", "Help text": "helpText", "Error message": "errorMessage", "Show optional": "showOptional", "Value": "value", "State": "state", "Size": "size", "Show leading icon": "showLeadingIcon", "Show trailing icon": "showTrailingIcon"} },
   "Textarea": { type: DsTextarea, inputs: {"Label": "label", "Help text": "helpText", "Error message": "errorMessage", "Show optional": "showOptional", "Value": "value", "State": "state"} },
+  "Mark entry": { type: DsMarkEntry, inputs: {"Label": "label", "Help text": "helpText", "Error message": "errorMessage", "Show optional": "showOptional", "Max marks": "maxMarks", "Mark": "mark", "Value": "value", "State": "state"} },
   "Checkbox": { type: DsCheckbox, inputs: {"Checked": "checked", "State": "state", "Label": "label"} },
   "Radio": { type: DsRadio, inputs: {"Selected": "selected", "State": "state", "Label": "label"} },
   "Switch": { type: DsSwitch, inputs: {"On": "on", "State": "state", "Label": "label"} },
@@ -111,7 +113,7 @@ export const DS_COMPONENTS: Record<string, DsEntry> = {
   "Status": { type: DsStatus, inputs: {"Variant": "variant", "Label": "label"} },
   "Callout": { type: DsCallout, inputs: {"Variant": "variant", "Body": "body", "Show icon": "showIcon"} },
   "Stat": { type: DsStat, inputs: {"Trend": "trend", "Label": "label", "Value": "value"} },
-  "Empty state": { type: DsEmptyState, inputs: {"Title": "title", "Body": "body", "Show icon": "showIcon", "Show action": "showAction"} },
+  "Empty state": { type: DsEmptyState, inputs: {"Title": "title", "Body": "body", "Show icon": "showIcon", "Show action": "showAction", "Action label": "actionLabel"} },
   "Section heading": { type: DsSectionHeading, inputs: {"Link": "link", "Title": "title"} },
   "Search field": { type: DsSearchField, inputs: {"Size": "size", "Text": "text", "Shortcut": "shortcut", "Show shortcut": "showShortcut"} },
   "Nav item": { type: DsNavItem, inputs: {"Style": "style", "Label": "label", "Show count": "showCount", "Count": "count", "Show chevron": "showChevron", "Show icon": "showIcon"} },

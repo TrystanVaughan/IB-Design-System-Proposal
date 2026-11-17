@@ -3,6 +3,7 @@ export { DsButton } from './button';
 export { DsIconButton } from './icon-button';
 export { DsTextInput } from './text-input';
 export { DsTextarea } from './textarea';
+export { DsMarkEntry } from './mark-entry';
 export { DsCheckbox } from './checkbox';
 export { DsRadio } from './radio';
 export { DsSwitch } from './switch';

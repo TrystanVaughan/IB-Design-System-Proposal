@@ -13,7 +13,7 @@ let uidCount = 0;
   selector: 'ds-empty-state',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent, ButtonComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-empty\"><ds-icon *ngIf=\"icon\" name=\"search\" size=\"xl\" /><h3 class=\"ds-empty__title\">{{ title }}</h3><p class=\"ds-empty__body\">{{ body }}</p><button *ngIf=\"action\" kendoButton type=\"button\" themeColor=\"base\" fillMode=\"outline\">Button</button></div>",
+  template: "<div class=\"ds-empty\"><ds-icon *ngIf=\"icon\" name=\"search\" size=\"xl\" /><h3 class=\"ds-empty__title\">{{ title }}</h3><p class=\"ds-empty__body\">{{ body }}</p><button *ngIf=\"action\" kendoButton type=\"button\" themeColor=\"base\" fillMode=\"outline\">{{ actionLabel }}</button></div>",
 })
 export class DsEmptyState {
   /** Figma property "Title". */
@@ -24,10 +24,12 @@ export class DsEmptyState {
   @Input() showIcon: boolean = true;
   /** Figma property "Show action". */
   @Input() showAction: boolean = true;
+  /** Figma property "Action label". */
+  @Input() actionLabel: string = "Button";
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
-    return { "Title": this.title, "Body": this.body, "Show icon": this.showIcon, "Show action": this.showAction };
+    return { "Title": this.title, "Body": this.body, "Show icon": this.showIcon, "Show action": this.showAction, "Action label": this.actionLabel };
   }
   protected get icon() { const a = this.a; return a['Show icon']; }
   protected get action() { const a = this.a; return a['Show action']; }

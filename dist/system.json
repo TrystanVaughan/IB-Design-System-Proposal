@@ -2127,6 +2127,85 @@
    "text_layers": []
   },
   {
+   "name": "Mark entry",
+   "group": "Forms",
+   "figma_node": "490:2952",
+   "variants": 8,
+   "purpose": "Where a marker records the marks for one question: a label that names the question, a small number field and how many marks are available. Use one for each question or mark scheme row, in the order of the paper. Whole numbers from 0 up to the maximum; show Error when the mark is out of range and say what is allowed.",
+   "props": {
+    "Label": {
+     "type": "TEXT",
+     "default": "Question 3a"
+    },
+    "Help text": {
+     "type": "TEXT",
+     "default": "Award whole marks only."
+    },
+    "Error message": {
+     "type": "TEXT",
+     "default": "Enter a whole number from 0 to 6."
+    },
+    "Show optional": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Max marks": {
+     "type": "TEXT",
+     "default": "6"
+    },
+    "Mark": {
+     "type": "TEXT",
+     "default": "4"
+    },
+    "Value": {
+     "type": "VARIANT",
+     "options": [
+      "Empty",
+      "Filled"
+     ],
+     "default": "Empty"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Focus",
+      "Error",
+      "Disabled"
+     ],
+     "default": "Default"
+    }
+   },
+   "sizes_px": {
+    "width": 320,
+    "field": 88
+   },
+   "tokens": [
+    "bg/default",
+    "bg/muted",
+    "border/disabled",
+    "border/focus",
+    "border/interactive",
+    "feedback/error/border",
+    "radius/control",
+    "size/control/md",
+    "space/stack/xs",
+    "text/default",
+    "text/disabled",
+    "text/error",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Caption",
+    "Label/Default"
+   ],
+   "tailwind": "h-control-md w-22 rounded-control border-interactive text-center",
+   "kendo": "kendo-textbox with inputmode=numeric (whole numbers only)",
+   "a11y": "The label names the question and the help text or label says the maximum, so the limit is announced. Error is shown in text and with an icon, not only a red border. Use inputmode=numeric and validate the range on blur and on save.",
+   "text_layers": []
+  },
+  {
    "name": "Select",
    "group": "Forms",
    "figma_node": "79:503",
@@ -5017,6 +5096,10 @@
     "Show action": {
      "type": "BOOLEAN",
      "default": true
+    },
+    "Action label": {
+     "type": "TEXT",
+     "default": "Button"
     }
    },
    "sizes_px": {

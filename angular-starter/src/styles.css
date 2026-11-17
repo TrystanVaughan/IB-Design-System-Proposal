@@ -265,6 +265,8 @@ body { background: var(--color-bg-default); color: var(--color-text-default); fo
 .ds-fluid .ia-stack[role="main"] { padding-block: var(--spacing-section-sm); }
 .ds-fluid .ds-rcard { box-sizing: border-box; width: 100%; }
 .ds-fluid .ia-stack .k-notification, .ds-fluid .ia-stack .ds-pagination { width: 100%; }
+.ds-fluid .ia-stack .ds-progress, .ds-fluid .ia-stack .ds-callout, .ds-fluid .ia-stack .ds-field { width: 100%; box-sizing: border-box; }
+.ds-fluid .ia-stack .ds-field .ds-mark { width: auto; }
 
 /* ===== parity-1 ===== */
 /* Callout */
@@ -343,6 +345,9 @@ body { background: var(--color-bg-default); color: var(--color-text-default); fo
 .ds-field:has(.k-disabled) .ds-field__label { color: var(--color-text-disabled); }
 .ds-field .k-input, .ds-field .k-picker, .ds-field .k-textarea { box-sizing: border-box; width: 100%; border: 1px solid var(--color-border-interactive); border-radius: 4px; background: var(--color-bg-default); color: var(--color-text-default); font: 400 16px/24px var(--font-sans); box-shadow: none; }
 .ds-field input.k-input { height: 40px; padding: 0 16px; }
+.ds-mark { display: flex; align-items: center; gap: 12px; }
+.ds-field .ds-mark input.ds-mark__input { width: 88px; flex: none; text-align: center; padding: 0 8px; }
+.ds-mark__out { font: 400 16px/24px var(--font-sans); color: var(--color-text-default); }
 .ds-field .k-picker { height: 40px; padding: 0 16px; }
 .ds-field .k-picker .k-input-inner { padding: 0; border: 0; background: transparent; }
 .ds-field .k-picker .k-input-value-text { font: 400 16px/24px var(--font-sans); }

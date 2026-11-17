@@ -11,8 +11,8 @@ const meta: Meta<DsEmptyState> = {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=297-6631' },
     docs: { description: { component: "What to show when a list, table or search has nothing to display. Always centred in its container, with a title that says what is empty, a hint on what to do next and one action. For a page that does not exist (404) use the same layout with an h1 as the page's only heading. Not for system errors, which use an Alert or an Error summary. Accessibility: role=status so the empty result is announced politely. The action is a real button or link. The icon is decorative (aria-hidden). Tailwind: mx-auto max-w-article text-center py-section-md flex flex-col items-center gap-stack-md. Kendo: none; plain markup." } },
   },
-  argTypes: { title: { control: 'text' }, body: { control: 'text' }, showIcon: { control: 'boolean' }, showAction: { control: 'boolean' } },
-  args: { title: "No results for \u201cparking permit\u201d", body: "Check the spelling, try fewer or different words, or browse the handbook sections.", showIcon: true, showAction: true },
+  argTypes: { title: { control: 'text' }, body: { control: 'text' }, showIcon: { control: 'boolean' }, showAction: { control: 'boolean' }, actionLabel: { control: 'text' } },
+  args: { title: "No results for \u201cparking permit\u201d", body: "Check the spelling, try fewer or different words, or browse the handbook sections.", showIcon: true, showAction: true, actionLabel: "Button" },
 };
 export default meta;
 type Story = StoryObj<DsEmptyState>;

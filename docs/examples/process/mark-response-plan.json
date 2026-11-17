@@ -1,0 +1,132 @@
+{
+ "title": "Mark a response (fuller example)",
+ "ia": {
+  "nodes": [
+   {
+    "id": "queue",
+    "title": "Marking queue",
+    "route": "/queue",
+    "type": "page",
+    "roles": [
+     "Marker"
+    ],
+    "components": [
+     "App header",
+     "Table",
+     "Pagination"
+    ]
+   },
+   {
+    "id": "mark",
+    "title": "Mark a response",
+    "route": "/queue/:id",
+    "type": "page",
+    "parent": "queue",
+    "roles": [
+     "Marker"
+    ],
+    "components": [
+     "Page header",
+     "Progress",
+     "Callout",
+     "Mark entry (new)",
+     "Textarea",
+     "Button"
+    ]
+   },
+   {
+    "id": "moderation",
+    "title": "Moderation overview",
+    "route": "/moderation",
+    "type": "page",
+    "parent": "queue",
+    "roles": [
+     "Supervisor"
+    ],
+    "components": [
+     "Stat",
+     "Table"
+    ]
+   }
+  ]
+ },
+ "journeys": [
+  {
+   "name": "Mark a queue of responses",
+   "persona": "Marker",
+   "goal": "Record accurate marks for every response in my allocation",
+   "stages": [
+    {
+     "name": "Open",
+     "goal": "Pick up the next response",
+     "actions": [
+      "Open the next response from the queue"
+     ],
+     "touchpoints": [
+      {
+       "label": "Marking queue",
+       "ref": "queue",
+       "components": [
+        "Table"
+       ]
+      }
+     ],
+     "thinking": "Where did I get to yesterday?",
+     "feeling": 3,
+     "pain": [],
+     "opportunities": []
+    },
+    {
+     "name": "Mark",
+     "goal": "Record a mark for every part",
+     "actions": [
+      "Read the response",
+      "Type a mark for each part",
+      "Add a note if needed"
+     ],
+     "touchpoints": [
+      {
+       "label": "Mark a response",
+       "ref": "mark",
+       "components": [
+        "Mark entry",
+        "Textarea"
+       ]
+      }
+     ],
+     "thinking": "Is that a 2 or a 3?",
+     "feeling": 3,
+     "pain": [
+      "Free-text marks allow values outside the scheme",
+      "Out-of-range marks are only found in moderation, days later"
+     ],
+     "opportunities": [
+      "A mark field that knows the maximum and says what is allowed",
+      "Keyboard-first entry with no mouse"
+     ]
+    },
+    {
+     "name": "Next",
+     "goal": "Save and move on",
+     "actions": [
+      "Save and next"
+     ],
+     "touchpoints": [
+      {
+       "label": "Mark a response",
+       "ref": "mark",
+       "components": [
+        "Button",
+        "Progress"
+       ]
+      }
+     ],
+     "thinking": "Good, 14 done.",
+     "feeling": 5,
+     "pain": [],
+     "opportunities": []
+    }
+   ]
+  }
+ ]
+}

@@ -277,7 +277,7 @@
      ],
      [
       "08 Components",
-      "The 82 components, their states and rules."
+      "The 83 components, their states and rules."
      ],
      [
       "09 Patterns",
@@ -811,7 +811,7 @@
   "figma": "08 Components",
   "title": "Components",
   "eyebrow": "Components",
-  "lede": "A core set of 82 components in eight groups: Actions, Forms, Navigation, Content, Data display, Feedback, Overlays and Layout. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.",
+  "lede": "A core set of 83 components in eight groups: Actions, Forms, Navigation, Content, Data display, Feedback, Overlays and Layout. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.",
   "blocks": [
    [
     "h",
@@ -1004,7 +1004,7 @@
    [
     "ul",
     [
-     "docs/REFERENCE.md and dist/system.json describe every token and all 82 components (properties, tokens, Kendo and Tailwind equivalents, accessibility) with its Figma, CSS and Tailwind name, value and usage. Give these to an agent instead of screenshots.",
+     "docs/REFERENCE.md and dist/system.json describe every token and all 83 components (properties, tokens, Kendo and Tailwind equivalents, accessibility) with its Figma, CSS and Tailwind name, value and usage. Give these to an agent instead of screenshots.",
      "Make generates React; production is Angular and Kendo. Treat generated code as a design sketch and bring tokens, not components, across.",
      "An agent should obey the ten rules on the first page: semantic tokens only, pairings as listed, no hex values."
     ]

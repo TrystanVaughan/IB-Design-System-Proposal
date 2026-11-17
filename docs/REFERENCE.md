@@ -85,7 +85,7 @@ Learn the pattern once. The Figma name uses slashes, the CSS name uses dashes, a
 | 05 Space, size and shape | Space, size, radius, border, focus ring and elevation. |
 | 06 Motion, layers and layout | Durations, easing, z-index, breakpoints and reading measure. |
 | 07 Icons | The curated Lucide icon set, sizes, colour and how to add one. |
-| 08 Components | The 82 components, their states and rules. |
+| 08 Components | The 83 components, their states and rules. |
 | 09 Patterns | Forms, data tables, messages and states, and dialogs built from components. |
 | 10 Examples | Whole screens for both products in Light and Dark. |
 | 11 Using the system | Tailwind, icons, Kendo, Make and AI agents, and how to change the system. |
@@ -506,7 +506,7 @@ Lucide icons on a 24px grid. A curated set of 81 is built as components named Ic
 
 # 08 · Components
 
-A core set of 82 components in eight groups: Actions, Forms, Navigation, Content, Data display, Feedback, Overlays and Layout. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.
+A core set of 83 components in eight groups: Actions, Forms, Navigation, Content, Data display, Feedback, Overlays and Layout. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.
 
 ## The set
 
@@ -627,7 +627,7 @@ import { LucideAngularModule, Search } from 'lucide-angular';
 
 ## Figma Make and AI agents
 
-- docs/REFERENCE.md and dist/system.json describe every token and all 82 components (properties, tokens, Kendo and Tailwind equivalents, accessibility) with its Figma, CSS and Tailwind name, value and usage. Give these to an agent instead of screenshots.
+- docs/REFERENCE.md and dist/system.json describe every token and all 83 components (properties, tokens, Kendo and Tailwind equivalents, accessibility) with its Figma, CSS and Tailwind name, value and usage. Give these to an agent instead of screenshots.
 - Make generates React; production is Angular and Kendo. Treat generated code as a design sketch and bring tokens, not components, across.
 - An agent should obey the ten rules on the first page: semantic tokens only, pairings as listed, no hex values.
 
@@ -650,6 +650,7 @@ GENERATED from scripts/components_manifest.py and checked against the token data
 | Link | Actions | Size (variant: Default, Small); State (variant: Default, Hover, Pressed, Focus, Disabled); Label (text); Trailing icon (boolean); Trailing glyph (swap) | native anchor | underline decoration-1 hover:decoration-2 active:decoration-1 text-link |
 | Text input | Forms | Label (text); Help text (text); Error message (text); Show optional (boolean); Value (variant: Empty, Filled); State (variant: Default, Hover, Focus, Error, Disabled, Read-only); Size (variant: Default, Small); Show leading icon (boolean); Leading icon (swap); Show trailing icon (boolean); Trailing icon (swap) | kendo-textbox | h-control-md data-[size=sm]:h-control-sm rounded-control border-interactive |
 | Textarea | Forms | Label (text); Help text (text); Error message (text); Show optional (boolean); Value (variant: Empty, Filled); State (variant: Default, Hover, Focus, Error, Disabled, Read-only) | kendo-textarea | rounded-control border-interactive |
+| Mark entry | Forms | Label (text); Help text (text); Error message (text); Show optional (boolean); Max marks (text); Mark (text); Value (variant: Empty, Filled); State (variant: Default, Focus, Error, Disabled) | kendo-textbox with inputmode=numeric (whole numbers only) | h-control-md w-22 rounded-control border-interactive text-center |
 | Select | Forms | Label (text); Help text (text); Error message (text); Show optional (boolean); Value (variant: Empty, Filled); State (variant: Default, Hover, Focus, Error, Disabled, Read-only, Open); Show label (boolean); Show help text (boolean); Size (variant: Default, Small) | kendo-dropdownlist (open list sits at z-popover; see kendo-bridge-layers.css) | h-control-md rounded-control border-interactive |
 | Checkbox | Forms | Checked (variant: Off, On, Mixed); State (variant: Default, Hover, Focus, Disabled, Error); Label (text) | kendo-checkbox | rounded-control |
 | Checkbox group | Forms | State (variant: Default, Error) | kendo-checkbox in a fieldset | flex flex-col gap-stack-sm |
@@ -705,7 +706,7 @@ GENERATED from scripts/components_manifest.py and checked against the token data
 | Menu | Overlays | Kind (variant: Actions, Selectable) | kendo-menu or kendo-popup | absolute z-popover mt-stack-xs w-60 rounded-overlay border border-default bg-default shadow-2 py-inset-xs; divider: my-stack-xs border-t border-soft |
 | Resource preview | Overlays | Kind (variant: Document page, Text excerpt, No preview) | none; a figure inside kendo-dialog | figure: flex flex-col gap-stack-md; surface: bg-subtle border border-default rounded-surface p-inset-lg grid place-items-center; page image: max-h-80 w-auto bg-default border border-subtle shadow-1; meta: flex items-center gap-stack-sm type-body-sm text-subtle |
 | Search modal | Overlays | State (variant: Recent, Results, No results); Breakpoint (variant: Desktop, Mobile) | kendo-dialog with a kendo-autocomplete or plain list | dialog (as Modal); results: flex flex-col gap-stack-xs; group heading type-overline text-subtle |
-| Empty state | Feedback | Title (text); Body (text); Show icon (boolean); Show action (boolean) | none; plain markup | mx-auto max-w-article text-center py-section-md flex flex-col items-center gap-stack-md |
+| Empty state | Feedback | Title (text); Body (text); Show icon (boolean); Show action (boolean); Action label (text) | none; plain markup | mx-auto max-w-article text-center py-section-md flex flex-col items-center gap-stack-md |
 | Page content | Layout | Width (variant: Reading, Wide); Breakpoint (variant: Desktop, Mobile); Content (text) | none; plain markup | mx-auto w-full px-(--layout-margin-sm) lg:px-(--layout-margin-lg) py-section-md; Reading adds max-w-article |
 | Page shell | Layout | Breakpoint (variant: Desktop, Tablet, Mobile) | kendo-drawer layout with a plain CSS grid for the content | grid grid-cols-4 md:grid-cols-8 lg:grid-cols-12 gap-x-(--layout-gutter-sm) lg:gap-x-(--layout-gutter-lg) px-(--layout-margin-sm) max-w-(--layout-content-max-width) |
 | Accordion | Content | Open (variant: Off, On); State (variant: Default, Hover, Focus); Tone (variant: Default, Muted, Warm); Title (text); Subtitle (text); Show subtitle (boolean); Body (text); Show action (boolean) | kendo-expansionpanel | rounded-surface border border-soft p-inset-lg |

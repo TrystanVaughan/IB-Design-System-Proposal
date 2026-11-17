@@ -24,7 +24,7 @@ interface Resource { id: number; title: string; type: string; subject: string; u
 })
 export class App {
   /** Worked example (docs/examples/process): a page assembled from ia/pages/saved-resources.json alone. */
-  savedPage = IA_PAGES['saved-resources'];
+  iaPage = computed(() => IA_PAGES[this.route().replace('#/', '')]);
   route = signal(typeof location === 'undefined' ? '' : location.hash);
   onHash() { this.route.set(location.hash); }
   subjects = ['All subjects', 'Mathematics', 'Science', 'Languages', 'Humanities', 'Arts', 'Technology'];

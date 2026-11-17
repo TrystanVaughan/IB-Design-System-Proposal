@@ -1,0 +1,52 @@
+{
+  "id": "saved-resources-empty",
+  "title": "Saved resources: nothing saved yet",
+  "purpose": "First use: the page explains that nothing is saved and says where to start.",
+  "root": {
+    "layout": "stack",
+    "gap": "none",
+    "children": [
+      {
+        "component": "App header",
+        "props": {
+          "Variant": "Educator",
+          "Product name": "Educator network",
+          "Show utility bar": true
+        }
+      },
+      {
+        "layout": "stack",
+        "gap": "lg",
+        "role": "main",
+        "children": [
+          {
+            "component": "Page header",
+            "props": {
+              "Title": "Saved resources",
+              "Intro": "Everything you save from the resource library will be listed here.",
+              "Show last reviewed": false,
+              "Show action": false,
+              "Show breadcrumb": false
+            }
+          },
+          {
+            "component": "Empty state",
+            "props": {
+              "Title": "You have not saved any resources yet",
+              "Body": "Save a resource from the library and it will appear here.",
+              "Show icon": true,
+              "Show action": true,
+              "Action label": "Browse the library"
+            }
+          }
+        ]
+      },
+      {
+        "component": "Footer",
+        "props": {
+          "Layout": "Wide"
+        }
+      }
+    ]
+  }
+}

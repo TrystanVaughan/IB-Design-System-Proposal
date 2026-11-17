@@ -7,9 +7,10 @@ const title = instance.getString("Title")
 const body = instance.getString("Body")
 const showIcon = instance.getBoolean("Show icon")
 const showAction = instance.getBoolean("Show action")
+const actionLabel = instance.getString("Action label")
 
 export default {
-  example: figma.code`<ds-empty-state title="${title}" body="${body}" [showIcon]="${showIcon}" [showAction]="${showAction}" />`,
+  example: figma.code`<ds-empty-state title="${title}" body="${body}" [showIcon]="${showIcon}" [showAction]="${showAction}" actionLabel="${actionLabel}" />`,
   imports: ["import { DsEmptyState } from './ds/empty-state'"],
   id: "empty-state",
   metadata: { nestable: true },

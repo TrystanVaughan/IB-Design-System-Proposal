@@ -1,0 +1,7 @@
+flowchart TD
+  queue["Marking queue<br/>/queue"]
+  mark["Mark a response<br/>/queue/:id"]
+  moderation["Moderation overview<br/>/moderation"]
+  queue --> mark
+  queue --> moderation
+  queue -.-> mark

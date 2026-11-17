@@ -150,6 +150,8 @@ if __name__=='__main__':
     for _s in ('programme-menu','programme-menu-open'): ALLOW['layout-app-header--'+_s]=('NOICON Vector @231.0,69.5','NOBOX F Tab_3 ')
     # The stand-in font runs 0.5px narrower per text run than Figma's, so the third tab sits 2.5px early. Same 2px tolerance, accumulated over four runs.
     for _s in ('programme','programme-without-utility-bar'): ALLOW['layout-app-header--'+_s]=('NOBOX F Tab_3 ',)
+    # Mark entry: Figma keeps "out of" and the maximum as two text layers (so the maximum can be a property); the DOM renders one text run "out of N" at the same position and size.
+    for _s in ('default','filled','error','disabled'): ALLOW['forms-mark-entry--'+_s]=("NOTEXT 'out of'","NOTEXT '6'","EXTRATEXT dom 'out of 6'")
     for t_ in res:
         for sid_,ls_ in list(res[t_].items()):
             a_=ALLOW.get(sid_)

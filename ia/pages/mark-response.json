@@ -1,0 +1,133 @@
+{
+  "id": "mark-response",
+  "title": "Mark a response",
+  "purpose": "A marker records a whole-number mark for each part of one question, adds an optional note and moves to the next response.",
+  "root": {
+    "layout": "stack",
+    "gap": "none",
+    "children": [
+      {
+        "component": "App header",
+        "props": {
+          "Variant": "Assessment",
+          "Product name": "Assessment system",
+          "Show utility bar": false,
+          "Show section tabs": false
+        }
+      },
+      {
+        "layout": "stack",
+        "gap": "lg",
+        "role": "main",
+        "children": [
+          {
+            "component": "Page header",
+            "props": {
+              "Title": "Mark response 14 of 40",
+              "Intro": "Paper 2, question 3. Award marks for each part, then save and move to the next response.",
+              "Show breadcrumb": false,
+              "Show last reviewed": false,
+              "Show action": false
+            }
+          },
+          {
+            "component": "Progress",
+            "props": {
+              "Value": "33",
+              "Label": "13 of 40 responses marked",
+              "Show value": true
+            }
+          },
+          {
+            "component": "Callout",
+            "props": {
+              "Variant": "Key point",
+              "Body": "Award a mark for each correct step shown, even where the final answer is wrong."
+            }
+          },
+          {
+            "component": "Section heading",
+            "props": {
+              "Title": "Marks for this response",
+              "Link": "Off"
+            }
+          },
+          {
+            "layout": "grid",
+            "columns": 3,
+            "gap": "md",
+            "label": "Marks for each part",
+            "role": "group",
+            "children": [
+              {
+                "component": "Mark entry",
+                "props": {
+                  "Label": "Question 3a",
+                  "Help text": "Award whole marks only.",
+                  "Max marks": "2",
+                  "Value": "Filled",
+                  "Mark": "2"
+                }
+              },
+              {
+                "component": "Mark entry",
+                "props": {
+                  "Label": "Question 3b",
+                  "Help text": "Award whole marks only.",
+                  "Max marks": "3",
+                  "Value": "Filled",
+                  "Mark": "1"
+                }
+              },
+              {
+                "component": "Mark entry",
+                "props": {
+                  "Label": "Question 3c",
+                  "Help text": "Award whole marks only.",
+                  "Max marks": "1",
+                  "Value": "Empty"
+                }
+              }
+            ]
+          },
+          {
+            "component": "Textarea",
+            "props": {
+              "Label": "Marker note",
+              "Help text": "Visible to moderators.",
+              "Show optional": true
+            }
+          },
+          {
+            "layout": "row",
+            "gap": "md",
+            "children": [
+              {
+                "component": "Button",
+                "props": {
+                  "Variant": "Primary",
+                  "Label": "Save and next",
+                  "Size": "MD"
+                }
+              },
+              {
+                "component": "Button",
+                "props": {
+                  "Variant": "Secondary",
+                  "Label": "Back to queue",
+                  "Size": "MD"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "component": "Footer",
+        "props": {
+          "Layout": "Wide"
+        }
+      }
+    ]
+  }
+}
