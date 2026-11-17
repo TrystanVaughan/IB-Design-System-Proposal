@@ -48,7 +48,7 @@ bash tools/figma-audit/runall.sh          # must print FIDELITY PASS (0 diffs vs
 - Build order matters: `build_reference` → `build_stories` → `build_components`. A props key equal to an input name becomes a `<name>View` getter in the component.
 - Kendo quirks that cost time: `cssClass` only works on service-opened dialogs, so put a class on the `<kendo-dialog>` host and select `.cls .k-dialog`. `.ds-search` is already a class of the search field; do not reuse it. Kendo adds negative margins to the dialog title and titlebar actions.
 - WCAG 1.4.3 exempts inactive text, but axe only recognises native disabled controls, so div-based disabled Select and Switch labels are listed in `EXEMPT`.
-- Figma screenshot URLs cannot be downloaded from the sandbox. Verify Figma numerically through `use_figma`.
+- Figma screenshots and assets can be downloaded (`download_assets`, then curl the URL) once figma.com and mcp.figma.com are allowed on the sandbox network. If they are blocked, verify Figma numerically through `use_figma`.
 - The Table border is an inside stroke in Figma, so the DOM uses a 1px border with a -1px margin on the content to keep positions identical.
 
 ## Code Connect
