@@ -14,7 +14,8 @@
 @source "./index.html";
 @import "./design-system/tailwind.css";
 
-html { scrollbar-gutter: stable; }
+/* The reserved scrollbar gutter shows as a blank strip beside the grey header and footer bands on short pages. Always show the scrollbar track so the gutter is filled and the page never shifts. */
+html { scrollbar-gutter: stable; overflow-y: scroll; }
 body { background: var(--color-bg-default); color: var(--color-text-default); font-family: var(--font-sans); }
 
 /* Starter overrides: where Kendo's default differs from the system (see docs/KENDO.md, Verified findings). */
