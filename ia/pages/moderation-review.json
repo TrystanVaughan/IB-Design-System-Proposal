@@ -1,0 +1,155 @@
+{
+  "id": "moderation-review",
+  "title": "Moderation journey 2 of 3: Review a flagged response",
+  "purpose": "The moderator reads the marker's original mark for each part, records the moderated mark with a reason, and confirms or goes back to the queue.",
+  "root": {
+    "layout": "stack",
+    "gap": "none",
+    "children": [
+      {
+        "component": "App header",
+        "props": {
+          "Variant": "Assessment",
+          "Product name": "Moderation",
+          "Show utility bar": false,
+          "Show section tabs": false
+        }
+      },
+      {
+        "layout": "stack",
+        "gap": "lg",
+        "role": "main",
+        "children": [
+          {
+            "component": "Step indicator",
+            "props": {
+              "Step": "2"
+            }
+          },
+          {
+            "component": "Page header",
+            "props": {
+              "Title": "Moderate candidate 1042, question 3",
+              "Intro": "Flagged by Marker A: part (b) working may deserve more marks. Check the original marks, then record yours.",
+              "Show breadcrumb": false,
+              "Show last reviewed": false,
+              "Show action": false
+            }
+          },
+          {
+            "component": "Status",
+            "props": {
+              "Variant": "Warning",
+              "Label": "Flagged by marker"
+            }
+          },
+          {
+            "component": "Section heading",
+            "props": {
+              "Title": "Marker's original marks",
+              "Link": "Off"
+            }
+          },
+          {
+            "layout": "grid",
+            "columns": 3,
+            "gap": "md",
+            "label": "Original marks by part",
+            "role": "group",
+            "children": [
+              {
+                "component": "Card",
+                "props": {
+                  "Variant": "Outlined",
+                  "Eyebrow": "PART (A), 2 MARKS AVAILABLE",
+                  "Title": "Original mark: 2",
+                  "Body": "x(x + 2) = 24 rearranged correctly."
+                }
+              },
+              {
+                "component": "Card",
+                "props": {
+                  "Variant": "Outlined",
+                  "Eyebrow": "PART (B), 3 MARKS AVAILABLE",
+                  "Title": "Original mark: 1",
+                  "Body": "Factorised, but x = 4 given without checking both roots."
+                }
+              },
+              {
+                "component": "Card",
+                "props": {
+                  "Variant": "Outlined",
+                  "Eyebrow": "PART (C), 1 MARK AVAILABLE",
+                  "Title": "Original mark: 1",
+                  "Body": "Length of 6 m stated."
+                }
+              }
+            ]
+          },
+          {
+            "component": "Stat",
+            "props": {
+              "Label": "Marker's total",
+              "Value": "4 of 6",
+              "Trend": "None"
+            }
+          },
+          {
+            "layout": "stack",
+            "gap": "md",
+            "children": [
+              {
+                "component": "Mark entry",
+                "props": {
+                  "Label": "Moderated total mark",
+                  "Help text": "Award whole marks only, from 0 to 6.",
+                  "Max marks": "6",
+                  "Value": "Empty"
+                }
+              },
+              {
+                "component": "Textarea",
+                "props": {
+                  "Label": "Reason for the moderated mark",
+                  "Help text": "Say why the mark changed, or why it stays the same.",
+                  "Show optional": false,
+                  "Placeholder": "Reason for your mark"
+                }
+              }
+            ]
+          },
+          {
+            "layout": "row",
+            "gap": "md",
+            "children": [
+              {
+                "component": "Button",
+                "props": {
+                  "Variant": "Primary",
+                  "Size": "MD",
+                  "Label": "Confirm moderated mark"
+                },
+                "to": "moderation-confirmed"
+              },
+              {
+                "component": "Button",
+                "props": {
+                  "Variant": "Secondary",
+                  "Size": "MD",
+                  "Label": "Back to queue"
+                },
+                "to": "moderation-queue"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "component": "Footer",
+        "props": {
+          "Layout": "Wide"
+        }
+      }
+    ]
+  }
+}

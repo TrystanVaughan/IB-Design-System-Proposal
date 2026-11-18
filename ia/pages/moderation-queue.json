@@ -1,0 +1,89 @@
+{
+  "id": "moderation-queue",
+  "title": "Moderation journey 1 of 3: Flagged responses",
+  "purpose": "A moderator (a senior examiner) sees the responses markers have flagged for a second look and opens one to review.",
+  "root": {
+    "layout": "stack",
+    "gap": "none",
+    "children": [
+      {
+        "component": "App header",
+        "props": {
+          "Variant": "Assessment",
+          "Product name": "Moderation",
+          "Show utility bar": false,
+          "Show section tabs": false
+        }
+      },
+      {
+        "layout": "stack",
+        "gap": "lg",
+        "role": "main",
+        "children": [
+          {
+            "component": "Step indicator",
+            "props": {
+              "Step": "1"
+            }
+          },
+          {
+            "component": "Page header",
+            "props": {
+              "Title": "Flagged responses",
+              "Intro": "Markers have asked for a second look at these Paper 2 responses. Oldest flag first.",
+              "Show breadcrumb": false,
+              "Show last reviewed": false,
+              "Show action": false
+            }
+          },
+          {
+            "component": "Section heading",
+            "props": {
+              "Title": "Waiting for moderation",
+              "Link": "Off"
+            }
+          },
+          {
+            "layout": "grid",
+            "columns": 3,
+            "gap": "md",
+            "label": "Flagged responses",
+            "role": "group",
+            "children": [
+              {
+                "component": "Nav card",
+                "props": {
+                  "Title": "Candidate 1042, question 3",
+                  "Description": "Flagged by Marker A. Reason: part (b) working may deserve more marks."
+                },
+                "to": "moderation-review"
+              },
+              {
+                "component": "Nav card",
+                "props": {
+                  "Title": "Candidate 1057, question 3",
+                  "Description": "Flagged by Marker B. Reason: unusual method, not covered by the scheme."
+                },
+                "to": "moderation-review"
+              },
+              {
+                "component": "Nav card",
+                "props": {
+                  "Title": "Candidate 1063, question 3",
+                  "Description": "Flagged by Marker A. Reason: handwriting hard to read in part (c)."
+                },
+                "to": "moderation-review"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "component": "Footer",
+        "props": {
+          "Layout": "Wide"
+        }
+      }
+    ]
+  }
+}

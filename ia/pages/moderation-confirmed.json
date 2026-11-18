@@ -1,0 +1,88 @@
+{
+  "id": "moderation-confirmed",
+  "title": "Moderation journey 3 of 3: Moderated mark saved",
+  "purpose": "The moderator sees the moderated mark is saved and returns to the queue.",
+  "root": {
+    "layout": "stack",
+    "gap": "none",
+    "children": [
+      {
+        "component": "App header",
+        "props": {
+          "Variant": "Assessment",
+          "Product name": "Moderation",
+          "Show utility bar": false,
+          "Show section tabs": false
+        }
+      },
+      {
+        "layout": "stack",
+        "gap": "lg",
+        "role": "main",
+        "children": [
+          {
+            "component": "Step indicator",
+            "props": {
+              "Step": "3"
+            }
+          },
+          {
+            "component": "Alert",
+            "props": {
+              "Variant": "Success",
+              "Message": "The moderated mark for candidate 1042, question 3 has been saved.",
+              "Dismissible": false,
+              "Action": false
+            }
+          },
+          {
+            "component": "Page header",
+            "props": {
+              "Title": "Moderated mark saved",
+              "Intro": "The marker's original mark is kept on record beside yours.",
+              "Show breadcrumb": false,
+              "Show last reviewed": false,
+              "Show action": false
+            }
+          },
+          {
+            "component": "Status",
+            "props": {
+              "Variant": "Success",
+              "Label": "Moderated"
+            }
+          },
+          {
+            "component": "Stat",
+            "props": {
+              "Label": "Responses still waiting",
+              "Value": "2",
+              "Trend": "None"
+            }
+          },
+          {
+            "layout": "row",
+            "gap": "md",
+            "children": [
+              {
+                "component": "Button",
+                "props": {
+                  "Variant": "Primary",
+                  "Size": "MD",
+                  "Label": "Back to queue"
+                },
+                "to": "moderation-queue"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "component": "Footer",
+        "props": {
+          "Layout": "Wide"
+        }
+      }
+    ]
+  }
+}

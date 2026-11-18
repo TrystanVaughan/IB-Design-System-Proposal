@@ -1,0 +1,49 @@
+name: site
+# Manual only, on purpose: a Pages site is public once deployed, so publishing is a deliberate step.
+# Publishes the Angular starter (the pages in ia/pages, at /app/#<page-id>) and Storybook (/storybook/) as one site.
+# Run it from the Actions tab (site > Run workflow). Unpublish in Settings > Pages when finished.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Build tokens, validate the IA pages, build the app and Storybook
+        run: |
+          python3 scripts/build.py && python3 scripts/build_foundations.py
+          python3 scripts/validate_ia.py
+          python3 scripts/build_stories.py
+          cd angular-starter && npm ci && npm run sync-ds && npx ng build && npm run build-storybook
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp -r angular-starter/dist/angular-starter/browser _site/app
+          cp -r angular-starter/dist/storybook _site/storybook
+          python3 - <<'PY'
+          import glob, json, os
+          rows = ''.join(f'<li><a href="app/#{os.path.basename(f)[:-5]}">{json.load(open(f)).get("title", os.path.basename(f)[:-5])}</a></li>' for f in sorted(glob.glob('ia/pages/*.json')))
+          open('_site/index.html', 'w').write(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>IB Design System proposal</title><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font:16px/1.5 system-ui;max-width:40rem;margin:3rem auto;padding:0 1rem"><h1>IB Design System proposal</h1><p>Proof of concept. <a href="storybook/">Storybook</a> documents the components. The pages below are built only from those components.</p><ul>{rows}</ul></body></html>')
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
