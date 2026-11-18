@@ -259,6 +259,9 @@ body { background: var(--color-bg-default); color: var(--color-text-default); fo
 
 /* ---- IA page layout containers (src/app/ia): spacing comes from --spacing-stack-* tokens ---- */
 .ia-stack { display: flex; flex-direction: column; gap: var(--ia-gap); }
+/* Sticky footer: on a short page the main area grows so the footer sits at the bottom of the window, as on most sites. On a long page nothing changes. */
+ia-page > .ia-stack { min-height: 100vh; }
+ia-page > .ia-stack > .ia-stack[role="main"] { flex: 1 0 auto; align-self: stretch; }
 .ia-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--ia-gap); }
 .ia-grid { display: grid; grid-template-columns: repeat(var(--ia-cols, 3), minmax(0, 1fr)); gap: var(--ia-gap); }
 .ia-stack[role="main"] { padding-inline: var(--spacing-inset-xl); max-width: 1194px; }
