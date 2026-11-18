@@ -3,7 +3,7 @@
 
 Usage: python3 tests/a11y/stories.py [path to built storybook]   (default angular-starter/dist/storybook)
 Needs: playwright with Chromium, and axe-core (angular-starter/node_modules/axe-core, or set AXE).
-Set ONLY=<regex> to test a subset of story ids.
+Set ONLY=<regex> to test a subset of story ids, or SHARD=i/n to run the i-th of n slices.
 Exit code 1 if any story fails to render or has an axe violation.
 """
 import http.server, json, os, socketserver, sys, threading
@@ -24,6 +24,11 @@ ids = [k for k, v in json.load(open(os.path.join(SB, 'index.json')))['entries'].
 import re
 ONLY = os.environ.get('ONLY')
 if ONLY: ids = [i for i in ids if re.search(ONLY, i)]
+# SHARD=i/n runs every n-th story starting at i (1-based), so CI can split the run across jobs.
+SHARD = os.environ.get('SHARD')
+if SHARD:
+    i, n = (int(x) for x in SHARD.split('/'))
+    ids = ids[i - 1::n]
 # Known exemptions: WCAG 1.4.3 excludes text in inactive UI components. axe only recognises that for natively
 # disabled controls, so the labels of the Kendo (div-based) disabled Select and Switch are flagged although the exclusion applies.
 EXEMPT = {'forms-select--disabled': ['color-contrast: <label class="ds-field__label"'],

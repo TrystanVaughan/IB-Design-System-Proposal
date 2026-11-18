@@ -1,4 +1,5 @@
 """Behaviour checks for the Angular + Kendo starter. Serve dist/angular-starter/browser on port 8770, then run this."""
+import os
 from playwright.sync_api import sync_playwright
 B = 'http://127.0.0.1:8770/index.html'
 res = []
@@ -103,6 +104,6 @@ with sync_playwright() as p:
     check('Site 4: Next opens page 2 of the article', site('article-2') and 'Part 2 of 2' in pg.inner_text('ia-page'))
     pg.locator('ia-page .ds-page-link').click(); pg.wait_for_timeout(300)
     check('Site 5: Previous returns to page 1', site('article-1'))
-    pg.screenshot(path='tests/starter-dark.png')
+    pg.screenshot(path=os.environ.get('STARTER_SHOT', '/tmp/starter-dark.png'))  # set STARTER_SHOT=tests/starter-dark.png to refresh the committed image
     check('no page errors', not errs, str(errs[:2]))
     print(f"\n{sum(res)} of {len(res)} checks passed"); b.close()

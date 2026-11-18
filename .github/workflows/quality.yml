@@ -1,0 +1,93 @@
+name: quality
+# Accessibility, layout and behaviour checks that used to be run by hand (see AGENTS.md, "Tests").
+# Builds the Angular starter and Storybook once, then runs the checks in parallel against the artifacts.
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Build tokens, stories, starter and Storybook
+        run: |
+          python3 scripts/build.py && python3 scripts/build_foundations.py && python3 scripts/build_foundation_stories.py
+          python3 scripts/build_reference.py && python3 scripts/build_stories.py && python3 scripts/build_components.py
+          cd angular-starter && npm ci && npm run sync-ds && npx ng build && npm run build-storybook
+      - name: Stage the build output
+        run: |
+          mkdir -p _built/dist
+          cp -r angular-starter/dist/angular-starter angular-starter/dist/storybook _built/dist/
+          cp angular-starter/node_modules/axe-core/axe.min.js _built/
+      - uses: actions/upload-artifact@v4
+        with: { name: built, path: _built }
+  stories-axe:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: built, path: _built }
+      - name: Put the build where the tests expect it
+        run: |
+          mkdir -p angular-starter/dist angular-starter/node_modules/axe-core
+          cp -r _built/dist/* angular-starter/dist/
+          cp _built/axe.min.js angular-starter/node_modules/axe-core/
+      - run: pip install playwright==1.63.0 && python3 -m playwright install --with-deps chromium
+      - name: Axe on every story, Light and Dark (one quarter of the stories)
+        run: SHARD=${{ matrix.shard }}/4 python3 tests/a11y/stories.py
+  starter:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: built, path: _built }
+      - run: |
+          mkdir -p angular-starter/dist angular-starter/node_modules/axe-core
+          cp -r _built/dist/* angular-starter/dist/
+          cp _built/axe.min.js angular-starter/node_modules/axe-core/
+      - run: pip install playwright==1.63.0 && python3 -m playwright install --with-deps chromium
+      - name: Behaviour, Kendo dialog geometry and layout
+        run: |
+          (cd angular-starter/dist/angular-starter/browser && python3 -m http.server 8770 >/dev/null 2>&1 &)
+          sleep 2
+          python3 angular-starter/tests/starter.py
+          python3 angular-starter/tests/dialogs.py
+          python3 angular-starter/tests/layout.py
+  pages:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: built, path: _built }
+      - run: |
+          mkdir -p angular-starter/dist angular-starter/node_modules/axe-core
+          cp -r _built/dist/* angular-starter/dist/
+          cp _built/axe.min.js angular-starter/node_modules/axe-core/
+      - run: pip install playwright==1.63.0 && python3 -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Reflow, RTL and axe on every page at four widths
+        run: |
+          (cd angular-starter/dist/angular-starter/browser && python3 -m http.server 8770 >/dev/null 2>&1 &)
+          sleep 2
+          BROWSERS=${{ matrix.browser }} python3 tests/a11y/pages.py

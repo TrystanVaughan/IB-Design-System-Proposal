@@ -37,7 +37,9 @@ bash tools/figma-audit/runall.sh          # must print FIDELITY PASS (0 diffs vs
    - Axe: `cd tests/a11y && ONLY='<story-id regex>' python3 stories.py` (full run is long; run in chunks). Exemptions live in the `EXEMPT` dict with a reason.
    - Starter: `npx ng build`, serve `angular-starter/dist/angular-starter/browser` on port 8770, then `python3 angular-starter/tests/starter.py` (behaviour) and `python3 angular-starter/tests/dialogs.py` (Kendo dialog geometry against Figma).
    - Layout and embedding regressions: `python3 angular-starter/tests/layout.py` (header and footer span the page, nothing scrolls sideways, row menus anchor to the clicked trigger, plain `#page-id` deep links). Run it before every publish of the live site.
+   - Every page at four widths, Light and Dark, LTR and RTL (horizontal overflow and axe): `python3 tests/a11y/pages.py` with the starter on port 8770. `BROWSERS=chromium,firefox,webkit` adds other engines. Known failures are in `tests/a11y/pages-baseline.json`; the run fails only on new ones. Fix one, then `--update-baseline` to shrink the file.
    - Storybook static build is served on port 8771 for the audit and axe.
+   - CI (`.github/workflows/quality.yml`) runs the story axe pass in 4 shards (`SHARD=i/4`), the starter behaviour tests and the pages test in three browsers on every push and pull request.
 6. **Commit** only when the user confirms. Commit messages end with the Co-Authored-By and Claude-Session lines.
 
 ## Fidelity audit (how 1:1 is enforced)
