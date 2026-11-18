@@ -25,7 +25,7 @@ jobs:
           python3 scripts/build.py && python3 scripts/build_foundations.py
           python3 scripts/validate_ia.py
           python3 scripts/build_stories.py
-          cd angular-starter && npm ci && npm run sync-ds && npx ng build && npm run build-storybook
+          cd angular-starter && npm ci && npm run sync-ds && npx ng build --base-href ./ && npm run build-storybook
       - name: Assemble the site
         run: |
           mkdir -p _site
