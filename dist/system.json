@@ -1677,7 +1677,8 @@
    "scale",
    "play",
    "video",
-   "captions"
+   "captions",
+   "sparkles"
   ],
   "use": "Place with an instance swap property; never one variant per icon."
  },
@@ -2484,7 +2485,7 @@
    "group": "Layout",
    "figma_node": "274:3476",
    "variants": 1,
-   "purpose": "The top of a content page: breadcrumb, title (with an optional status tag), intro and last reviewed, all inside the 640px reading column, with up to two actions beside it. Turn off what a page does not need (Show actions removes the whole action area). The title wraps and the block shrinks with its container, up to 640px. On narrow screens the Table of contents follows the Last reviewed line.",
+   "purpose": "The top of a page that has no side columns, such as a landing page, a tool or a form: breadcrumb, title (with an optional status tag), intro and last reviewed, all inside the 640px reading column, with up to two actions beside it. A page with a Table of contents and a Related column uses Content heading instead, so the title spans the columns; use one or the other, never both. Turn off what a page does not need (Show actions removes the whole action area). The title wraps and the block shrinks with its container, up to 640px. On narrow screens the Table of contents follows the Last reviewed line.",
    "props": {
     "Show breadcrumb": {
      "type": "BOOLEAN",
@@ -2536,6 +2537,112 @@
    "tailwind": "max-w-article flex flex-col gap-stack-md",
    "kendo": "none; plain markup",
    "a11y": "The only h1 on the page. The action, when present, is the page's Primary Button.",
+   "text_layers": []
+  },
+  {
+   "name": "Content heading",
+   "group": "Layout",
+   "figma_node": "647:2983",
+   "variants": 2,
+   "purpose": "The heading of a content page, above its columns: the page title in the brand colour at Display size, an optional Save as PDF action and a rule beneath. On mobile the title drops to Heading/1 and the action moves under it, left aligned. It spans the full width of the content, so it sits above the columns and not inside the 640px Page header. Turn Show action off for a page that cannot be saved as a PDF.",
+   "props": {
+    "Title": {
+     "type": "TEXT",
+     "default": "Arts guide"
+    },
+    "Show action": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Breakpoint": {
+     "type": "VARIANT",
+     "options": [
+      "Desktop",
+      "Mobile"
+     ],
+     "default": "Desktop"
+    }
+   },
+   "sizes_px": {
+    "desktop": 1194,
+    "mobile": 328
+   },
+   "tokens": [
+    "border/default",
+    "icon/default",
+    "space/stack/md",
+    "space/stack/xs",
+    "text/brand",
+    "text/default"
+   ],
+   "text_styles": [
+    "Display",
+    "Heading/1",
+    "Label/Default"
+   ],
+   "tailwind": "flex flex-col gap-stack-md; title row: flex items-end gap-stack-md (mobile: flex-col items-start gap-stack-xs); rule: h-px bg-default",
+   "kendo": "kendo-button (Tertiary, MD) for the action",
+   "a11y": "The h1 of the page. Use it instead of a Page header on a page with side columns, never both. Save as PDF is a real button or link to the file, named by its label.",
+   "text_layers": []
+  },
+  {
+   "name": "PSP card",
+   "group": "Content",
+   "figma_node": "647:3058",
+   "variants": 2,
+   "purpose": "One programme standard or practice: the programme label and the code of the standard on the left, its description on the right and, optionally, the related standards as See also links. On mobile the two columns stack. Not a link card: the See also codes are the only links.",
+   "props": {
+    "Label": {
+     "type": "TEXT",
+     "default": "Programme standards and practices"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Culture 3 (0301-03)"
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "The school implements, communicates and regularly reviews an academic integrity policy that creates cultures of ethical academic practice."
+    },
+    "Show see also": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Breakpoint": {
+     "type": "VARIANT",
+     "options": [
+      "Desktop",
+      "Mobile"
+     ],
+     "default": "Desktop"
+    }
+   },
+   "sizes_px": {
+    "desktop": 676,
+    "mobile": 328
+   },
+   "tokens": [
+    "bg/default",
+    "border/soft",
+    "radius/surface",
+    "space/inset/lg",
+    "space/stack/xl",
+    "space/stack/md",
+    "space/stack/xs",
+    "text/brand",
+    "text/default",
+    "text/link",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Body/Small",
+    "Heading/4",
+    "Link/Small"
+   ],
+   "tailwind": "rounded-surface border border-soft bg-default p-inset-lg flex gap-stack-xl (mobile: flex-col)",
+   "kendo": "none; plain markup",
+   "a11y": "The code is the card's heading (an h2 or h3 at the right level). See also is a list of links; each link text is the code, and the group is labelled See also.",
    "text_layers": []
   },
   {
@@ -5039,15 +5146,27 @@
    "name": "Search modal",
    "group": "Overlays",
    "figma_node": "332:3931",
-   "variants": 6,
-   "purpose": "Search from anywhere: a field at the top and grouped results below. The results area gets the height: a fixed 36rem panel capped to the viewport, results scroll inside it, the key-hint footer is hidden on short viewports and on mobile it is a full-height sheet. Recent shows earlier searches and suggestions, Results shows live matches by group with a View all link and the count, No results shows an Empty state. A full-screen sheet on mobile. The modal's close is a text button labelled Close, never an icon, so it cannot be confused with the clear (x) icon inside the field.",
+   "variants": 18,
+   "purpose": "Search from anywhere. Layout Default is a field at the top with grouped results below: Recent shows earlier searches and suggestions, Results shows live matches by group with a View all link and the count, No results shows an Empty state. Layout Split is for a searchable library: it adds a scope band (Search in, with a Change link, and Ask AI), Resource type filters and a results list beside a preview of the highlighted result. Change scope, Ask AI, Ask AI loading, Ask AI error and No results are the states the Split buttons open. On mobile the preview is dropped, the filters collapse to a dropdown and the modal is a full-height sheet. The modal's close is a text button labelled Close, never an icon, so it cannot be confused with the clear (x) icon inside the field.",
    "props": {
+    "Layout": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Split"
+     ],
+     "default": "Default"
+    },
     "State": {
      "type": "VARIANT",
      "options": [
       "Recent",
       "Results",
-      "No results"
+      "No results",
+      "Change scope",
+      "Ask AI",
+      "Ask AI loading",
+      "Ask AI error"
      ],
      "default": "Recent"
     },
@@ -5061,14 +5180,28 @@
     }
    },
    "sizes_px": {
-    "width": 640
+    "width": 640,
+    "split_width": 960
    },
    "tokens": [
     "bg/default",
     "bg/subtle",
+    "bg/muted",
     "bg/overlay",
+    "bg/action-faint",
+    "bg/selected",
     "border/subtle",
+    "border/default",
+    "border/interactive",
+    "feedback/error/bg",
+    "feedback/error/border",
+    "feedback/error/text",
+    "icon/brand",
+    "text/brand",
+    "text/link",
     "radius/overlay",
+    "radius/surface",
+    "radius/control",
     "shadow/key",
     "shadow/ambient",
     "shadow/edge",
@@ -5076,18 +5209,20 @@
     "space/inset/md",
     "space/inset/sm",
     "space/stack/md",
-    "space/stack/xs",
-    "text/default",
-    "text/subtle"
+    "space/stack/sm",
+    "space/stack/xs"
    ],
    "text_styles": [
     "Overline",
     "Body/Default",
-    "Caption"
+    "Caption",
+    "Heading/4",
+    "Label/Default",
+    "Link/Default"
    ],
-   "tailwind": "dialog (as Modal); results: flex flex-col gap-stack-xs; group heading type-overline text-subtle",
+   "tailwind": "dialog (as Modal); results: flex flex-col gap-stack-xs; group heading type-overline text-subtle; Split: grid grid-cols-[400px_1fr] with a border-r on the list; scope band bg-action-faint px-inset-lg py-inset-sm",
    "kendo": "kendo-dialog with a kendo-autocomplete or plain list",
-   "a11y": "A modal (see Modal). The field has role=searchbox or type=search with a visible label (the placeholder is not a label). Results are links in a list; arrow keys may move through them, Enter opens the highlighted one. Announce the result count politely (role=status). Open it from the search button and the shortcut, and return focus there on close.",
+   "a11y": "A modal (see Modal). The field has role=searchbox or type=search with a visible label (the placeholder is not a label). Results are links in a list; arrow keys may move through them, Enter opens the highlighted one, Shift+Enter opens it in a new tab. Announce the result count politely (role=status). Change scope is a radio group (fieldset and legend) and Esc cancels it. An Ask AI answer is announced politely (role=status), says that it can be wrong and always lists its sources as links; the error uses role=alert and offers Try again. Open it from the search button and the shortcut, and return focus there on close.",
    "text_layers": []
   },
   {

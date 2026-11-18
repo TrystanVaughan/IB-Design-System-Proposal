@@ -1,0 +1,179 @@
+{
+"Accordion|closed": [
+"R 400 86",
+"F 0 0 400 86 8 1 bg/default border/soft   Accordion",
+"T 17 17 342 24 18 600 24 0   text/default \"Unit plans\"",
+"T 17 49 342 20 14 400 20 0   text/subtle \"Subject specific\"",
+"F 365 26 12 6 0 2 - icon/default   Vector"
+],
+"Accordion|open": [
+"R 400 142",
+"F 0 0 400 142 8 1 bg/default brand/border   Accordion",
+"T 17 17 342 24 18 600 24 0   text/default \"Unit plans\"",
+"T 17 49 342 20 14 400 20 0   text/subtle \"Subject specific\"",
+"F 365 26 12 6 0 2 - icon/default   Vector",
+"T 17 77 366 48 16 400 24 0   text/default \"Body text that explains the section. Replace with your own content.\""
+],
+"Accordion|muted": [
+"R 400 142",
+"F 0 0 400 142 8 1 bg/muted brand/border   Accordion",
+"T 17 17 342 24 18 600 24 0   text/default \"Unit plans\"",
+"T 17 49 342 20 14 400 20 0   text/subtle \"Subject specific\"",
+"F 365 26 12 6 0 2 - icon/default   Vector",
+"T 17 77 366 48 16 400 24 0   text/default \"Body text that explains the section. Replace with your own content.\""
+],
+"Accordion|warm": [
+"R 400 142",
+"F 0 0 400 142 8 1 bg/warm brand/border   Accordion",
+"T 17 17 342 24 18 600 24 0   text/default \"Unit plans\"",
+"T 17 49 342 20 14 400 20 0   text/subtle \"Subject specific\"",
+"F 365 26 12 6 0 2 - icon/default   Vector",
+"T 17 77 366 48 16 400 24 0   text/default \"Body text that explains the section. Replace with your own content.\""
+],
+"Accordion|withaction": [
+"R 400 174",
+"F 0 0 400 174 8 1 bg/default brand/border   Accordion",
+"T 17 17 342 24 18 600 24 0   text/default \"Unit plans\"",
+"T 17 49 342 20 14 400 20 0   text/subtle \"Subject specific\"",
+"F 365 26 12 6 0 2 - icon/default   Vector",
+"T 17 77 366 48 16 400 24 0   text/default \"Body text that explains the section. Replace with your own content.\"",
+"T 17 133 88 24 16 400 24 0  UNDERLINE text/link \"Download all\""
+],
+"Nav card|default": [
+"R 320 86",
+"F 0 0 320 86 8 1 bg/default border/soft   Nav_card",
+"T 17 17 250 24 18 600 24 0   text/default \"Navigation title\"",
+"F 288 23 6 12 0 2 - icon/default   Vector",
+"T 17 49 286 20 14 400 20 0   text/subtle \"Description text\""
+],
+"Course card|default": [
+"R 720 86",
+"F 0 0 720 86 8 1 bg/default border/soft   Course_card",
+"T 17 17 366 24 18 600 24 0   text/default \"Getting started for coordinators\"",
+"T 17 49 366 20 14 400 20 0   text/subtle \"8 lessons \u00b7 2h \u00b7 Self-paced\"",
+"T 399 23 53 20 14 600 20 0   text/default \"Progress\"",
+"T 572 23 27 20 14 600 20 0   text/subtle \"50%\"",
+"F 399 47 200 12 9999 1 bg/muted border/interactive   Track",
+"F 399 47 99.5 12 0 0 action/primary/bg -   Fill",
+"F 615 23 88 40 4 0 action/primary/bg -   Action",
+"T 631 33 56 20 14 600 20 0   text/on-primary \"Continue\""
+],
+"Course card|selected": [
+"R 720 86",
+"F 0 0 720 86 8 1 bg/action-subtle action/primary/bg   Course_card",
+"T 17 17 366 24 18 600 24 0   text/default \"Getting started for coordinators\"",
+"T 17 49 366 20 14 400 20 0   text/subtle \"8 lessons \u00b7 2h \u00b7 Self-paced\"",
+"T 399 23 53 20 14 600 20 0   text/default \"Progress\"",
+"T 572 23 27 20 14 600 20 0   text/subtle \"50%\"",
+"F 399 47 200 12 9999 1 bg/muted border/interactive   Track",
+"F 399 47 99.5 12 0 0 action/primary/bg -   Fill",
+"F 615 23 88 40 4 0 action/primary/bg -   Action",
+"T 631 33 56 20 14 600 20 0   text/on-primary \"Continue\""
+],
+"Course card|minimal": [
+"R 720 86",
+"F 0 0 720 86 8 1 bg/default border/soft   Course_card",
+"T 17 17 686 24 18 600 24 0   text/default \"Getting started for coordinators\"",
+"T 17 49 686 20 14 400 20 0   text/subtle \"8 lessons \u00b7 2h \u00b7 Self-paced\""
+],
+"Record card|default": [
+"R 360 144",
+"F 0 0 360 144 8 1 bg/default border/soft   Record_card",
+"T 17 18 260 24 16 600 24 0   text/default \"A. Okafor\"",
+"F 285 17 58 26 9999 1 bg/muted border/default   Status",
+"T 294 22 40 16 12 600 16 PIXELS0.23999999463558197   text/default \"Marked\"",
+"T 17 51 112 20 14 400 20 0   text/subtle \"Component\"",
+"T 145 51 198 20 14 400 20 0   text/default \"Paper 2\"",
+"T 17 79 112 20 14 400 20 0   text/subtle \"Marks\"",
+"T 145 79 198 20 14 400 20 0   text/default \"68\"",
+"T 17 107 112 20 14 400 20 0   text/subtle \"Updated\"",
+"T 145 107 198 20 14 400 20 0   text/default \"12 Nov\""
+],
+"Record card|selected": [
+"R 360 146",
+"F 0 0 360 146 8 2 bg/selected border/selected   Record_card",
+"F 22 25 16 11 0 2 - icon/default   Vector",
+"T 50 19 226 24 16 600 24 0   text/default \"A. Okafor\"",
+"F 284 18 58 26 9999 1 bg/muted border/default   Status",
+"T 293 23 40 16 12 600 16 PIXELS0.23999999463558197   text/default \"Marked\"",
+"T 18 52 112 20 14 400 20 0   text/subtle \"Component\"",
+"T 146 52 196 20 14 400 20 0   text/default \"Paper 2\"",
+"T 18 80 112 20 14 400 20 0   text/subtle \"Marks\"",
+"T 146 80 196 20 14 400 20 0   text/default \"68\"",
+"T 18 108 112 20 14 400 20 0   text/subtle \"Updated\"",
+"T 146 108 196 20 14 400 20 0   text/default \"12 Nov\""
+],
+"Resource group card|collapsed": [
+"R 280 106",
+"F 0 0 280 106 8 1 bg/default border/soft   Resource_group_card",
+"T 17 17 210 24 18 600 24 0   text/default \"Resource group title\"",
+"T 17 49 210 40 14 400 20 0   text/subtle \"Short description of what the group holds\"",
+"F 245 26 12 6 0 2 - icon/default   Vector"
+],
+"Resource group card|expanded": [
+"R 280 242",
+"F 0 0 280 242 8 1 bg/default border/soft   Resource_group_card",
+"T 17 17 210 24 18 600 24 0   text/default \"Resource group title\"",
+"T 17 49 210 40 14 400 20 0   text/subtle \"Short description of what the group holds\"",
+"F 245 26 12 6 0 2 - icon/default   Vector",
+"T 17 101 246 24 16 600 24 0   text/default \"Heading\"",
+"F 17 129 246 32 0 0,0,0,1 - border/soft   Row_2",
+"T 34 133 229 24 16 400 24 0   text/default \"Link 2\"",
+"F 17 161 246 32 0 0,0,0,1 - border/soft   Row_3",
+"T 34 165 229 24 16 400 24 0   text/default \"Link 3\"",
+"F 17 193 246 32 0 0,0,0,1 - border/soft   Row_4",
+"T 34 197 229 24 16 400 24 0   text/default \"Link 4\""
+],
+"Content heading|desktop": [
+"R 1194 73",
+"T 0 0 1050 60 48 700 60 PIXELS-0.47999998927116394   text/brand \"Arts guide\"",
+"I 1078 30 20 20 Icon S:icon/default ",
+"T 1106 30 72 20 14 600 20 0   text/default \"Save as PDF\"",
+"F 0 72 1194 1 0 0 border/default -   Rule"
+],
+"Content heading|mobile": [
+"R 328 101",
+"T 0 0 328 44 36 700 44 PIXELS-0.36000001430511475   text/brand \"Arts guide\"",
+"I 0 58 20 20 Icon S:icon/default ",
+"T 28 58 72 20 14 600 20 0   text/default \"Save as PDF\"",
+"F 0 100 328 1 0 0 border/default -   Rule"
+],
+"Content heading|no-action": [
+"R 1194 73",
+"T 0 0 1194 60 48 700 60 PIXELS-0.47999998927116394   text/brand \"Arts guide\"",
+"F 0 72 1194 1 0 0 border/default -   Rule"
+],
+"PSP card|desktop": [
+"R 676 202",
+"F 0 0 676 202 8 1 bg/default border/soft   PSP_card",
+"T 25 25 200 48 16 400 24 0   text/subtle \"Programme standards and practices\"",
+"T 25 77 200 28 20 600 28 0   text/brand \"Culture 3 (0301-03)\"",
+"T 249 25 402 72 16 400 24 0   text/default \"The school implements, communicates and regularly reviews an academic integrity policy that creates cultures of ethical academic practice.\"",
+"T 249 109 52 20 14 400 20 0   text/subtle \"See also:\"",
+"T 249 133 87 20 14 400 20 0  UNDERLINE text/link \"(0301-03-0100)\"",
+"T 348 133 87 20 14 400 20 0  UNDERLINE text/link \"(0301-03-0200)\"",
+"T 447 133 87 20 14 400 20 0  UNDERLINE text/link \"(0301-03-0300)\"",
+"T 546 133 87 20 14 400 20 0  UNDERLINE text/link \"(0301-03-0400)\"",
+"T 249 157 87 20 14 400 20 0  UNDERLINE text/link \"(0301-03-0500)\""
+],
+"PSP card|mobile": [
+"R 328 330",
+"F 0 0 328 330 8 1 bg/default border/soft   PSP_card",
+"T 25 25 278 24 16 400 24 0   text/subtle \"Programme standards and practices\"",
+"T 25 53 278 28 20 600 28 0   text/brand \"Culture 3 (0301-03)\"",
+"T 25 105 278 96 16 400 24 0   text/default \"The school implements, communicates and regularly reviews an academic integrity policy that creates cultures of ethical academic practice.\"",
+"T 25 213 52 20 14 400 20 0   text/subtle \"See also:\"",
+"T 25 237 87 20 14 400 20 0  UNDERLINE text/link \"(0301-03-0100)\"",
+"T 124 237 87 20 14 400 20 0  UNDERLINE text/link \"(0301-03-0200)\"",
+"T 25 261 87 20 14 400 20 0  UNDERLINE text/link \"(0301-03-0300)\"",
+"T 124 261 87 20 14 400 20 0  UNDERLINE text/link \"(0301-03-0400)\"",
+"T 25 285 87 20 14 400 20 0  UNDERLINE text/link \"(0301-03-0500)\""
+],
+"PSP card|no-see-also": [
+"R 676 130",
+"F 0 0 676 130 8 1 bg/default border/soft   PSP_card",
+"T 25 25 200 48 16 400 24 0   text/subtle \"Programme standards and practices\"",
+"T 25 77 200 28 20 600 28 0   text/brand \"Culture 3 (0301-03)\"",
+"T 249 25 402 72 16 400 24 0   text/default \"The school implements, communicates and regularly reviews an academic integrity policy that creates cultures of ethical academic practice.\""
+]
+}

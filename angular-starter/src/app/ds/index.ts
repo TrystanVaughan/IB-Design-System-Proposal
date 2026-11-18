@@ -77,6 +77,8 @@ export { DsMedia } from './media';
 export { DsExternalContent } from './external-content';
 export { DsResourcePreview } from './resource-preview';
 export { DsSearchModal } from './search-modal';
+export { DsContentHeading } from './content-heading';
+export { DsPspCard } from './psp-card';
 export { DsResourceGroupCard } from './resource-group-card';
 export { DsCriteriaTable } from './criteria-table';
 export { DsCriterionSections } from './criterion-sections';

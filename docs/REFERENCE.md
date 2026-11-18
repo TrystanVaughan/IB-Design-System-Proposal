@@ -85,7 +85,7 @@ Learn the pattern once. The Figma name uses slashes, the CSS name uses dashes, a
 | 05 Space, size and shape | Space, size, radius, border, focus ring and elevation. |
 | 06 Motion, layers and layout | Durations, easing, z-index, breakpoints and reading measure. |
 | 07 Icons | The curated Lucide icon set, sizes, colour and how to add one. |
-| 08 Components | The 84 components, their states and rules. |
+| 08 Components | The 86 components, their states and rules. |
 | 09 Patterns | Forms, data tables, messages and states, and dialogs built from components. |
 | 10 Examples | Whole screens for both products in Light and Dark. |
 | 11 Using the system | Tailwind, icons, Kendo, Make and AI agents, and how to change the system. |
@@ -506,7 +506,7 @@ Lucide icons on a 24px grid. A curated set of 81 is built as components named Ic
 
 # 08 · Components
 
-A core set of 84 components in eight groups: Actions, Forms, Navigation, Content, Data display, Feedback, Overlays and Layout. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.
+A core set of 86 components in eight groups: Actions, Forms, Navigation, Content, Data display, Feedback, Overlays and Layout. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.
 
 ## The set
 
@@ -627,7 +627,7 @@ import { LucideAngularModule, Search } from 'lucide-angular';
 
 ## Figma Make and AI agents
 
-- docs/REFERENCE.md and dist/system.json describe every token and all 84 components (properties, tokens, Kendo and Tailwind equivalents, accessibility) with its Figma, CSS and Tailwind name, value and usage. Give these to an agent instead of screenshots.
+- docs/REFERENCE.md and dist/system.json describe every token and all 86 components (properties, tokens, Kendo and Tailwind equivalents, accessibility) with its Figma, CSS and Tailwind name, value and usage. Give these to an agent instead of screenshots.
 - Make generates React; production is Angular and Kendo. Treat generated code as a design sketch and bring tokens, not components, across.
 - An agent should obey the ten rules on the first page: semantic tokens only, pairings as listed, no hex values.
 
@@ -657,6 +657,8 @@ GENERATED from scripts/components_manifest.py and checked against the token data
 | Error summary | Forms | Links (variant: 1, 2, 3) | none; plain markup | bg-feedback-error border border-feedback-error text-default rounded-surface p-inset-md gap-stack-sm |
 | Form panel | Forms | Title (text); Fields (text) | a form in a bordered container | bg-default border border-default rounded-surface p-inset-lg flex flex-col gap-stack-lg |
 | Page header | Layout | Show breadcrumb (boolean); Show status tag (boolean); Show last reviewed (boolean); Show intro (boolean); Show secondary action (boolean); Show action (boolean); Show actions (boolean); Title (text); Intro (text) | none; plain markup | max-w-article flex flex-col gap-stack-md |
+| Content heading | Layout | Title (text); Show action (boolean); Breakpoint (variant: Desktop, Mobile) | kendo-button (Tertiary, MD) for the action | flex flex-col gap-stack-md; title row: flex items-end gap-stack-md (mobile: flex-col items-start gap-stack-xs); rule: h-px bg-default |
+| PSP card | Content | Label (text); Title (text); Description (text); Show see also (boolean); Breakpoint (variant: Desktop, Mobile) | none; plain markup | rounded-surface border border-soft bg-default p-inset-lg flex gap-stack-xl (mobile: flex-col) |
 | Radio | Forms | Selected (variant: Off, On); State (variant: Default, Hover, Focus, Disabled, Error); Label (text) | kendo-radiobutton | rounded-pill |
 | Switch | Forms | On (variant: Off, On); State (variant: Default, Hover, Focus, Disabled); Label (text) | kendo-switch | rounded-pill |
 | Tab | Navigation | Selected (variant: Off, On); State (variant: Default, Hover, Focus, Disabled); Label (text); Has menu (boolean); Menu icon (swap) | kendo-tabstrip | min-h-target-comfortable px-inset-md type-label border-b-4 text-default hover:bg-hover |
@@ -705,7 +707,7 @@ GENERATED from scripts/components_manifest.py and checked against the token data
 | Menu item | Overlays | Kind (variant: Default, Destructive); State (variant: Default, Hover, Focus, Disabled, Selected); Label (text); Show icon (boolean); Icon (swap) | kendo-menu item | flex items-center gap-stack-sm h-control-md px-inset-md type-body text-default hover:bg-hover focus:bg-hover focus:outline-2 focus:-outline-offset-2 focus:outline-focus; destructive: text-error; disabled: text-disabled |
 | Menu | Overlays | Kind (variant: Actions, Selectable) | kendo-menu or kendo-popup | absolute z-popover mt-stack-xs w-60 rounded-overlay border border-default bg-default shadow-2 py-inset-xs; divider: my-stack-xs border-t border-soft |
 | Resource preview | Overlays | Kind (variant: Document page, Text excerpt, No preview) | none; a figure inside kendo-dialog | figure: flex flex-col gap-stack-md; surface: bg-subtle border border-default rounded-surface p-inset-lg grid place-items-center; page image: max-h-80 w-auto bg-default border border-subtle shadow-1; meta: flex items-center gap-stack-sm type-body-sm text-subtle |
-| Search modal | Overlays | State (variant: Recent, Results, No results); Breakpoint (variant: Desktop, Mobile) | kendo-dialog with a kendo-autocomplete or plain list | dialog (as Modal); results: flex flex-col gap-stack-xs; group heading type-overline text-subtle |
+| Search modal | Overlays | Layout (variant: Default, Split); State (variant: Recent, Results, No results, Change scope, Ask AI, Ask AI loading, Ask AI error); Breakpoint (variant: Desktop, Mobile) | kendo-dialog with a kendo-autocomplete or plain list | dialog (as Modal); results: flex flex-col gap-stack-xs; group heading type-overline text-subtle; Split: grid grid-cols-[400px_1fr] with a border-r on the list; scope band bg-action-faint px-inset-lg py-inset-sm |
 | Empty state | Feedback | Title (text); Body (text); Show icon (boolean); Show action (boolean); Action label (text) | none; plain markup | mx-auto max-w-article text-center py-section-md flex flex-col items-center gap-stack-md |
 | Page content | Layout | Width (variant: Reading, Wide); Breakpoint (variant: Desktop, Mobile); Content (text) | none; plain markup | mx-auto w-full px-(--layout-margin-sm) lg:px-(--layout-margin-lg) py-section-md; Reading adds max-w-article |
 | Page shell | Layout | Breakpoint (variant: Desktop, Tablet, Mobile) | kendo-drawer layout with a plain CSS grid for the content | grid grid-cols-4 md:grid-cols-8 lg:grid-cols-12 gap-x-(--layout-gutter-sm) lg:gap-x-(--layout-gutter-lg) px-(--layout-margin-sm) max-w-(--layout-content-max-width) |

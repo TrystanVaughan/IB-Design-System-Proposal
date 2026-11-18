@@ -9,10 +9,10 @@ const meta: Meta<DsSearchModal> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=332-3931' },
-    docs: { description: { component: "Search from anywhere: a field at the top and grouped results below. The results area gets the height: a fixed 36rem panel capped to the viewport, results scroll inside it, the key-hint footer is hidden on short viewports and on mobile it is a full-height sheet. Recent shows earlier searches and suggestions, Results shows live matches by group with a View all link and the count, No results shows an Empty state. A full-screen sheet on mobile. The modal's close is a text button labelled Close, never an icon, so it cannot be confused with the clear (x) icon inside the field. Accessibility: A modal (see Modal). The field has role=searchbox or type=search with a visible label (the placeholder is not a label). Results are links in a list; arrow keys may move through them, Enter opens the highlighted one. Announce the result count politely (role=status). Open it from the search button and the shortcut, and return focus there on close. Tailwind: dialog (as Modal); results: flex flex-col gap-stack-xs; group heading type-overline text-subtle. Kendo: kendo-dialog with a kendo-autocomplete or plain list." } },
+    docs: { description: { component: "Search from anywhere. Layout Default is a field at the top with grouped results below: Recent shows earlier searches and suggestions, Results shows live matches by group with a View all link and the count, No results shows an Empty state. Layout Split is for a searchable library: it adds a scope band (Search in, with a Change link, and Ask AI), Resource type filters and a results list beside a preview of the highlighted result. Change scope, Ask AI, Ask AI loading, Ask AI error and No results are the states the Split buttons open. On mobile the preview is dropped, the filters collapse to a dropdown and the modal is a full-height sheet. The modal's close is a text button labelled Close, never an icon, so it cannot be confused with the clear (x) icon inside the field. Accessibility: A modal (see Modal). The field has role=searchbox or type=search with a visible label (the placeholder is not a label). Results are links in a list; arrow keys may move through them, Enter opens the highlighted one, Shift+Enter opens it in a new tab. Announce the result count politely (role=status). Change scope is a radio group (fieldset and legend) and Esc cancels it. An Ask AI answer is announced politely (role=status), says that it can be wrong and always lists its sources as links; the error uses role=alert and offers Try again. Open it from the search button and the shortcut, and return focus there on close. Tailwind: dialog (as Modal); results: flex flex-col gap-stack-xs; group heading type-overline text-subtle; Split: grid grid-cols-[400px_1fr] with a border-r on the list; scope band bg-action-faint px-inset-lg py-inset-sm. Kendo: kendo-dialog with a kendo-autocomplete or plain list." } },
   },
-  argTypes: { state: { control: 'inline-radio', options: ["Recent", "Results", "No results"] }, breakpoint: { control: 'inline-radio', options: ["Desktop", "Mobile"] } },
-  args: { state: "Recent", breakpoint: "Desktop" },
+  argTypes: { layout: { control: 'inline-radio', options: ["Default", "Split"] }, state: { control: 'inline-radio', options: ["Recent", "Results", "No results", "Change scope", "Ask AI", "Ask AI loading", "Ask AI error"] }, breakpoint: { control: 'inline-radio', options: ["Desktop", "Mobile"] } },
+  args: { layout: "Default", state: "Recent", breakpoint: "Desktop" },
 };
 export default meta;
 type Story = StoryObj<DsSearchModal>;
@@ -21,3 +21,15 @@ export const Recent: Story = { name: "Recent", args: {"state": "Recent"} };
 export const Results: Story = { name: "Results", args: {"state": "Results"} };
 export const NoResults: Story = { name: "No results", args: {"state": "No results"} };
 export const Mobile: Story = { name: "Mobile", args: {"state": "Recent", "breakpoint": "Mobile"} };
+export const SplitResults: Story = { name: "Split results", args: {"layout": "Split", "state": "Results"} };
+export const SplitResultsMobile: Story = { name: "Split results mobile", args: {"layout": "Split", "state": "Results", "breakpoint": "Mobile"} };
+export const ChangeScope: Story = { name: "Change scope", args: {"layout": "Split", "state": "Change scope"} };
+export const ChangeScopeMobile: Story = { name: "Change scope mobile", args: {"layout": "Split", "state": "Change scope", "breakpoint": "Mobile"} };
+export const AskAi: Story = { name: "Ask AI", args: {"layout": "Split", "state": "Ask AI"} };
+export const AskAiMobile: Story = { name: "Ask AI mobile", args: {"layout": "Split", "state": "Ask AI", "breakpoint": "Mobile"} };
+export const AskAiLoading: Story = { name: "Ask AI loading", args: {"layout": "Split", "state": "Ask AI loading"} };
+export const AskAiLoadingMobile: Story = { name: "Ask AI loading mobile", args: {"layout": "Split", "state": "Ask AI loading", "breakpoint": "Mobile"} };
+export const AskAiError: Story = { name: "Ask AI error", args: {"layout": "Split", "state": "Ask AI error"} };
+export const AskAiErrorMobile: Story = { name: "Ask AI error mobile", args: {"layout": "Split", "state": "Ask AI error", "breakpoint": "Mobile"} };
+export const SplitNoResults: Story = { name: "Split no results", args: {"layout": "Split", "state": "No results"} };
+export const SplitNoResultsMobile: Story = { name: "Split no results mobile", args: {"layout": "Split", "state": "No results", "breakpoint": "Mobile"} };

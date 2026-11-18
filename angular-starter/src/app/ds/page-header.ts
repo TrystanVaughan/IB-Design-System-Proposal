@@ -8,7 +8,7 @@ import { IconComponent } from '../icon';
 
 let uidCount = 0;
 
-/** The top of a content page: breadcrumb, title (with an optional status tag), intro and last reviewed, all inside the 640px reading column, with up to two actions beside it. Turn off what a page does not need (Show actions removes the whole action area). The title wraps and the block shrinks with its container, up to 640px. On narrow screens the Table of contents follows the Last reviewed line. */
+/** The top of a page that has no side columns, such as a landing page, a tool or a form: breadcrumb, title (with an optional status tag), intro and last reviewed, all inside the 640px reading column, with up to two actions beside it. A page with a Table of contents and a Related column uses Content heading instead, so the title spans the columns; use one or the other, never both. Turn off what a page does not need (Show actions removes the whole action area). The title wraps and the block shrinks with its container, up to 640px. On narrow screens the Table of contents follows the Last reviewed line. */
 @Component({
   selector: 'ds-page-header',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, ButtonComponent, IconComponent],

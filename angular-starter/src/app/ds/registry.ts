@@ -78,6 +78,8 @@ import { DsMedia } from './media';
 import { DsExternalContent } from './external-content';
 import { DsResourcePreview } from './resource-preview';
 import { DsSearchModal } from './search-modal';
+import { DsContentHeading } from './content-heading';
+import { DsPspCard } from './psp-card';
 import { DsResourceGroupCard } from './resource-group-card';
 import { DsCriteriaTable } from './criteria-table';
 import { DsCriterionSections } from './criterion-sections';
@@ -166,7 +168,9 @@ export const DS_COMPONENTS: Record<string, DsEntry> = {
   "Media": { type: DsMedia, inputs: {"Type": "type", "Aspect": "aspect", "Caption": "caption", "Show caption": "showCaption", "Credit": "credit", "Show credit": "showCredit"} },
   "External content": { type: DsExternalContent, inputs: {"Style": "style"} },
   "Resource preview": { type: DsResourcePreview, inputs: {"Kind": "kind"} },
-  "Search modal": { type: DsSearchModal, inputs: {"State": "state", "Breakpoint": "breakpoint"} },
+  "Search modal": { type: DsSearchModal, inputs: {"Layout": "layout", "State": "state", "Breakpoint": "breakpoint"} },
+  "Content heading": { type: DsContentHeading, inputs: {"Title": "title", "Show action": "showAction", "Breakpoint": "breakpoint"} },
+  "PSP card": { type: DsPspCard, inputs: {"Label": "label", "Title": "title", "Description": "description", "Show see also": "showSeeAlso", "Breakpoint": "breakpoint"} },
   "Resource group card": { type: DsResourceGroupCard, inputs: {"Expanded": "expanded", "State": "state", "Show header": "showHeader", "Show description": "showDescription", "Title": "title", "Description": "description"} },
   "Criteria table": { type: DsCriteriaTable, inputs: {"Columns": "columns", "Layout": "layout", "Expanded": "expanded", "Question": "question", "Criterion": "criterion", "Show clarifications": "showClarifications"} },
   "Criterion sections": { type: DsCriterionSections, inputs: {"Layout": "layout", "Expanded": "expanded", "Question": "question", "Criterion": "criterion", "Heading 1": "heading1", "Body 1": "body1", "Heading 2": "heading2", "Body 2": "body2", "Heading 3": "heading3", "Body 3": "body3", "Heading 4": "heading4", "Body 4": "body4"} },

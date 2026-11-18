@@ -233,30 +233,82 @@ EXTRA.update({
   'Resource preview': dict(imports=[ICON], maps="const META: any = { 'Document page': ['PDF', 'Page 1 of 12 · 2.4 MB'], 'Text excerpt': ['Guide', 'Reading time 6 min'], 'No preview': ['Slides', '18 slides · 6.1 MB'] };", props="{ kind: a.Kind, meta: META[a.Kind] }",
     template='<div class="ds-rp"><div class="ds-rp__surface" [class.is-centred]="kind === \'No preview\'"><ng-container [ngSwitch]="kind"><ng-container *ngSwitchCase="\'Text excerpt\'"><div class="ds-rp__excerpt"><h3>Marking with confidence</h3><p>Read the whole response before you award any marks. Then return to each part of the answer and compare it with the indicative content in the mark scheme. Award a mark only where the response shows the point clearly; do not reward points that are implied but not stated. When two descriptors seem to fit, choose the one that matches the most important evidence in the answer, and record the reason in the comment box so a moderator can follow it.</p><span class="ds-rp__more">…</span></div></ng-container><ng-container *ngSwitchCase="\'No preview\'"><div class="ds-rp__nopreview"><ds-icon name="file" size="xl" /><h3>No preview available</h3><p>This kind of file cannot be previewed. Open the resource to read it.</p></div></ng-container><ng-container *ngSwitchDefault><div class="ds-rp__page"><ds-icon name="file" size="xl" /><span>First page image goes here</span></div></ng-container></ng-container></div><div class="ds-rp__meta"><span class="ds-rp__badge">{{ meta[0] }}</span><span>{{ meta[1] }}</span></div></div>',
     stories={'Document page': {}, 'Text excerpt': {'Kind': 'Text excerpt'}, 'No preview': {'Kind': 'No preview'}}),
-  'Search modal': dict(imports=[ICON, ('ButtonComponent', KB)], maps="", props="{ state: a.State, mobile: a.Breakpoint === 'Mobile' }",
-    template="""<div class="ds-sm" role="dialog" aria-modal="false" aria-label="Search" [class.is-mobile]="mobile" [class.is-recent]="state === 'Recent'">
-      <div class="ds-sm__head"><div class="ds-sm__field"><ds-icon name="search" size="lg" /><span class="ds-sm__q">Search…</span><kbd *ngIf="state === 'Recent'" class="ds-search__kbd">⌘K</kbd><ds-icon *ngIf="state !== 'Recent'" class="ds-sm__clear" name="x" size="lg" /></div><button type="button" class="ds-sm__close">Close</button></div>
-      <div *ngIf="state === 'Recent'" class="ds-sm__body">
-        <h3 class="ds-sm__group">Recent searches</h3>
-        <div class="ds-sm__row"><ds-icon name="search" size="lg" /><span class="ds-sm__t">exam day</span></div>
-        <div class="ds-sm__row"><ds-icon name="search" size="lg" /><span class="ds-sm__t">access arrangements</span></div>
-        <h3 class="ds-sm__group">Suggested</h3>
-        <div class="ds-sm__row"><ds-icon name="file-text" size="lg" /><span class="ds-sm__t">Marking with confidence</span><span class="ds-pill">Course</span></div>
-        <div class="ds-sm__row"><ds-icon name="file-text" size="lg" /><span class="ds-sm__t">Centre administration handbook</span><span class="ds-pill">Guide</span></div>
-      </div>
-      <div *ngIf="state === 'Results'" class="ds-sm__body">
-        <h3 class="ds-sm__group">Courses</h3>
-        <div class="ds-sm__row"><ds-icon name="file-text" size="lg" /><span class="ds-sm__t">Marking with confidence</span><span class="ds-pill">Course</span></div>
-        <div class="ds-sm__row"><ds-icon name="file-text" size="lg" /><span class="ds-sm__t">Marking moderation: sampling</span><span class="ds-pill">Course</span></div>
-        <h3 class="ds-sm__group">Guides and pages</h3>
-        <div class="ds-sm__row"><ds-icon name="file-text" size="lg" /><span class="ds-sm__t">Exam day checklist</span><span class="ds-pill">Guide</span></div>
-        <div class="ds-sm__row"><ds-icon name="file-text" size="lg" /><span class="ds-sm__t">Key dates and deadlines</span><span class="ds-pill">Page</span></div>
-        <div class="ds-sm__row ds-sm__row--all"><ds-icon name="search" size="lg" /><span class="ds-sm__t">View all 24 results for “marking”</span></div>
-      </div>
-      <div *ngIf="state === 'No results'" class="ds-sm__empty"><ds-icon name="search" size="xl" /><h3 class="ds-sm__etitle">No results for “parking permit”</h3><p class="ds-sm__ebody">Check the spelling, try fewer or different words, or browse the handbook sections.</p><button kendoButton type="button" fillMode="outline">Button</button></div>
-      <div *ngIf="!mobile" class="ds-sm__hints">Enter to open · Arrow keys to move · Esc to close</div>
+  'Search modal': dict(imports=[ICON, ('ButtonComponent', KB), ('CheckBoxDirective', '@progress/kendo-angular-inputs'), ('RadioButtonDirective', '@progress/kendo-angular-inputs')],
+    maps="""const TYPES = [{ t: 'Subject guides' }, { t: 'Unit plans' }, { t: 'Student samples' }, { t: 'Teacher support materials', on: true }];
+const SCOPES = [{ t: 'Curriculum resources', on: true }, { t: 'All IB resources' }, { t: 'Programme standards and practices' }, { t: 'Subject guides only' }];
+const RESULTS = [{ t: 'Arts guide', p: 'Curriculum resources › Subject guides › Arts', sel: true }, { t: 'Arts: unit plan template', p: 'Curriculum resources › Unit plans' }, { t: 'Student sample: visual arts', p: 'Curriculum resources › Student samples' }, { t: 'Teacher support material: Arts', p: 'Curriculum resources › Teacher support materials' }, { t: 'Arts: assessment criteria', p: 'Curriculum resources › Subject guides › Arts' }];
+const SOURCES = [RESULTS[0], RESULTS[4]];
+const HINTS: Record<string, string[]> = { 'Results': ['Enter to open · Arrow keys to move · Shift+Enter to open in a new tab', 'Tap a result to open it'], 'Change scope': ['Enter to apply · Esc to cancel', 'Enter to apply · Esc to cancel'], 'Ask AI': ['Enter to ask · Esc to go back', 'Tap a source to open it'], 'Ask AI loading': ['Esc to stop', 'Esc to stop'], 'Ask AI error': ['Enter to ask · Esc to go back', 'Tap Try again to ask once more'], 'No results': ['Edit your search, or press Esc to close', 'Edit your search to try again'] };""",
+    props="{ split: a.Layout === 'Split', state: a.State, mobile: a.Breakpoint === 'Mobile', types: TYPES, scopes: SCOPES, results: RESULTS, sources: SOURCES, showHints: a.Layout === 'Split' || a.Breakpoint !== 'Mobile', hint: a.Layout === 'Split' ? HINTS[a.State][a.Breakpoint === 'Mobile' ? 1 : 0] : 'Enter to open · Arrow keys to move · Esc to close' }",
+    content=[('scope', 'string', '"Curriculum resources"', 'Split: the current search scope, shown in the scope band and in the loading message.'), ('query', 'string', '"Resource"', 'Split: the search text, used in the Ask AI button.'), ('noResultsFor', 'string', '"Arts"', 'Split, No results: the text that found nothing.'), ('question', 'string', '"What does the Arts guide say about assessment?"', 'Split, Ask AI: the question asked.'), ('answer', 'string', '"The Arts guide describes assessment as a mix of internal and external components. Students submit a process portfolio and a comparative study, and are assessed against published criteria."', 'Split, Ask AI: the answer. Always show the sources beneath it.')],
+    template="""<div class="ds-sm" role="dialog" aria-modal="false" aria-label="Search" [class.is-mobile]="mobile" [class.is-split]="split" [class.is-results]="split && state === 'Results'" [class.is-recent]="!split && state === 'Recent'">
+      <div class="ds-sm__head"><div class="ds-sm__field"><ds-icon name="search" size="lg" /><span class="ds-sm__q">Search…</span><kbd *ngIf="!split && state === 'Recent'" class="ds-search__kbd">⌘K</kbd><ds-icon *ngIf="split || state !== 'Recent'" class="ds-sm__clear" name="x" size="lg" /></div><button type="button" class="ds-sm__close">Close</button></div>
+      <ng-container *ngIf="!split">
+        <div *ngIf="state === 'Recent'" class="ds-sm__body">
+          <h3 class="ds-sm__group">Recent searches</h3>
+          <div class="ds-sm__row"><ds-icon name="search" size="lg" /><span class="ds-sm__t">exam day</span></div>
+          <div class="ds-sm__row"><ds-icon name="search" size="lg" /><span class="ds-sm__t">access arrangements</span></div>
+          <h3 class="ds-sm__group">Suggested</h3>
+          <div class="ds-sm__row"><ds-icon name="file-text" size="lg" /><span class="ds-sm__t">Marking with confidence</span><span class="ds-pill">Course</span></div>
+          <div class="ds-sm__row"><ds-icon name="file-text" size="lg" /><span class="ds-sm__t">Centre administration handbook</span><span class="ds-pill">Guide</span></div>
+        </div>
+        <div *ngIf="state === 'Results'" class="ds-sm__body">
+          <h3 class="ds-sm__group">Courses</h3>
+          <div class="ds-sm__row"><ds-icon name="file-text" size="lg" /><span class="ds-sm__t">Marking with confidence</span><span class="ds-pill">Course</span></div>
+          <div class="ds-sm__row"><ds-icon name="file-text" size="lg" /><span class="ds-sm__t">Marking moderation: sampling</span><span class="ds-pill">Course</span></div>
+          <h3 class="ds-sm__group">Guides and pages</h3>
+          <div class="ds-sm__row"><ds-icon name="file-text" size="lg" /><span class="ds-sm__t">Exam day checklist</span><span class="ds-pill">Guide</span></div>
+          <div class="ds-sm__row"><ds-icon name="file-text" size="lg" /><span class="ds-sm__t">Key dates and deadlines</span><span class="ds-pill">Page</span></div>
+          <div class="ds-sm__row ds-sm__row--all"><ds-icon name="search" size="lg" /><span class="ds-sm__t">View all 24 results for “marking”</span></div>
+        </div>
+        <div *ngIf="state === 'No results'" class="ds-sm__empty"><ds-icon name="search" size="xl" /><h3 class="ds-sm__etitle">No results for “parking permit”</h3><p class="ds-sm__ebody">Check the spelling, try fewer or different words, or browse the handbook sections.</p><button kendoButton type="button" fillMode="outline">Button</button></div>
+      </ng-container>
+      <ng-container *ngIf="split">
+        <ng-container *ngIf="state === 'Results' || state === 'No results'">
+          <div class="ds-sm__scope"><span class="ds-sm__scopeline"><span class="ds-sm__scopelabel">Search in:</span><strong class="ds-sm__scopename">{{ scope }}</strong><a class="ds-link" href="#" (click)="$event.preventDefault()">Change</a></span><button type="button" class="ds-sm__ask"><ds-icon name="sparkles" size="lg" /><span>Ask AI about “{{ query }}”</span></button></div>
+          <div *ngIf="!mobile" class="ds-sm__filters" role="group" aria-label="Resource type"><span class="ds-sm__flabel">Resource type:</span><span *ngFor="let f of types; let i = index" class="ds-sm__opt"><input kendoCheckBox type="checkbox" [id]="'sm-t' + i" [checked]="f.on" /><label [for]="'sm-t' + i">{{ f.t }}</label></span><a class="ds-sm__clearall" href="#" (click)="$event.preventDefault()">Clear filters</a></div>
+          <div *ngIf="mobile" class="ds-sm__filters" role="group" aria-label="Resource type"><span class="ds-sm__flabel">Resource type</span><div class="ds-sm__frow"><button type="button" class="ds-sm__select" aria-haspopup="listbox"><span>Teacher support materials (1)</span><ds-icon name="chevron-down" size="md" /></button><button type="button" class="ds-sm__fclear">Clear</button></div></div>
+        </ng-container>
+        <div *ngIf="state === 'Results'" class="ds-sm__split">
+          <div class="ds-sm__list"><div class="ds-sm__listhead"><h3 class="ds-sm__over">Resources</h3><span class="ds-pill">9 results</span></div><ul class="ds-sm__results"><li *ngFor="let r of results"><a href="#" class="ds-sm__res" [class.is-selected]="r.sel" [attr.aria-current]="r.sel ? 'true' : null" (click)="$event.preventDefault()"><ds-icon name="file-text" size="lg" /><span class="ds-sm__restext"><span class="ds-sm__rest">{{ r.t }}</span><span class="ds-sm__resp">{{ r.p }}</span></span></a></li></ul></div>
+          <div *ngIf="!mobile" class="ds-sm__preview"><span class="ds-rp__badge">PDF</span><h3 class="ds-sm__ptitle">Arts guide</h3><div class="ds-rp__surface"><div class="ds-rp__page"><ds-icon name="file-text" size="xl" /><span>First page image goes here</span></div></div><div class="ds-rp__meta"><span class="ds-rp__badge">PDF</span><span>Page 1 of 12 · 2.4 MB</span></div><p class="ds-sm__pub">Published by the IB · Updated 12 March 2026</p><h4 class="ds-sm__over">Resource overview</h4><p class="ds-sm__overview">Aims, assessment objectives and the structure of the Arts course. Includes guidance on planning units and on the assessment components.</p><button kendoButton type="button" themeColor="primary" class="ds-sm__open"><ds-icon name="external-link" size="md" />Open in new tab</button></div>
+        </div>
+        <div *ngIf="state === 'No results'" class="ds-sm__noresults"><ds-icon name="search" size="xl" /><h3>No results for “{{ noResultsFor }}”</h3><p>Try different words, remove a filter, or search all IB resources.</p></div>
+        <div *ngIf="state === 'Change scope'" class="ds-sm__panel">
+          <a class="ds-link" href="#" (click)="$event.preventDefault()">Back to results</a>
+          <h3 id="sm-scope-h" class="ds-sm__ptitle ds-sm__ptitle--plain">Search in</h3>
+          <p class="ds-sm__lede">Choose where to look. Results update when you apply.</p>
+          <div class="ds-sm__radios" role="radiogroup" aria-labelledby="sm-scope-h"><span *ngFor="let s of scopes; let i = index" class="ds-sm__opt"><input kendoRadioButton type="radio" name="sm-scope" [id]="'sm-s' + i" [checked]="s.on" /><label [for]="'sm-s' + i">{{ s.t }}</label></span></div>
+          <div class="ds-sm__actions"><button kendoButton type="button" themeColor="primary">Apply</button><button kendoButton type="button" fillMode="flat" themeColor="base">Cancel</button></div>
+        </div>
+        <div *ngIf="state === 'Ask AI' || state === 'Ask AI loading' || state === 'Ask AI error'" class="ds-sm__panel">
+          <a class="ds-link" href="#" (click)="$event.preventDefault()">Back to results</a>
+          <h3 class="ds-sm__ptitle ds-sm__ptitle--ai"><ds-icon name="sparkles" size="lg" />Ask AI</h3>
+          <div class="ds-sm__asked"><span class="ds-sm__over">You asked</span><p>{{ question }}</p></div>
+          <div *ngIf="state === 'Ask AI'" class="ds-sm__answer" role="status"><p>{{ answer }}</p></div>
+          <div *ngIf="state === 'Ask AI loading'" class="ds-sm__answer is-loading" role="status" aria-busy="true"><p class="ds-sm__wait">Looking through {{ scope }}…</p><span class="ds-sm__skel"></span><span class="ds-sm__skel"></span><span class="ds-sm__skel ds-sm__skel--short"></span></div>
+          <ng-container *ngIf="state === 'Ask AI error'"><div class="ds-sm__alert" role="alert"><ds-icon name="circle-alert" size="md" /><div class="ds-sm__alerttext"><strong>There is a problem</strong><p>Ask AI could not answer that. Try again, or go back and search the results instead.</p></div></div><button kendoButton type="button" themeColor="primary" class="ds-sm__again">Try again</button></ng-container>
+          <ng-container *ngIf="state === 'Ask AI'"><div class="ds-sm__sources"><span class="ds-sm__over">Sources</span><ul class="ds-sm__results"><li *ngFor="let r of sources"><a href="#" class="ds-sm__res" (click)="$event.preventDefault()"><ds-icon name="file-text" size="lg" /><span class="ds-sm__restext"><span class="ds-sm__rest">{{ r.t }}</span><span class="ds-sm__resp">{{ r.p }}</span></span></a></li></ul></div><p class="ds-sm__note">AI answers can be wrong. Check them against the sources above.</p></ng-container>
+          <div class="ds-sm__askrow"><div class="ds-sm__field"><ds-icon name="search" size="lg" /><span class="ds-sm__q ds-sm__q--ph">Ask a follow-up question</span></div><button kendoButton type="button" themeColor="primary" fillMode="solid" size="medium" [disabled]="state === 'Ask AI loading'">Ask</button></div>
+        </div>
+      </ng-container>
+      <div *ngIf="showHints" class="ds-sm__hints">{{ hint }}</div>
     </div>""",
-    stories={'Recent': {'State': 'Recent'}, 'Results': {'State': 'Results'}, 'No results': {'State': 'No results'}, 'Mobile': {'State': 'Recent', 'Breakpoint': 'Mobile'}}),
+    stories={'Recent': {'State': 'Recent'}, 'Results': {'State': 'Results'}, 'No results': {'State': 'No results'}, 'Mobile': {'State': 'Recent', 'Breakpoint': 'Mobile'},
+             'Split results': {'Layout': 'Split', 'State': 'Results'}, 'Split results mobile': {'Layout': 'Split', 'State': 'Results', 'Breakpoint': 'Mobile'},
+             'Change scope': {'Layout': 'Split', 'State': 'Change scope'}, 'Change scope mobile': {'Layout': 'Split', 'State': 'Change scope', 'Breakpoint': 'Mobile'},
+             'Ask AI': {'Layout': 'Split', 'State': 'Ask AI'}, 'Ask AI mobile': {'Layout': 'Split', 'State': 'Ask AI', 'Breakpoint': 'Mobile'},
+             'Ask AI loading': {'Layout': 'Split', 'State': 'Ask AI loading'}, 'Ask AI loading mobile': {'Layout': 'Split', 'State': 'Ask AI loading', 'Breakpoint': 'Mobile'},
+             'Ask AI error': {'Layout': 'Split', 'State': 'Ask AI error'}, 'Ask AI error mobile': {'Layout': 'Split', 'State': 'Ask AI error', 'Breakpoint': 'Mobile'},
+             'Split no results': {'Layout': 'Split', 'State': 'No results'}, 'Split no results mobile': {'Layout': 'Split', 'State': 'No results', 'Breakpoint': 'Mobile'}}),
+  'Content heading': dict(imports=[('ButtonComponent', KB), ICON], maps="", props="{ title: a.Title, action: a['Show action'], mobile: a.Breakpoint === 'Mobile' }",
+    content=[('actionLabel', 'string', '"Save as PDF"', 'Label of the action.')],
+    template='<header class="ds-ch" [class.is-mobile]="mobile"><div class="ds-ch__row"><h1>{{ title }}</h1><button *ngIf="action" kendoButton type="button" fillMode="flat" themeColor="base" class="ds-ch__action"><ds-icon name="download" size="md" />{{ actionLabel }}</button></div><div class="ds-ch__rule"></div></header>',
+    stories={'Desktop': {}, 'Mobile': {'Breakpoint': 'Mobile'}, 'No action': {'Show action': False}}),
+  'PSP card': dict(imports=[], maps="", props="{ label: a.Label, title: a.Title, desc: a.Description, seeAlso: a['Show see also'], mobile: a.Breakpoint === 'Mobile' }",
+    content=[('codes', 'string[]', "['(0301-03-0100)', '(0301-03-0200)', '(0301-03-0300)', '(0301-03-0400)', '(0301-03-0500)']", 'The See also codes, in order.')],
+    template='<article class="ds-psp" [class.is-mobile]="mobile"><div class="ds-psp__std"><p class="ds-psp__label">{{ label }}</p><h3 class="ds-psp__title">{{ title }}</h3></div><div class="ds-psp__detail"><p class="ds-psp__desc">{{ desc }}</p><div *ngIf="seeAlso" class="ds-psp__see"><span class="ds-psp__seelabel">See also:</span><ul class="ds-psp__links"><li *ngFor="let c of codes"><a class="ds-link ds-link--sm" href="#" (click)="$event.preventDefault()">{{ c }}</a></li></ul></div></div></article>',
+    stories={'Desktop': {}, 'Mobile': {'Breakpoint': 'Mobile'}, 'No see also': {'Show see also': False}}),
   'Resource group card': dict(imports=[ICON], drop={'State': ['Hover', 'Focus']}, maps="", props="{ title: a.Title, desc: a['Show description'] ? a.Description : null, header: a['Show header'], open: a.Expanded === 'Yes', rows: this.links.length ? this.links : ['Link 2', 'Link 3', 'Link 4'], heading: this.links.length ? this.linksHeading : 'Heading' }",
     content=[('links', 'string[]', '[]', 'The link titles in the list, three to five. Empty shows the sample list.'), ('linksHeading', 'string', "''", 'Optional heading above the links. Empty shows none when links are set.')],
     template="""<section class="ds-rgc2"><button type="button" class="ds-rgc2__head" [attr.aria-expanded]="open"><span class="ds-rgc2__text"><span class="ds-rgc2__title">{{ title }}</span><span *ngIf="desc" class="ds-rgc2__desc">{{ desc }}</span></span><ds-icon name="chevron-down" size="lg" [style.transform]="open ? 'rotate(180deg)' : 'none'" /></button><div *ngIf="open" class="ds-rgc2__list"><h4 *ngIf="heading" class="ds-rgc2__heading">{{ heading }}</h4><a *ngFor="let r of rows" class="ds-rgc2__row" href="#" (click)="$event.preventDefault()">{{ r }}</a></div></section>""",
