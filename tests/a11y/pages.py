@@ -22,6 +22,7 @@ browsers = os.environ.get('BROWSERS', 'chromium').split(',')
 RULES = "['wcag2a','wcag2aa','wcag21aa','wcag22aa']"
 
 found = set()
+detail = {}  # key -> first offending elements, printed for new failures
 with sync_playwright() as p:
     for bname in browsers:
         b = getattr(p, bname).launch()
@@ -42,8 +43,9 @@ with sync_playwright() as p:
                         if pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth") > 1:
                             found.add(key + '|overflow')
                         pg.evaluate(AXE)
-                        for v in pg.evaluate(f"axe.run(document,{{runOnly:{RULES}}}).then(r=>r.violations.map(v=>v.id))"):
-                            found.add(f'{key}|axe:{v}')
+                        for v in pg.evaluate(f"axe.run(document,{{runOnly:{RULES}}}).then(r=>r.violations.map(v=>({{id:v.id,nodes:v.nodes.slice(0,3).map(n=>n.target.join(' ')+' :: '+((n.any[0]||n.all[0]||n.none[0]||{{}}).message||'').slice(0,160))}})))"):
+                            found.add(f'{key}|axe:{v["id"]}')
+                            detail.setdefault(f'{key}|axe:{v["id"]}', []).extend(v['nodes'])
                         if errs:
                             found.add(key + '|pageerror')
                     ctx.close()
@@ -60,7 +62,9 @@ scope = lambda k: int(k.split('|')[1]) in widths
 new = sorted(found - base)
 fixed = sorted(k for k in base - found if scope(k))
 print(f'{len(ids)} pages; {len(found)} failures found, {len(base)} in the baseline')
-for k in new: print('NEW FAILURE', k)
+for k in new:
+    print('NEW FAILURE', k)
+    for d in detail.get(k, []): print('    ', d)
 if fixed: print(f'{len(fixed)} baseline entries now pass; run with --update-baseline to shrink the file')
 print('PASS' if not new else f'{len(new)} new failures')
 sys.exit(1 if new else 0)
