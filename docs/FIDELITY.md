@@ -31,7 +31,12 @@ Four disabled-state stories fail colour contrast: Select, Switch, Text input and
 - **App header coverage gap closed.** Assessment and Programme variants, their toggles and the open-menu state are now audited. Nav items and section tabs are optional in code.
 - **Educator toggles.** Figma ignores `Show section tabs` on Educator. Code honours it (`navItems=[]` or the toggle hides the nav). That is a superset of Figma, so Figma should gain the toggle.
 - **Mega menu is fluid.** It responds to its container width (container queries), so it is not a fixed-width frame.
-- **Known gaps.** No story for Mega menu "Narrow open". 242 stories cover 608 Figma variants (mostly interaction states). 41 of 298 Figma props are not exposed as inputs, mostly BOOLEAN and INSTANCE_SWAP.
+- **Known gaps.** None open. 286 stories are audited. Every Figma property is either an input or deliberately not one (a Figma-only helper, an icon swap that is an input under another name, a slot that is `<ng-content>`, or an interaction state that the browser provides):
+  - **Icon swaps, exposed under other names:** Button (`leadingIcon`, `trailingIcon`, `icon`, `trailingGlyph`), Icon button, Text input, Badge, Badge link, Link, Tab (`menuIcon`), Nav item and Menu item (`iconName`).
+  - **Slots, projected content:** Modal body, Form panel fields, Page content, Resource group card list (`<ng-content>`).
+  - **Interaction states, real CSS states and not inputs:** Tab, Search field, Nav item and Badge link `State` (Hover, Focus, Pressed, Disabled).
+  - **Figma-only helper text:** Pagination "Page link titles" ("Edit on the Page link instance in Document").
+  - **Now exposed:** Select `showLabel` (false hides the label visually and keeps it for assistive technology; story "No label") and Mega menu layout "Narrow open" (story "Narrow open").
 
 ## Component inputs (what an agent can set)
 

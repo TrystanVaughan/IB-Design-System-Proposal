@@ -11,8 +11,8 @@ const meta: Meta<DsSelect> = {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=79-503' },
     docs: { description: { component: "Choose one option from a list. Use radios for up to five options; use Select for more, or for filters where space is tight. Accessibility: As Text input; the open list is Option list (below). Role combobox with aria-expanded and aria-controls; Value=Filled shows the chosen option's text. Tailwind: h-control-md rounded-control border-interactive. Kendo: kendo-dropdownlist (open list sits at z-popover; see kendo-bridge-layers.css)." } },
   },
-  argTypes: { label: { control: 'text' }, helpText: { control: 'text' }, errorMessage: { control: 'text' }, showOptional: { control: 'boolean' }, value: { control: 'inline-radio', options: ["Empty", "Filled"] }, state: { control: 'inline-radio', options: ["Default", "Error", "Disabled"] }, showHelpText: { control: 'boolean' }, size: { control: 'inline-radio', options: ["Default", "Small"] } },
-  args: { label: "Label", helpText: "Help text", errorMessage: "Error message", showOptional: false, value: "Empty", state: "Default", showHelpText: true, size: "Default" },
+  argTypes: { label: { control: 'text' }, helpText: { control: 'text' }, errorMessage: { control: 'text' }, showOptional: { control: 'boolean' }, value: { control: 'inline-radio', options: ["Empty", "Filled"] }, state: { control: 'inline-radio', options: ["Default", "Error", "Disabled"] }, showLabel: { control: 'boolean' }, showHelpText: { control: 'boolean' }, size: { control: 'inline-radio', options: ["Default", "Small"] } },
+  args: { label: "Label", helpText: "Help text", errorMessage: "Error message", showOptional: false, value: "Empty", state: "Default", showLabel: true, showHelpText: true, size: "Default" },
 };
 export default meta;
 type Story = StoryObj<DsSelect>;
@@ -22,3 +22,4 @@ export const Filled: Story = { name: "Filled", args: {"value": "Filled"} };
 export const Error: Story = { name: "Error", args: {"state": "Error"} };
 export const Disabled: Story = { name: "Disabled", args: {"state": "Disabled"} };
 export const Small: Story = { name: "Small", args: {"size": "Small", "value": "Filled"} };
+export const Nolabel: Story = { name: "NoLabel", args: {"showLabel": false} };

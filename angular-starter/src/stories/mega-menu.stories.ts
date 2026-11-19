@@ -20,3 +20,4 @@ type Story = StoryObj<DsMegaMenu>;
 export const Wide: Story = { name: "Wide", args: {} };
 export const Medium: Story = { name: "Medium", args: {"layout": "Medium"} };
 export const Narrow: Story = { name: "Narrow", args: {"layout": "Narrow"} };
+export const NarrowOpen: Story = { name: "Narrow open", args: {"layout": "Narrow open"} };

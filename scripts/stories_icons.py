@@ -190,11 +190,12 @@ def apply(R):
     t = _r(t, '>Last reviewed 14 November 2026<', '>{{ reviewedText }}<'); t = _r(t, '>Secondary action</button>', '>{{ secondaryActionLabel }}</button>')
     s['template'] = _r(t, 'themeColor="primary">Button</button>', 'themeColor="primary">{{ actionLabel }}</button>')
 
-    s = R['Select']; s['skip'] = ['Show label']
+    s = R['Select']; s['skip'] = []   # Show label is exposed: false hides the label visually but keeps it for assistive technology
     cont(s, 'selected', 'string | null', 'null', 'The selected option. When null, Value=Filled selects the first option and Value=Empty selects none.')
     s['outputs'] = [o for o in s.get('outputs', []) if o[0] != 'selectedChange'] + [('selectedChange', 'string', 'The user chose an option.')]
     s['props'] = _r(s['props'], "value: a.Value === 'Filled' ? 'Option one' : null, empty: a.Value !== 'Filled'", "value: a.Value === 'Filled' ? (this.selected ?? this.options[0]) : this.selected, empty: !(a.Value === 'Filled' || this.selected)")
     t = s['template']; t = _r(t, '[valuePrimitive]="true"', '[valuePrimitive]="true" (valueChange)="selectedChange.emit($event)"')
+    t = _r(t, '<div class="ds-field__label-row">', '<div class="ds-field__label-row" [class.ds-sr-only]="!showLabel">')
     s['template'] = _r(t, '<p id="d" class="ds-field__help">', '<p *ngIf="showHelpText" id="d" class="ds-field__help">')
 
     # ---- toggled-on stories (audited against Figma: tools/figma-audit/manifest.json) -------------------------------
@@ -208,6 +209,7 @@ TOGGLE_STORIES = {
     'Text input': {'WithLeadingIcon': {'Show leading icon': True}, 'WithTrailingIcon': {'Show trailing icon': True}},
     'Badge': {'WithLeadingIcon': {'Variant': 'Info', 'Leading icon': True}, 'WithTrailingIcon': {'Variant': 'Info', 'Trailing icon': True}},
     'Badge link': {'WithLeadingIcon': {'Variant': 'Neutral', 'Leading icon': True}},
+    'Select': {'NoLabel': {'Show label': False}},
     'Tab': {'WithMenu': {'Selected': 'On', 'Has menu': True}},
     'Page header': {'WithStatusTag': {'Show status tag': True}, 'WithSecondaryAction': {'Show secondary action': True}, 'NoBreadcrumb': {'Show breadcrumb': False}},
     'Pagination': {'WithPageSize': {'Variant': 'Pages', 'Position': 'Start', 'Show page size': True}},

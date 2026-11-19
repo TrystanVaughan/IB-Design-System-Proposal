@@ -1355,3 +1355,8 @@ kendo-buttongroup.ds-seg.k-button-group > button.k-button { width: auto; min-wid
 button.ds-acc__action, button.ds-alert__action, button.ds-tc__action { appearance: none; background: none; border: 0; cursor: pointer; text-align: start; }
 button.ds-alert__action { padding: 0; }
 button.ds-acc__action { width: 100%; box-sizing: border-box; }
+/* Mega menu, Narrow open: one category drilled into. The category links stack as one list under a header with a back button. */
+.ds-mg[data-open] .ds-mg__title { font-weight: 400; }
+.ds-mg[data-open] .ds-mg__links { flex-direction: column; gap: 0; padding-top: 0; }
+.ds-mg[data-open] .ds-mg__col { display: contents; }
+.ds-mg[data-open] .ds-mg__h { height: 36px; padding: 8px 0 4px; }

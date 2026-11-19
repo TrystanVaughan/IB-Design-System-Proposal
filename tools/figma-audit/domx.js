@@ -43,7 +43,7 @@
   while ((n = tw.nextNode())) {
     const t = n.textContent.replace(/\s+/g, ' ').trim();
     if (!t) continue;
-    const pe = n.parentElement; if (!pe || pe.closest('svg,script,style')) continue;
+    const pe = n.parentElement; if (!pe || pe.closest('svg,script,style,.ds-sr-only')) continue;   // visually hidden text is for assistive technology, not the picture
     const cs = getComputedStyle(pe);
     if (cs.display === 'none' || cs.visibility === 'hidden') continue;
     { const dt = pe.closest('details:not([open])'); if (dt && !pe.closest('summary')) continue; }

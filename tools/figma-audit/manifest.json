@@ -3462,5 +3462,38 @@
    "Menu title": "Middle Years Programme",
    "Category title": "Overview"
   }
+ },
+ {
+  "id": "navigation-mega-menu--narrow-open",
+  "component": "Mega menu",
+  "node": "196:1824",
+  "story": "Narrow open",
+  "props": {
+   "Layout": "Narrow open",
+   "Show list 1": true,
+   "Show list 2": true,
+   "Show list 3": true,
+   "Show top resources": true,
+   "Show programme switcher": true,
+   "Menu title": "Middle Years Programme",
+   "Category title": "Overview"
+  }
+ },
+ {
+  "id": "forms-select--nolabel",
+  "component": "Select",
+  "node": "79:503",
+  "story": "NoLabel",
+  "props": {
+   "Label": "Label",
+   "Help text": "Help text",
+   "Error message": "Error message",
+   "Show optional": false,
+   "Value": "Empty",
+   "State": "Default",
+   "Show label": false,
+   "Show help text": true,
+   "Size": "Default"
+  }
  }
 ]

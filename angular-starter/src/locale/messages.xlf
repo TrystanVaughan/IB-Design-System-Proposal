@@ -47,6 +47,9 @@
       <trans-unit id="ds.link-group.link-group" datatype="html">
         <source>Link group</source>
       </trans-unit>
+      <trans-unit id="ds.mega-menu.back-to-categories" datatype="html">
+        <source>Back to categories</source>
+      </trans-unit>
       <trans-unit id="ds.mega-menu.close-menu" datatype="html">
         <source>Close menu</source>
       </trans-unit>

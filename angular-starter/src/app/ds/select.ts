@@ -13,7 +13,7 @@ let uidCount = 0;
   selector: 'ds-select',
   imports: [NgIf, DropDownListComponent, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-field\">\n      <div class=\"ds-field__label-row\"><label class=\"ds-field__label\" [attr.for]=\"uid + '-f'\">{{ label }}</label><span *ngIf=\"showOptional\" class=\"ds-field__optional\">(optional)</span></div>\n      <kendo-dropdownlist [data]=\"items\" [value]=\"valueView\" defaultItem=\"Choose an option\" [valuePrimitive]=\"true\" (valueChange)=\"selectedChange.emit($event)\" [disabled]=\"disabled\" [size]=\"sizeView\" [attr.aria-label]=\"label\" [class.k-invalid]=\"error\" [class.is-empty]=\"empty\" [attr.aria-describedby]=\"uid + '-d'\" />\n      <p *ngIf=\"showHelpText\" [id]=\"uid + '-d'\" class=\"ds-field__help\">{{ helpText }}</p>\n      <p *ngIf=\"error\" [id]=\"uid + '-d'\" class=\"ds-field__error\"><ds-icon name=\"circle-alert\" size=\"sm\" />{{ errorMessage }}</p>\n    </div>",
+  template: "<div class=\"ds-field\">\n      <div class=\"ds-field__label-row\" [class.ds-sr-only]=\"!showLabel\"><label class=\"ds-field__label\" [attr.for]=\"uid + '-f'\">{{ label }}</label><span *ngIf=\"showOptional\" class=\"ds-field__optional\">(optional)</span></div>\n      <kendo-dropdownlist [data]=\"items\" [value]=\"valueView\" defaultItem=\"Choose an option\" [valuePrimitive]=\"true\" (valueChange)=\"selectedChange.emit($event)\" [disabled]=\"disabled\" [size]=\"sizeView\" [attr.aria-label]=\"label\" [class.k-invalid]=\"error\" [class.is-empty]=\"empty\" [attr.aria-describedby]=\"uid + '-d'\" />\n      <p *ngIf=\"showHelpText\" [id]=\"uid + '-d'\" class=\"ds-field__help\">{{ helpText }}</p>\n      <p *ngIf=\"error\" [id]=\"uid + '-d'\" class=\"ds-field__error\"><ds-icon name=\"circle-alert\" size=\"sm\" />{{ errorMessage }}</p>\n    </div>",
 })
 export class DsSelect {
   /** Figma property "Label". */
@@ -28,6 +28,8 @@ export class DsSelect {
   @Input() value: "Empty" | "Filled" = "Empty";
   /** Figma property "State". */
   @Input() state: "Default" | "Error" | "Disabled" = "Default";
+  /** Figma property "Show label". */
+  @Input() showLabel: boolean = true;
   /** Figma property "Show help text". */
   @Input() showHelpText: boolean = true;
   /** Figma property "Size". */
@@ -41,7 +43,7 @@ export class DsSelect {
   protected readonly uid = 'ds' + ++uidCount;
   /** Figma property names, as the hand-written view mappings read them. */
   protected get a(): any {
-    return { "Label": this.label, "Help text": this.helpText, "Error message": this.errorMessage, "Show optional": this.showOptional, "Value": this.value, "State": this.state, "Show help text": this.showHelpText, "Size": this.size };
+    return { "Label": this.label, "Help text": this.helpText, "Error message": this.errorMessage, "Show optional": this.showOptional, "Value": this.value, "State": this.state, "Show label": this.showLabel, "Show help text": this.showHelpText, "Size": this.size };
   }
   protected get items() { const a = this.a; return this.options; }
   protected get valueView() { const a = this.a; return a.Value === 'Filled' ? (this.selected ?? this.options[0]) : this.selected; }
