@@ -1333,3 +1333,7 @@ kendo-buttongroup.ds-seg.k-button-group > button.k-button { width: auto; min-wid
 .ds-fluid .ds-ah__tabs { flex: 1 1 0; }
 .ds-fluid .ds-ah__namebtn { max-width: 100%; }
 .ds-fluid .ds-ah__namebtn .ds-ah__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Long words in cards wrap instead of widening the grid track (Firefox and WebKit size tracks by min-content). */
+.ds-fluid .ds-rcard, .ds-fluid .ds-rcard > * { min-width: 0; }
+.ds-fluid :is(.ds-rcard__title, .ds-rcard__desc, .ds-rcard__file, .ds-nc__title, .ds-nc__desc) { overflow-wrap: anywhere; }
+.ds-fluid .ia-grid > *, .ds-fluid .ia-columns > * { min-width: 0; }
