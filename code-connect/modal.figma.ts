@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/IB-Design-System-Proposal?node-id=332-3620
-// source=angular-starter/src/app/ds/modal.ts
+// source=https://github.com/TrystanVaughan/IB-Design-System-Proposal/blob/main/angular-starter/src/app/ds/modal.ts
 // component=DsModal
 import figma from 'figma'
 const instance = figma.selectedInstance

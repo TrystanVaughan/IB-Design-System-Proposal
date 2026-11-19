@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/IB-Design-System-Proposal?node-id=342-2912
-// source=angular-starter/src/app/ds/menu.ts
+// source=https://github.com/TrystanVaughan/IB-Design-System-Proposal/blob/main/angular-starter/src/app/ds/menu.ts
 // component=DsMenu
 import figma from 'figma'
 const instance = figma.selectedInstance

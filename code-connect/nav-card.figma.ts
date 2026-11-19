@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/IB-Design-System-Proposal?node-id=160-696
-// source=angular-starter/src/app/ds/nav-card.ts
+// source=https://github.com/TrystanVaughan/IB-Design-System-Proposal/blob/main/angular-starter/src/app/ds/nav-card.ts
 // component=DsNavCard
 import figma from 'figma'
 const instance = figma.selectedInstance

@@ -47,7 +47,7 @@ for c in M.COMPONENTS:
     body = ' '.join(attrs)
     node = c['figma_node'].replace(':', '-')
     code = f"""// url=https://www.figma.com/design/{FILE}/IB-Design-System-Proposal?node-id={node}
-// source=angular-starter/src/app/ds/{s}.ts
+// source=https://github.com/TrystanVaughan/IB-Design-System-Proposal/blob/main/angular-starter/src/app/ds/{s}.ts
 // component={cls}
 import figma from 'figma'
 const instance = figma.selectedInstance
