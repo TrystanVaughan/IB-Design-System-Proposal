@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { DsAppHeader } from './app-header';
+import { DsAppHeader } from '../ds/app-header';
 
 describe('DsAppHeader Menu button', () => {
   function render(menuBtn: boolean) {
