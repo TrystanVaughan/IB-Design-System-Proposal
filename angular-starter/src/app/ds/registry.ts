@@ -153,7 +153,7 @@ export const DS_COMPONENTS: Record<string, DsEntry> = {
   "Page header": { type: DsPageHeader, inputs: {"Show breadcrumb": "showBreadcrumb", "Show status tag": "showStatusTag", "Show last reviewed": "showLastReviewed", "Show intro": "showIntro", "Show secondary action": "showSecondaryAction", "Show action": "showAction", "Show actions": "showActions", "Title": "title", "Intro": "intro"} },
   "Footer": { type: DsFooter, inputs: {"Layout": "layout"} },
   "Sidebar": { type: DsSidebar, inputs: {"Show item 3": "showItem3", "Show item 4": "showItem4", "Show item 5": "showItem5", "Show spacer": "showSpacer", "Show footer item": "showFooterItem"} },
-  "App header": { type: DsAppHeader, inputs: {"Variant": "variant", "Product name": "productName", "Show user name": "showUserName", "Show utility bar": "showUtilityBar", "Show section tabs": "showSectionTabs", "Name opens menu": "nameOpensMenu", "Name state": "nameState"} },
+  "App header": { type: DsAppHeader, inputs: {"Variant": "variant", "Product name": "productName", "Menu button": "menuButton", "Show user name": "showUserName", "Show utility bar": "showUtilityBar", "Show section tabs": "showSectionTabs", "Name opens menu": "nameOpensMenu", "Name state": "nameState"} },
   "Segment": { type: DsSegment, inputs: {"Selected": "selected", "State": "state", "Label": "label"} },
   "Form panel": { type: DsFormPanel, inputs: {"Title": "title"} },
   "Table": { type: DsTable, inputs: {"State": "state"} },

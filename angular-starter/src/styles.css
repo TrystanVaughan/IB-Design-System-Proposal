@@ -1313,12 +1313,11 @@ kendo-buttongroup.ds-seg.k-button-group > button.k-button { width: auto; min-wid
   .ds-fluid .ds-stepindicator { width: 100%; }
   .ds-fluid .ds-bc ol { flex-wrap: wrap; }
   .ds-fluid .ds-bc li { min-width: 0; }
-  .ds-fluid .ds-nc { grid-template-columns: minmax(0, 1fr); }
+  .ds-fluid .ds-nc { grid-template-columns: minmax(0, 1fr) 24px; }
   .ds-fluid .ds-nc__desc { min-width: 0; overflow-wrap: anywhere; }
   .ds-fluid .ds-ah__user { display: none; }
   .ds-fluid .ds-mg { width: 100%; padding-inline: var(--spacing-inset-md); }
   .ds-fluid .ds-ah__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .ds-fluid .ds-ah__nav { display: none; }
 }
 @container (max-width: 559px) {
   .ds-fluid .ds-mg[data-layout] .ds-mg__panels { display: flex; flex-direction: column; align-items: stretch; }
@@ -1337,3 +1336,16 @@ kendo-buttongroup.ds-seg.k-button-group > button.k-button { width: auto; min-wid
 .ds-fluid .ds-rcard, .ds-fluid .ds-rcard > * { min-width: 0; }
 .ds-fluid :is(.ds-rcard__title, .ds-rcard__desc, .ds-rcard__file, .ds-nc__title, .ds-nc__desc) { overflow-wrap: anywhere; }
 .ds-fluid .ia-grid > *, .ds-fluid .ia-columns > * { min-width: 0; }
+/* App header Menu button and drawer (Figma: Menu button, on for Tablet and Mobile). */
+.ds-ah__menubtn ds-icon { color: var(--color-icon-default); }
+.ds-ah__drawer { box-sizing: border-box; display: flex; flex-direction: column; padding: var(--spacing-inset-sm) var(--spacing-inset-md); background: var(--color-bg-default); border-bottom: 1px solid var(--color-border-default); }
+.ds-ah__drawer a { display: flex; align-items: center; min-height: 44px; font: 400 16px/24px var(--font-sans); color: var(--color-text-link); }
+.ds-ah__drawer a[aria-current="page"] { font-weight: 600; color: var(--color-text-default); }
+/* Card grids and the three-column page layout stack on narrow screens; wider ones keep the authored columns. */
+@media (max-width: 640px) {
+  .ds-fluid .ia-grid { grid-template-columns: minmax(0, 1fr); }
+  .ds-fluid .ia-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .ds-fluid .ia-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

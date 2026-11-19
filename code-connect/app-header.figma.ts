@@ -5,6 +5,7 @@ import figma from 'figma'
 const instance = figma.selectedInstance
 const variant = instance.getEnum("Variant", { "Educator": "Educator", "Assessment": "Assessment", "Programme": "Programme" })
 const productName = instance.getString("Product name")
+const menuButton = instance.getBoolean("Menu button")
 const showUserName = instance.getBoolean("Show user name")
 const showUtilityBar = instance.getBoolean("Show utility bar")
 const showSectionTabs = instance.getBoolean("Show section tabs")
@@ -12,7 +13,7 @@ const nameOpensMenu = instance.getBoolean("Name opens menu")
 const nameState = instance.getEnum("Name state", { "Default": "Default", "Open": "Open" })
 
 export default {
-  example: figma.code`<ds-app-header variant="${variant}" productName="${productName}" [showUserName]="${showUserName}" [showUtilityBar]="${showUtilityBar}" [showSectionTabs]="${showSectionTabs}" [nameOpensMenu]="${nameOpensMenu}" nameState="${nameState}" />`,
+  example: figma.code`<ds-app-header variant="${variant}" productName="${productName}" [menuButton]="${menuButton}" [showUserName]="${showUserName}" [showUtilityBar]="${showUtilityBar}" [showSectionTabs]="${showSectionTabs}" [nameOpensMenu]="${nameOpensMenu}" nameState="${nameState}" />`,
   imports: ["import { DsAppHeader } from './ds/app-header'"],
   id: "app-header",
   metadata: { nestable: true },

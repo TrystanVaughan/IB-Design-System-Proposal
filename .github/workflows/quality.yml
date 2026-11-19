@@ -68,6 +68,7 @@ jobs:
           python3 angular-starter/tests/starter.py
           python3 angular-starter/tests/dialogs.py
           python3 angular-starter/tests/layout.py
+          python3 angular-starter/tests/responsive.py
   pages:
     needs: build
     runs-on: ubuntu-latest

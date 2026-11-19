@@ -1,6 +1,10 @@
-import { Component, HostListener, Input } from '@angular/core';
+import { Component, HostListener, Input, inject } from '@angular/core';
 import { NgComponentOutlet, NgFor, NgIf, NgTemplateOutlet } from '@angular/common';
 import { DS_COMPONENTS } from '../ds/registry';
+import { Viewport } from './viewport';
+
+/** Figma properties a page sets differently on narrow screens (the components' Mobile arrangements). */
+const NARROW_PROPS: Record<string, Record<string, unknown>> = { 'App header': { 'Menu button': true }, 'Pagination': { 'Variant': 'Compact' } };
 
 export interface IaComponentNode { component: string; props?: Record<string, unknown>; note?: string; to?: string; on?: string; content?: Record<string, unknown> }
 export interface IaLayoutNode { layout: 'stack' | 'row' | 'grid' | 'columns' | 'overlay'; widths?: number[]; justify?: string; dismiss?: string; gap?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'; columns?: number; role?: string; label?: string; children: IaNode[] }
@@ -48,6 +52,8 @@ export class IaPage {
     location.hash = '#' + to; window.scrollTo(0, 0);
   }
 
+  private viewport = inject(Viewport);
+
   entry(n: IaComponentNode) {
     const e = DS_COMPONENTS[n.component];
     if (!e) throw new Error(`IA page '${this.page.id}': unknown component '${n.component}'`);
@@ -55,7 +61,8 @@ export class IaPage {
   }
   inputs(n: IaComponentNode): Record<string, unknown> {
     const map = this.entry(n).inputs, out: Record<string, unknown> = {};
-    for (const [fig, v] of Object.entries(n.props ?? {})) {
+    const props = { ...(n.props ?? {}), ...(this.viewport.narrow() ? NARROW_PROPS[n.component] ?? {} : {}) };
+    for (const [fig, v] of Object.entries(props)) {
       if (!(fig in map)) throw new Error(`IA page '${this.page.id}': '${n.component}' has no property '${fig}'`);
       out[map[fig]] = v;
     }

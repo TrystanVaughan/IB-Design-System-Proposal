@@ -66,6 +66,7 @@ def emit(c, spec):
         members.append(f"  /** {doc} */\n  @Input() {nm}: {ty} = {d};")
     for nm, ty, doc in spec.get('outputs', []):
         members.append(f"  /** {doc} */\n  @Output() {nm} = new EventEmitter<{ty}>();")
+    for line in spec.get('class_members', []): members.append(line)
     members.append("  protected readonly uid = 'ds' + ++uidCount;")
     members.append("  /** Figma property names, as the hand-written view mappings read them. */\n  protected get a(): any {\n    return { " + ', '.join(f"{js(f)}: this.{n}" for f, n, _, _ in ins) + " };\n  }")
     body = spec['props'].strip()
