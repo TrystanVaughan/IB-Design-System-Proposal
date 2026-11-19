@@ -19,8 +19,9 @@ CSS = """
 """.replace('\n', ' ')
 
 def story(title, body, doc):
-    return (H + "import type { Meta, StoryObj } from '@storybook/angular';\nimport { Component } from '@angular/core';\nimport { IconComponent } from '../app/icon';\n\n"
-      "@Component({ selector: 'ds-foundation', standalone: true, imports: [IconComponent], template: `<div class=\"f\"><style>%s</style>%s</div>` })\nclass Foundation {}\n\n"
+    icon = '<ds-icon' in body   # import the icon component only where the template uses it (NG8113)
+    return (H + "import type { Meta, StoryObj } from '@storybook/angular';\nimport { Component } from '@angular/core';\n" + ("import { IconComponent } from '../app/icon';\n" if icon else '') + "\n"
+      "@Component({ selector: 'ds-foundation', standalone: true, imports: [" + ('IconComponent' if icon else '') + "], template: `<div class=\"f\"><style>%s</style>%s</div>` })\nclass Foundation {}\n\n"
       "const meta: Meta<Foundation> = { title: '%s', component: Foundation, parameters: { layout: 'padded', docs: { description: { component: %s } } } };\nexport default meta;\nexport const Reference: StoryObj<Foundation> = {};\n"
       % (CSS, body.replace('`', '\\`').replace('${', '\\${'), title, json.dumps(doc)))
 

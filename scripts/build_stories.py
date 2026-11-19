@@ -72,7 +72,7 @@ const SIZE: Record<string, any> = { SM: 'small', MD: 'medium', LG: 'large' };'''
     maps="", props="{ shape: a.Shape }",
     template='<div class="ds-skel" [class.ds-skel--line]="shape === \'Line\'" [class.ds-skel--block]="shape === \'Block\'" [class.ds-skel--card]="shape === \'Card\'" aria-hidden="true"><span *ngIf="shape === \'Card\'" class="ds-skel__title"></span><span *ngIf="shape === \'Card\'" class="ds-skel__line"></span></div>',
     stories={'Line': {}, 'Block': {'Shape': 'Block'}, 'Card': {'Shape': 'Card'}}),
-  'Card': dict(imports=[('CardComponent', '@progress/kendo-angular-layout'), ('CardBodyComponent', '@progress/kendo-angular-layout')],
+  'Card': dict(imports=[('CardComponent', '@progress/kendo-angular-layout')],
     maps="",
     props="{ eyebrow: a.Eyebrow, title: a.Title, body: a.Body, raised: a.Variant === 'Raised', selected: a.Variant === 'Selected' }",
     template='<kendo-card class="ds-card" [class.ds-card--raised]="raised" [class.ds-card--selected]="selected"><p class="ds-card__eyebrow">{{ eyebrow }}</p><h3 class="ds-card__title">{{ title }}</h3><p class="ds-card__body">{{ body }}</p></kendo-card>',

@@ -8,9 +8,7 @@ import { IaPage } from './ia/ia-page';
 import { IA_PAGES } from './ia/pages';
 import { Component, ElementRef, effect, signal, viewChild, computed } from '@angular/core';
 import { ButtonComponent } from '@progress/kendo-angular-buttons';
-import { DropDownListComponent } from '@progress/kendo-angular-dropdowns';
 import { DialogComponent, DialogActionsComponent } from '@progress/kendo-angular-dialog';
-import { GridComponent, ColumnComponent, CellTemplateDirective } from '@progress/kendo-angular-grid';
 import { ContextMenuComponent, ContextMenuSelectEvent } from '@progress/kendo-angular-menu';
 import { IconComponent } from './icon';
 
@@ -18,7 +16,7 @@ interface Resource { id: number; title: string; type: string; subject: string; u
 
 @Component({
   selector: 'app-root',
-  imports: [ButtonComponent, DropDownListComponent, DialogComponent, DialogActionsComponent, GridComponent, ColumnComponent, CellTemplateDirective, ContextMenuComponent, IconComponent, DsAlert, DsPageHeader, DsSelect, DsTable, DsFooter, DsAppHeader, IaPage],
+  imports: [ButtonComponent, DialogComponent, DialogActionsComponent, ContextMenuComponent, IconComponent, DsAlert, DsPageHeader, DsSelect, DsTable, DsFooter, DsAppHeader, IaPage],
   templateUrl: './app.html',
   host: { '(window:hashchange)': 'onHash()' },
 })

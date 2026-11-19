@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - uses: actions/setup-node@v4
-        with: { node-version: '22' }
+        with: { node-version-file: '.nvmrc' }
       - name: Build tokens, stories, starter and Storybook
         run: |
           python3 scripts/build.py && python3 scripts/build_foundations.py && python3 scripts/build_foundation_stories.py
@@ -69,6 +69,14 @@ jobs:
           python3 angular-starter/tests/dialogs.py
           python3 angular-starter/tests/layout.py
           python3 angular-starter/tests/responsive.py
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: '.nvmrc' }
+      - run: cd angular-starter && npm ci && npm run sync-ds && npx ng test --watch=false
+
   pages:
     needs: build
     runs-on: ubuntu-latest

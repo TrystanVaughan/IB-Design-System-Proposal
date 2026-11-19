@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - uses: actions/setup-node@v4
-        with: { node-version: '22' }
+        with: { node-version-file: '.nvmrc' }
       - name: Build tokens, validate the IA pages, build the app and Storybook
         run: |
           python3 scripts/build.py && python3 scripts/build_foundations.py

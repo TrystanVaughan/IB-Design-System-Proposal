@@ -66,8 +66,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "3MB",
-                  "maximumError": "4MB"
+                  "maximumWarning": "1800kB",
+                  "maximumError": "2200kB"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -131,6 +131,14 @@
             ],
             "tsConfig": ".storybook/tsconfig.json",
             "outputDir": "dist/storybook"
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "tsconfig.spec.json",
+            "runner": "vitest",
+            "buildTarget": "angular-starter:build:development"
           }
         }
       }

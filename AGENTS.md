@@ -36,6 +36,8 @@ bash tools/figma-audit/runall.sh          # must print FIDELITY PASS (0 diffs vs
 5. **Tests.**
    - Axe: `cd tests/a11y && ONLY='<story-id regex>' python3 stories.py` (full run is long; run in chunks). Exemptions live in the `EXEMPT` dict with a reason.
    - Starter: `npx ng build`, serve `angular-starter/dist/angular-starter/browser` on port 8770, then `python3 angular-starter/tests/starter.py` (behaviour) and `python3 angular-starter/tests/dialogs.py` (Kendo dialog geometry against Figma).
+   - Unit tests (Vitest, via `ng test`): `cd angular-starter && npx ng test --watch=false` (viewport service, IA page definitions against the component registry, App header Menu button).
+   - The Kendo theme is trimmed to the components in use: edit `angular-starter/src/kendo-theme.scss` (compiled to the ignored `src/design-system/kendo-theme.css` by `npm run sync-ds`).
    - Narrow-screen arrangements: `python3 angular-starter/tests/responsive.py` (at 640px and under the App header uses its Menu button and drawer and Pagination is Compact; both revert when the window widens). The switch lives in `app/ia/viewport.ts` and `NARROW_PROPS` in `ia-page.ts`.
    - Layout and embedding regressions: `python3 angular-starter/tests/layout.py` (header and footer span the page, nothing scrolls sideways, row menus anchor to the clicked trigger, plain `#page-id` deep links). Run it before every publish of the live site.
    - Every page at four widths, Light and Dark, LTR and RTL (horizontal overflow and axe): `python3 tests/a11y/pages.py` with the starter on port 8770. `BROWSERS=chromium,firefox,webkit` adds other engines. Known failures are in `tests/a11y/pages-baseline.json`; the run fails only on new ones. Fix one, then `--update-baseline` to shrink the file.
