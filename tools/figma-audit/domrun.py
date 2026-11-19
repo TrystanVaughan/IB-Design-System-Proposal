@@ -25,10 +25,14 @@ res={}
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--font-render-hinting=none','--disable-lcd-text']); pg=b.new_page(viewport={'width':1400,'height':900})
     for sid in ids:
+      for attempt in (1, 2):   # parallel browsers can time out under load; one retry
         try:
             pg.goto(f'http://127.0.0.1:{port}/iframe.html?id={sid}&viewMode=story&globals=theme:{theme}')
+            pg.add_style_tag(content='html:root{--font-sans:"Source Sans 3",sans-serif !important}')   # the audit always measures the Figma file's font, never an installed Myriad Pro
             pg.wait_for_selector('#storybook-root > *', timeout=15000); pg.evaluate('document.fonts.ready.then(()=>1)'); pg.wait_for_function("[...document.querySelectorAll('#storybook-root ds-icon, #storybook-root .ds-icon')].every(e=>e.querySelector('svg'))", timeout=5000); pg.wait_for_timeout(1500)
             res[sid]=pg.evaluate(js, W.get(sid))
+            if pg.evaluate('''[...document.fonts].some(f => f.family.replace(/"/g, '') === 'Source Sans 3' && f.status === 'loaded')'''): break
+            res[sid]={'err':'Source Sans 3 not loaded'}
         except Exception as e: res[sid]={'err':str(e)[:200]}
     b.close()
 json.dump(res,open(out,'w'))

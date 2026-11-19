@@ -2869,7 +2869,7 @@
   }
  },
  {
-  "id": "content-media--image-16-9",
+  "id": "content-media--image-169",
   "component": "Media",
   "node": "332:3514",
   "story": "Image 16:9",
@@ -2883,7 +2883,7 @@
   }
  },
  {
-  "id": "content-media--image-4-3",
+  "id": "content-media--image-43",
   "component": "Media",
   "node": "332:3514",
   "story": "Image 4:3",
@@ -2897,7 +2897,7 @@
   }
  },
  {
-  "id": "content-media--image-1-1",
+  "id": "content-media--image-11",
   "component": "Media",
   "node": "332:3514",
   "story": "Image 1:1",

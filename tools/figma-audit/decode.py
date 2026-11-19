@@ -20,7 +20,8 @@ def load():
     for k,v in json.load(open(HERE+'/f4.json')).items(): F[k]=v
     import glob
     for fn in sorted(glob.glob(HERE+'/fx_*.json')):
-        for k,v in json.load(open(fn)).items(): F[k]=v
+        for k,v in json.load(open(fn)).items():
+            c,_,n=k.partition('|'); F[c+'|'+slug(n)]=v   # keys may be story names or slugs
     return m,F
 def slug(s): return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
 if __name__=='__main__':

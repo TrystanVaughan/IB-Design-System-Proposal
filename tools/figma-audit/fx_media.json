@@ -1,0 +1,36 @@
+{
+ "Media|image-16-9": [
+  "R 560 343",
+  "F 0 0 560 315 8 1 bg/muted border/default   Frame",
+  "F 265 142.5 30 30 0 2 - icon/default   Vector",
+  "T 0 323 560 20 12 400 20 PIXELS0.23999999463558197   text/subtle \"Marking in practice: annotating a script as you go.\""
+ ],
+ "Media|image-4-3": [
+  "R 560 448",
+  "F 0 0 560 420 8 1 bg/muted border/default   Frame",
+  "F 265 195 30 30 0 2 - icon/default   Vector",
+  "T 0 428 560 20 12 400 20 PIXELS0.23999999463558197   text/subtle \"Marking in practice: annotating a script as you go.\""
+ ],
+ "Media|image-1-1": [
+  "R 560 588",
+  "F 0 0 560 560 8 1 bg/muted border/default   Frame",
+  "F 265 265 30 30 0 2 - icon/default   Vector",
+  "T 0 568 560 20 12 400 20 PIXELS0.23999999463558197   text/subtle \"Marking in practice: annotating a script as you go.\""
+ ],
+ "Media|video": [
+  "R 560 343",
+  "F 0 0 560 315 8 1 bg/muted border/default   Frame",
+  "F 256 133.5 48 48 4 0 action/primary/bg -   Play",
+  "I 270 147.5 20 20 Icon S:icon/on-primary ",
+  "F 507 277 41 26 9999 1 bg/muted border/default   Duration",
+  "T 516 282 23 16 12 600 16 PIXELS0.23999999463558197   text/default \"4:12\"",
+  "T 0 323 560 20 12 400 20 PIXELS0.23999999463558197   text/subtle \"Marking in practice: annotating a script as you go.\""
+ ],
+ "Media|with-credit": [
+  "R 560 371",
+  "F 0 0 560 315 8 1 bg/muted border/default   Frame",
+  "F 265 142.5 30 30 0 2 - icon/default   Vector",
+  "T 0 323 560 20 12 400 20 PIXELS0.23999999463558197   text/subtle \"Marking in practice: annotating a script as you go.\"",
+  "T 0 351 560 20 12 400 20 PIXELS0.23999999463558197   text/subtle \"Image: placeholder illustration\""
+ ]
+}

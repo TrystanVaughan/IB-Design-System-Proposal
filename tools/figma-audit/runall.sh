@@ -8,6 +8,18 @@ for t in ('light','dark'):
     for f in glob.glob(f'dom_{t}_?.json'): d.update(json.load(open(f)))
     json.dump(d,open(f'dom_{t}.json','w'))
 PY
+python3 - <<'PY'
+# Every manifest entry must have been rendered and compared; a wrong story id used to be skipped silently.
+import json,sys
+m=[e['id'] for e in json.load(open('manifest.json'))]
+miss=sorted({i for t in ('light','dark') for i in m if i not in json.load(open(f'dom_{t}.json'))})
+from decode import load,slug
+_m,F=load()
+nofx=[e['id'] for e in _m if not any(f"{e['component']}|{x}" in F for x in (slug(e['story']), e['id'].split('--')[-1]))]
+if miss: print('FIDELITY FAIL: manifest ids not rendered:',miss); sys.exit(1)
+if nofx: print('FIDELITY FAIL: stories with no Figma truth (nothing was compared):',nofx); sys.exit(1)
+PY
+[ $? -eq 0 ] || exit 1
 python3 compare.py
 python3 - <<'PY'
 import json

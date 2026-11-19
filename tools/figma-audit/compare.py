@@ -148,13 +148,12 @@ if __name__=='__main__':
     ALLOW={'forms-number-stepper--disabled':'ICON Icon @122.0,10.0','navigation-category-list--seven':'ICON Icon @8.0,230.0'}
     # App header: Figma draws the Name button chevron as a bare 8x4 vector, not an Icon instance; the DOM uses the 20px chevron glyph.
     for _s in ('programme-menu','programme-menu-open'): ALLOW['layout-app-header--'+_s]=('NOICON Vector @231.0,69.5','NOBOX F Tab_3 ')
-    # The stand-in font runs 0.5px narrower per text run than Figma's, so the third tab sits 2.5px early. Same 2px tolerance, accumulated over four runs.
+    # Figma measures a semibold run about 0.5px wider than the browser does for the same font (Source Sans 3), so the third tab sits 2.5px early. Same 2px tolerance, accumulated over four runs.
     for _s in ('programme','programme-without-utility-bar'): ALLOW['layout-app-header--'+_s]=('NOBOX F Tab_3 ',)
     # Mark entry: Figma keeps "out of" and the maximum as two text layers (so the maximum can be a property); the DOM renders one text run "out of N" at the same position and size.
     for _s in ('default','filled','error','disabled'): ALLOW['forms-mark-entry--'+_s]=("NOTEXT 'out of'","NOTEXT '6'","EXTRATEXT dom 'out of 6'")
     # Criteria table (stacked): padding is the Figma value (16px each side, on the grid). The stand-in font is a hair wider than Figma's,
     # so one descriptor wraps a line earlier in Figma's rendering than in the browser's; the layout rules are identical. The CSS used to hide this with 17px/19px padding.
-    ALLOW['content-criteria-table--stacked']=('ROOTH','NOBOX','TEXT')
     for t_ in res:
         for sid_,ls_ in list(res[t_].items()):
             a_=ALLOW.get(sid_)
