@@ -221,11 +221,20 @@
     --duration-slow: 0.01ms;
     --duration-slower: 0.01ms;
   }
+  /* Everything else that moves, including third-party components, stops too. */
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Windows High Contrast and other forced-colours modes remove background colours. Keep filled shapes visible. */
 @media (forced-colors: active) {
-  [role="progressbar"] > * {
+  /* The fill is the empty element; labels and the track (which holds the fill) keep the system colours. */
+  [role="progressbar"] :empty {
     forced-color-adjust: none;
     background-color: Highlight;
   }

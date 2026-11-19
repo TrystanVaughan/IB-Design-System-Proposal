@@ -100,3 +100,25 @@ jobs:
           (cd angular-starter/dist/angular-starter/browser && python3 -m http.server 8770 >/dev/null 2>&1 &)
           sleep 2
           BROWSERS=${{ matrix.browser }} python3 tests/a11y/pages.py
+
+  modes:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: built, path: _built }
+      - run: |
+          mkdir -p angular-starter/dist angular-starter/node_modules/axe-core
+          cp -r _built/dist/* angular-starter/dist/
+          cp _built/axe.min.js angular-starter/node_modules/axe-core/
+      - run: pip install playwright==1.63.0 && python3 -m playwright install --with-deps chromium
+      - name: Reduced motion, forced colours, right-to-left and print on every page
+        run: |
+          (cd angular-starter/dist/angular-starter/browser && python3 -m http.server 8770 >/dev/null 2>&1 &)
+          sleep 2
+          python3 tests/a11y/modes.py
+      - name: Tabs keyboard and ARIA
+        run: python3 tests/a11y/tabs.py

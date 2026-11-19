@@ -95,7 +95,7 @@ with sync_playwright() as p:
     bc, toc, art, rel = box('.ds-bc'), box('.ds-toc2'), box('.ds-prose'), box('.ds-rcard')
     check('Site 6: article has breadcrumb above full-width columns, contents left, article centre, related cards right', bc['y'] < toc['y'] and toc['x'] < art['x'] < rel['x'] and bc['x'] <= toc['x'] and pg.locator('ia-page .ds-rcard').count() == 2 and 'related resources' in [t.lower() for t in pg.locator('ia-page h2').all_inner_texts()] and pg.locator('ia-page .ds-rgc2').count() == 1 and pg.locator('ia-page .ds-rl').count() == 0)
     check('Site 6b: breadcrumb is outside the article column', pg.locator('ia-page .ds-ph .ds-bc').count() == 0)
-    check('Site 7: Next link is right-aligned', pg.locator('ia-page .ds-page-link--next .ds-page-link__title').evaluate("e=>getComputedStyle(e).textAlign") == 'right')
+    check('Site 7: Next link is end-aligned (right in left-to-right text)', pg.locator('ia-page .ds-page-link--next .ds-page-link__title').evaluate("e=>getComputedStyle(e).textAlign") in ('end', 'right'))
     pg.goto(B + '#site-catalogue'); pg.reload(); pg.wait_for_selector('ia-page'); pg.wait_for_timeout(300)
     pg.locator('ia-page .ds-rcard').first.focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(300)
     check('Site 3: Enter on a resource card opens the article', site('article-1') and pg.locator('ia-page h1').inner_text().strip() == 'Planning a unit of inquiry')

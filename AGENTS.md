@@ -41,8 +41,10 @@ bash tools/figma-audit/runall.sh          # must print FIDELITY PASS (0 diffs vs
    - Narrow-screen arrangements: `python3 angular-starter/tests/responsive.py` (at 640px and under the App header uses its Menu button and drawer and Pagination is Compact; both revert when the window widens). The switch lives in `app/ia/viewport.ts` and `NARROW_PROPS` in `ia-page.ts`.
    - Layout and embedding regressions: `python3 angular-starter/tests/layout.py` (header and footer span the page, nothing scrolls sideways, row menus anchor to the clicked trigger, plain `#page-id` deep links). Run it before every publish of the live site.
    - Every page at four widths, Light and Dark, LTR and RTL (horizontal overflow and axe): `python3 tests/a11y/pages.py` with the starter on port 8770. `BROWSERS=chromium,firefox,webkit` adds other engines. Known failures are in `tests/a11y/pages-baseline.json`; the run fails only on new ones. Fix one, then `--update-baseline` to shrink the file.
+   - Reduced motion, forced colours, RTL (mirrored chevrons, no left-pinned start edges) and print (header and footer left off, no overflow, page count) on the document pages: `BASE=http://127.0.0.1:8770 SHOTS=/tmp/shots python3 tests/a11y/modes.py`. `SHOTS` saves screenshots and PDFs to look at.
+   - Tabs keyboard and ARIA (Left, Right, Home, End, roving tabindex, aria-controls, axe) against the built Storybook: `python3 tests/a11y/tabs.py`. `ds-tabs` (`src/app/tabs.ts`) is hand-written on the Kendo TabStrip; generated `ds-tab` is the visual spec of one tab.
    - Storybook static build is served on port 8771 for the audit and axe.
-   - CI (`.github/workflows/quality.yml`) runs the story axe pass in 4 shards (`SHARD=i/4`), the starter behaviour tests and the pages test in three browsers on every push and pull request.
+   - CI (`.github/workflows/quality.yml`) runs the story axe pass in 4 shards (`SHARD=i/4`), the starter behaviour tests, the pages test in three browsers, and the modes and tabs tests on every push and pull request.
 6. **Commit** only when the user confirms. Commit messages end with the Co-Authored-By and Claude-Session lines.
 
 ## Fidelity audit (how 1:1 is enforced)
