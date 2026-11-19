@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-nav-item',
   imports: [NgIf, IconComponent],
   host: { style: 'display: contents' },
-  template: "<a class=\"ds-nav-item\" [class.ds-nav-item--pill]=\"style === 'Pill'\" [class.ds-nav-item--menu]=\"style === 'Menu'\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon *ngIf=\"icon\" [name]=\"iconName\" /><span class=\"ds-nav-item__label\">{{ label }}</span><span *ngIf=\"countView\" class=\"ds-nav-item__count\">{{ countView }}</span><ds-icon *ngIf=\"chevron\" name=\"chevron-right\" size=\"md\" /></a>",
+  template: "<a class=\"ds-nav-item\" [class.ds-nav-item--pill]=\"style === 'Pill'\" [class.ds-nav-item--menu]=\"style === 'Menu'\" [attr.href]=\"hrefs[0] || '#'\" (click)=\"followLink($event, hrefs[0])\"><ds-icon *ngIf=\"icon\" [name]=\"iconName\" /><span class=\"ds-nav-item__label\">{{ label }}</span><span *ngIf=\"countView\" class=\"ds-nav-item__count\">{{ countView }}</span><ds-icon *ngIf=\"chevron\" name=\"chevron-right\" size=\"md\" /></a>",
 })
 export class DsNavItem {
   /** Figma property "Style". */
@@ -37,4 +37,10 @@ export class DsNavItem {
   protected get icon() { const a = this.a; return a['Show icon']; }
   protected get countView() { const a = this.a; return a['Show count'] ? a.Count : null; }
   protected get chevron() { const a = this.a; return a['Show chevron']; }
+  /** Link targets in template order (the first link on the component first). A link left empty does nothing until you give it one. */
+  @Input() hrefs: string[] = [];
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }

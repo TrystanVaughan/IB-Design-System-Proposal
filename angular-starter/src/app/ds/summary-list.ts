@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-summary-list',
   imports: [NgFor],
   host: { style: 'display: contents' },
-  template: "<dl class=\"ds-sl\" [class.ds-sl--mobile]=\"mobile\"><div *ngFor=\"let r of rows\" class=\"ds-sl__row\"><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd><dd class=\"ds-sl__action\"><a href=\"#\" (click)=\"$event.preventDefault()\">Change</a></dd></div></dl>",
+  template: "<dl class=\"ds-sl\" [class.ds-sl--mobile]=\"mobile\"><div *ngFor=\"let r of rows\" class=\"ds-sl__row\"><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd><dd class=\"ds-sl__action\"><a [attr.href]=\"linkHref(r)\" (click)=\"followLink($event, linkHref(r))\">Change</a></dd></div></dl>",
 })
 export class DsSummaryList {
   /** Figma property "Breakpoint". */
@@ -25,4 +25,8 @@ export class DsSummaryList {
   }
   protected get mobile() { const a = this.a; return a.Breakpoint === 'Mobile'; }
   protected get rows() { const a = this.a; return this.summaryRows; }
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }

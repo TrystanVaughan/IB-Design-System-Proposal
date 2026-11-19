@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-link-list',
   imports: [NgFor],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-ll\"><p class=\"ds-ll__heading\">{{ heading }}</p><ul><li *ngFor=\"let l of items\"><a href=\"#\" (click)=\"$event.preventDefault()\">{{ l }}</a></li></ul></div>",
+  template: "<div class=\"ds-ll\"><p class=\"ds-ll__heading\">{{ heading }}</p><ul><li *ngFor=\"let l of items\"><a [attr.href]=\"linkHref(l)\" (click)=\"followLink($event, linkHref(l))\">{{ l }}</a></li></ul></div>",
 })
 export class DsLinkList {
   /** Figma property "Rows". */
@@ -26,4 +26,8 @@ export class DsLinkList {
     return { "Rows": this.rows };
   }
   protected get items() { const a = this.a; return this.links ?? Array.from({ length: +a.Rows - 1 }, (_, i) => 'Link ' + (i + 2)); }
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }

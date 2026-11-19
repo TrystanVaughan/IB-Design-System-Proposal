@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-resource-group-card',
   imports: [NgIf, NgFor, IconComponent],
   host: { style: 'display: contents' },
-  template: "<section class=\"ds-rgc2\"><button type=\"button\" class=\"ds-rgc2__head\" [attr.aria-expanded]=\"open\"><span class=\"ds-rgc2__text\"><span class=\"ds-rgc2__title\">{{ title }}</span><span *ngIf=\"desc\" class=\"ds-rgc2__desc\">{{ desc }}</span></span><ds-icon name=\"chevron-down\" size=\"lg\" [style.transform]=\"open ? 'rotate(180deg)' : 'none'\" /></button><div *ngIf=\"open\" class=\"ds-rgc2__list\"><ng-content select=\"[dsList]\"><h4 *ngIf=\"heading\" class=\"ds-rgc2__heading\">{{ heading }}</h4><a *ngFor=\"let r of rows\" class=\"ds-rgc2__row\" href=\"#\" (click)=\"$event.preventDefault()\">{{ r }}</a></ng-content></div></section>",
+  template: "<section class=\"ds-rgc2\"><button type=\"button\" class=\"ds-rgc2__head\" [attr.aria-expanded]=\"open\"><span class=\"ds-rgc2__text\"><span class=\"ds-rgc2__title\">{{ title }}</span><span *ngIf=\"desc\" class=\"ds-rgc2__desc\">{{ desc }}</span></span><ds-icon name=\"chevron-down\" size=\"lg\" [style.transform]=\"open ? 'rotate(180deg)' : 'none'\" /></button><div *ngIf=\"open\" class=\"ds-rgc2__list\"><ng-content select=\"[dsList]\"><h4 *ngIf=\"heading\" class=\"ds-rgc2__heading\">{{ heading }}</h4><a *ngFor=\"let r of rows\" class=\"ds-rgc2__row\" [attr.href]=\"linkHref(r)\" (click)=\"followLink($event, linkHref(r))\">{{ r }}</a></ng-content></div></section>",
 })
 export class DsResourceGroupCard {
   /** Figma property "Expanded". */
@@ -41,4 +41,8 @@ export class DsResourceGroupCard {
   protected get open() { const a = this.a; return a.Expanded === 'Yes'; }
   protected get rows() { const a = this.a; return this.links.length ? this.links : ['Link 2', 'Link 3', 'Link 4']; }
   protected get heading() { const a = this.a; return this.links.length ? this.linksHeading : 'Heading'; }
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }

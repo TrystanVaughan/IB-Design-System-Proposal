@@ -13,7 +13,7 @@ let uidCount = 0;
   selector: 'ds-badge-link',
   imports: [NgIf, IconComponent],
   host: { style: 'display: contents' },
-  template: "<a class=\"ds-badge ds-badge--link\" [attr.data-tone]=\"tone\" href=\"#\" (click)=\"$event.preventDefault()\"><ds-icon *ngIf=\"leadingIcon\" [name]=\"leadingGlyph\" size=\"sm\" /><span class=\"ds-badge__label\">{{ label }}</span><ds-icon *ngIf=\"trailingIcon\" [name]=\"trailingGlyph\" size=\"sm\" /></a>",
+  template: "<a class=\"ds-badge ds-badge--link\" [attr.data-tone]=\"tone\" [attr.href]=\"hrefs[0] || '#'\" (click)=\"followLink($event, hrefs[0])\"><ds-icon *ngIf=\"leadingIcon\" [name]=\"leadingGlyph\" size=\"sm\" /><span class=\"ds-badge__label\">{{ label }}</span><ds-icon *ngIf=\"trailingIcon\" [name]=\"trailingGlyph\" size=\"sm\" /></a>",
 })
 export class DsBadgeLink {
   /** Figma property "Variant". */
@@ -33,4 +33,10 @@ export class DsBadgeLink {
   }
   protected get tone() { const a = this.a; return TONE[a.Variant]; }
   protected get label() { const a = this.a; return TEXT[a.Variant]; }
+  /** Link targets in template order (the first link on the component first). A link left empty does nothing until you give it one. */
+  @Input() hrefs: string[] = [];
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }

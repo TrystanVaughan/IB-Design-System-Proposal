@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-nav-card',
   imports: [IconComponent],
   host: { style: 'display: contents' },
-  template: "<a class=\"ds-nc\" href=\"#\" (click)=\"$event.preventDefault()\"><span class=\"ds-nc__title\">{{ title }}</span><ds-icon name=\"chevron-right\" size=\"lg\" /><span class=\"ds-nc__desc\">{{ desc }}</span></a>",
+  template: "<a class=\"ds-nc\" [attr.href]=\"hrefs[0] || '#'\" (click)=\"followLink($event, hrefs[0])\"><span class=\"ds-nc__title\">{{ title }}</span><ds-icon name=\"chevron-right\" size=\"lg\" /><span class=\"ds-nc__desc\">{{ desc }}</span></a>",
 })
 export class DsNavCard {
   /** Figma property "State". */
@@ -26,4 +26,10 @@ export class DsNavCard {
     return { "State": this.state, "Title": this.title, "Description": this.description };
   }
   protected get desc() { const a = this.a; return a.Description; }
+  /** Link targets in template order (the first link on the component first). A link left empty does nothing until you give it one. */
+  @Input() hrefs: string[] = [];
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }

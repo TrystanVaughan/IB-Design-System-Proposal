@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-resource-list',
   imports: [NgFor, IconComponent],
   host: { style: 'display: contents' },
-  template: "<nav class=\"ds-rl\" [attr.aria-label]=\"title\"><div class=\"ds-rl__title\"><ds-icon name=\"award\" size=\"lg\" />{{ title }}</div><a *ngFor=\"let i of items\" class=\"ds-rl__row\" href=\"#\" (click)=\"$event.preventDefault()\">{{ i }}</a></nav>",
+  template: "<nav class=\"ds-rl\" [attr.aria-label]=\"title\"><div class=\"ds-rl__title\"><ds-icon name=\"award\" size=\"lg\" />{{ title }}</div><a *ngFor=\"let i of items\" class=\"ds-rl__row\" [attr.href]=\"linkHref(i)\" (click)=\"followLink($event, linkHref(i))\">{{ i }}</a></nav>",
 })
 export class DsResourceList {
   /** Figma property "Layout". */
@@ -27,4 +27,8 @@ export class DsResourceList {
     return { "Layout": this.layout, "Title": this.title };
   }
   protected get items() { const a = this.a; return this.entries.length ? this.entries : ['Getting started guide', 'Glossary of terms', 'Programme overview']; }
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }

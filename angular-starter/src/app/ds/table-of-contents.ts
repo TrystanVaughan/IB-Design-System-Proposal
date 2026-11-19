@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-table-of-contents',
   imports: [NgIf, NgFor, IconComponent],
   host: { style: 'display: contents' },
-  template: "<nav class=\"ds-toc2\" [class.is-inline]=\"inline\" aria-label=\"Table of contents\"><div class=\"ds-toc2__head\"><h2>{{ heading }}</h2><ds-icon *ngIf=\"inline\" [name]=\"expandedOn ? 'chevron-up' : 'chevron-down'\" size=\"lg\" /></div><ul *ngIf=\"expandedOn\"><li *ngFor=\"let t of items\"><a href=\"#\" class=\"ds-toc2__row\" [class.is-l2]=\"t.l === 2\" [class.is-current]=\"t.cur\" [attr.aria-current]=\"t.cur ? 'location' : null\" (click)=\"$event.preventDefault()\">{{ t.t }}</a></li></ul></nav>",
+  template: "<nav class=\"ds-toc2\" [class.is-inline]=\"inline\" aria-label=\"Table of contents\"><div class=\"ds-toc2__head\"><h2>{{ heading }}</h2><ds-icon *ngIf=\"inline\" [name]=\"expandedOn ? 'chevron-up' : 'chevron-down'\" size=\"lg\" /></div><ul *ngIf=\"expandedOn\"><li *ngFor=\"let t of items\"><a [attr.href]=\"linkHref(t)\" class=\"ds-toc2__row\" [class.is-l2]=\"t.l === 2\" [class.is-current]=\"t.cur\" [attr.aria-current]=\"t.cur ? 'location' : null\" (click)=\"followLink($event, linkHref(t))\">{{ t.t }}</a></li></ul></nav>",
 })
 export class DsTableOfContents {
   /** Figma property "Layout". */
@@ -31,4 +31,8 @@ export class DsTableOfContents {
   protected get expandedOn() { const a = this.a; return a.Expanded === 'Yes'; }
   protected get inline() { const a = this.a; return a.Layout === 'Inline'; }
   protected get items() { const a = this.a; return this.entries.length ? this.entries : TOC; }
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }

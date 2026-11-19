@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-psp-card',
   imports: [NgIf, NgFor],
   host: { style: 'display: contents' },
-  template: "<article class=\"ds-psp\" [class.is-mobile]=\"mobile\"><div class=\"ds-psp__std\"><p class=\"ds-psp__label\">{{ label }}</p><h3 class=\"ds-psp__title\">{{ title }}</h3></div><div class=\"ds-psp__detail\"><p class=\"ds-psp__desc\">{{ desc }}</p><div *ngIf=\"seeAlso\" class=\"ds-psp__see\"><span class=\"ds-psp__seelabel\">See also:</span><ul class=\"ds-psp__links\"><li *ngFor=\"let c of codes\"><a class=\"ds-link ds-link--sm\" href=\"#\" (click)=\"$event.preventDefault()\">{{ c }}</a></li></ul></div></div></article>",
+  template: "<article class=\"ds-psp\" [class.is-mobile]=\"mobile\"><div class=\"ds-psp__std\"><p class=\"ds-psp__label\">{{ label }}</p><h3 class=\"ds-psp__title\">{{ title }}</h3></div><div class=\"ds-psp__detail\"><p class=\"ds-psp__desc\">{{ desc }}</p><div *ngIf=\"seeAlso\" class=\"ds-psp__see\"><span class=\"ds-psp__seelabel\">See also:</span><ul class=\"ds-psp__links\"><li *ngFor=\"let c of codes\"><a class=\"ds-link ds-link--sm\" [attr.href]=\"linkHref(c)\" (click)=\"followLink($event, linkHref(c))\">{{ c }}</a></li></ul></div></div></article>",
 })
 export class DsPspCard {
   /** Figma property "Label". */
@@ -34,4 +34,8 @@ export class DsPspCard {
   protected get desc() { const a = this.a; return a.Description; }
   protected get seeAlso() { const a = this.a; return a['Show see also']; }
   protected get mobile() { const a = this.a; return a.Breakpoint === 'Mobile'; }
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }

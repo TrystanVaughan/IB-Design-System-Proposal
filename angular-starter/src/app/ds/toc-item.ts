@@ -10,7 +10,7 @@ let uidCount = 0;
   selector: 'ds-toc-item',
   imports: [],
   host: { style: 'display: contents' },
-  template: "<a class=\"ds-toc2__row\" [class.is-l2]=\"levelView === 2\" [class.is-current]=\"current\" [attr.aria-current]=\"current ? 'location' : null\" href=\"#\" (click)=\"$event.preventDefault()\">{{ label }}</a>",
+  template: "<a class=\"ds-toc2__row\" [class.is-l2]=\"levelView === 2\" [class.is-current]=\"current\" [attr.aria-current]=\"current ? 'location' : null\" [attr.href]=\"hrefs[0] || '#'\" (click)=\"followLink($event, hrefs[0])\">{{ label }}</a>",
 })
 export class DsTocItem {
   /** Figma property "Level". */
@@ -26,4 +26,10 @@ export class DsTocItem {
   }
   protected get levelView() { const a = this.a; return +a.Level; }
   protected get current() { const a = this.a; return a.State === 'Current'; }
+  /** Link targets in template order (the first link on the component first). A link left empty does nothing until you give it one. */
+  @Input() hrefs: string[] = [];
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }

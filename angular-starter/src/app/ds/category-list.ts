@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-category-list',
   imports: [NgFor, IconComponent],
   host: { style: 'display: contents' },
-  template: "<ul class=\"ds-cl\"><li *ngFor=\"let c of items; let i = index\"><a href=\"#\" class=\"ds-cl__row\" [class.is-current]=\"i + 1 === cur\" [attr.aria-current]=\"i + 1 === cur ? 'page' : null\" (click)=\"$event.preventDefault()\"><ds-icon [name]=\"c[1]\" size=\"md\" /><span class=\"ds-cl__text\">{{ c[0] }}</span><ds-icon name=\"chevron-right\" size=\"md\" /></a></li></ul>",
+  template: "<ul class=\"ds-cl\"><li *ngFor=\"let c of items; let i = index\"><a [attr.href]=\"linkHref(c)\" class=\"ds-cl__row\" [class.is-current]=\"i + 1 === cur\" [attr.aria-current]=\"i + 1 === cur ? 'page' : null\" (click)=\"followLink($event, linkHref(c))\"><ds-icon [name]=\"c[1]\" size=\"md\" /><span class=\"ds-cl__text\">{{ c[0] }}</span><ds-icon name=\"chevron-right\" size=\"md\" /></a></li></ul>",
 })
 export class DsCategoryList {
   /** Figma property "Count". */
@@ -26,4 +26,8 @@ export class DsCategoryList {
   }
   protected get items() { const a = this.a; return CATS.slice(0, +a.Count); }
   protected get cur() { const a = this.a; return a.Current === 'None' ? 0 : +a.Current; }
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }

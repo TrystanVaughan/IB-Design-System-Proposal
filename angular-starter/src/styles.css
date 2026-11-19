@@ -14,8 +14,8 @@
 @source "./index.html";
 @import "./design-system/tailwind.css";
 
-/* The reserved scrollbar gutter shows as a blank strip beside the grey header and footer bands on short pages. Always show the scrollbar track so the gutter is filled and the page never shifts. */
-html { scrollbar-gutter: stable; overflow-y: scroll; }
+/* Reserve the scrollbar's space so pages do not shift when it appears, but show the track only when the page scrolls (decision 7). Where a page is short the reserved strip shows the page background beside the header and footer bands. */
+html { scrollbar-gutter: stable; }
 body { background: var(--color-bg-default); color: var(--color-text-default); font-family: var(--font-sans); }
 
 /* Starter overrides: where Kendo's default differs from the system (see docs/KENDO.md, Verified findings). */
@@ -1349,3 +1349,9 @@ kendo-buttongroup.ds-seg.k-button-group > button.k-button { width: auto; min-wid
 @media (min-width: 641px) and (max-width: 900px) {
   .ds-fluid .ia-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* Split search modal: Figma draws a 676px list; on a short window cap it so the modal (206px of header, filters and footer) stays on screen. */
+:is(.ds-fluid, .k-dialog) .ds-sm:not(.is-mobile) .ds-sm__split { height: min(676px, max(240px, calc(100dvh - 238px))); }
+/* Actions that look like text links or icon buttons are real buttons: reset the browser button chrome. */
+button.ds-acc__action, button.ds-alert__action, button.ds-tc__action { appearance: none; background: none; border: 0; cursor: pointer; text-align: start; }
+button.ds-alert__action { padding: 0; }
+button.ds-acc__action { width: 100%; box-sizing: border-box; }

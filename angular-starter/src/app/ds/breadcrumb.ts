@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-breadcrumb',
   imports: [NgIf, NgFor, IconComponent],
   host: { style: 'display: contents' },
-  template: "<nav class=\"ds-bc\" aria-label=\"Breadcrumb\"><ol><li><a href=\"#\" aria-label=\"Home\" (click)=\"$event.preventDefault()\"><ds-icon name=\"home\" size=\"lg\" /></a></li><li *ngFor=\"let m of mids\" class=\"ds-bc__item\"><ds-icon name=\"chevron-right\" size=\"lg\" /><button *ngIf=\"m === '\u2026'; else lnk\" type=\"button\" class=\"ds-bc__more\" aria-label=\"Show more levels\" (click)=\"showMore.emit()\">\u2026</button><ng-template #lnk><a href=\"#\" (click)=\"$event.preventDefault()\">{{ m }}</a></ng-template></li><li class=\"ds-bc__item\"><ds-icon name=\"chevron-right\" size=\"lg\" /><span aria-current=\"page\">{{ cur }}</span></li></ol></nav>",
+  template: "<nav class=\"ds-bc\" aria-label=\"Breadcrumb\"><ol><li><a [attr.href]=\"hrefs[0] || '#'\" aria-label=\"Home\" (click)=\"followLink($event, hrefs[0])\"><ds-icon name=\"home\" size=\"lg\" /></a></li><li *ngFor=\"let m of mids\" class=\"ds-bc__item\"><ds-icon name=\"chevron-right\" size=\"lg\" /><button *ngIf=\"m === '\u2026'; else lnk\" type=\"button\" class=\"ds-bc__more\" aria-label=\"Show more levels\" (click)=\"showMore.emit()\">\u2026</button><ng-template #lnk><a [attr.href]=\"linkHref(m)\" (click)=\"followLink($event, linkHref(m))\">{{ m }}</a></ng-template></li><li class=\"ds-bc__item\"><ds-icon name=\"chevron-right\" size=\"lg\" /><span aria-current=\"page\">{{ cur }}</span></li></ol></nav>",
 })
 export class DsBreadcrumb {
   /** Figma property "Levels". */
@@ -30,4 +30,10 @@ export class DsBreadcrumb {
   }
   protected get mids() { const a = this.a; return this.ancestors ?? a.Levels === 'Collapsed' ? ['…', 'Section'] : Array.from({ length: +a.Levels - 1 }, () => 'Section'); }
   protected get cur() { const a = this.a; return a['Current page']; }
+  /** Link targets in template order (the first link on the component first). A link left empty does nothing until you give it one. */
+  @Input() hrefs: string[] = [];
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }

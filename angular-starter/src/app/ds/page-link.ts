@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-page-link',
   imports: [NgIf, IconComponent],
   host: { style: 'display: contents' },
-  template: "<a href=\"#\" class=\"ds-page-link\" [class.ds-page-link--next]=\"!prev\" (click)=\"$event.preventDefault()\"><span class=\"ds-page-link__dir\"><ds-icon *ngIf=\"prev\" name=\"chevron-left\" size=\"lg\" />{{ prev ? 'Previous' : 'Next' }}<ds-icon *ngIf=\"!prev\" name=\"chevron-right\" size=\"lg\" /></span><span class=\"ds-page-link__title\">{{ title }}</span></a>",
+  template: "<a [attr.href]=\"hrefs[0] || '#'\" class=\"ds-page-link\" [class.ds-page-link--next]=\"!prev\" (click)=\"followLink($event, hrefs[0])\"><span class=\"ds-page-link__dir\"><ds-icon *ngIf=\"prev\" name=\"chevron-left\" size=\"lg\" />{{ prev ? 'Previous' : 'Next' }}<ds-icon *ngIf=\"!prev\" name=\"chevron-right\" size=\"lg\" /></span><span class=\"ds-page-link__title\">{{ title }}</span></a>",
 })
 export class DsPageLink {
   /** Figma property "Direction". */
@@ -27,4 +27,10 @@ export class DsPageLink {
     return { "Direction": this.direction, "State": this.state, "Title": this.title };
   }
   protected get prev() { const a = this.a; return a.Direction === 'Previous'; }
+  /** Link targets in template order (the first link on the component first). A link left empty does nothing until you give it one. */
+  @Input() hrefs: string[] = [];
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }

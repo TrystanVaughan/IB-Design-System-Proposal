@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-resource-card',
   imports: [NgIf, IconComponent],
   host: { style: 'display: contents' },
-  template: "<a class=\"ds-rcard\" href=\"#\" (click)=\"$event.preventDefault()\"><span class=\"ds-rcard__title\">{{ title }}</span><span class=\"ds-rcard__desc\">{{ desc }}</span><span *ngIf=\"file\" class=\"ds-rcard__file\">{{ file }}</span><span *ngIf=\"showTags\" class=\"ds-rcard__tags\"><span *ngIf=\"type\" class=\"ds-pill ds-pill--link\">Workshop<ds-icon name=\"external-link\" class=\"ds-pill__icon\" /></span><span *ngIf=\"isNew\" class=\"ds-pill ds-pill--ok\">New</span></span></a>",
+  template: "<a class=\"ds-rcard\" [attr.href]=\"hrefs[0] || '#'\" (click)=\"followLink($event, hrefs[0])\"><span class=\"ds-rcard__title\">{{ title }}</span><span class=\"ds-rcard__desc\">{{ desc }}</span><span *ngIf=\"file\" class=\"ds-rcard__file\">{{ file }}</span><span *ngIf=\"showTags\" class=\"ds-rcard__tags\"><span *ngIf=\"type\" class=\"ds-pill ds-pill--link\">Workshop<ds-icon name=\"external-link\" class=\"ds-pill__icon\" /></span><span *ngIf=\"isNew\" class=\"ds-pill ds-pill--ok\">New</span></span></a>",
 })
 export class DsResourceCard {
   /** Figma property "State". */
@@ -40,4 +40,10 @@ export class DsResourceCard {
   protected get isNew() { const a = this.a; return a['Show new tag']; }
   protected get type() { const a = this.a; return a['Show type tag']; }
   protected get file() { const a = this.a; return a['Show file info'] ? a['File info'] : null; }
+  /** Link targets in template order (the first link on the component first). A link left empty does nothing until you give it one. */
+  @Input() hrefs: string[] = [];
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }

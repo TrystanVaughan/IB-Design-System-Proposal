@@ -15,7 +15,7 @@ let uidCount = 0;
   selector: 'ds-alert',
   imports: [NgIf, NotificationComponent, IconComponent],
   host: { style: 'display: contents' },
-  template: "<ng-template #t><div class=\"ds-alert__row\"><ds-icon class=\"ds-alert__icon\" [name]=\"glyph\" size=\"md\" /><div class=\"ds-alert__text\"><strong class=\"ds-alert__title\">{{ title }}</strong><span class=\"ds-alert__message\">{{ message }}</span><a *ngIf=\"action\" href=\"#\" class=\"ds-alert__action\" (click)=\"$event.preventDefault()\">Review the details</a></div><button *ngIf=\"closable\" type=\"button\" class=\"ds-alert__close\" aria-label=\"Close\"><ds-icon name=\"x\" size=\"sm\" /></button></div></ng-template><kendo-notification [templateRef]=\"t\" [type]=\"type\" [closable]=\"false\" [hideAfter]=\"0\" [notificationRole]=\"type.style === 'error' ? 'alert' : 'status'\" notificationLabel=\"Notification\" />",
+  template: "<ng-template #t><div class=\"ds-alert__row\"><ds-icon class=\"ds-alert__icon\" [name]=\"glyph\" size=\"md\" /><div class=\"ds-alert__text\"><strong class=\"ds-alert__title\">{{ title }}</strong><span class=\"ds-alert__message\">{{ message }}</span><button type=\"button\" *ngIf=\"action\" class=\"ds-alert__action\" (click)=\"actionClick.emit()\">Review the details</button></div><button *ngIf=\"closable\" type=\"button\" class=\"ds-alert__close\" aria-label=\"Close\"><ds-icon name=\"x\" size=\"sm\" /></button></div></ng-template><kendo-notification [templateRef]=\"t\" [type]=\"type\" [closable]=\"false\" [hideAfter]=\"0\" [notificationRole]=\"type.style === 'error' ? 'alert' : 'status'\" notificationLabel=\"Notification\" />",
 })
 export class DsAlert {
   /** Figma property "Variant". */
@@ -37,4 +37,6 @@ export class DsAlert {
   protected get glyph() { const a = this.a; return GLYPH[a.Variant]; }
   protected get title() { const a = this.a; return this.heading ?? TITLE[a.Variant]; }
   protected get closable() { const a = this.a; return a.Dismissible; }
+  /** The action beside the text was pressed. */
+  @Output() actionClick = new EventEmitter<void>();
 }

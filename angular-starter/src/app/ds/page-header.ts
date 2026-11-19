@@ -13,7 +13,7 @@ let uidCount = 0;
   selector: 'ds-page-header',
   imports: [NgIf, NgFor, ButtonComponent, IconComponent],
   host: { style: 'display: contents' },
-  template: "<header class=\"ds-ph\"><div class=\"ds-ph__block\"><nav *ngIf=\"showBreadcrumb\" class=\"ds-bc\" aria-label=\"Breadcrumb\"><ol><li><a href=\"#\" aria-label=\"Home\" (click)=\"$event.preventDefault()\"><ds-icon name=\"house\" size=\"lg\" /></a></li><li *ngFor=\"let c of trail; let last = last\" class=\"ds-bc__item\"><ds-icon name=\"chevron-right\" size=\"lg\" /><span *ngIf=\"last; else crumb\" aria-current=\"page\">{{ c }}</span><ng-template #crumb><a href=\"#\" (click)=\"$event.preventDefault()\">{{ c }}</a></ng-template></li></ol></nav><div *ngIf=\"showStatusTag; else plainTitle\" class=\"ds-ph__titlerow\"><h1>{{ title }}</h1><span class=\"ds-badge\" data-tone=\"neutral\">Draft</span></div><ng-template #plainTitle><h1>{{ title }}</h1></ng-template><p *ngIf=\"introView\" class=\"ds-ph__intro\">{{ introView }}</p><p *ngIf=\"reviewed\" class=\"ds-ph__meta\">{{ reviewedText }}</p></div><div *ngIf=\"showActions && (action || showSecondaryAction)\" class=\"ds-ph__actions\"><button *ngIf=\"showSecondaryAction\" kendoButton type=\"button\" themeColor=\"base\" fillMode=\"outline\">{{ secondaryActionLabel }}</button><button *ngIf=\"action\" kendoButton type=\"button\" themeColor=\"primary\">{{ actionLabel }}</button></div></header>",
+  template: "<header class=\"ds-ph\"><div class=\"ds-ph__block\"><nav *ngIf=\"showBreadcrumb\" class=\"ds-bc\" aria-label=\"Breadcrumb\"><ol><li><a [attr.href]=\"hrefs[0] || '#'\" aria-label=\"Home\" (click)=\"followLink($event, hrefs[0])\"><ds-icon name=\"house\" size=\"lg\" /></a></li><li *ngFor=\"let c of trail; let last = last\" class=\"ds-bc__item\"><ds-icon name=\"chevron-right\" size=\"lg\" /><span *ngIf=\"last; else crumb\" aria-current=\"page\">{{ c }}</span><ng-template #crumb><a [attr.href]=\"linkHref(c)\" (click)=\"followLink($event, linkHref(c))\">{{ c }}</a></ng-template></li></ol></nav><div *ngIf=\"showStatusTag; else plainTitle\" class=\"ds-ph__titlerow\"><h1>{{ title }}</h1><span class=\"ds-badge\" data-tone=\"neutral\">Draft</span></div><ng-template #plainTitle><h1>{{ title }}</h1></ng-template><p *ngIf=\"introView\" class=\"ds-ph__intro\">{{ introView }}</p><p *ngIf=\"reviewed\" class=\"ds-ph__meta\">{{ reviewedText }}</p></div><div *ngIf=\"showActions && (action || showSecondaryAction)\" class=\"ds-ph__actions\"><button *ngIf=\"showSecondaryAction\" kendoButton type=\"button\" themeColor=\"base\" fillMode=\"outline\">{{ secondaryActionLabel }}</button><button *ngIf=\"action\" kendoButton type=\"button\" themeColor=\"primary\">{{ actionLabel }}</button></div></header>",
 })
 export class DsPageHeader {
   /** Figma property "Show breadcrumb". */
@@ -50,4 +50,10 @@ export class DsPageHeader {
   protected get introView() { const a = this.a; return a['Show intro'] ? a.Intro : null; }
   protected get reviewed() { const a = this.a; return a['Show last reviewed']; }
   protected get action() { const a = this.a; return a['Show action']; }
+  /** Link targets in template order (the first link on the component first). A link left empty does nothing until you give it one. */
+  @Input() hrefs: string[] = [];
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }

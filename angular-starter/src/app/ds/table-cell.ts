@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-table-cell',
   imports: [NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent],
   host: { style: 'display: contents' },
-  template: "<table class=\"ds-tc\" [attr.data-type]=\"type\"><tbody><tr><th *ngIf=\"type === 'Row header'\" scope=\"row\" [style.text-align]=\"alignView\">{{ heading }}</th><td *ngIf=\"type !== 'Row header'\" [style.text-align]=\"alignView\"><ng-container [ngSwitch]=\"type\"><ng-container *ngSwitchCase=\"'Two line'\"><div class=\"ds-tc__primary\">{{ primary }}</div><div class=\"ds-tc__secondary\">{{ secondary }}</div></ng-container><span *ngSwitchCase=\"'Status'\" class=\"ds-tc__status\"><span class=\"ds-tc__dot\"></span>Status</span><a *ngSwitchCase=\"'Action'\" class=\"ds-tc__action\" href=\"#\" aria-label=\"View\" (click)=\"$event.preventDefault()\"><ds-icon name=\"eye\" size=\"sm\" /></a><span *ngSwitchCase=\"'Empty'\" class=\"ds-tc__secondary\" aria-label=\"No value\">\u2014</span><ng-container *ngSwitchDefault>{{ text }}</ng-container></ng-container></td></tr></tbody></table>",
+  template: "<table class=\"ds-tc\" [attr.data-type]=\"type\"><tbody><tr><th *ngIf=\"type === 'Row header'\" scope=\"row\" [style.text-align]=\"alignView\">{{ heading }}</th><td *ngIf=\"type !== 'Row header'\" [style.text-align]=\"alignView\"><ng-container [ngSwitch]=\"type\"><ng-container *ngSwitchCase=\"'Two line'\"><div class=\"ds-tc__primary\">{{ primary }}</div><div class=\"ds-tc__secondary\">{{ secondary }}</div></ng-container><span *ngSwitchCase=\"'Status'\" class=\"ds-tc__status\"><span class=\"ds-tc__dot\"></span>Status</span><button type=\"button\" *ngSwitchCase=\"'Action'\" class=\"ds-tc__action\" aria-label=\"View\" (click)=\"actionClick.emit()\"><ds-icon name=\"eye\" size=\"sm\" /></button><span *ngSwitchCase=\"'Empty'\" class=\"ds-tc__secondary\" aria-label=\"No value\">\u2014</span><ng-container *ngSwitchDefault>{{ text }}</ng-container></ng-container></td></tr></tbody></table>",
 })
 export class DsTableCell {
   /** Figma property "Type". */
@@ -33,4 +33,6 @@ export class DsTableCell {
     return { "Type": this.type, "Align": this.align, "Text": this.text, "Heading": this.heading, "Primary": this.primary, "Secondary": this.secondary };
   }
   protected get alignView() { const a = this.a; return a.Align.toLowerCase(); }
+  /** The action beside the text was pressed. */
+  @Output() actionClick = new EventEmitter<void>();
 }

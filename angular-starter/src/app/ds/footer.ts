@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-footer',
   imports: [NgFor],
   host: { style: 'display: contents' },
-  template: "<footer class=\"ds-footer\" [class.ds-footer--narrow]=\"!wide\"><div class=\"ds-footer__groups\"><nav *ngFor=\"let g of groups\" [attr.aria-label]=\"g.h\"><h2>{{ g.h }}</h2><ul><li *ngFor=\"let l of g.l\"><a href=\"#\" (click)=\"$event.preventDefault()\">{{ l }}</a></li></ul></nav></div><div class=\"ds-footer__divider\"></div><div class=\"ds-footer__legal\"><span class=\"ds-footer__id\"><span class=\"ds-footer__mark\" aria-hidden=\"true\"></span><span class=\"ds-footer__copy\">{{ copyright }}</span></span><span class=\"ds-footer__legal-links\"><a *ngFor=\"let l of legalLinks\" href=\"#\" (click)=\"$event.preventDefault()\">{{ l }}</a></span></div></footer>",
+  template: "<footer class=\"ds-footer\" [class.ds-footer--narrow]=\"!wide\"><div class=\"ds-footer__groups\"><nav *ngFor=\"let g of groups\" [attr.aria-label]=\"g.h\"><h2>{{ g.h }}</h2><ul><li *ngFor=\"let l of g.l\"><a [attr.href]=\"linkHref(l)\" (click)=\"followLink($event, linkHref(l))\">{{ l }}</a></li></ul></nav></div><div class=\"ds-footer__divider\"></div><div class=\"ds-footer__legal\"><span class=\"ds-footer__id\"><span class=\"ds-footer__mark\" aria-hidden=\"true\"></span><span class=\"ds-footer__copy\">{{ copyright }}</span></span><span class=\"ds-footer__legal-links\"><a *ngFor=\"let l of legalLinks\" [attr.href]=\"linkHref(l)\" (click)=\"followLink($event, linkHref(l))\">{{ l }}</a></span></div></footer>",
 })
 export class DsFooter {
   /** Figma property "Layout". */
@@ -29,4 +29,8 @@ export class DsFooter {
   }
   protected get wide() { const a = this.a; return a.Layout === 'Wide'; }
   protected get groups() { const a = this.a; return this.linkGroups; }
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }

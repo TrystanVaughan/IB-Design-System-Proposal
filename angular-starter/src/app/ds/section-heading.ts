@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-section-heading',
   imports: [NgIf],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-section-heading\"><h2>{{ title }}</h2><a *ngIf=\"linkView\" class=\"ds-link\" href=\"#\" (click)=\"$event.preventDefault()\">View all {{ title.toLowerCase() }}</a></div>",
+  template: "<div class=\"ds-section-heading\"><h2>{{ title }}</h2><a *ngIf=\"linkView\" class=\"ds-link\" [attr.href]=\"hrefs[0] || '#'\" (click)=\"followLink($event, hrefs[0])\">View all {{ title.toLowerCase() }}</a></div>",
 })
 export class DsSectionHeading {
   /** Figma property "Link". */
@@ -24,4 +24,10 @@ export class DsSectionHeading {
     return { "Link": this.link, "Title": this.title };
   }
   protected get linkView() { const a = this.a; return a.Link === 'On'; }
+  /** Link targets in template order (the first link on the component first). A link left empty does nothing until you give it one. */
+  @Input() hrefs: string[] = [];
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }

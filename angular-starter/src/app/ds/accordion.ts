@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-accordion',
   imports: [NgIf, IconComponent],
   host: { style: 'display: contents' },
-  template: "<details class=\"ds-acc\" [attr.open]=\"expanded ? '' : null\" [style.background]=\"bg\"><summary><span class=\"ds-acc__text\"><span class=\"ds-acc__title\">{{ title }}</span><span *ngIf=\"subtitleView\" class=\"ds-acc__sub\">{{ subtitleView }}</span></span><ds-icon name=\"chevron-down\" size=\"lg\" /></summary><p class=\"ds-acc__body\">{{ body }}</p><a *ngIf=\"showAction\" class=\"ds-acc__action\" href=\"#\" (click)=\"$event.preventDefault()\">Download all</a></details>",
+  template: "<details class=\"ds-acc\" [attr.open]=\"expanded ? '' : null\" [style.background]=\"bg\"><summary><span class=\"ds-acc__text\"><span class=\"ds-acc__title\">{{ title }}</span><span *ngIf=\"subtitleView\" class=\"ds-acc__sub\">{{ subtitleView }}</span></span><ds-icon name=\"chevron-down\" size=\"lg\" /></summary><p class=\"ds-acc__body\">{{ body }}</p><button type=\"button\" *ngIf=\"showAction\" class=\"ds-acc__action\" (click)=\"actionClick.emit()\">Download all</button></details>",
 })
 export class DsAccordion {
   /** Figma property "Open". */
@@ -39,4 +39,6 @@ export class DsAccordion {
   protected get subtitleView() { const a = this.a; return a['Show subtitle'] ? a.Subtitle : ''; }
   protected get expanded() { const a = this.a; return a.Open === 'On'; }
   protected get bg() { const a = this.a; return TONE[a.Tone]; }
+  /** The action beside the text was pressed. */
+  @Output() actionClick = new EventEmitter<void>();
 }

@@ -14,7 +14,7 @@ let uidCount = 0;
   selector: 'ds-table',
   imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, IconComponent, ButtonComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-tblw\"><table class=\"ds-tbl\"><caption *ngIf=\"caption\" class=\"ds-sr-only\">{{ caption }}</caption><colgroup><col *ngFor=\"let c of columns\" [style.width.px]=\"c.width\"></colgroup><thead><tr><th *ngFor=\"let c of columns\" scope=\"col\"><span class=\"ds-th1__in\">{{ c.label }}<ds-icon *ngIf=\"c.sortable\" size=\"sm\" name=\"arrow-up-down\" /></span></th></tr></thead><tbody *ngIf=\"!empty\"><tr *ngFor=\"let r of rows; let ri = index\"><td *ngFor=\"let c of columns; let ci = index\"><ng-container [ngSwitch]=\"c.kind\"><ng-container *ngSwitchCase=\"'two-line'\"><div class=\"ds-tc__primary\">{{ $any(r[ci])[0] }}</div><div class=\"ds-tc__secondary\">{{ $any(r[ci])[1] }}</div></ng-container><a *ngSwitchCase=\"'action'\" class=\"ds-tc__action\" href=\"#\" [attr.aria-label]=\"actionLabel + ' ' + ($any(r[0])[0] || r[0])\" (click)=\"$event.preventDefault(); rowAction.emit(ri)\"><ds-icon [name]=\"actionIcon\" size=\"sm\" /></a><ng-container *ngSwitchDefault>{{ r[ci] }}</ng-container></ng-container></td></tr></tbody></table><div *ngIf=\"empty\" role=\"status\" class=\"ds-te ds-tbl__empty\"><ds-icon name=\"files\" size=\"xl\" /><h3>{{ emptyTitle }}</h3><p>{{ emptyMessage }}</p><button kendoButton type=\"button\" fillMode=\"outline\">{{ emptyAction }}</button></div></div>",
+  template: "<div class=\"ds-tblw\"><table class=\"ds-tbl\"><caption *ngIf=\"caption\" class=\"ds-sr-only\">{{ caption }}</caption><colgroup><col *ngFor=\"let c of columns\" [style.width.px]=\"c.width\"></colgroup><thead><tr><th *ngFor=\"let c of columns\" scope=\"col\"><span class=\"ds-th1__in\">{{ c.label }}<ds-icon *ngIf=\"c.sortable\" size=\"sm\" name=\"arrow-up-down\" /></span></th></tr></thead><tbody *ngIf=\"!empty\"><tr *ngFor=\"let r of rows; let ri = index\"><td *ngFor=\"let c of columns; let ci = index\"><ng-container [ngSwitch]=\"c.kind\"><ng-container *ngSwitchCase=\"'two-line'\"><div class=\"ds-tc__primary\">{{ $any(r[ci])[0] }}</div><div class=\"ds-tc__secondary\">{{ $any(r[ci])[1] }}</div></ng-container><button type=\"button\" *ngSwitchCase=\"'action'\" class=\"ds-tc__action\" [attr.aria-label]=\"actionLabel + ' ' + ($any(r[0])[0] || r[0])\" (click)=\"$event.preventDefault(); rowAction.emit(ri)\"><ds-icon [name]=\"actionIcon\" size=\"sm\" /></button><ng-container *ngSwitchDefault>{{ r[ci] }}</ng-container></ng-container></td></tr></tbody></table><div *ngIf=\"empty\" role=\"status\" class=\"ds-te ds-tbl__empty\"><ds-icon name=\"files\" size=\"xl\" /><h3>{{ emptyTitle }}</h3><p>{{ emptyMessage }}</p><button kendoButton type=\"button\" fillMode=\"outline\">{{ emptyAction }}</button></div></div>",
 })
 export class DsTable {
   /** Figma property "State". */
@@ -43,4 +43,6 @@ export class DsTable {
     return { "State": this.state };
   }
   protected get empty() { const a = this.a; return a.State === 'Empty'; }
+  /** The action beside the text was pressed. */
+  @Output() actionClick = new EventEmitter<void>();
 }

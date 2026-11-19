@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-error-summary',
   imports: [NgFor, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-error-summary\" role=\"alert\" tabindex=\"-1\"><ds-icon name=\"circle-alert\" /><div class=\"ds-error-summary__body\"><h2>There is a problem</h2><ul><li *ngFor=\"let l of linksView\"><a href=\"#\" (click)=\"$event.preventDefault()\">{{ l }}</a></li></ul></div></div>",
+  template: "<div class=\"ds-error-summary\" role=\"alert\" tabindex=\"-1\"><ds-icon name=\"circle-alert\" /><div class=\"ds-error-summary__body\"><h2>There is a problem</h2><ul><li *ngFor=\"let l of linksView\"><a [attr.href]=\"linkHref(l)\" (click)=\"followLink($event, linkHref(l))\">{{ l }}</a></li></ul></div></div>",
 })
 export class DsErrorSummary {
   /** Figma property "Links". */
@@ -23,4 +23,8 @@ export class DsErrorSummary {
     return { "Links": this.links };
   }
   protected get linksView() { const a = this.a; return ALL.slice(0, +a.Links); }
+  /** A link was followed; the value is its href, or undefined for a link with no target. */
+  @Output() linkClick = new EventEmitter<string | undefined>();
+  protected linkHref(item: any): string { return (item && item.href) || '#'; }
+  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }
 }
