@@ -42,6 +42,7 @@ with sync_playwright() as p:
                         key = f'{scheme}|{w}|{"rtl" if rtl else "ltr"}|{i}'
                         if pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth") > 1:
                             found.add(key + '|overflow')
+                            detail.setdefault(key + '|overflow', []).extend(pg.evaluate("""()=>{const W=document.documentElement.clientWidth;return [...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>W+1&&!e.closest('.k-animation-container')}).slice(0,6).map(e=>e.tagName.toLowerCase()+'.'+String(e.className&&e.className.baseVal===undefined?e.className:'').split(' ').slice(0,2).join('.')+' right='+Math.round(e.getBoundingClientRect().right))}"""))
                         pg.evaluate(AXE)
                         for v in pg.evaluate(f"axe.run(document,{{runOnly:{RULES}}}).then(r=>r.violations.map(v=>({{id:v.id,nodes:v.nodes.slice(0,3).map(n=>n.target.join(' ')+' :: '+((n.any[0]||n.all[0]||n.none[0]||{{}}).message||'').slice(0,160))}})))"):
                             found.add(f'{key}|axe:{v["id"]}')

@@ -1327,3 +1327,9 @@ kendo-buttongroup.ds-seg.k-button-group > button.k-button { width: auto; min-wid
 }
 .ds-fluid .ds-page-item, .ds-fluid .ds-page-ellipsis, .ds-fluid button.ds-page-nav.k-button { flex: none; }
 @media (max-width: 767px) { .ds-fluid .ds-pagination { flex-wrap: wrap; justify-content: center; row-gap: var(--spacing-stack-sm); } .ds-fluid .ds-pagination__summary { flex-basis: 100%; text-align: center; } }
+/* Programme header: every item may shrink, so no engine lets the bar outgrow the window. */
+.ds-fluid .ds-ahw, .ds-fluid .ds-ah, .ds-fluid .ds-ah > * { min-width: 0; }
+.ds-fluid .ds-ah > .ds-ah__mark, .ds-fluid .ds-ah__acct, .ds-fluid .ds-ah__acct.k-button { flex: none; }
+.ds-fluid .ds-ah__tabs { flex: 1 1 0; }
+.ds-fluid .ds-ah__namebtn { max-width: 100%; }
+.ds-fluid .ds-ah__namebtn .ds-ah__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
