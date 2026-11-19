@@ -4,12 +4,12 @@
 import figma from 'figma'
 const instance = figma.selectedInstance
 const size = instance.getEnum("Size", { "Default": "Default", "Small": "Small" })
-const state = instance.getEnum("State", { "Default": "Default", "Disabled": "Disabled" })
+const state = instance.getEnum("State", { "Default": "Default", "Hover": "", "Pressed": "", "Focus": "", "Disabled": "Disabled" })
 const label = instance.getString("Label")
 const trailingIcon = instance.getBoolean("Trailing icon")
 
 export default {
-  example: figma.code`<ds-link size="${size}" state="${state}" label="${label}" [trailingIcon]="${trailingIcon}" />`,
+  example: figma.code`<ds-link size="${size}" ${state ? 'state="' + state + '"' : ''} label="${label}" [trailingIcon]="${trailingIcon}" />`,
   imports: ["import { DsLink } from './ds/link'"],
   id: "link",
   metadata: { nestable: true },

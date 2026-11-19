@@ -4,12 +4,12 @@
 import figma from 'figma'
 const instance = figma.selectedInstance
 const kind = instance.getEnum("Kind", { "Default": "Default", "Destructive": "Destructive" })
-const state = instance.getEnum("State", { "Default": "Default", "Disabled": "Disabled", "Selected": "Selected" })
+const state = instance.getEnum("State", { "Default": "Default", "Hover": "", "Focus": "", "Disabled": "Disabled", "Selected": "Selected" })
 const label = instance.getString("Label")
 const showIcon = instance.getBoolean("Show icon")
 
 export default {
-  example: figma.code`<ds-menu-item kind="${kind}" state="${state}" label="${label}" [showIcon]="${showIcon}" />`,
+  example: figma.code`<ds-menu-item kind="${kind}" ${state ? 'state="' + state + '"' : ''} label="${label}" [showIcon]="${showIcon}" />`,
   imports: ["import { DsMenuItem } from './ds/menu-item'"],
   id: "menu-item",
   metadata: { nestable: true },

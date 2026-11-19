@@ -3,11 +3,11 @@
 // component=DsNumberStepper
 import figma from 'figma'
 const instance = figma.selectedInstance
-const state = instance.getEnum("State", { "Default": "Default", "Error": "Error", "Disabled": "Disabled" })
+const state = instance.getEnum("State", { "Default": "Default", "Focus": "", "Error": "Error", "Disabled": "Disabled" })
 const value = instance.getString("Value")
 
 export default {
-  example: figma.code`<ds-number-stepper state="${state}" value="${value}" />`,
+  example: figma.code`<ds-number-stepper ${state ? 'state="' + state + '"' : ''} value="${value}" />`,
   imports: ["import { DsNumberStepper } from './ds/number-stepper'"],
   id: "number-stepper",
   metadata: { nestable: true },

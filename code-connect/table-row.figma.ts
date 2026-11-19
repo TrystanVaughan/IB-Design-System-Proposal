@@ -3,10 +3,10 @@
 // component=DsTableRow
 import figma from 'figma'
 const instance = figma.selectedInstance
-const row = instance.getEnum("Row", { "Header": "Header", "Body": "Body", "Selected": "Selected" })
+const row = instance.getEnum("Row", { "Header": "Header", "Body": "Body", "Hover": "", "Selected": "Selected" })
 
 export default {
-  example: figma.code`<ds-table-row row="${row}" />`,
+  example: figma.code`<ds-table-row ${row ? 'row="' + row + '"' : ''} />`,
   imports: ["import { DsTableRow } from './ds/table-row'"],
   id: "table-row",
   metadata: { nestable: true },

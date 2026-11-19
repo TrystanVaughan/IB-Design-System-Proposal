@@ -3,14 +3,14 @@
 // component=DsCourseCard
 import figma from 'figma'
 const instance = figma.selectedInstance
-const state = instance.getEnum("State", { "Default": "Default", "Selected": "Selected" })
+const state = instance.getEnum("State", { "Default": "Default", "Hover": "", "Selected": "Selected", "Focus": "" })
 const title = instance.getString("Title")
 const meta = instance.getString("Meta")
 const showProgress = instance.getBoolean("Show progress")
 const showAction = instance.getBoolean("Show action")
 
 export default {
-  example: figma.code`<ds-course-card state="${state}" title="${title}" meta="${meta}" [showProgress]="${showProgress}" [showAction]="${showAction}" />`,
+  example: figma.code`<ds-course-card ${state ? 'state="' + state + '"' : ''} title="${title}" meta="${meta}" [showProgress]="${showProgress}" [showAction]="${showAction}" />`,
   imports: ["import { DsCourseCard } from './ds/course-card'"],
   id: "course-card",
   metadata: { nestable: true },

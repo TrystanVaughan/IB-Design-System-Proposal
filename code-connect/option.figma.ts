@@ -3,11 +3,11 @@
 // component=DsOption
 import figma from 'figma'
 const instance = figma.selectedInstance
-const state = instance.getEnum("State", { "Default": "Default", "Selected": "Selected", "Disabled": "Disabled" })
+const state = instance.getEnum("State", { "Default": "Default", "Hover": "", "Selected": "Selected", "Focus": "", "Disabled": "Disabled" })
 const label = instance.getString("Label")
 
 export default {
-  example: figma.code`<ds-option state="${state}" label="${label}" />`,
+  example: figma.code`<ds-option ${state ? 'state="' + state + '"' : ''} label="${label}" />`,
   imports: ["import { DsOption } from './ds/option'"],
   id: "option",
   metadata: { nestable: true },

@@ -62,7 +62,11 @@ bash tools/figma-audit/runall.sh          # must print FIDELITY PASS (0 diffs vs
 
 ## Code Connect
 
-`scripts/build_code_connect.py` writes one parserless template per component to `code-connect/*.figma.ts` and `figma.config.json`. They only take effect after the Figma file is published as a library and `npx figma connect publish` is run with a Figma token (Organization or Enterprise plan). Until then the MCP `get_code_connect_suggestions` reports "No published components".
+`scripts/build_code_connect.py` writes one parserless template per component to `code-connect/*.figma.ts` and `figma.config.json`. **Published and working on the current (Pro) Figma plan** (first publish 19 Nov 2026): `get_code_connect_map` returns the Angular source and a snippet for each variant, for example DsAppHeader and DsButton.
+
+To publish after a change: rebuild (`python3 scripts/build_code_connect.py`), then from a machine that can reach `api.figma.com` (the agent sandbox cannot), run `FIGMA_ACCESS_TOKEN=<token> npx figma connect publish --dry-run` and then without `--dry-run`. The token needs the scopes **File content: Read** and **Code Connect: Write**; use a short expiry and delete it afterwards. The library must be published in Figma first.
+
+Figma values that are real CSS states (Hover, Focus, Pressed) are not inputs, so the template maps them to nothing and leaves the attribute out of the snippet.
 
 ## Where to read more
 

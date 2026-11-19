@@ -4,11 +4,11 @@
 import figma from 'figma'
 const instance = figma.selectedInstance
 const on = instance.getEnum("On", { "Off": "Off", "On": "On" })
-const state = instance.getEnum("State", { "Default": "Default", "Disabled": "Disabled" })
+const state = instance.getEnum("State", { "Default": "Default", "Hover": "", "Focus": "", "Disabled": "Disabled" })
 const label = instance.getString("Label")
 
 export default {
-  example: figma.code`<ds-switch on="${on}" state="${state}" label="${label}" />`,
+  example: figma.code`<ds-switch on="${on}" ${state ? 'state="' + state + '"' : ''} label="${label}" />`,
   imports: ["import { DsSwitch } from './ds/switch'"],
   id: "switch",
   metadata: { nestable: true },

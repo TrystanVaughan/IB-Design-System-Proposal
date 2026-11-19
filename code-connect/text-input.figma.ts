@@ -8,7 +8,7 @@ const helpText = instance.getString("Help text")
 const errorMessage = instance.getString("Error message")
 const showOptional = instance.getBoolean("Show optional")
 const value = instance.getEnum("Value", { "Empty": "Empty", "Filled": "Filled" })
-const state = instance.getEnum("State", { "Default": "Default", "Error": "Error", "Disabled": "Disabled", "Read-only": "Read-only" })
+const state = instance.getEnum("State", { "Default": "Default", "Hover": "", "Focus": "", "Error": "Error", "Disabled": "Disabled", "Read-only": "Read-only" })
 const placeholder = instance.getString("Placeholder")
 const enteredText = instance.getString("Entered text")
 const size = instance.getEnum("Size", { "Default": "Default", "Small": "Small" })
@@ -16,7 +16,7 @@ const showLeadingIcon = instance.getBoolean("Show leading icon")
 const showTrailingIcon = instance.getBoolean("Show trailing icon")
 
 export default {
-  example: figma.code`<ds-text-input label="${label}" helpText="${helpText}" errorMessage="${errorMessage}" [showOptional]="${showOptional}" value="${value}" state="${state}" placeholder="${placeholder}" enteredText="${enteredText}" size="${size}" [showLeadingIcon]="${showLeadingIcon}" [showTrailingIcon]="${showTrailingIcon}" />`,
+  example: figma.code`<ds-text-input label="${label}" helpText="${helpText}" errorMessage="${errorMessage}" [showOptional]="${showOptional}" value="${value}" ${state ? 'state="' + state + '"' : ''} placeholder="${placeholder}" enteredText="${enteredText}" size="${size}" [showLeadingIcon]="${showLeadingIcon}" [showTrailingIcon]="${showTrailingIcon}" />`,
   imports: ["import { DsTextInput } from './ds/text-input'"],
   id: "text-input",
   metadata: { nestable: true },

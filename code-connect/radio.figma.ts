@@ -4,11 +4,11 @@
 import figma from 'figma'
 const instance = figma.selectedInstance
 const selected = instance.getEnum("Selected", { "Off": "Off", "On": "On" })
-const state = instance.getEnum("State", { "Default": "Default", "Disabled": "Disabled", "Error": "Error" })
+const state = instance.getEnum("State", { "Default": "Default", "Hover": "", "Focus": "", "Disabled": "Disabled", "Error": "Error" })
 const label = instance.getString("Label")
 
 export default {
-  example: figma.code`<ds-radio selected="${selected}" state="${state}" label="${label}" />`,
+  example: figma.code`<ds-radio selected="${selected}" ${state ? 'state="' + state + '"' : ''} label="${label}" />`,
   imports: ["import { DsRadio } from './ds/radio'"],
   id: "radio",
   metadata: { nestable: true },

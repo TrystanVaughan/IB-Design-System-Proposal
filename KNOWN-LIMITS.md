@@ -18,7 +18,7 @@ What the system does not do, or has not been checked for, as of v0.6.0. Anything
 ## Not built
 
 - **Languages other than English.** Labels are translatable (`$localize`, `angular-starter/src/locale/messages.xlf`), but only English exists. Welsh was dropped on purpose.
-- **Code Connect.** Templates are generated into `code-connect/` but not published to Figma; this needs a personal access token with Code Connect Write scope and a published library.
+- **Code Connect** is published, but republishing is manual and needs a machine that can reach `api.figma.com`. The templates map each Figma variant to its component's inputs; nested icon instances (Icon, User icon) have no mapping of their own yet.
 - **Components with no Figma design:** a collapsed (icon-only) sidebar, a toolbar search field, an Alert with more than one action, a mobile drawer sidebar. Say "not available" in a spec rather than inventing them.
 - **`ds-tabs` is hand-written**, not generated, because Figma has no component for a set of tabs. The generated `ds-tab` is the visual spec of one tab only.
 - **Print** is styled for document pages (articles, guides, mark responses, the resource library). Other pages print without a stylesheet of their own.

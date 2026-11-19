@@ -8,12 +8,12 @@ const helpText = instance.getString("Help text")
 const errorMessage = instance.getString("Error message")
 const showOptional = instance.getBoolean("Show optional")
 const value = instance.getEnum("Value", { "Empty": "Empty", "Filled": "Filled" })
-const state = instance.getEnum("State", { "Default": "Default", "Error": "Error", "Disabled": "Disabled", "Read-only": "Read-only" })
+const state = instance.getEnum("State", { "Default": "Default", "Hover": "", "Focus": "", "Error": "Error", "Disabled": "Disabled", "Read-only": "Read-only" })
 const placeholder = instance.getString("Placeholder")
 const enteredText = instance.getString("Entered text")
 
 export default {
-  example: figma.code`<ds-textarea label="${label}" helpText="${helpText}" errorMessage="${errorMessage}" [showOptional]="${showOptional}" value="${value}" state="${state}" placeholder="${placeholder}" enteredText="${enteredText}" />`,
+  example: figma.code`<ds-textarea label="${label}" helpText="${helpText}" errorMessage="${errorMessage}" [showOptional]="${showOptional}" value="${value}" ${state ? 'state="' + state + '"' : ''} placeholder="${placeholder}" enteredText="${enteredText}" />`,
   imports: ["import { DsTextarea } from './ds/textarea'"],
   id: "textarea",
   metadata: { nestable: true },

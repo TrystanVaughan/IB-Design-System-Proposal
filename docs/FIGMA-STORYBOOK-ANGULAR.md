@@ -40,9 +40,9 @@ Size SM, MD, LG map to small, medium, large. Label is the content; State Disable
 - Stories using a template need `moduleMetadata({ imports: [ButtonComponent] })`, or the Kendo directive is not applied.
 - `preview.ts` sets `data-theme` from a toolbar switch and turns the a11y addon to `error`.
 
-## Code Connect: not available on this Figma plan
+## Code Connect: published
 
-Code Connect needs a Figma Organization or Enterprise plan; the file's team is on Pro, and `get_code_connect_map` for Button returns nothing. The proposal does not depend on it: `system.json` already maps every component to its Figma node, and the story's `design` parameter gives the same link in the Storybook UI. If the team has Organization or Enterprise, add `Button.figma.ts` templates later; they can point at the same stories (label option "Storybook").
+Code Connect works on the current Figma plan. The 87 templates in `code-connect/` are published against the library, and the Figma MCP's `get_code_connect_map` returns the Angular source and a snippet for each component variant. `system.json` and each story's `design` parameter still give the same Figma-to-code link without it. How to republish: AGENTS.md, "Code Connect".
 
 ## Next steps
 

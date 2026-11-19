@@ -5,10 +5,10 @@ import figma from 'figma'
 const instance = figma.selectedInstance
 const variant = instance.getEnum("Variant", { "Primary": "Primary", "Secondary": "Secondary", "Tertiary": "Tertiary" })
 const size = instance.getEnum("Size", { "SM": "SM", "MD": "MD", "LG": "LG" })
-const state = instance.getEnum("State", { "Default": "Default", "Disabled": "Disabled" })
+const state = instance.getEnum("State", { "Default": "Default", "Hover": "", "Pressed": "", "Focus": "", "Disabled": "Disabled" })
 
 export default {
-  example: figma.code`<ds-icon-button variant="${variant}" size="${size}" state="${state}" />`,
+  example: figma.code`<ds-icon-button variant="${variant}" size="${size}" ${state ? 'state="' + state + '"' : ''} />`,
   imports: ["import { DsIconButton } from './ds/icon-button'"],
   id: "icon-button",
   metadata: { nestable: true },

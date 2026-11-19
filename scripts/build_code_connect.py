@@ -32,8 +32,14 @@ for c in M.COMPONENTS:
         if p['type'] == 'VARIANT':
             opts = re.findall(r'"([^"]+)"', ty)
             if len(opts) < 2: continue
-            mp = ', '.join(f"{json.dumps(o)}: {json.dumps(o)}" for o in opts)
-            lines.append(f"const {v} = instance.getEnum({json.dumps(fig)}, {{ {mp} }})"); attrs.append(f'{name}="${{{v}}}"')
+            figma_opts = p.get('options') or opts
+            if set(figma_opts) - set(opts):
+                # Some Figma values are real CSS states (Hover, Focus, Pressed), not inputs. Map them to nothing and leave the attribute out.
+                mp = ', '.join(f"{json.dumps(o)}: {json.dumps(o if o in opts else '')}" for o in figma_opts)
+                lines.append(f"const {v} = instance.getEnum({json.dumps(fig)}, {{ {mp} }})"); attrs.append(f"${{{v} ? '{name}=\"' + {v} + '\"' : ''}}")
+            else:
+                mp = ', '.join(f"{json.dumps(o)}: {json.dumps(o)}" for o in opts)
+                lines.append(f"const {v} = instance.getEnum({json.dumps(fig)}, {{ {mp} }})"); attrs.append(f'{name}="${{{v}}}"')
         elif p['type'] == 'BOOLEAN':
             lines.append(f"const {v} = instance.getBoolean({json.dumps(fig)})"); attrs.append(f'[{name}]="${{{v}}}"')
         elif p['type'] == 'TEXT':

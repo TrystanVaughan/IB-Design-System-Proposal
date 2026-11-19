@@ -4,11 +4,11 @@
 import figma from 'figma'
 const instance = figma.selectedInstance
 const level = instance.getEnum("Level", { "1": "1", "2": "2" })
-const state = instance.getEnum("State", { "Default": "Default", "Current": "Current" })
+const state = instance.getEnum("State", { "Default": "Default", "Hover": "", "Focus": "", "Current": "Current" })
 const label = instance.getString("Label")
 
 export default {
-  example: figma.code`<ds-toc-item level="${level}" state="${state}" label="${label}" />`,
+  example: figma.code`<ds-toc-item level="${level}" ${state ? 'state="' + state + '"' : ''} label="${label}" />`,
   imports: ["import { DsTocItem } from './ds/toc-item'"],
   id: "toc-item",
   metadata: { nestable: true },

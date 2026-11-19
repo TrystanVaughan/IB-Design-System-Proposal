@@ -4,11 +4,11 @@
 import figma from 'figma'
 const instance = figma.selectedInstance
 const style = instance.getEnum("Style", { "Standard": "Standard", "Strong": "Strong" })
-const state = instance.getEnum("State", { "Default": "Default", "Disabled": "Disabled" })
+const state = instance.getEnum("State", { "Default": "Default", "Hover": "", "Focus": "", "Pressed": "", "Disabled": "Disabled" })
 const label = instance.getString("Label")
 
 export default {
-  example: figma.code`<ds-menu-link style="${style}" state="${state}" label="${label}" />`,
+  example: figma.code`<ds-menu-link style="${style}" ${state ? 'state="' + state + '"' : ''} label="${label}" />`,
   imports: ["import { DsMenuLink } from './ds/menu-link'"],
   id: "menu-link",
   metadata: { nestable: true },

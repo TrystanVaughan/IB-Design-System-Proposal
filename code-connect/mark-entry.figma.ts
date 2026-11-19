@@ -10,10 +10,10 @@ const showOptional = instance.getBoolean("Show optional")
 const maxMarks = instance.getString("Max marks")
 const mark = instance.getString("Mark")
 const value = instance.getEnum("Value", { "Empty": "Empty", "Filled": "Filled" })
-const state = instance.getEnum("State", { "Default": "Default", "Error": "Error", "Disabled": "Disabled" })
+const state = instance.getEnum("State", { "Default": "Default", "Focus": "", "Error": "Error", "Disabled": "Disabled" })
 
 export default {
-  example: figma.code`<ds-mark-entry label="${label}" helpText="${helpText}" errorMessage="${errorMessage}" [showOptional]="${showOptional}" maxMarks="${maxMarks}" mark="${mark}" value="${value}" state="${state}" />`,
+  example: figma.code`<ds-mark-entry label="${label}" helpText="${helpText}" errorMessage="${errorMessage}" [showOptional]="${showOptional}" maxMarks="${maxMarks}" mark="${mark}" value="${value}" ${state ? 'state="' + state + '"' : ''} />`,
   imports: ["import { DsMarkEntry } from './ds/mark-entry'"],
   id: "mark-entry",
   metadata: { nestable: true },

@@ -5,13 +5,13 @@ import figma from 'figma'
 const instance = figma.selectedInstance
 const variant = instance.getEnum("Variant", { "Primary": "Primary", "Secondary": "Secondary", "Tertiary": "Tertiary", "Destructive": "Destructive" })
 const size = instance.getEnum("Size", { "SM": "SM", "MD": "MD", "LG": "LG" })
-const state = instance.getEnum("State", { "Default": "Default", "Disabled": "Disabled" })
+const state = instance.getEnum("State", { "Default": "Default", "Hover": "", "Pressed": "", "Focus": "", "Disabled": "Disabled" })
 const label = instance.getString("Label")
 const leadingIcon = instance.getBoolean("Leading icon")
 const trailingIcon = instance.getBoolean("Trailing icon")
 
 export default {
-  example: figma.code`<ds-button variant="${variant}" size="${size}" state="${state}" label="${label}" [leadingIcon]="${leadingIcon}" [trailingIcon]="${trailingIcon}" />`,
+  example: figma.code`<ds-button variant="${variant}" size="${size}" ${state ? 'state="' + state + '"' : ''} label="${label}" [leadingIcon]="${leadingIcon}" [trailingIcon]="${trailingIcon}" />`,
   imports: ["import { DsButton } from './ds/button'"],
   id: "button",
   metadata: { nestable: true },
