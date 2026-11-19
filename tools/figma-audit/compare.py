@@ -152,6 +152,9 @@ if __name__=='__main__':
     for _s in ('programme','programme-without-utility-bar'): ALLOW['layout-app-header--'+_s]=('NOBOX F Tab_3 ',)
     # Mark entry: Figma keeps "out of" and the maximum as two text layers (so the maximum can be a property); the DOM renders one text run "out of N" at the same position and size.
     for _s in ('default','filled','error','disabled'): ALLOW['forms-mark-entry--'+_s]=("NOTEXT 'out of'","NOTEXT '6'","EXTRATEXT dom 'out of 6'")
+    # Criteria table (stacked): padding is the Figma value (16px each side, on the grid). The stand-in font is a hair wider than Figma's,
+    # so one descriptor wraps a line earlier in Figma's rendering than in the browser's; the layout rules are identical. The CSS used to hide this with 17px/19px padding.
+    ALLOW['content-criteria-table--stacked']=('ROOTH','NOBOX','TEXT')
     for t_ in res:
         for sid_,ls_ in list(res[t_].items()):
             a_=ALLOW.get(sid_)

@@ -66,3 +66,6 @@ bash tools/figma-audit/runall.sh          # must print FIDELITY PASS (0 diffs vs
 `README.md` (package map), `CONTRIBUTING.md` (checklists and definition of done), `docs/FIDELITY.md` (what the audit covers), `docs/KENDO.md` (component to Kendo mapping), `docs/MARKUP.md` (reference markup), `docs/VERIFICATION.md` (what was tested), `FOUNDATIONS.md`, `CONTRAST.md`.
 - Published artifacts run in a sandboxed frame. The live site must use relative asset URLs (`<base href="./">`, not `/`), plain `#page-id` hashes (the frame drops `#/path`), and must never assume a click moves focus: anchor popups to the clicked element, not `document.activeElement`.
 - Do not hand-write IA pages into Storybook. Storybook documents components only; IA pages are viewed in the starter app (`#<page-id>`).
+
+## CSS lint
+`python3 scripts/lint_css.py` (runs in build.yml) fails on new raw colours, literal font stacks, off-scale radii and off-grid spacing in `angular-starter/src/styles.css`. The baseline `scripts/css-lint-baseline.json` is empty and should stay empty: align components to the tokens, never the reverse. A 1px hairline (border width) is allowed. `scripts/tokenise_css.py` rewrites exact-match radii to `--radius-*` tokens.

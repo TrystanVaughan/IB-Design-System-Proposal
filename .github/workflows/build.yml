@@ -15,6 +15,8 @@ jobs:
           python3 scripts/build_foundations.py
           python3 scripts/build_reference.py
           python3 scripts/build_kendo.py
+      - name: Lint hand-written CSS for raw values
+        run: python3 scripts/lint_css.py
   angular:
     runs-on: ubuntu-latest
     steps:
