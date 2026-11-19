@@ -148,3 +148,15 @@ Closed (programme menus release): name opens the Mega menu; tabs are plain links
 ## Space-between frames carry no gap token
 
 A frame set to Auto spacing (space-between) must not have its gap bound to a variable. Figma shows Auto until the frame is edited, then applies the token and packs the children to the left, so the layout appears to shrink and shift. Leave the gap unbound on any space-between frame (the Article Columns and the Section heading header row are examples); use a token only where the gap is a fixed value.
+
+## Maintainers and releases
+
+The **Design system team** owns the system (`.github/CODEOWNERS`). A change to tokens, generators, the component manifest or the audit needs their review. Generated files are never edited by hand: change the generator in `scripts/`, rebuild, commit both.
+
+To release:
+1. Decide the version (major for a removed or renamed token, component or input; minor for additions; patch for fixes).
+2. Update `VERSION`, the README title and a new top `## X.Y.Z` entry in `CHANGELOG.md`. Add an `UPGRADING.md` entry if anyone has to change anything.
+3. Run `python3 scripts/check_docs.py` and the full build and tests (`AGENTS.md`).
+4. Merge to main, then tag: `git tag vX.Y.Z && git push origin vX.Y.Z`. The `release` workflow checks the tag against `VERSION`, rebuilds and publishes the GitHub release with the zip and the changelog entry.
+5. Update `KNOWN-LIMITS.md` for anything closed or newly found.
+

@@ -45,6 +45,7 @@ bash tools/figma-audit/runall.sh          # must print FIDELITY PASS (0 diffs vs
    - Tabs keyboard and ARIA (Left, Right, Home, End, roving tabindex, aria-controls, axe) against the built Storybook: `python3 tests/a11y/tabs.py`. `ds-tabs` (`src/app/tabs.ts`) is hand-written on the Kendo TabStrip; generated `ds-tab` is the visual spec of one tab.
    - Storybook static build is served on port 8771 for the audit and axe.
    - CI (`.github/workflows/quality.yml`) runs the story axe pass in 4 shards (`SHARD=i/4`), the starter behaviour tests, the pages test in three browsers, and the modes and tabs tests on every push and pull request.
+   - Docs: `python3 scripts/check_docs.py` (version, story count, links). Run it before committing; CI runs it too.
 6. **Commit** only when the user confirms. Commit messages end with the Co-Authored-By and Claude-Session lines.
 
 ## Fidelity audit (how 1:1 is enforced)

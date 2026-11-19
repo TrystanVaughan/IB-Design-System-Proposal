@@ -1,0 +1,37 @@
+name: release
+# Tag vX.Y.Z (matching the VERSION file) to publish a GitHub release with the packaged system. Nothing is published until you push a tag.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: '.nvmrc' }
+      - name: Tag must match VERSION and CHANGELOG
+        run: |
+          test "${GITHUB_REF_NAME}" = "v$(cat VERSION)" || { echo "tag ${GITHUB_REF_NAME} does not match VERSION $(cat VERSION)"; exit 1; }
+          python3 scripts/check_docs.py
+      - name: Build everything, with the checks
+        run: |
+          python3 scripts/build.py && python3 scripts/build_foundations.py && python3 scripts/build_foundation_stories.py
+          python3 scripts/build_reference.py && python3 scripts/build_stories.py && python3 scripts/build_components.py
+          python3 scripts/build_kendo.py && python3 scripts/lint_css.py
+          cd angular-starter && npm ci && npm run sync-ds && npx ng build && npx ng test --watch=false
+      - name: Package
+        run: |
+          V=$(cat VERSION)
+          zip -qr "ib-design-system-$V.zip" VERSION CHANGELOG.md UPGRADING.md KNOWN-LIMITS.md README.md AGENTS.md CONTRIBUTING.md \
+            dist tokens docs code-connect \
+            angular-starter/src/app angular-starter/src/styles.css angular-starter/src/locale -x "*/node_modules/*"
+      - name: Release notes from the changelog
+        run: awk -v v="$(cat VERSION)" '$0 ~ "^## "v"$" {f=1; next} /^## / && f {exit} f' CHANGELOG.md > notes.md
+      - name: Publish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release create "${GITHUB_REF_NAME}" "ib-design-system-$(cat VERSION).zip" --title "${GITHUB_REF_NAME}" --notes-file notes.md

@@ -17,6 +17,8 @@ jobs:
           python3 scripts/build_kendo.py
       - name: Lint hand-written CSS for raw values
         run: python3 scripts/lint_css.py
+      - name: Check the docs match the code (version, counts, links)
+        run: python3 scripts/check_docs.py
   angular:
     runs-on: ubuntu-latest
     steps:
