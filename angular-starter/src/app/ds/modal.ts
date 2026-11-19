@@ -13,7 +13,7 @@ let uidCount = 0;
   selector: 'ds-modal',
   imports: [NgIf, IconComponent, ButtonComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-mdl\" role=\"dialog\" aria-modal=\"false\" aria-labelledby=\"ds-mdl-t\" [class.is-sheet]=\"sheet\" [style.width.px]=\"width\"><h2 class=\"ds-mdl__title\" id=\"ds-mdl-t\">{{ title }}</h2><button type=\"button\" class=\"ds-mdl__close\" aria-label=\"Close\"><ds-icon name=\"x\" size=\"md\" /></button><div class=\"ds-mdl__body\"><ng-content>{{ body }}</ng-content></div><div *ngIf=\"footer\" class=\"ds-mdl__footer\"><ng-container *ngIf=\"!sheet\"><button kendoButton type=\"button\" fillMode=\"outline\">Cancel</button><button kendoButton type=\"button\" themeColor=\"primary\">Save changes</button></ng-container><ng-container *ngIf=\"sheet\"><button kendoButton type=\"button\" themeColor=\"primary\">Save changes</button><button kendoButton type=\"button\" fillMode=\"outline\">Cancel</button></ng-container></div></div>",
+  template: "<div class=\"ds-mdl\" role=\"dialog\" aria-modal=\"false\" aria-labelledby=\"ds-mdl-t\" [class.is-sheet]=\"sheet\" [style.width.px]=\"width\"><h2 class=\"ds-mdl__title\" id=\"ds-mdl-t\">{{ title }}</h2><button type=\"button\" class=\"ds-mdl__close\" [attr.aria-label]=\"labelClose\"><ds-icon name=\"x\" size=\"md\" /></button><div class=\"ds-mdl__body\"><ng-content>{{ body }}</ng-content></div><div *ngIf=\"footer\" class=\"ds-mdl__footer\"><ng-container *ngIf=\"!sheet\"><button kendoButton type=\"button\" fillMode=\"outline\">Cancel</button><button kendoButton type=\"button\" themeColor=\"primary\">Save changes</button></ng-container><ng-container *ngIf=\"sheet\"><button kendoButton type=\"button\" themeColor=\"primary\">Save changes</button><button kendoButton type=\"button\" fillMode=\"outline\">Cancel</button></ng-container></div></div>",
 })
 export class DsModal {
   /** Figma property "Size". */
@@ -31,4 +31,6 @@ export class DsModal {
   protected get footer() { const a = this.a; return a['Show footer']; }
   protected get width() { const a = this.a; return WIDTH[a.Size]; }
   protected get sheet() { const a = this.a; return a.Size === 'Sheet'; }
+  /** Accessible name "Close". Translatable: set it, or provide a translation file. */
+  @Input() labelClose: string = $localize`:@@ds.modal.close:Close`;
 }

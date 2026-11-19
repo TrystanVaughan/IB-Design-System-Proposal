@@ -23,7 +23,7 @@ with sync_playwright() as p:
     check('open popup sits on the z-popover layer', z == '1060', str(z)); pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
     check('Escape closes the Select', pg.locator('.k-popup').count() == 0)
     pg.reload(); pg.wait_for_timeout(800)
-    btn = 'a[aria-label^="Actions for Fractions"]'
+    btn = '[aria-label^="Actions for Fractions"]'
     pg.focus(btn); pg.keyboard.press('Enter'); pg.wait_for_timeout(250)
     check('row Menu opens from the keyboard', pg.locator('.k-menu-popup, .k-context-menu, [role=menu]').count() > 0)
     pg.keyboard.press('Escape'); pg.wait_for_timeout(250)

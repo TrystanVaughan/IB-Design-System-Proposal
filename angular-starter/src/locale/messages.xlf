@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="ds.alert.close" datatype="html">
+        <source>Close</source>
+      </trans-unit>
+      <trans-unit id="ds.app-header.account" datatype="html">
+        <source>Account</source>
+      </trans-unit>
+      <trans-unit id="ds.app-header.menu" datatype="html">
+        <source>Menu</source>
+      </trans-unit>
+      <trans-unit id="ds.app-header.primary" datatype="html">
+        <source>Primary</source>
+      </trans-unit>
+      <trans-unit id="ds.app-header.search" datatype="html">
+        <source>Search</source>
+      </trans-unit>
+      <trans-unit id="ds.app-header.sections" datatype="html">
+        <source>Sections</source>
+      </trans-unit>
+      <trans-unit id="ds.app-header.utility" datatype="html">
+        <source>Utility</source>
+      </trans-unit>
+      <trans-unit id="ds.breadcrumb.breadcrumb" datatype="html">
+        <source>Breadcrumb</source>
+      </trans-unit>
+      <trans-unit id="ds.breadcrumb.home" datatype="html">
+        <source>Home</source>
+      </trans-unit>
+      <trans-unit id="ds.breadcrumb.show-more-levels" datatype="html">
+        <source>Show more levels</source>
+      </trans-unit>
+      <trans-unit id="ds.course-card.course-progress" datatype="html">
+        <source>Course progress</source>
+      </trans-unit>
+      <trans-unit id="ds.dialog.close" datatype="html">
+        <source>Close</source>
+      </trans-unit>
+      <trans-unit id="ds.external-content.embedded-activity-placeholder" datatype="html">
+        <source>Embedded activity placeholder</source>
+      </trans-unit>
+      <trans-unit id="ds.icon-button.search" datatype="html">
+        <source>Search</source>
+      </trans-unit>
+      <trans-unit id="ds.link-group.link-group" datatype="html">
+        <source>Link group</source>
+      </trans-unit>
+      <trans-unit id="ds.mega-menu.close-menu" datatype="html">
+        <source>Close menu</source>
+      </trans-unit>
+      <trans-unit id="ds.mega-menu.mega-menu" datatype="html">
+        <source>Mega menu</source>
+      </trans-unit>
+      <trans-unit id="ds.mega-menu.top-resources" datatype="html">
+        <source>Top resources</source>
+      </trans-unit>
+      <trans-unit id="ds.menu.sort-by" datatype="html">
+        <source>Sort by</source>
+      </trans-unit>
+      <trans-unit id="ds.modal.close" datatype="html">
+        <source>Close</source>
+      </trans-unit>
+      <trans-unit id="ds.number-stepper.decrease" datatype="html">
+        <source>Decrease</source>
+      </trans-unit>
+      <trans-unit id="ds.number-stepper.increase" datatype="html">
+        <source>Increase</source>
+      </trans-unit>
+      <trans-unit id="ds.number-stepper.quantity" datatype="html">
+        <source>Quantity</source>
+      </trans-unit>
+      <trans-unit id="ds.option-list.subjects" datatype="html">
+        <source>Subjects</source>
+      </trans-unit>
+      <trans-unit id="ds.option.options" datatype="html">
+        <source>Options</source>
+      </trans-unit>
+      <trans-unit id="ds.page-header.breadcrumb" datatype="html">
+        <source>Breadcrumb</source>
+      </trans-unit>
+      <trans-unit id="ds.page-header.home" datatype="html">
+        <source>Home</source>
+      </trans-unit>
+      <trans-unit id="ds.page-shell.candidate-actions" datatype="html">
+        <source>Candidate actions</source>
+      </trans-unit>
+      <trans-unit id="ds.page-shell.page-shell" datatype="html">
+        <source>Page shell</source>
+      </trans-unit>
+      <trans-unit id="ds.page-shell.primary" datatype="html">
+        <source>Primary</source>
+      </trans-unit>
+      <trans-unit id="ds.pagination.next-page" datatype="html">
+        <source>Next page</source>
+      </trans-unit>
+      <trans-unit id="ds.pagination.pagination" datatype="html">
+        <source>Pagination</source>
+      </trans-unit>
+      <trans-unit id="ds.pagination.previous-page" datatype="html">
+        <source>Previous page</source>
+      </trans-unit>
+      <trans-unit id="ds.search-field.search" datatype="html">
+        <source>Search</source>
+      </trans-unit>
+      <trans-unit id="ds.search-modal.resource-type" datatype="html">
+        <source>Resource type</source>
+      </trans-unit>
+      <trans-unit id="ds.search-modal.search" datatype="html">
+        <source>Search</source>
+      </trans-unit>
+      <trans-unit id="ds.sidebar.sidebar" datatype="html">
+        <source>Sidebar</source>
+      </trans-unit>
+      <trans-unit id="ds.step-indicator.progress" datatype="html">
+        <source>Progress</source>
+      </trans-unit>
+      <trans-unit id="ds.table-cell.no-value" datatype="html">
+        <source>No value</source>
+      </trans-unit>
+      <trans-unit id="ds.table-cell.view" datatype="html">
+        <source>View</source>
+      </trans-unit>
+      <trans-unit id="ds.table-of-contents.table-of-contents" datatype="html">
+        <source>Table of contents</source>
+      </trans-unit>
+      <trans-unit id="ds.toolbar.table-actions" datatype="html">
+        <source>Table actions</source>
+      </trans-unit>
+      <trans-unit id="ds.utility-bar.utility" datatype="html">
+        <source>Utility</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

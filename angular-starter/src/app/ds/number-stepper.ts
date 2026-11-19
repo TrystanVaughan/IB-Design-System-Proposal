@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-number-stepper',
   imports: [IconComponent, ButtonComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-stepper\" [class.ds-stepper--error]=\"error\" [class.ds-stepper--disabled]=\"disabled\"><button kendoButton type=\"button\" fillMode=\"outline\" aria-label=\"Decrease\" [disabled]=\"disabled\"><ds-icon name=\"minus\" /></button><input type=\"text\" inputmode=\"numeric\" [value]=\"value\" [disabled]=\"disabled\" [attr.aria-invalid]=\"error ? true : null\" aria-label=\"Quantity\" /><button kendoButton type=\"button\" fillMode=\"outline\" aria-label=\"Increase\" [disabled]=\"disabled\"><ds-icon name=\"plus\" /></button></div>",
+  template: "<div class=\"ds-stepper\" [class.ds-stepper--error]=\"error\" [class.ds-stepper--disabled]=\"disabled\"><button kendoButton type=\"button\" fillMode=\"outline\" [attr.aria-label]=\"labelDecrease\" [disabled]=\"disabled\"><ds-icon name=\"minus\" /></button><input type=\"text\" inputmode=\"numeric\" [value]=\"value\" [disabled]=\"disabled\" [attr.aria-invalid]=\"error ? true : null\" [attr.aria-label]=\"labelQuantity\" /><button kendoButton type=\"button\" fillMode=\"outline\" [attr.aria-label]=\"labelIncrease\" [disabled]=\"disabled\"><ds-icon name=\"plus\" /></button></div>",
 })
 export class DsNumberStepper {
   /** Figma property "State". */
@@ -26,4 +26,10 @@ export class DsNumberStepper {
   }
   protected get disabled() { const a = this.a; return a.State === 'Disabled'; }
   protected get error() { const a = this.a; return a.State === 'Error'; }
+  /** Accessible name "Decrease". Translatable: set it, or provide a translation file. */
+  @Input() labelDecrease: string = $localize`:@@ds.number-stepper.decrease:Decrease`;
+  /** Accessible name "Quantity". Translatable: set it, or provide a translation file. */
+  @Input() labelQuantity: string = $localize`:@@ds.number-stepper.quantity:Quantity`;
+  /** Accessible name "Increase". Translatable: set it, or provide a translation file. */
+  @Input() labelIncrease: string = $localize`:@@ds.number-stepper.increase:Increase`;
 }

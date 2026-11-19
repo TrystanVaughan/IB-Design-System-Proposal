@@ -14,7 +14,7 @@ def check(n, c, d=''):
     res.append(bool(c)); print(('PASS ' if c else 'FAIL ') + n + (f'  [{d}]' if d and not c else ''))
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1280, 'height': 900}); pg.goto('http://127.0.0.1:8770/index.html'); pg.wait_for_timeout(800)
-    trig = 'a[aria-label^="Actions for Fractions"]'
+    trig = '[aria-label^="Actions for Fractions"]'
     pg.click(trig); pg.wait_for_timeout(250)
     for _ in range(5): pg.keyboard.press('ArrowDown')
     pg.keyboard.press('Enter'); pg.wait_for_timeout(400)

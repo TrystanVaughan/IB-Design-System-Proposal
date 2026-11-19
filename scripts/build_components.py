@@ -104,6 +104,22 @@ def link_up(tpl):
     out.append(tpl[pos:])
     return ''.join(out), flags, static
 
+def label_up(tpl, comp):
+    """Fixed English `aria-label`s become translatable inputs: `labelXxx = $localize`..``. Returns (template, member lines, [(id, text)])."""
+    members, msgs, seen = [], [], {}
+    def sub(m):
+        text = m.group(1)
+        if text not in seen:
+            words = re.findall(r'[A-Za-z0-9]+', text)
+            nm = 'label' + ''.join(w[:1].upper() + w[1:] for w in words)
+            mid = f"ds.{kebab(comp)}.{'-'.join(w.lower() for w in words)}"
+            seen[text] = nm; msgs.append((mid, text))
+            members.append(f"  /** Accessible name \"{text}\". Translatable: set it, or provide a translation file. */\n  @Input() {nm}: string = $localize`:@@{mid}:{text}`;")
+        return f'[attr.aria-label]="{seen[text]}"'
+    return re.sub(r'aria-label="([A-Za-z][^"{}\']*)"', sub, tpl), members, msgs
+
+MESSAGES = []
+
 def emit(c, spec):
     ins = inputs_for(c, spec); names = {i[1] for i in ins}
     members = []
@@ -128,6 +144,7 @@ def emit(c, spec):
     imps = ''.join(f"import {{ {n} }} from '{m.replace('../app/', '../')}';\n" for n, m in spec['imports'])
     cls = 'Ds' + pascal(c['name']); sel = 'ds-' + kebab(c['name'])
     tpl, lflags, nstatic = link_up(uid_fix(template))
+    tpl, lmembers, lmsgs = label_up(tpl, c['name']); members.extend(lmembers); MESSAGES.extend(lmsgs)
     if nstatic: members.append("  /** Link targets in template order (the first link on the component first). A link left empty does nothing until you give it one. */\n  @Input() hrefs: string[] = [];")
     if lflags & {'static', 'item', 'click'}: members.append("  /** A link was followed; the value is its href, or undefined for a link with no target. */\n  @Output() linkClick = new EventEmitter<string | undefined>();\n  protected linkHref(item: any): string { return (item && item.href) || '#'; }\n  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }")
     if 'action' in lflags: members.append("  /** The action beside the text was pressed. */\n  @Output() actionClick = new EventEmitter<void>();")
@@ -166,5 +183,6 @@ def main():
     imp = '\n'.join(f"import {{ {c} }} from './{f}';" for _, c, f, _ in reg)
     open(os.path.join(OUT, 'registry.ts'), 'w').write(f"// Generated. Figma component name -> Angular component, used by the IA renderer.\nimport type {{ Type }} from '@angular/core';\n{imp}\n\nexport interface DsEntry {{ type: Type<unknown>; inputs: Record<string, string> }}\n\n/** Figma component name -> component class and Figma property name -> @Input() name. */\nexport const DS_COMPONENTS: Record<string, DsEntry> = {{\n" + ',\n'.join(f"  {js(n)}: {{ type: {c}, inputs: {js(m)} }}" for n, c, _, m in reg) + "\n};\n")
     print(f'wrote {len(reg)} components to {OUT}')
+    import messages_xlf; messages_xlf.write(MESSAGES)
 
 if __name__ == '__main__': main()

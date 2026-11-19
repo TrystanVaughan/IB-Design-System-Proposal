@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-dialog',
   imports: [IconComponent, ButtonComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-dlg\" role=\"dialog\" aria-modal=\"false\" aria-labelledby=\"ds-dlg-t\"><h2 class=\"ds-dlg__title\" id=\"ds-dlg-t\">{{ title }}</h2><button type=\"button\" class=\"ds-dlg__close\" aria-label=\"Close\"><ds-icon name=\"x\" size=\"md\" /></button><p class=\"ds-dlg__body\">{{ body }}</p><div class=\"ds-dlg__actions\"><button kendoButton type=\"button\" fillMode=\"outline\">Cancel</button><button kendoButton type=\"button\" [themeColor]=\"destructive ? 'error' : 'primary'\">{{ action }}</button></div></div>",
+  template: "<div class=\"ds-dlg\" role=\"dialog\" aria-modal=\"false\" aria-labelledby=\"ds-dlg-t\"><h2 class=\"ds-dlg__title\" id=\"ds-dlg-t\">{{ title }}</h2><button type=\"button\" class=\"ds-dlg__close\" [attr.aria-label]=\"labelClose\"><ds-icon name=\"x\" size=\"md\" /></button><p class=\"ds-dlg__body\">{{ body }}</p><div class=\"ds-dlg__actions\"><button kendoButton type=\"button\" fillMode=\"outline\">Cancel</button><button kendoButton type=\"button\" [themeColor]=\"destructive ? 'error' : 'primary'\">{{ action }}</button></div></div>",
 })
 export class DsDialog {
   /** Figma property "Type". */
@@ -26,4 +26,6 @@ export class DsDialog {
   protected get title() { const a = this.a; return a.Type === 'Destructive' ? 'Delete this response?' : 'Submit your marks?'; }
   protected get body() { const a = this.a; return a.Type === 'Destructive' ? 'This permanently removes the candidate response and its marks. This cannot be undone.' : 'Marks cannot be changed after you submit. Check each question before you continue.'; }
   protected get action() { const a = this.a; return a.Type === 'Destructive' ? 'Delete' : 'Submit'; }
+  /** Accessible name "Close". Translatable: set it, or provide a translation file. */
+  @Input() labelClose: string = $localize`:@@ds.dialog.close:Close`;
 }

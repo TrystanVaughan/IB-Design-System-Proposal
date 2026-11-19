@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-sidebar',
   imports: [NgIf, IconComponent],
   host: { style: 'display: contents' },
-  template: "<nav class=\"ds-sb\" aria-label=\"Sidebar\"><p class=\"ds-sb__eyebrow\">{{ eyebrow }}</p><a class=\"ds-sb__item is-current\" [attr.href]=\"hrefs[0] || '#'\" aria-current=\"page\" (click)=\"followLink($event, hrefs[0])\"><ds-icon name=\"layout-dashboard\" />{{ itemLabels[0] }}</a><a class=\"ds-sb__item\" [attr.href]=\"hrefs[1] || '#'\" (click)=\"followLink($event, hrefs[1])\"><ds-icon name=\"file-text\" />{{ itemLabels[1] }}</a><a *ngIf=\"i3\" class=\"ds-sb__item\" [attr.href]=\"hrefs[2] || '#'\" (click)=\"followLink($event, hrefs[2])\"><ds-icon name=\"users\" />{{ itemLabels[2] }}</a><a *ngIf=\"i4\" class=\"ds-sb__item\" [attr.href]=\"hrefs[3] || '#'\" (click)=\"followLink($event, hrefs[3])\"><ds-icon name=\"chart-column\" />{{ itemLabels[3] }}</a><a *ngIf=\"i5\" class=\"ds-sb__item is-disabled\" aria-disabled=\"true\" [attr.href]=\"hrefs[4] || '#'\" (click)=\"followLink($event, hrefs[4])\"><ds-icon name=\"settings\" />{{ itemLabels[4] }}</a><span *ngIf=\"showSpacer\" class=\"ds-sb__spacer\"></span><a *ngIf=\"footer\" class=\"ds-sb__item ds-sb__footer\" [attr.href]=\"hrefs[5] || '#'\" (click)=\"followLink($event, hrefs[5])\"><ds-icon name=\"circle-help\" />{{ helpLabel }}</a></nav>",
+  template: "<nav class=\"ds-sb\" [attr.aria-label]=\"labelSidebar\"><p class=\"ds-sb__eyebrow\">{{ eyebrow }}</p><a class=\"ds-sb__item is-current\" [attr.href]=\"hrefs[0] || '#'\" aria-current=\"page\" (click)=\"followLink($event, hrefs[0])\"><ds-icon name=\"layout-dashboard\" />{{ itemLabels[0] }}</a><a class=\"ds-sb__item\" [attr.href]=\"hrefs[1] || '#'\" (click)=\"followLink($event, hrefs[1])\"><ds-icon name=\"file-text\" />{{ itemLabels[1] }}</a><a *ngIf=\"i3\" class=\"ds-sb__item\" [attr.href]=\"hrefs[2] || '#'\" (click)=\"followLink($event, hrefs[2])\"><ds-icon name=\"users\" />{{ itemLabels[2] }}</a><a *ngIf=\"i4\" class=\"ds-sb__item\" [attr.href]=\"hrefs[3] || '#'\" (click)=\"followLink($event, hrefs[3])\"><ds-icon name=\"chart-column\" />{{ itemLabels[3] }}</a><a *ngIf=\"i5\" class=\"ds-sb__item is-disabled\" aria-disabled=\"true\" [attr.href]=\"hrefs[4] || '#'\" (click)=\"followLink($event, hrefs[4])\"><ds-icon name=\"settings\" />{{ itemLabels[4] }}</a><span *ngIf=\"showSpacer\" class=\"ds-sb__spacer\"></span><a *ngIf=\"footer\" class=\"ds-sb__item ds-sb__footer\" [attr.href]=\"hrefs[5] || '#'\" (click)=\"followLink($event, hrefs[5])\"><ds-icon name=\"circle-help\" />{{ helpLabel }}</a></nav>",
 })
 export class DsSidebar {
   /** Figma property "Show item 3". */
@@ -40,6 +40,8 @@ export class DsSidebar {
   protected get i4() { const a = this.a; return a['Show item 4']; }
   protected get i5() { const a = this.a; return a['Show item 5']; }
   protected get footer() { const a = this.a; return a['Show footer item']; }
+  /** Accessible name "Sidebar". Translatable: set it, or provide a translation file. */
+  @Input() labelSidebar: string = $localize`:@@ds.sidebar.sidebar:Sidebar`;
   /** Link targets in template order (the first link on the component first). A link left empty does nothing until you give it one. */
   @Input() hrefs: string[] = [];
   /** A link was followed; the value is its href, or undefined for a link with no target. */

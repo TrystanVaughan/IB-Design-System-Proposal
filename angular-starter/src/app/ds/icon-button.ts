@@ -13,7 +13,7 @@ let uidCount = 0;
   selector: 'ds-icon-button',
   imports: [ButtonComponent, IconComponent],
   host: { style: 'display: contents' },
-  template: "<button kendoButton type=\"button\" aria-label=\"Search\" [themeColor]=\"v.themeColor\" [fillMode]=\"v.fillMode\" [size]=\"s\" [disabled]=\"disabled\"><ds-icon [name]=\"icon\" /></button>",
+  template: "<button kendoButton type=\"button\" [attr.aria-label]=\"labelSearch\" [themeColor]=\"v.themeColor\" [fillMode]=\"v.fillMode\" [size]=\"s\" [disabled]=\"disabled\"><ds-icon [name]=\"icon\" /></button>",
 })
 export class DsIconButton {
   /** Figma property "Variant". */
@@ -32,4 +32,6 @@ export class DsIconButton {
   protected get v() { const a = this.a; return VARIANT[a.Variant]; }
   protected get s() { const a = this.a; return SIZE[a.Size]; }
   protected get disabled() { const a = this.a; return a.State === 'Disabled'; }
+  /** Accessible name "Search". Translatable: set it, or provide a translation file. */
+  @Input() labelSearch: string = $localize`:@@ds.icon-button.search:Search`;
 }

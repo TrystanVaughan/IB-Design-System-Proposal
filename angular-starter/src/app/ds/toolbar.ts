@@ -13,7 +13,7 @@ let uidCount = 0;
   selector: 'ds-toolbar',
   imports: [NgIf, ButtonComponent, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-tb\" role=\"toolbar\" aria-label=\"Table actions\" [class.is-selection]=\"selection\"><ng-container *ngIf=\"!selection\"><button kendoButton type=\"button\" fillMode=\"flat\" size=\"small\"><ds-icon name=\"funnel\" size=\"sm\" />{{ filterLabel }}</button><button kendoButton type=\"button\" fillMode=\"flat\" size=\"small\"><ds-icon name=\"download\" size=\"sm\" />{{ exportLabel }}</button><span class=\"ds-tb__spacer\"></span><button kendoButton type=\"button\" themeColor=\"primary\" size=\"small\"><ds-icon name=\"plus\" size=\"sm\" />{{ primaryLabel }}</button></ng-container><ng-container *ngIf=\"selection\"><span class=\"ds-tb__count\">{{ selectedLabel }}</span><button kendoButton type=\"button\" fillMode=\"flat\" size=\"small\">Clear selection</button><span class=\"ds-tb__spacer\"></span><button kendoButton type=\"button\" fillMode=\"outline\" size=\"small\"><ds-icon name=\"download\" size=\"sm\" />Download</button><button kendoButton type=\"button\" themeColor=\"error\" size=\"small\"><ds-icon name=\"trash-2\" size=\"sm\" />Delete</button></ng-container></div>",
+  template: "<div class=\"ds-tb\" role=\"toolbar\" [attr.aria-label]=\"labelTableActions\" [class.is-selection]=\"selection\"><ng-container *ngIf=\"!selection\"><button kendoButton type=\"button\" fillMode=\"flat\" size=\"small\"><ds-icon name=\"funnel\" size=\"sm\" />{{ filterLabel }}</button><button kendoButton type=\"button\" fillMode=\"flat\" size=\"small\"><ds-icon name=\"download\" size=\"sm\" />{{ exportLabel }}</button><span class=\"ds-tb__spacer\"></span><button kendoButton type=\"button\" themeColor=\"primary\" size=\"small\"><ds-icon name=\"plus\" size=\"sm\" />{{ primaryLabel }}</button></ng-container><ng-container *ngIf=\"selection\"><span class=\"ds-tb__count\">{{ selectedLabel }}</span><button kendoButton type=\"button\" fillMode=\"flat\" size=\"small\">Clear selection</button><span class=\"ds-tb__spacer\"></span><button kendoButton type=\"button\" fillMode=\"outline\" size=\"small\"><ds-icon name=\"download\" size=\"sm\" />Download</button><button kendoButton type=\"button\" themeColor=\"error\" size=\"small\"><ds-icon name=\"trash-2\" size=\"sm\" />Delete</button></ng-container></div>",
 })
 export class DsToolbar {
   /** Figma property "Variant". */
@@ -32,4 +32,6 @@ export class DsToolbar {
     return { "Variant": this.variant };
   }
   protected get selection() { const a = this.a; return a.Variant === 'Selection'; }
+  /** Accessible name "Table actions". Translatable: set it, or provide a translation file. */
+  @Input() labelTableActions: string = $localize`:@@ds.toolbar.table-actions:Table actions`;
 }

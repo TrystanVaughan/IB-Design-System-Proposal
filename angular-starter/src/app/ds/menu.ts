@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-menu',
   imports: [NgIf, NgFor, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-mn\" role=\"menu\" *ngIf=\"!selectable\"><ng-container *ngFor=\"let m of items\"><div *ngIf=\"m.divider\" class=\"ds-mn__divider\" role=\"separator\"></div><button type=\"button\" role=\"menuitem\" class=\"ds-mn__item\" [class.is-destructive]=\"m.destructive\"><ds-icon [name]=\"m.icon\" /><span class=\"ds-mn__label\">{{ m.label }}</span></button></ng-container></div><div class=\"ds-mn\" role=\"menu\" aria-label=\"Sort by\" *ngIf=\"selectable\"><p class=\"ds-mn__heading\">Sort by</p><button type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" class=\"ds-mn__item is-selected\"><span class=\"ds-mn__label\">Title A to Z</span><ds-icon name=\"check\" size=\"sm\" /></button><button type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" class=\"ds-mn__item\"><span class=\"ds-mn__label\">Date added</span></button><button type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" class=\"ds-mn__item\"><span class=\"ds-mn__label\">Most popular</span></button></div>",
+  template: "<div class=\"ds-mn\" role=\"menu\" *ngIf=\"!selectable\"><ng-container *ngFor=\"let m of items\"><div *ngIf=\"m.divider\" class=\"ds-mn__divider\" role=\"separator\"></div><button type=\"button\" role=\"menuitem\" class=\"ds-mn__item\" [class.is-destructive]=\"m.destructive\"><ds-icon [name]=\"m.icon\" /><span class=\"ds-mn__label\">{{ m.label }}</span></button></ng-container></div><div class=\"ds-mn\" role=\"menu\" [attr.aria-label]=\"labelSortBy\" *ngIf=\"selectable\"><p class=\"ds-mn__heading\">Sort by</p><button type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" class=\"ds-mn__item is-selected\"><span class=\"ds-mn__label\">Title A to Z</span><ds-icon name=\"check\" size=\"sm\" /></button><button type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" class=\"ds-mn__item\"><span class=\"ds-mn__label\">Date added</span></button><button type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" class=\"ds-mn__item\"><span class=\"ds-mn__label\">Most popular</span></button></div>",
 })
 export class DsMenu {
   /** Figma property "Kind". */
@@ -25,4 +25,6 @@ export class DsMenu {
     return { "Kind": this.kind };
   }
   protected get selectable() { const a = this.a; return a.Kind === 'Selectable'; }
+  /** Accessible name "Sort by". Translatable: set it, or provide a translation file. */
+  @Input() labelSortBy: string = $localize`:@@ds.menu.sort-by:Sort by`;
 }

@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-option-list',
   imports: [NgIf, NgFor, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-ol\" role=\"listbox\" aria-label=\"Subjects\"><div *ngFor=\"let o of opts; let i = index\" class=\"ds-ol__opt\" role=\"option\" [attr.aria-selected]=\"i === 1\" [attr.aria-disabled]=\"i === 3 ? true : null\" [class.is-selected]=\"i === 1\" [class.is-disabled]=\"i === 3\"><span class=\"ds-ol__label\">{{ o }}</span><ds-icon *ngIf=\"i === 1\" name=\"check\" size=\"sm\" /></div></div>",
+  template: "<div class=\"ds-ol\" role=\"listbox\" [attr.aria-label]=\"labelSubjects\"><div *ngFor=\"let o of opts; let i = index\" class=\"ds-ol__opt\" role=\"option\" [attr.aria-selected]=\"i === 1\" [attr.aria-disabled]=\"i === 3 ? true : null\" [class.is-selected]=\"i === 1\" [class.is-disabled]=\"i === 3\"><span class=\"ds-ol__label\">{{ o }}</span><ds-icon *ngIf=\"i === 1\" name=\"check\" size=\"sm\" /></div></div>",
 })
 export class DsOptionList {
   protected readonly uid = 'ds' + ++uidCount;
@@ -21,4 +21,6 @@ export class DsOptionList {
     return {  };
   }
   protected get opts() { const a = this.a; return OPTS; }
+  /** Accessible name "Subjects". Translatable: set it, or provide a translation file. */
+  @Input() labelSubjects: string = $localize`:@@ds.option-list.subjects:Subjects`;
 }

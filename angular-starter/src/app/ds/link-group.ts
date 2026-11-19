@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-link-group',
   imports: [NgIf, NgFor],
   host: { style: 'display: contents' },
-  template: "<nav class=\"ds-link-group\" aria-label=\"Link group\"><h3 *ngIf=\"headingView\" class=\"ds-link-group__heading\">{{ title }}</h3><ul class=\"ds-link-list\"><li *ngFor=\"let l of items\"><a class=\"ds-link\" [attr.href]=\"linkHref(l)\" (click)=\"followLink($event, linkHref(l))\">{{ l }}</a></li></ul></nav>",
+  template: "<nav class=\"ds-link-group\" [attr.aria-label]=\"labelLinkGroup\"><h3 *ngIf=\"headingView\" class=\"ds-link-group__heading\">{{ title }}</h3><ul class=\"ds-link-list\"><li *ngFor=\"let l of items\"><a class=\"ds-link\" [attr.href]=\"linkHref(l)\" (click)=\"followLink($event, linkHref(l))\">{{ l }}</a></li></ul></nav>",
 })
 export class DsLinkGroup {
   /** Figma property "Links". */
@@ -28,6 +28,8 @@ export class DsLinkGroup {
   protected get items() { const a = this.a; return ['Overview', 'Guidance', 'Examples', 'Resources', 'Support', 'Contact'].slice(0, +a.Links); }
   protected get headingView() { const a = this.a; return a.Heading === 'Yes'; }
   protected get title() { const a = this.a; return a['Heading text']; }
+  /** Accessible name "Link group". Translatable: set it, or provide a translation file. */
+  @Input() labelLinkGroup: string = $localize`:@@ds.link-group.link-group:Link group`;
   /** A link was followed; the value is its href, or undefined for a link with no target. */
   @Output() linkClick = new EventEmitter<string | undefined>();
   protected linkHref(item: any): string { return (item && item.href) || '#'; }

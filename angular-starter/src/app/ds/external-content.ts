@@ -13,7 +13,7 @@ let uidCount = 0;
   selector: 'ds-external-content',
   imports: [NgIf, IconComponent, ButtonComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-ec\"><div class=\"ds-ec__head\"><ds-icon name=\"external-link\" size=\"lg\" /><span>Interactive activity \u00b7 hosted on moodle.example.org</span></div><div class=\"ds-ec__body\"><h3>Practice marking: three scripts</h3><p>Mark each script, then compare with the examiner commentary. This activity opens on another site and your result is saved there.</p><div *ngIf=\"frame\" class=\"ds-ec__embed\" role=\"img\" aria-label=\"Embedded activity placeholder\"><span>The activity loads here. If it does not, use the link below.</span></div><button kendoButton type=\"button\" fillMode=\"outline\" class=\"ds-ec__open\">Open activity in a new tab</button><span class=\"ds-ec__note\">Opens moodle.example.org in a new tab. You will leave this site, and need to sign in there.</span></div></div>",
+  template: "<div class=\"ds-ec\"><div class=\"ds-ec__head\"><ds-icon name=\"external-link\" size=\"lg\" /><span>Interactive activity \u00b7 hosted on moodle.example.org</span></div><div class=\"ds-ec__body\"><h3>Practice marking: three scripts</h3><p>Mark each script, then compare with the examiner commentary. This activity opens on another site and your result is saved there.</p><div *ngIf=\"frame\" class=\"ds-ec__embed\" role=\"img\" [attr.aria-label]=\"labelEmbeddedActivityPlaceholder\"><span>The activity loads here. If it does not, use the link below.</span></div><button kendoButton type=\"button\" fillMode=\"outline\" class=\"ds-ec__open\">Open activity in a new tab</button><span class=\"ds-ec__note\">Opens moodle.example.org in a new tab. You will leave this site, and need to sign in there.</span></div></div>",
 })
 export class DsExternalContent {
   /** Figma property "Style". */
@@ -24,4 +24,6 @@ export class DsExternalContent {
     return { "Style": this.style };
   }
   protected get frame() { const a = this.a; return a.Style === 'Frame'; }
+  /** Accessible name "Embedded activity placeholder". Translatable: set it, or provide a translation file. */
+  @Input() labelEmbeddedActivityPlaceholder: string = $localize`:@@ds.external-content.embedded-activity-placeholder:Embedded activity placeholder`;
 }

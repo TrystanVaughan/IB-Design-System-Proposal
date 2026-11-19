@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-option',
   imports: [NgIf, IconComponent],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-ol ds-ol--bare\" role=\"listbox\" aria-label=\"Options\"><div class=\"ds-ol__opt\" role=\"option\" [attr.aria-selected]=\"selected\" [attr.aria-disabled]=\"disabled ? true : null\" [class.is-selected]=\"selected\" [class.is-disabled]=\"disabled\"><span class=\"ds-ol__label\">{{ labelView }}</span><ds-icon *ngIf=\"selected\" name=\"check\" size=\"sm\" /></div></div>",
+  template: "<div class=\"ds-ol ds-ol--bare\" role=\"listbox\" [attr.aria-label]=\"labelOptions\"><div class=\"ds-ol__opt\" role=\"option\" [attr.aria-selected]=\"selected\" [attr.aria-disabled]=\"disabled ? true : null\" [class.is-selected]=\"selected\" [class.is-disabled]=\"disabled\"><span class=\"ds-ol__label\">{{ labelView }}</span><ds-icon *ngIf=\"selected\" name=\"check\" size=\"sm\" /></div></div>",
 })
 export class DsOption {
   /** Figma property "State". */
@@ -27,4 +27,6 @@ export class DsOption {
   protected get labelView() { const a = this.a; return 'Option'; }
   protected get selected() { const a = this.a; return a.State === 'Selected'; }
   protected get disabled() { const a = this.a; return a.State === 'Disabled'; }
+  /** Accessible name "Options". Translatable: set it, or provide a translation file. */
+  @Input() labelOptions: string = $localize`:@@ds.option.options:Options`;
 }

@@ -32,8 +32,8 @@ with sync_playwright() as p:
     pg.set_viewport_size({'width': 1280, 'height': 900})
     for focus in (True, False):
         pg.goto(B); pg.reload(); pg.wait_for_timeout(700)
-        if not focus: pg.evaluate("document.addEventListener('mousedown',e=>{if(e.target.closest('a[aria-label^=\"Actions for\"]'))e.preventDefault()},true)")
-        trig = pg.locator('a[aria-label^="Actions for"]'); bad = []
+        if not focus: pg.evaluate("document.addEventListener('mousedown',e=>{if(e.target.closest('[aria-label^=\"Actions for\"]'))e.preventDefault()},true)")
+        trig = pg.locator('[aria-label^="Actions for"]'); bad = []
         for i in (0, 3, 1, 2, 0):
             bx = trig.nth(i).bounding_box(); pg.mouse.click(bx['x'] + bx['width'] / 2, bx['y'] + bx['height'] / 2); pg.wait_for_timeout(300)
             m = pg.locator('.k-popup').first.bounding_box()

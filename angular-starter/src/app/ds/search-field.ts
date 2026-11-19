@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-search-field',
   imports: [NgIf, IconComponent],
   host: { style: 'display: contents' },
-  template: "<label class=\"ds-search\" [class.ds-search--sm]=\"small\" [class.ds-search--disabled]=\"disabled\"><ds-icon name=\"search\" size=\"lg\" /><input type=\"search\" [placeholder]=\"placeholder\" [value]=\"filled ? textView : ''\" [disabled]=\"disabled\" aria-label=\"Search\" /><kbd *ngIf=\"shortcutView\" class=\"ds-search__kbd\">{{ shortcutView }}</kbd></label>",
+  template: "<label class=\"ds-search\" [class.ds-search--sm]=\"small\" [class.ds-search--disabled]=\"disabled\"><ds-icon name=\"search\" size=\"lg\" /><input type=\"search\" [placeholder]=\"placeholder\" [value]=\"filled ? textView : ''\" [disabled]=\"disabled\" [attr.aria-label]=\"labelSearch\" /><kbd *ngIf=\"shortcutView\" class=\"ds-search__kbd\">{{ shortcutView }}</kbd></label>",
 })
 export class DsSearchField {
   /** Figma property "Size". */
@@ -34,4 +34,6 @@ export class DsSearchField {
   protected get shortcutView() { const a = this.a; return a['Show shortcut'] ? a.Shortcut : null; }
   protected get filled() { const a = this.a; return a.State === 'Filled'; }
   protected get disabled() { const a = this.a; return a.State === 'Disabled'; }
+  /** Accessible name "Search". Translatable: set it, or provide a translation file. */
+  @Input() labelSearch: string = $localize`:@@ds.search-field.search:Search`;
 }

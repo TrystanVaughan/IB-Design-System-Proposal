@@ -10,7 +10,7 @@ let uidCount = 0;
   selector: 'ds-step-indicator',
   imports: [],
   host: { style: 'display: contents' },
-  template: "<div class=\"ds-stepindicator\" role=\"progressbar\" aria-label=\"Progress\" aria-valuemin=\"1\" [attr.aria-valuemax]=\"steps\" [attr.aria-valuenow]=\"stepView\" [attr.aria-valuetext]=\"'Step ' + stepView + ' of ' + steps\"><span class=\"ds-stepindicator__label\">Step {{ stepView }} of {{ steps }}</span><div class=\"ds-stepindicator__track\"><div class=\"ds-stepindicator__fill\" [style.width]=\"'calc((100% + 2px) * ' + stepView / steps + ')'\"></div></div></div>",
+  template: "<div class=\"ds-stepindicator\" role=\"progressbar\" [attr.aria-label]=\"labelProgress\" aria-valuemin=\"1\" [attr.aria-valuemax]=\"steps\" [attr.aria-valuenow]=\"stepView\" [attr.aria-valuetext]=\"'Step ' + stepView + ' of ' + steps\"><span class=\"ds-stepindicator__label\">Step {{ stepView }} of {{ steps }}</span><div class=\"ds-stepindicator__track\"><div class=\"ds-stepindicator__fill\" [style.width]=\"'calc((100% + 2px) * ' + stepView / steps + ')'\"></div></div></div>",
 })
 export class DsStepIndicator {
   /** Figma property "Step". */
@@ -22,4 +22,6 @@ export class DsStepIndicator {
   }
   protected get stepView() { const a = this.a; return +a.Step; }
   protected get steps() { const a = this.a; return 3; }
+  /** Accessible name "Progress". Translatable: set it, or provide a translation file. */
+  @Input() labelProgress: string = $localize`:@@ds.step-indicator.progress:Progress`;
 }

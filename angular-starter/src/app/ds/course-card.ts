@@ -12,7 +12,7 @@ let uidCount = 0;
   selector: 'ds-course-card',
   imports: [NgIf, ButtonComponent],
   host: { style: 'display: contents' },
-  template: "<article class=\"ds-course\" [class.is-selected]=\"selected\"><div class=\"ds-course__text\"><h3 class=\"ds-course__title\">{{ title }}</h3><p class=\"ds-course__meta\">{{ meta }}</p></div><div *ngIf=\"progress\" class=\"ds-course__prog\" role=\"progressbar\" aria-valuenow=\"50\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Course progress\"><div class=\"ds-course__prog-head\"><span>Progress</span><span class=\"ds-course__pct\">50%</span></div><div class=\"ds-progress__track\"><div class=\"ds-progress__fill\" style=\"width:50%\"></div></div></div><button *ngIf=\"action\" kendoButton type=\"button\" themeColor=\"primary\">Continue</button></article>",
+  template: "<article class=\"ds-course\" [class.is-selected]=\"selected\"><div class=\"ds-course__text\"><h3 class=\"ds-course__title\">{{ title }}</h3><p class=\"ds-course__meta\">{{ meta }}</p></div><div *ngIf=\"progress\" class=\"ds-course__prog\" role=\"progressbar\" aria-valuenow=\"50\" aria-valuemin=\"0\" aria-valuemax=\"100\" [attr.aria-label]=\"labelCourseProgress\"><div class=\"ds-course__prog-head\"><span>Progress</span><span class=\"ds-course__pct\">50%</span></div><div class=\"ds-progress__track\"><div class=\"ds-progress__fill\" style=\"width:50%\"></div></div></div><button *ngIf=\"action\" kendoButton type=\"button\" themeColor=\"primary\">Continue</button></article>",
 })
 export class DsCourseCard {
   /** Figma property "State". */
@@ -33,4 +33,6 @@ export class DsCourseCard {
   protected get progress() { const a = this.a; return a['Show progress']; }
   protected get action() { const a = this.a; return a['Show action']; }
   protected get selected() { const a = this.a; return a.State === 'Selected'; }
+  /** Accessible name "Course progress". Translatable: set it, or provide a translation file. */
+  @Input() labelCourseProgress: string = $localize`:@@ds.course-card.course-progress:Course progress`;
 }

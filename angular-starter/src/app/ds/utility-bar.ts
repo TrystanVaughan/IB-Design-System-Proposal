@@ -11,7 +11,7 @@ let uidCount = 0;
   selector: 'ds-utility-bar',
   imports: [NgFor],
   host: { style: 'display: contents' },
-  template: "<nav class=\"ds-utility\" aria-label=\"Utility\"><a *ngFor=\"let l of links\" [attr.href]=\"linkHref(l)\" (click)=\"followLink($event, linkHref(l))\">{{ l }}</a></nav>",
+  template: "<nav class=\"ds-utility\" [attr.aria-label]=\"labelUtility\"><a *ngFor=\"let l of links\" [attr.href]=\"linkHref(l)\" (click)=\"followLink($event, linkHref(l))\">{{ l }}</a></nav>",
 })
 export class DsUtilityBar {
   /** Figma property "Link 1". */
@@ -30,6 +30,8 @@ export class DsUtilityBar {
     return { "Link 1": this.link1, "Link 2": this.link2, "Link 3": this.link3, "Link 4": this.link4, "Link 5": this.link5 };
   }
   protected get links() { const a = this.a; return [a['Link 1'], a['Link 2'], a['Link 3'], a['Link 4'], a['Link 5']]; }
+  /** Accessible name "Utility". Translatable: set it, or provide a translation file. */
+  @Input() labelUtility: string = $localize`:@@ds.utility-bar.utility:Utility`;
   /** A link was followed; the value is its href, or undefined for a link with no target. */
   @Output() linkClick = new EventEmitter<string | undefined>();
   protected linkHref(item: any): string { return (item && item.href) || '#'; }
