@@ -4,7 +4,7 @@ The system uses semantic versioning: a major version for a removed or renamed to
 
 ## Unreleased
 
-- Nav item gains Style Compact (a 32px row for catalogue items and sub-items; 20 variants) and a new Catalogue nav component (Depth Categories, Items, Subitems; eyebrow, Pill categories, Compact path rows, one guide line on sub-items). Selected Nav item and Mega menu category states now draw their outline without taking part in layout (`strokesIncludedInLayout` off in Figma, an inset shadow in CSS), so selecting a row no longer moves its text 1px. Fidelity audit truth for the new variants is not yet extracted.
+- Nav item gains Style Compact (a 32px row for catalogue items and sub-items; 20 variants) and a new Catalogue nav component (Depth Categories, Items, Subitems; eyebrow, Pill categories, Compact path rows, one guide line on sub-items). Selected Nav item and Mega menu category states now draw their outline without taking part in layout (`strokesIncludedInLayout` off in Figma, an inset shadow in CSS), so selecting a row no longer moves its text 1px. The fidelity audit covers the new variants (Figma truth in `tools/figma-audit/fx_navcatalogue.json`; 290 stories).
 
 ## 0.6.0
 

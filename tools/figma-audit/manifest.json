@@ -1578,6 +1578,21 @@
   }
  },
  {
+  "id": "layout-nav-item--compact",
+  "component": "Nav item",
+  "node": "108:603",
+  "story": "Compact",
+  "props": {
+   "State": "Default",
+   "Style": "Compact",
+   "Label": "Scripts",
+   "Show count": false,
+   "Count": "40",
+   "Show chevron": false,
+   "Show icon": true
+  }
+ },
+ {
   "id": "forms-number-stepper--default",
   "component": "Number stepper",
   "node": "242:3295",
@@ -2485,6 +2500,39 @@
    "Show item 5": true,
    "Show spacer": false,
    "Show footer item": true
+  }
+ },
+ {
+  "id": "layout-catalogue-nav--categories",
+  "component": "Catalogue nav",
+  "node": "774:3662",
+  "story": "Categories",
+  "props": {
+   "Depth": "Categories",
+   "Eyebrow": "Browse resources",
+   "Show eyebrow": true
+  }
+ },
+ {
+  "id": "layout-catalogue-nav--items",
+  "component": "Catalogue nav",
+  "node": "774:3662",
+  "story": "Items",
+  "props": {
+   "Depth": "Items",
+   "Eyebrow": "Browse resources",
+   "Show eyebrow": true
+  }
+ },
+ {
+  "id": "layout-catalogue-nav--subitems",
+  "component": "Catalogue nav",
+  "node": "774:3662",
+  "story": "Subitems",
+  "props": {
+   "Depth": "Subitems",
+   "Eyebrow": "Browse resources",
+   "Show eyebrow": true
   }
  },
  {
