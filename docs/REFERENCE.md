@@ -85,7 +85,7 @@ Learn the pattern once. The Figma name uses slashes, the CSS name uses dashes, a
 | 05 Space, size and shape | Space, size, radius, border, focus ring and elevation. |
 | 06 Motion, layers and layout | Durations, easing, z-index, breakpoints and reading measure. |
 | 07 Icons | The curated Lucide icon set, sizes, colour and how to add one. |
-| 08 Components | The 86 components, their states and rules. |
+| 08 Components | The 87 components, their states and rules. |
 | 09 Patterns | Forms, data tables, messages and states, and dialogs built from components. |
 | 10 Examples | Whole screens for both products in Light and Dark. |
 | 11 Using the system | Tailwind, icons, Kendo, Make and AI agents, and how to change the system. |
@@ -506,7 +506,7 @@ Lucide icons on a 24px grid. A curated set of 81 is built as components named Ic
 
 # 08 · Components
 
-A core set of 86 components in eight groups: Actions, Forms, Navigation, Content, Data display, Feedback, Overlays and Layout. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.
+A core set of 87 components in eight groups: Actions, Forms, Navigation, Content, Data display, Feedback, Overlays and Layout. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.
 
 ## The set
 
@@ -627,7 +627,7 @@ import { LucideAngularModule, Search } from 'lucide-angular';
 
 ## Figma Make and AI agents
 
-- docs/REFERENCE.md and dist/system.json describe every token and all 86 components (properties, tokens, Kendo and Tailwind equivalents, accessibility) with its Figma, CSS and Tailwind name, value and usage. Give these to an agent instead of screenshots.
+- docs/REFERENCE.md and dist/system.json describe every token and all 87 components (properties, tokens, Kendo and Tailwind equivalents, accessibility) with its Figma, CSS and Tailwind name, value and usage. Give these to an agent instead of screenshots.
 - Make generates React; production is Angular and Kendo. Treat generated code as a design sketch and bring tokens, not components, across.
 - An agent should obey the ten rules on the first page: semantic tokens only, pairings as listed, no hex values.
 
@@ -694,8 +694,9 @@ GENERATED from scripts/components_manifest.py and checked against the token data
 | Utility bar | Navigation | Link 1 (text); Link 2 (text); Link 3 (text); Link 4 (text); Link 5 (text) | kendo-appbar (themeColor inverse) | h-control-md bg-brand-strong text-brand-on-strong focus-visible:outline-brand-focus px-(--layout-margin-lg) gap-stack-xl |
 | App header | Layout | Variant (variant: Educator, Assessment, Programme); Product name (text); Menu button (boolean); Show user name (boolean); Show utility bar (boolean); Show section tabs (boolean); Name opens menu (boolean); Name state (variant: Default, Hover, Open, Focus) | kendo-appbar | h-(--layout-header-height) px-(--layout-margin-lg) gap-stack-lg |
 | Toolbar | Layout | Variant (variant: Default, Selection) | kendo-toolbar | h-(--layout-toolbar-height) px-inset-md gap-stack-sm bg-subtle |
-| Nav item | Layout | State (variant: Default, Hover, Selected, Focus, Disabled); Style (variant: Bar, Pill, Menu); Label (text); Icon (swap); Show count (boolean); Count (text); Show chevron (boolean); Show icon (boolean) | kendo-drawer item | h-control-md rounded-control px-inset-sm |
+| Nav item | Layout | State (variant: Default, Hover, Selected, Focus, Disabled); Style (variant: Bar, Pill, Menu, Compact); Label (text); Icon (swap); Show count (boolean); Count (text); Show chevron (boolean); Show icon (boolean) | kendo-drawer item | h-control-md rounded-control px-inset-sm |
 | Sidebar | Layout | Show item 3 (boolean); Show item 4 (boolean); Show item 5 (boolean); Show spacer (boolean); Show footer item (boolean) | kendo-drawer | w-(--layout-sidebar-width) bg-subtle |
+| Catalogue nav | Layout | Depth (variant: Categories, Items, Subitems); Eyebrow (text); Show eyebrow (boolean) | kendo-drawer | w-70 |
 | Radio group | Forms | State (variant: Default, Error); Legend (text); Hint (text) | kendo-radiobutton in a fieldset | flex flex-col gap-stack-sm (fieldset) |
 | Date input | Forms | Legend (text); Hint (text) | three kendo-textbox in a fieldset | flex gap-stack-md (fieldset) |
 | Summary list | Content | Breakpoint (variant: Desktop, Mobile) | none; plain dl markup | divide-y divide-soft; row: flex gap-stack-lg py-inset-md |

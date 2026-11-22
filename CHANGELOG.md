@@ -2,6 +2,10 @@
 
 The system uses semantic versioning: a major version for a removed or renamed token, component or input; a minor version for anything added; a patch for a fix that changes no API. Releases are tagged `vX.Y.Z` on GitHub. See `UPGRADING.md` for what to do when you move between versions.
 
+## Unreleased
+
+- Nav item gains Style Compact (a 32px row for catalogue items and sub-items; 20 variants) and a new Catalogue nav component (Depth Categories, Items, Subitems; eyebrow, Pill categories, Compact path rows, one guide line on sub-items). Selected Nav item and Mega menu category states now draw their outline without taking part in layout (`strokesIncludedInLayout` off in Figma, an inset shadow in CSS), so selecting a row no longer moves its text 1px. Fidelity audit truth for the new variants is not yet extracted.
+
 ## 0.6.0
 
 Accessibility depth, token alignment and a generated, audited Angular layer. Components now follow the Figma tokens exactly; where code and Figma disagreed, the code was changed.

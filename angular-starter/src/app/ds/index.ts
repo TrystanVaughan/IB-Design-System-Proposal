@@ -61,6 +61,7 @@ export { DsTableOfContents } from './table-of-contents';
 export { DsPageHeader } from './page-header';
 export { DsFooter } from './footer';
 export { DsSidebar } from './sidebar';
+export { DsCatalogueNav } from './catalogue-nav';
 export { DsAppHeader } from './app-header';
 export { DsSegment } from './segment';
 export { DsFormPanel } from './form-panel';

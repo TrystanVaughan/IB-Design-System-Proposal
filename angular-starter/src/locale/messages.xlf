@@ -32,6 +32,9 @@
       <trans-unit id="ds.breadcrumb.show-more-levels" datatype="html">
         <source>Show more levels</source>
       </trans-unit>
+      <trans-unit id="ds.catalogue-nav.catalogue" datatype="html">
+        <source>Catalogue</source>
+      </trans-unit>
       <trans-unit id="ds.course-card.course-progress" datatype="html">
         <source>Course progress</source>
       </trans-unit>

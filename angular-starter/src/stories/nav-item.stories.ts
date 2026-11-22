@@ -9,9 +9,9 @@ const meta: Meta<DsNavItem> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=108-603' },
-    docs: { description: { component: "One link in the sidebar. The current page is never marked by colour alone: Style Bar uses a tint, a leading bar and a semibold label; Style Pill (for areas with item counts) uses a tinted pill with a soft outline and a semibold label; Style Menu has the same pill but a brand-coloured label and icon, for Mega menu categories. Focus draws the standard 2px focus ring: inside the edge for Bar (full-width rows), 4px outside for Pill; it sits on top of any state. Show chevron adds a trailing chevron-right for a row that opens a second level, as the category rows in a Mega menu do. Show count adds a count chip. Show icon turns the leading icon off; Pill filter lists in content areas use no icon and a count. Accessibility: The current item carries aria-current=page. A disabled item is not focusable and says why where it matters. Tailwind: h-control-md rounded-control px-inset-sm. Kendo: kendo-drawer item." } },
+    docs: { description: { component: "One link in the sidebar. The current page is never marked by colour alone: Style Bar uses a tint, a leading bar and a semibold label; Style Pill (for areas with item counts) uses a tinted pill with a soft outline and a semibold label; Style Menu has the same pill but a brand-coloured label and icon, for Mega menu categories; Style Compact is a 32px row for the open path in a Catalogue nav (items and sub-items), with the same tint and soft outline when selected. A selected row never moves its text: the outline does not take part in layout. Focus draws the standard 2px focus ring: inside the edge for Bar (full-width rows), 4px outside for Pill; it sits on top of any state. Show chevron adds a trailing chevron-right for a row that opens a second level, as the category rows in a Mega menu do. Show count adds a count chip. Show icon turns the leading icon off; Pill filter lists in content areas use no icon and a count. Accessibility: The current item carries aria-current=page. A disabled item is not focusable and says why where it matters. Tailwind: h-control-md rounded-control px-inset-sm. Kendo: kendo-drawer item." } },
   },
-  argTypes: { style: { control: 'inline-radio', options: ["Bar", "Pill", "Menu"] }, label: { control: 'text' }, showCount: { control: 'boolean' }, count: { control: 'text' }, showChevron: { control: 'boolean' }, showIcon: { control: 'boolean' } },
+  argTypes: { style: { control: 'inline-radio', options: ["Bar", "Pill", "Menu", "Compact"] }, label: { control: 'text' }, showCount: { control: 'boolean' }, count: { control: 'text' }, showChevron: { control: 'boolean' }, showIcon: { control: 'boolean' } },
   args: { style: "Bar", label: "Scripts", showCount: false, count: "40", showChevron: false, showIcon: true },
 };
 export default meta;
@@ -20,4 +20,5 @@ type Story = StoryObj<DsNavItem>;
 export const Bar: Story = { name: "Bar", args: {} };
 export const Pill: Story = { name: "Pill", args: {"style": "Pill"} };
 export const Menu: Story = { name: "Menu", args: {"style": "Menu", "showChevron": true} };
+export const Compact: Story = { name: "Compact", args: {"style": "Compact"} };
 export const WithCount: Story = { name: "With count", args: {"showCount": true} };

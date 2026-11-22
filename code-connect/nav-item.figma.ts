@@ -3,7 +3,7 @@
 // component=DsNavItem
 import figma from 'figma'
 const instance = figma.selectedInstance
-const style = instance.getEnum("Style", { "Bar": "Bar", "Pill": "Pill", "Menu": "Menu" })
+const style = instance.getEnum("Style", { "Bar": "Bar", "Pill": "Pill", "Menu": "Menu", "Compact": "Compact" })
 const label = instance.getString("Label")
 const showCount = instance.getBoolean("Show count")
 const count = instance.getString("Count")

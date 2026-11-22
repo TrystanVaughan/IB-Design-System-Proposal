@@ -4521,8 +4521,8 @@
    "name": "Nav item",
    "group": "Layout",
    "figma_node": "108:603",
-   "variants": 15,
-   "purpose": "One link in the sidebar. The current page is never marked by colour alone: Style Bar uses a tint, a leading bar and a semibold label; Style Pill (for areas with item counts) uses a tinted pill with a soft outline and a semibold label; Style Menu has the same pill but a brand-coloured label and icon, for Mega menu categories. Focus draws the standard 2px focus ring: inside the edge for Bar (full-width rows), 4px outside for Pill; it sits on top of any state. Show chevron adds a trailing chevron-right for a row that opens a second level, as the category rows in a Mega menu do. Show count adds a count chip. Show icon turns the leading icon off; Pill filter lists in content areas use no icon and a count.",
+   "variants": 20,
+   "purpose": "One link in the sidebar. The current page is never marked by colour alone: Style Bar uses a tint, a leading bar and a semibold label; Style Pill (for areas with item counts) uses a tinted pill with a soft outline and a semibold label; Style Menu has the same pill but a brand-coloured label and icon, for Mega menu categories; Style Compact is a 32px row for the open path in a Catalogue nav (items and sub-items), with the same tint and soft outline when selected. A selected row never moves its text: the outline does not take part in layout. Focus draws the standard 2px focus ring: inside the edge for Bar (full-width rows), 4px outside for Pill; it sits on top of any state. Show chevron adds a trailing chevron-right for a row that opens a second level, as the category rows in a Mega menu do. Show count adds a count chip. Show icon turns the leading icon off; Pill filter lists in content areas use no icon and a count.",
    "props": {
     "State": {
      "type": "VARIANT",
@@ -4540,7 +4540,8 @@
      "options": [
       "Bar",
       "Pill",
-      "Menu"
+      "Menu",
+      "Compact"
      ],
      "default": "Bar"
     },
@@ -4570,7 +4571,8 @@
     }
    },
    "sizes_px": {
-    "MD": 40
+    "MD": 40,
+    "Compact": 32
    },
    "tokens": [
     "bg/action-faint",
@@ -4652,6 +4654,49 @@
    "text_layers": [
     "Group heading"
    ]
+  },
+  {
+   "name": "Catalogue nav",
+   "group": "Layout",
+   "figma_node": "774:3662",
+   "variants": 3,
+   "purpose": "Left navigation for catalogue pages: an Overline eyebrow, Pill category rows, and Compact items and sub-items for the open path, with one guide line (on the sub-items only). Depth sets how far the path is open: Categories, Items or Subitems. Eyebrow and Show eyebrow edit the heading. Each row is a Nav item, so labels, counts and the selected row are set on the instance.",
+   "props": {
+    "Depth": {
+     "type": "VARIANT",
+     "options": [
+      "Categories",
+      "Items",
+      "Subitems"
+     ],
+     "default": "Categories"
+    },
+    "Eyebrow": {
+     "type": "TEXT",
+     "default": "Browse resources"
+    },
+    "Show eyebrow": {
+     "type": "BOOLEAN",
+     "default": true
+    }
+   },
+   "sizes_px": {
+    "width": 280
+   },
+   "tokens": [
+    "border/default",
+    "space/inset/md",
+    "space/inset/sm",
+    "space/stack/xs",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Overline"
+   ],
+   "tailwind": "w-70",
+   "kendo": "kendo-drawer",
+   "a11y": "A nav landmark with an aria-label. The current row carries aria-current=page. Below 1024px it becomes a drawer opened from a Filters button, like the Sidebar.",
+   "text_layers": []
   },
   {
    "name": "Radio group",
