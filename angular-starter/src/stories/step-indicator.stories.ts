@@ -9,7 +9,7 @@ const meta: Meta<DsStepIndicator> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=301-3486' },
-    docs: { description: { component: "Where the person is in a short journey: Step n of 3 with a matching bar. A Progress with the percentage hidden. Same number of steps on every page of the journey. Accessibility: The text Step n of 3 is the accessible name; the bar is role=progressbar with aria-valuenow and aria-valuemax=3 or is hidden from assistive technology as decoration. Tailwind: same as Progress with the label Step n of 3. Kendo: kendo-stepper is heavier; prefer a Progress." } },
+    docs: { description: { component: "Status: Stable. Where the person is in a short journey: Step n of 3 with a matching bar. A Progress with the percentage hidden. Same number of steps on every page of the journey. Accessibility: The text Step n of 3 is the accessible name; the bar is role=progressbar with aria-valuenow and aria-valuemax=3 or is hidden from assistive technology as decoration. Tailwind: same as Progress with the label Step n of 3. Kendo: kendo-stepper is heavier; prefer a Progress." } },
   },
   argTypes: { step: { control: 'inline-radio', options: ["1", "2", "3"] } },
   args: { step: "1" },

@@ -9,7 +9,7 @@ const meta: Meta<DsNumberStepper> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=242-3295' },
-    docs: { description: { component: "Edits a whole number by typing or with minus and plus buttons, for example a mark or a boundary. Set a minimum and maximum and disable the button at each limit. Accessibility: Buttons need names such as Decrease boundary and Increase boundary. Announce the limits with aria-valuemin and aria-valuemax. Tailwind: flex items-center gap-stack-xs. Kendo: Kendo NumericTextBox with spinners." } },
+    docs: { description: { component: "Status: Stable. Edits a whole number by typing or with minus and plus buttons, for example a mark or a boundary. Set a minimum and maximum and disable the button at each limit. Accessibility: Buttons need names such as Decrease boundary and Increase boundary. Announce the limits with aria-valuemin and aria-valuemax. Tailwind: flex items-center gap-stack-xs. Kendo: Kendo NumericTextBox with spinners." } },
   },
   argTypes: { state: { control: 'inline-radio', options: ["Default", "Error", "Disabled"] }, value: { control: 'text' } },
   args: { state: "Default", value: "12" },

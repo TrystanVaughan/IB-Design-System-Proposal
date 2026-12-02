@@ -9,7 +9,7 @@ const meta: Meta<DsOptionList> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=103-441' },
-    docs: { description: { component: "The popup a Select opens: a bordered, raised list of Option rows. Accessibility: role=listbox. Arrow keys move, Enter selects, Escape closes and returns focus to the Select. Sits on the popover layer (z-popover). Build it with the custom listbox in docs/examples/menu-select.html; do not use the browser's native dropdown, which cannot take the system's styling. Tailwind: rounded-overlay shadow-2 bg-default. Kendo: kendo-dropdownlist popup." } },
+    docs: { description: { component: "Status: Stable. The popup a Select opens: a bordered, raised list of Option rows. Accessibility: role=listbox. Arrow keys move, Enter selects, Escape closes and returns focus to the Select. Sits on the popover layer (z-popover). Build it with the custom listbox in docs/examples/menu-select.html; do not use the browser's native dropdown, which cannot take the system's styling. Tailwind: rounded-overlay shadow-2 bg-default. Kendo: kendo-dropdownlist popup." } },
   },
   argTypes: {  },
   args: {  },

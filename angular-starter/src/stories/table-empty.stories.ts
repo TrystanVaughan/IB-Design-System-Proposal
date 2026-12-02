@@ -9,7 +9,7 @@ const meta: Meta<DsTableEmpty> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=103-495' },
-    docs: { description: { component: "What a table shows when it has no rows: say what is missing and what to do next. Replaces the body rows. Accessibility: Announce the empty result politely (role=status) when a search or filter produces it. Tailwind: text-center py-section-sm. Kendo: kendo-grid noRecords template." } },
+    docs: { description: { component: "Status: Stable. What a table shows when it has no rows: say what is missing and what to do next. Replaces the body rows. Accessibility: Announce the empty result politely (role=status) when a search or filter produces it. Tailwind: text-center py-section-sm. Kendo: kendo-grid noRecords template." } },
   },
   argTypes: { action: { control: 'boolean' }, title: { control: 'text' }, message: { control: 'text' } },
   args: { action: true, title: "No results found", message: "Try a different search, or clear the filters to see every candidate." },

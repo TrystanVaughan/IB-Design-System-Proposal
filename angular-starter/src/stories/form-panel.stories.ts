@@ -9,7 +9,7 @@ const meta: Meta<DsFormPanel> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=274-3415' },
-    docs: { description: { component: "A bordered panel that groups the fields of one form with its Save and Cancel actions. Save is the one Primary Button of the panel. Accessibility: One form per panel, with its own heading and its own Save. Tailwind: bg-default border border-default rounded-surface p-inset-lg flex flex-col gap-stack-lg. Kendo: a form in a bordered container." } },
+    docs: { description: { component: "Status: Stable. A bordered panel that groups the fields of one form with its Save and Cancel actions. Save is the one Primary Button of the panel. Accessibility: One form per panel, with its own heading and its own Save. Tailwind: bg-default border border-default rounded-surface p-inset-lg flex flex-col gap-stack-lg. Kendo: a form in a bordered container." } },
   },
   argTypes: { title: { control: 'text' } },
   args: { title: "Edit details" },

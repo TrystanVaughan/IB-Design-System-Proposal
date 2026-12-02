@@ -590,6 +590,14 @@ COMPONENTS = [
   a11y="Collapsed and Expanded are one button with aria-expanded and aria-controls, named by the title; the chevron and close icon are decorative. Note is an aside or region named by its heading, not a button. Open or closed is shown by the icon and the border, never colour alone."),
 ]
 
+# Lifecycle status of each component, shown in Figma (Status tag), Storybook and system.json.
+# Experimental: new, may change in a minor version. Stable: changes follow semantic versioning. Deprecated: still works; name the replacement and the version that removes it in `replaced_by`.
+EXPERIMENTAL = {'Home link', 'Catalogue nav', 'Tag', 'Combobox', 'Multiselect', 'Avatar', 'Divider', 'Toast', 'Drawer', 'Popover'}
+for _c in COMPONENTS:
+    _c.setdefault('maturity', 'Experimental' if _c['name'] in EXPERIMENTAL else 'Stable')
+assert all(_c['maturity'] in ('Experimental', 'Stable', 'Deprecated') for _c in COMPONENTS)
+assert EXPERIMENTAL <= {_c['name'] for _c in COMPONENTS}, 'unknown name in EXPERIMENTAL'
+
 NAMES = ['menu', 'house', 'chevron-right', 'chevron-left', 'chevron-down', 'chevron-up', 'arrow-left', 'arrow-right', 'arrow-up-right', 'external-link', 'search', 'ellipsis', 'panel-left', 'layout-dashboard', 'list', 'grip-vertical', 'plus', 'minus', 'x', 'check', 'pencil', 'trash-2', 'copy', 'download', 'upload', 'share-2', 'funnel', 'arrow-up-down', 'refresh-cw', 'save', 'printer', 'settings', 'log-out', 'log-in', 'info', 'circle-alert', 'triangle-alert', 'circle-check', 'circle-x', 'circle-help', 'bell', 'lock', 'eye', 'eye-off', 'clock', 'loader-circle', 'file-text', 'files', 'folder', 'image', 'link', 'paperclip', 'book-open', 'bookmark', 'calendar', 'message-square', 'mail', 'tag', 'languages', 'globe', 'clipboard-check', 'clipboard-list', 'list-checks', 'graduation-cap', 'award', 'pen-line', 'spell-check', 'calculator', 'chart-column', 'chart-line', 'flag', 'users', 'user', 'school', 'library', 'timer', 'sigma', 'scale', 'play', 'video', 'captions', 'sparkles']
 
 TEXT_LAYERS = {'Badge': ['Label'], 'Badge link': ['Label'], 'Select': ['Value'], 'Table row': ['Cell 1', 'Cell 2', 'Cell 3', 'Cell 4'], 'Alert': ['Title', 'Message', 'Action'], 'Dialog': ['Title', 'Body'], 'Tooltip': ['Text'], 'Stat': ['Change text'], 'Toolbar': ['Count'], 'Sidebar': ['Group heading'], 'Page shell': ['Product name', 'Page title'], 'App header': ['Product name', 'User name'], 'Criteria table': ['Descriptor 1', 'Descriptor 2', 'Level heading', 'Column heading 1', 'Column heading 2']}

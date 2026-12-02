@@ -9,7 +9,7 @@ const meta: Meta<DsSwitch> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=79-650' },
-    docs: { description: { component: "Turn a setting on or off with immediate effect. Use a Checkbox when the choice is saved with a form. Accessibility: Label states what is controlled, not the action. State is not conveyed by colour alone (On/Off text or position). Tailwind: rounded-pill. Kendo: kendo-switch." } },
+    docs: { description: { component: "Status: Stable. Turn a setting on or off with immediate effect. Use a Checkbox when the choice is saved with a form. Accessibility: Label states what is controlled, not the action. State is not conveyed by colour alone (On/Off text or position). Tailwind: rounded-pill. Kendo: kendo-switch." } },
   },
   argTypes: { on: { control: 'inline-radio', options: ["Off", "On"] }, state: { control: 'inline-radio', options: ["Default", "Disabled"] }, label: { control: 'text' } },
   args: { on: "Off", state: "Default", label: "Label" },

@@ -9,7 +9,7 @@ const meta: Meta<DsAccountMenu> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=186-1087' },
-    docs: { description: { component: "The menu opened from the header Account button: who is signed in, then profile, settings and sign out. Sign out is last and divided off. Keep it short; work-related links belong in the section tabs. Accessibility: The trigger is a button with aria-expanded and aria-haspopup=menu. The panel is role=menu with menuitem rows; arrows move, Home and End jump, Escape closes and returns focus to the trigger. The signed-in name is text, not an item. Tailwind: w-70 rounded-overlay border bg-default shadow-2 py-inset-sm. Kendo: kendo-menu or kendo-popup with a list." } },
+    docs: { description: { component: "Status: Stable. The menu opened from the header Account button: who is signed in, then profile, settings and sign out. Sign out is last and divided off. Keep it short; work-related links belong in the section tabs. Accessibility: The trigger is a button with aria-expanded and aria-haspopup=menu. The panel is role=menu with menuitem rows; arrows move, Home and End jump, Escape closes and returns focus to the trigger. The signed-in name is text, not an item. Tailwind: w-70 rounded-overlay border bg-default shadow-2 py-inset-sm. Kendo: kendo-menu or kendo-popup with a list." } },
   },
   argTypes: {  },
   args: {  },

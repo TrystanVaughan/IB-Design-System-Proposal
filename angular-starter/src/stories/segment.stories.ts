@@ -9,7 +9,7 @@ const meta: Meta<DsSegment> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=242-3364' },
-    docs: { description: { component: "One option inside a Segmented control. Not used on its own. The selected segment has a tint, a check and a semibold label. Accessibility: Each segment is a radio in a radiogroup. Tailwind: px-inset-md. Kendo: none." } },
+    docs: { description: { component: "Status: Stable. One option inside a Segmented control. Not used on its own. The selected segment has a tint, a check and a semibold label. Accessibility: Each segment is a radio in a radiogroup. Tailwind: px-inset-md. Kendo: none." } },
   },
   argTypes: { selected: { control: 'inline-radio', options: ["Off", "On"] }, state: { control: 'inline-radio', options: ["Default"] }, label: { control: 'text' } },
   args: { selected: "Off", state: "Default", label: "Option" },

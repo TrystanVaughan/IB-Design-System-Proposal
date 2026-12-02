@@ -9,7 +9,7 @@ const meta: Meta<DsPageItem> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=186-952' },
-    docs: { description: { component: "The numbered box that Pagination (Pages) is built from. Hover tints with bg/hover; Focus draws the standard 2px focus ring, 4px outside. The current page looks the same on hover. Accessibility: A link or button named Page n. The current page carries aria-current=page and a heavier border plus bold number. Tailwind: size-control-sm rounded-control border aria-[current=page]:border-2. Kendo: kendo-pager numeric button." } },
+    docs: { description: { component: "Status: Stable. The numbered box that Pagination (Pages) is built from. Hover tints with bg/hover; Focus draws the standard 2px focus ring, 4px outside. The current page looks the same on hover. Accessibility: A link or button named Page n. The current page carries aria-current=page and a heavier border plus bold number. Tailwind: size-control-sm rounded-control border aria-[current=page]:border-2. Kendo: kendo-pager numeric button." } },
   },
   argTypes: { current: { control: 'inline-radio', options: ["Off", "On"] }, state: { control: 'inline-radio', options: ["Default"] }, label: { control: 'text' } },
   args: { current: "Off", state: "Default", label: "1" },

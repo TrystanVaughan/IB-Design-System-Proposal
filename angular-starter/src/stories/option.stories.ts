@@ -9,7 +9,7 @@ const meta: Meta<DsOption> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=103-440' },
-    docs: { description: { component: "One row in an open Select list. Focus draws the standard 2px focus ring inside the row so the list never clips it. Accessibility: role=option with aria-selected. Selected shows a check as well as the tint, so colour is never the only cue. Tailwind: h-control-md px-inset-md. Kendo: kendo-dropdownlist list item." } },
+    docs: { description: { component: "Status: Stable. One row in an open Select list. Focus draws the standard 2px focus ring inside the row so the list never clips it. Accessibility: role=option with aria-selected. Selected shows a check as well as the tint, so colour is never the only cue. Tailwind: h-control-md px-inset-md. Kendo: kendo-dropdownlist list item." } },
   },
   argTypes: { state: { control: 'inline-radio', options: ["Default", "Selected", "Disabled"] }, label: { control: 'text' } },
   args: { state: "Default", label: "Option" },

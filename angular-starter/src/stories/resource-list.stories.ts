@@ -9,7 +9,7 @@ const meta: Meta<DsResourceList> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=195-2312' },
-    docs: { description: { component: "A short, titled list of the most useful links for an area, beside or beneath other navigation (the Top resources panel in a Mega menu). It is a bordered box with a brand-coloured title and its links under a thin rule, and it fills the width of its column (240px wide, full width at 360px). Keep to three to five links, ordered by how often people need them. Accessibility: The title is a heading and the links are a ul in a region named by it. The icon is decorative. Tailwind: rounded-surface border border-soft bg-subtle p-inset-md. Kendo: none (plain markup)." } },
+    docs: { description: { component: "Status: Stable. A short, titled list of the most useful links for an area, beside or beneath other navigation (the Top resources panel in a Mega menu). It is a bordered box with a brand-coloured title and its links under a thin rule, and it fills the width of its column (240px wide, full width at 360px). Keep to three to five links, ordered by how often people need them. Accessibility: The title is a heading and the links are a ul in a region named by it. The icon is decorative. Tailwind: rounded-surface border border-soft bg-subtle p-inset-md. Kendo: none (plain markup)." } },
   },
   argTypes: { layout: { control: 'inline-radio', options: ["Panel"] }, title: { control: 'text' } },
   args: { layout: "Panel", title: "Top resources" },

@@ -9,7 +9,7 @@ const meta: Meta<DsErrorSummary> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=284-10297' },
-    docs: { description: { component: "Lists every problem after a failed submit, at the top of the form. Each message is a link to its field. An error icon leads the box and the title and the links are body text colour (text/default); the links are always underlined, because blue on the red tint is hard to read. Links = 1, 2 or 3 sets the list length; duplicate a link for more. Accessibility: Focus moves to the summary on load (role=alert or tabindex -1). Links are underlined, text/default, and go to the field with the problem. Tailwind: bg-feedback-error border border-feedback-error text-default rounded-surface p-inset-md gap-stack-sm. Kendo: none; plain markup." } },
+    docs: { description: { component: "Status: Stable. Lists every problem after a failed submit, at the top of the form. Each message is a link to its field. An error icon leads the box and the title and the links are body text colour (text/default); the links are always underlined, because blue on the red tint is hard to read. Links = 1, 2 or 3 sets the list length; duplicate a link for more. Accessibility: Focus moves to the summary on load (role=alert or tabindex -1). Links are underlined, text/default, and go to the field with the problem. Tailwind: bg-feedback-error border border-feedback-error text-default rounded-surface p-inset-md gap-stack-sm. Kendo: none; plain markup." } },
   },
   argTypes: { links: { control: 'inline-radio', options: ["1", "2", "3"] } },
   args: { links: "3" },

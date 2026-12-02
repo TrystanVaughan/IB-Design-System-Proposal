@@ -9,7 +9,7 @@ const meta: Meta<DsSummaryList> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=301-3447' },
-    docs: { description: { component: "Questions and answers listed for checking, each with a Change link. Desktop puts question and answer side by side; Mobile stacks them. For the review step before submit. Accessibility: A dl with one div per row. Each Change link has visually hidden text naming the question (Change arrangement). Tailwind: divide-y divide-soft; row: flex gap-stack-lg py-inset-md. Kendo: none; plain dl markup." } },
+    docs: { description: { component: "Status: Stable. Questions and answers listed for checking, each with a Change link. Desktop puts question and answer side by side; Mobile stacks them. For the review step before submit. Accessibility: A dl with one div per row. Each Change link has visually hidden text naming the question (Change arrangement). Tailwind: divide-y divide-soft; row: flex gap-stack-lg py-inset-md. Kendo: none; plain dl markup." } },
   },
   argTypes: { breakpoint: { control: 'inline-radio', options: ["Desktop", "Mobile"] } },
   args: { breakpoint: "Desktop" },

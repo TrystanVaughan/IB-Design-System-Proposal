@@ -9,7 +9,7 @@ const meta: Meta<DsStat> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=106-531' },
-    docs: { description: { component: "One key figure with its label and, optionally, how it changed. The change is always written and has an arrow; colour only reinforces it. The card is bg/subtle so it stays visible on the page in Dark. Accessibility: Read as label then value then change, in that order. Never convey direction by colour alone. Tailwind: rounded-surface bg-subtle border border-default p-inset-lg flex flex-col gap-stack-xs. Kendo: none; compose with kendo-card or plain markup." } },
+    docs: { description: { component: "Status: Stable. One key figure with its label and, optionally, how it changed. The change is always written and has an arrow; colour only reinforces it. The card is bg/subtle so it stays visible on the page in Dark. Accessibility: Read as label then value then change, in that order. Never convey direction by colour alone. Tailwind: rounded-surface bg-subtle border border-default p-inset-lg flex flex-col gap-stack-xs. Kendo: none; compose with kendo-card or plain markup." } },
   },
   argTypes: { trend: { control: 'inline-radio', options: ["None", "Up", "Down"] }, label: { control: 'text' }, value: { control: 'text' } },
   args: { trend: "None", label: "Scripts marked", value: "12,480" },

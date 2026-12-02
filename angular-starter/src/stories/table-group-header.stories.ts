@@ -9,7 +9,7 @@ const meta: Meta<DsTableGroupHeader> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=241-3370' },
-    docs: { description: { component: "A header cell that spans several columns, such as years or papers. Match its width to the columns beneath it and use scope colgroup in code. Fill the height of the group row so no strip shows beneath it. Accessibility: Use th with colspan and scope=colgroup. Tailwind: col-span-* text-center bg-muted border. Kendo: Kendo Grid column group." } },
+    docs: { description: { component: "Status: Stable. A header cell that spans several columns, such as years or papers. Match its width to the columns beneath it and use scope colgroup in code. Fill the height of the group row so no strip shows beneath it. Accessibility: Use th with colspan and scope=colgroup. Tailwind: col-span-* text-center bg-muted border. Kendo: Kendo Grid column group." } },
   },
   argTypes: { label: { control: 'text' } },
   args: { label: "Group" },

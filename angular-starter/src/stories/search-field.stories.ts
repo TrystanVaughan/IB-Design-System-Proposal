@@ -9,7 +9,7 @@ const meta: Meta<DsSearchField> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=161-816' },
-    docs: { description: { component: "A single-line field for searching one body of content, with a search icon and an optional keyboard shortcut hint. Not a replacement for a labelled Text input in a form. Accessibility: input type=search inside a form role=search with a visible or aria label (a placeholder is not a label). The clear button is named Clear search. Announce the result count politely. Tailwind: h-control-md data-[size=sm]:h-control-sm rounded-control border-interactive. Kendo: kendo-textbox with a prefix icon." } },
+    docs: { description: { component: "Status: Stable. A single-line field for searching one body of content, with a search icon and an optional keyboard shortcut hint. Not a replacement for a labelled Text input in a form. Accessibility: input type=search inside a form role=search with a visible or aria label (a placeholder is not a label). The clear button is named Clear search. Announce the result count politely. Tailwind: h-control-md data-[size=sm]:h-control-sm rounded-control border-interactive. Kendo: kendo-textbox with a prefix icon." } },
   },
   argTypes: { size: { control: 'inline-radio', options: ["Default", "Small"] }, text: { control: 'text' }, shortcut: { control: 'text' }, showShortcut: { control: 'boolean' } },
   args: { size: "Default", text: "Search\u2026", shortcut: "\u2318K", showShortcut: true },

@@ -9,7 +9,7 @@ const meta: Meta<DsTable> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=460-3003' },
-    docs: { description: { component: "A data table: a header row of Table header cells over body rows of Table cells. Use it for records people compare, sort or act on. Left-align text and right-align numbers. Row actions sit in the last column as an Icon button. State=Empty replaces the rows with a Table empty block when nothing matches; say why and offer a way out. Accessibility: A real table: header cells are th with scope=col, and a sorted column carries aria-sort. Every row action has an accessible name that includes the row, such as View Fractions and ratios. Empty is announced as a status. Tailwind: w-full border-collapse. Kendo: kendo-grid." } },
+    docs: { description: { component: "Status: Stable. A data table: a header row of Table header cells over body rows of Table cells. Use it for records people compare, sort or act on. Left-align text and right-align numbers. Row actions sit in the last column as an Icon button. State=Empty replaces the rows with a Table empty block when nothing matches; say why and offer a way out. Accessibility: A real table: header cells are th with scope=col, and a sorted column carries aria-sort. Every row action has an accessible name that includes the row, such as View Fractions and ratios. Empty is announced as a status. Tailwind: w-full border-collapse. Kendo: kendo-grid." } },
   },
   argTypes: { state: { control: 'inline-radio', options: ["Default", "Empty"] } },
   args: { state: "Default" },

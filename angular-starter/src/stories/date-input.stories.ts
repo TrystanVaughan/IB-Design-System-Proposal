@@ -9,7 +9,7 @@ const meta: Meta<DsDateInput> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=301-3375' },
-    docs: { description: { component: "A date as three boxes (Day, Month, Year) with a format hint. Use for dates people know, instead of a calendar picker. Accessibility: A fieldset with a legend; each box has a visible label, inputmode=numeric and autocomplete (bday-day, bday-month, bday-year for a birth date). Errors name which part is wrong. Tailwind: flex gap-stack-md (fieldset). Kendo: three kendo-textbox in a fieldset." } },
+    docs: { description: { component: "Status: Stable. A date as three boxes (Day, Month, Year) with a format hint. Use for dates people know, instead of a calendar picker. Accessibility: A fieldset with a legend; each box has a visible label, inputmode=numeric and autocomplete (bday-day, bday-month, bday-year for a birth date). Errors name which part is wrong. Tailwind: flex gap-stack-md (fieldset). Kendo: three kendo-textbox in a fieldset." } },
   },
   argTypes: { legend: { control: 'text' }, hint: { control: 'text' } },
   args: { legend: "Date of the exam", hint: "For example, 27 3 2026" },

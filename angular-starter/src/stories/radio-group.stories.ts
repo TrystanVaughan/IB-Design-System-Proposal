@@ -9,7 +9,7 @@ const meta: Meta<DsRadioGroup> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=301-3327' },
-    docs: { description: { component: "A question with one answer from a short list: a legend that asks the question, a hint, and a Radio for each option. Use Select above six options. Accessibility: A fieldset with a legend, radios sharing one name; the error message is linked with aria-describedby and the Error summary links to the first radio. Tailwind: flex flex-col gap-stack-sm (fieldset). Kendo: kendo-radiobutton in a fieldset." } },
+    docs: { description: { component: "Status: Stable. A question with one answer from a short list: a legend that asks the question, a hint, and a Radio for each option. Use Select above six options. Accessibility: A fieldset with a legend, radios sharing one name; the error message is linked with aria-describedby and the Error summary links to the first radio. Tailwind: flex flex-col gap-stack-sm (fieldset). Kendo: kendo-radiobutton in a fieldset." } },
   },
   argTypes: { state: { control: 'inline-radio', options: ["Default", "Error"] }, legend: { control: 'text' }, hint: { control: 'text' } },
   args: { state: "Default", legend: "How will the candidate sit the paper?", hint: "Select one option." },

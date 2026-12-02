@@ -9,7 +9,7 @@ const meta: Meta<DsRadio> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=79-613' },
-    docs: { description: { component: "Choose exactly one option from a short list (up to five). Show all options at once. Accessibility: Group with a fieldset and legend. Tailwind: rounded-pill. Kendo: kendo-radiobutton." } },
+    docs: { description: { component: "Status: Stable. Choose exactly one option from a short list (up to five). Show all options at once. Accessibility: Group with a fieldset and legend. Tailwind: rounded-pill. Kendo: kendo-radiobutton." } },
   },
   argTypes: { selected: { control: 'inline-radio', options: ["Off", "On"] }, state: { control: 'inline-radio', options: ["Default", "Disabled", "Error"] }, label: { control: 'text' } },
   args: { selected: "Off", state: "Default", label: "Label" },

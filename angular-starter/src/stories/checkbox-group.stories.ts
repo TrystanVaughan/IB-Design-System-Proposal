@@ -9,7 +9,7 @@ const meta: Meta<DsCheckboxGroup> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=274-3414' },
-    docs: { description: { component: "Several related Checkboxes under one legend, with an optional hint. The Error state adds a message in text and an error border on each box. Accessibility: A fieldset with a legend, never a heading. The error message is linked with aria-describedby. Tailwind: flex flex-col gap-stack-sm. Kendo: kendo-checkbox in a fieldset." } },
+    docs: { description: { component: "Status: Stable. Several related Checkboxes under one legend, with an optional hint. The Error state adds a message in text and an error border on each box. Accessibility: A fieldset with a legend, never a heading. The error message is linked with aria-describedby. Tailwind: flex flex-col gap-stack-sm. Kendo: kendo-checkbox in a fieldset." } },
   },
   argTypes: { state: { control: 'inline-radio', options: ["Default", "Error"] } },
   args: { state: "Default" },

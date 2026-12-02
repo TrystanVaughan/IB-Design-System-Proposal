@@ -9,7 +9,7 @@ const meta: Meta<DsTooltip> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=83-312' },
-    docs: { description: { component: "A short hint on hover or focus for a control whose meaning is not obvious. Never the only place important information appears. Accessibility: Shown on focus as well as hover; dismissible with Escape; inverted surface passes 4.5:1 in both modes. Tailwind: bg-inverse text-inverse rounded-control. Kendo: kendo-tooltip." } },
+    docs: { description: { component: "Status: Stable. A short hint on hover or focus for a control whose meaning is not obvious. Never the only place important information appears. Accessibility: Shown on focus as well as hover; dismissible with Escape; inverted surface passes 4.5:1 in both modes. Tailwind: bg-inverse text-inverse rounded-control. Kendo: kendo-tooltip." } },
   },
   argTypes: { text: { control: 'text' } },
   args: { text: "Download mark scheme" },

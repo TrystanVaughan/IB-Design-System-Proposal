@@ -9,7 +9,7 @@ const meta: Meta<DsTableRow> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=81-275' },
-    docs: { description: { component: "Tabular data for comparison. Assemble a table from one Header row and Body rows. Left-align text, right-align numbers; never for layout. Hover tints the whole row (Row = Hover) and applies only to rows that are links or selectable. Accessibility: Header cells are th with scope; selection is not conveyed by colour alone. Tailwind: px-inset-md py-inset-md border-b border-soft hover:bg-hover. Kendo: kendo-grid." } },
+    docs: { description: { component: "Status: Stable. Tabular data for comparison. Assemble a table from one Header row and Body rows. Left-align text, right-align numbers; never for layout. Hover tints the whole row (Row = Hover) and applies only to rows that are links or selectable. Accessibility: Header cells are th with scope; selection is not conveyed by colour alone. Tailwind: px-inset-md py-inset-md border-b border-soft hover:bg-hover. Kendo: kendo-grid." } },
   },
   argTypes: { row: { control: 'inline-radio', options: ["Header", "Body", "Selected"] } },
   args: { row: "Header" },

@@ -9,7 +9,7 @@ const meta: Meta<DsNavCard> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=160-696' },
-    docs: { description: { component: "A whole card that is one link to another page or section, with a one-line description. For a card that is not a link use Card; with progress use Course card. Accessibility: One link wraps the card, with the title as its accessible name. The chevron is decoration. Tailwind: rounded-surface border border-soft p-inset-md hover:shadow-1 hover:bg-action-faint hover:border-action-soft. Kendo: none; plain anchor." } },
+    docs: { description: { component: "Status: Stable. A whole card that is one link to another page or section, with a one-line description. For a card that is not a link use Card; with progress use Course card. Accessibility: One link wraps the card, with the title as its accessible name. The chevron is decoration. Tailwind: rounded-surface border border-soft p-inset-md hover:shadow-1 hover:bg-action-faint hover:border-action-soft. Kendo: none; plain anchor." } },
   },
   argTypes: { state: { control: 'inline-radio', options: ["Default"] }, title: { control: 'text' }, description: { control: 'text' } },
   args: { state: "Default", title: "Navigation title", description: "Description text" },

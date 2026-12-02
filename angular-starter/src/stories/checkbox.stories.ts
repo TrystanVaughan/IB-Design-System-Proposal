@@ -9,7 +9,7 @@ const meta: Meta<DsCheckbox> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=79-573' },
-    docs: { description: { component: "Select any number of options, or one yes/no choice saved on submit. Mixed is for a parent whose children are partly selected. Accessibility: Label to the right; the whole row is the target. Tailwind: rounded-control. Kendo: kendo-checkbox." } },
+    docs: { description: { component: "Status: Stable. Select any number of options, or one yes/no choice saved on submit. Mixed is for a parent whose children are partly selected. Accessibility: Label to the right; the whole row is the target. Tailwind: rounded-control. Kendo: kendo-checkbox." } },
   },
   argTypes: { checked: { control: 'inline-radio', options: ["Off", "On", "Mixed"] }, state: { control: 'inline-radio', options: ["Default", "Disabled", "Error"] }, label: { control: 'text' } },
   args: { checked: "Off", state: "Default", label: "Label" },

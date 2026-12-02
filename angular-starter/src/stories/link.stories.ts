@@ -9,7 +9,7 @@ const meta: Meta<DsLink> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=78-616' },
-    docs: { description: { component: "Inline and standalone links, for navigation. Use a Button for actions. Focus draws the standard 2px focus ring, 4px outside the link. Accessibility: Always underlined (1px), so colour is never the only cue (WCAG 1.4.1). Hover thickens to 2px; pressed returns to 1px and darkens. For an external link turn Trailing icon on (glyph external-link) and make the link text or an accessible label say it opens in a new tab. Tailwind: underline decoration-1 hover:decoration-2 active:decoration-1 text-link. Kendo: native anchor." } },
+    docs: { description: { component: "Status: Stable. Inline and standalone links, for navigation. Use a Button for actions. Focus draws the standard 2px focus ring, 4px outside the link. Accessibility: Always underlined (1px), so colour is never the only cue (WCAG 1.4.1). Hover thickens to 2px; pressed returns to 1px and darkens. For an external link turn Trailing icon on (glyph external-link) and make the link text or an accessible label say it opens in a new tab. Tailwind: underline decoration-1 hover:decoration-2 active:decoration-1 text-link. Kendo: native anchor." } },
   },
   argTypes: { size: { control: 'inline-radio', options: ["Default", "Small"] }, state: { control: 'inline-radio', options: ["Default", "Disabled"] }, label: { control: 'text' }, trailingIcon: { control: 'boolean' } },
   args: { size: "Default", state: "Default", label: "Read the marking guidance", trailingIcon: false },

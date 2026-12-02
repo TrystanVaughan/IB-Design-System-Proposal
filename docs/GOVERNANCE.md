@@ -34,9 +34,15 @@ Smallest unit first: a token or variant before a component; a component before a
 
 The maintainers decide what is accepted, and the owner in `.github/CODEOWNERS` reviews every pull request. A decline can be appealed once by adding new evidence to the issue. Any breaking change (a removed or renamed token, component or input; a value change that alters what existing screens show) needs a major version and an entry in `UPGRADING.md`.
 
-## Component maturity
+## Component status
 
-A component's Figma status and `system.json` entry carry its maturity: **Experimental** (may change in a minor version; not for production-critical screens), **Stable** (changes follow semantic versioning), **Deprecated** (still works, names its replacement and a removal version). A new component starts Experimental and becomes Stable after it has shipped in two products or one full release cycle without a breaking change.
+Every component carries one of three statuses, shown by the Status tag next to its heading in Figma, in its Storybook description, and as `maturity` in `dist/system.json` (set in `scripts/components_manifest.py`).
+
+- **Experimental:** new. It may change in a minor version, so avoid it on screens that cannot absorb a change until it is Stable.
+- **Stable:** changes follow semantic versioning. Anything that would break existing screens waits for a major version.
+- **Deprecated:** still works. Its description names the replacement and the version that removes it.
+
+A new component starts Experimental. The maintainers promote it to Stable when they judge it ready. A deprecation is announced in the changelog and `UPGRADING.md`.
 
 ## Contributing the work yourself
 
@@ -44,4 +50,4 @@ Anyone can build an accepted request. Say so on the issue, follow `CONTRIBUTING.
 
 ## Releases and versions
 
-Semantic versioning (`VERSION`, `CHANGELOG.md`). Every release lists what was added, changed and deprecated, linked to the issues that asked for it. The Figma Start page shows the current version and links to the changelog. Component maturity (below) is stated in the Figma description and `system.json`; components that predate this process have not been given a maturity yet, and the maintainers assign one at the next review.
+Semantic versioning (`VERSION`, `CHANGELOG.md`). Every release lists what was added, changed and deprecated, linked to the issues that asked for it. The Figma Start page shows the current version and links to the changelog.

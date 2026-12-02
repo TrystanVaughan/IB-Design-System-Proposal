@@ -9,7 +9,7 @@ const meta: Meta<DsCategoryList> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=201-6461' },
-    docs: { description: { component: "The list of categories beside the links in a Mega menu, or the first step on a narrow screen. Count sets how many (3 to 7); Current says which one is selected, or None when no category is open. Each row is a Nav item (Style Menu, with chevron) and is an exposed instance, so labels and icons are edited on the instance. Accessibility: A ul of buttons inside the panel nav. The current row is marked aria-current and has aria-expanded where it opens a second step. Tab moves between rows; the standard focus ring applies. Tailwind: flex flex-col gap-stack-xs. Kendo: none (plain markup)." } },
+    docs: { description: { component: "Status: Stable. The list of categories beside the links in a Mega menu, or the first step on a narrow screen. Count sets how many (3 to 7); Current says which one is selected, or None when no category is open. Each row is a Nav item (Style Menu, with chevron) and is an exposed instance, so labels and icons are edited on the instance. Accessibility: A ul of buttons inside the panel nav. The current row is marked aria-current and has aria-expanded where it opens a second step. Tab moves between rows; the standard focus ring applies. Tailwind: flex flex-col gap-stack-xs. Kendo: none (plain markup)." } },
   },
   argTypes: { count: { control: 'inline-radio', options: ["3", "4", "5", "6", "7"] }, current: { control: 'inline-radio', options: ["None", "1", "2", "3", "4", "5", "6", "7"] } },
   args: { count: "3", current: "None" },

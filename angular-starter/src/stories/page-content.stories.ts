@@ -9,7 +9,7 @@ const meta: Meta<DsPageContent> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=297-6618' },
-    docs: { description: { component: "The main area of every page. It fixes the page margins from layout/margin, so no two pages of a journey have different edges. Width Reading is a 640px column for forms, steps and articles; Wide is the full content width for landing and listing pages. Every step of one journey uses the same Width. Accessibility: The main landmark. One per page, after the header and before the footer. Tailwind: mx-auto w-full px-(--layout-margin-sm) lg:px-(--layout-margin-lg) py-section-md; Reading adds max-w-article. Kendo: none; plain markup." } },
+    docs: { description: { component: "Status: Stable. The main area of every page. It fixes the page margins from layout/margin, so no two pages of a journey have different edges. Width Reading is a 640px column for forms, steps and articles; Wide is the full content width for landing and listing pages. Every step of one journey uses the same Width. Accessibility: The main landmark. One per page, after the header and before the footer. Tailwind: mx-auto w-full px-(--layout-margin-sm) lg:px-(--layout-margin-lg) py-section-md; Reading adds max-w-article. Kendo: none; plain markup." } },
   },
   argTypes: { width: { control: 'inline-radio', options: ["Reading", "Wide"] }, breakpoint: { control: 'inline-radio', options: ["Desktop", "Mobile"] } },
   args: { width: "Reading", breakpoint: "Desktop" },

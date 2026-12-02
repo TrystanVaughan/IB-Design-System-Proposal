@@ -9,7 +9,7 @@ const meta: Meta<DsStatus> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=241-3236' },
-    docs: { description: { component: "A short status in a table or list: a coloured dot and a text label. The label always carries the meaning; the dot only reinforces it. Use Badge when the status needs a container. The label hugs its text, so it never wraps inside a cell. Accessibility: The label is text, so never remove it and leave only the dot. Tailwind: inline-flex items-center gap-stack-sm. Kendo: none; plain span." } },
+    docs: { description: { component: "Status: Stable. A short status in a table or list: a coloured dot and a text label. The label always carries the meaning; the dot only reinforces it. Use Badge when the status needs a container. The label hugs its text, so it never wraps inside a cell. Accessibility: The label is text, so never remove it and leave only the dot. Tailwind: inline-flex items-center gap-stack-sm. Kendo: none; plain span." } },
   },
   argTypes: { variant: { control: 'inline-radio', options: ["Neutral", "Info", "Success", "Warning", "Error"] }, label: { control: 'text' } },
   args: { variant: "Neutral", label: "Status" },

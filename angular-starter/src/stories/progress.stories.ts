@@ -9,7 +9,7 @@ const meta: Meta<DsProgress> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=106-596' },
-    docs: { description: { component: "How far along a task is, as a bar with the percentage written next to the label. Value 33 and 67 give thirds: for a three-step journey use the label Step 2 of 3 with Show value off, so the step is written and not a percentage. Success only when complete. Accessibility: role=progressbar with aria-valuenow, aria-valuemin, aria-valuemax and an accessible name. The track border keeps the empty part at 3:1 (WCAG 1.4.11). Tailwind: rounded-pill bg-muted. Kendo: kendo-progressbar." } },
+    docs: { description: { component: "Status: Stable. How far along a task is, as a bar with the percentage written next to the label. Value 33 and 67 give thirds: for a three-step journey use the label Step 2 of 3 with Show value off, so the step is written and not a percentage. Success only when complete. Accessibility: role=progressbar with aria-valuenow, aria-valuemin, aria-valuemax and an accessible name. The track border keeps the empty part at 3:1 (WCAG 1.4.11). Tailwind: rounded-pill bg-muted. Kendo: kendo-progressbar." } },
   },
   argTypes: { value: { control: 'inline-radio', options: ["0", "25", "33", "50", "67", "75", "100"] }, status: { control: 'inline-radio', options: ["Default", "Success"] }, label: { control: 'text' }, showValue: { control: 'boolean' } },
   args: { value: "0", status: "Default", label: "Unit 3 complete", showValue: true },

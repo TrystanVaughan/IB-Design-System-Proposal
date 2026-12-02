@@ -9,7 +9,7 @@ const meta: Meta<DsProse> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=506-2950' },
-    docs: { description: { component: "The running text of an article, guide or news item: an optional heading and one or two paragraphs in a reading column 640px wide. Compose a page from several, with Media, Callout and Section heading between them. Accessibility: Render the heading as a real heading at the level the page needs, under the page h1, and never skip a level. The column keeps about 70 characters a line. Tailwind: max-w-article flex flex-col gap-stack-md. Kendo: none." } },
+    docs: { description: { component: "Status: Stable. The running text of an article, guide or news item: an optional heading and one or two paragraphs in a reading column 640px wide. Compose a page from several, with Media, Callout and Section heading between them. Accessibility: Render the heading as a real heading at the level the page needs, under the page h1, and never skip a level. The column keeps about 70 characters a line. Tailwind: max-w-article flex flex-col gap-stack-md. Kendo: none." } },
   },
   argTypes: { heading: { control: 'text' }, showHeading: { control: 'boolean' }, body1: { control: 'text' }, body2: { control: 'text' }, showSecondParagraph: { control: 'boolean' } },
   args: { heading: "Section heading", showHeading: true, body1: "Write the article text here. A paragraph reads best at around 70 characters a line, so Prose keeps to a 640px column.", body2: "A second paragraph follows with the standard gap between paragraphs.", showSecondParagraph: true },

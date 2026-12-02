@@ -9,7 +9,7 @@ const meta: Meta<DsFileAttachmentRow> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=301-3464' },
-    docs: { description: { component: "One uploaded file in a form: name, type and size, and a Remove button. Error shows why a file was rejected, in text. Accessibility: A list item. The Remove button's name includes the file name. Errors are text and are announced politely (role=status). Tailwind: flex items-center gap-stack-md bg-default border border-default rounded-surface p-inset-md. Kendo: kendo-upload file list." } },
+    docs: { description: { component: "Status: Stable. One uploaded file in a form: name, type and size, and a Remove button. Error shows why a file was rejected, in text. Accessibility: A list item. The Remove button's name includes the file name. Errors are text and are announced politely (role=status). Tailwind: flex items-center gap-stack-md bg-default border border-default rounded-surface p-inset-md. Kendo: kendo-upload file list." } },
   },
   argTypes: { state: { control: 'inline-radio', options: ["Default", "Error"] }, fileName: { control: 'text' } },
   args: { state: "Default", fileName: "Letter-from-educational-psychologist.pdf" },

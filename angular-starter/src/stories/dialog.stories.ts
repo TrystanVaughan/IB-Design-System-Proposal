@@ -9,7 +9,7 @@ const meta: Meta<DsDialog> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=83-307' },
-    docs: { description: { component: "A modal window for a decision or short task that needs full attention. One primary action and one cancel. Destructive only when it deletes or discards. Accessibility: role=dialog or alertdialog with aria-labelledby on the title. Focus moves in and returns on close; Escape closes. Scrim is bg/overlay. Tailwind: rounded-overlay p-inset-lg shadow-4 bg-default. Kendo: kendo-dialog (z-index via kendo-bridge-layers.css)." } },
+    docs: { description: { component: "Status: Stable. A modal window for a decision or short task that needs full attention. One primary action and one cancel. Destructive only when it deletes or discards. Accessibility: role=dialog or alertdialog with aria-labelledby on the title. Focus moves in and returns on close; Escape closes. Scrim is bg/overlay. Tailwind: rounded-overlay p-inset-lg shadow-4 bg-default. Kendo: kendo-dialog (z-index via kendo-bridge-layers.css)." } },
   },
   argTypes: { type: { control: 'inline-radio', options: ["Default", "Destructive"] } },
   args: { type: "Default" },

@@ -9,7 +9,7 @@ const meta: Meta<DsDivider> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=864-4600' },
-    docs: { description: { component: "A thin line that separates groups of content. Use it only where spacing alone does not make the grouping clear, and never as decoration. Soft is the standard; Default is stronger, for separating regions such as a footer from the page. Accessibility: Decorative: hide it from assistive technology (aria-hidden, or role=presentation). A divider in a menu uses role=separator. It carries no meaning of its own: where the break matters to a screen reader, use a heading. Tailwind: border-t border-soft. Kendo: none." } },
+    docs: { description: { component: "Status: Experimental. A thin line that separates groups of content. Use it only where spacing alone does not make the grouping clear, and never as decoration. Soft is the standard; Default is stronger, for separating regions such as a footer from the page. Accessibility: Decorative: hide it from assistive technology (aria-hidden, or role=presentation). A divider in a menu uses role=separator. It carries no meaning of its own: where the break matters to a screen reader, use a heading. Tailwind: border-t border-soft. Kendo: none." } },
   },
   argTypes: { orientation: { control: 'inline-radio', options: ["Horizontal", "Vertical"] }, strength: { control: 'inline-radio', options: ["Soft", "Default"] } },
   args: { orientation: "Horizontal", strength: "Soft" },

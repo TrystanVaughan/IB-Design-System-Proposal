@@ -9,7 +9,7 @@ const meta: Meta<DsSectionHeading> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=160-787' },
-    docs: { description: { component: "The small heading above a group of cards or rows, with an optional link to see the whole group. Accessibility: Render the title as a real heading at the right level. The link text must make sense out of context. Tailwind: flex items-center justify-between gap-stack-md. Kendo: none." } },
+    docs: { description: { component: "Status: Stable. The small heading above a group of cards or rows, with an optional link to see the whole group. Accessibility: Render the title as a real heading at the right level. The link text must make sense out of context. Tailwind: flex items-center justify-between gap-stack-md. Kendo: none." } },
   },
   argTypes: { link: { control: 'inline-radio', options: ["On", "Off"] }, title: { control: 'text' } },
   args: { link: "On", title: "Learning paths" },

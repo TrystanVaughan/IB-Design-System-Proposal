@@ -9,7 +9,7 @@ const meta: Meta<DsBadgeLink> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=99-762' },
-    docs: { description: { component: "A Badge that links: a tag that opens a filtered list, or an external page such as Professional Learning with the external-link icon. Accessibility: Label underlined (WCAG 1.4.1). Height 26px meets the 24px target (WCAG 2.5.8). Hover 2px border; pressed border in the text colour; focus ring. External links also say so in text or aria-label. Tailwind: underline rounded-pill. Kendo: kendo-chip as an anchor." } },
+    docs: { description: { component: "Status: Stable. A Badge that links: a tag that opens a filtered list, or an external page such as Professional Learning with the external-link icon. Accessibility: Label underlined (WCAG 1.4.1). Height 26px meets the 24px target (WCAG 2.5.8). Hover 2px border; pressed border in the text colour; focus ring. External links also say so in text or aria-label. Tailwind: underline rounded-pill. Kendo: kendo-chip as an anchor." } },
   },
   argTypes: { variant: { control: 'inline-radio', options: ["Neutral", "Info", "Success", "Warning", "Error", "PYP", "MYP", "DP", "CP"] }, leadingIcon: { control: 'boolean' }, trailingIcon: { control: 'boolean' } },
   args: { variant: "Neutral", leadingIcon: false, trailingIcon: true },

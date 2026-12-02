@@ -9,7 +9,7 @@ const meta: Meta<DsSkeleton> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=161-828' },
-    docs: { description: { component: "A quiet grey placeholder in the shape of content while it loads and its layout is known. For known progress use Progress. Never for an error or an empty result. Accessibility: Mark the region aria-busy=true and announce Loading with role=status. Skeletons are hidden from assistive tech. Stop any shimmer under prefers-reduced-motion. Tailwind: bg-muted rounded-control. Kendo: kendo-skeleton." } },
+    docs: { description: { component: "Status: Stable. A quiet grey placeholder in the shape of content while it loads and its layout is known. For known progress use Progress. Never for an error or an empty result. Accessibility: Mark the region aria-busy=true and announce Loading with role=status. Skeletons are hidden from assistive tech. Stop any shimmer under prefers-reduced-motion. Tailwind: bg-muted rounded-control. Kendo: kendo-skeleton." } },
   },
   argTypes: { shape: { control: 'inline-radio', options: ["Line", "Block", "Card"] } },
   args: { shape: "Line" },

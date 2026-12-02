@@ -1849,6 +1849,7 @@
    "tailwind": "bg-action-primary text-on-primary h-control-md px-inset-md rounded-control",
    "kendo": "kendo-button, with an icon on either side",
    "a11y": "Visible focus ring (border/focus, 2px, offset 2px). Icon-only buttons need an accessible name: use Icon button.",
+   "maturity": "Stable",
    "text_layers": [],
    "notes": "Figma default Size is SM only because it is the first variant. MD is the standard size; use SM for dense toolbars and tables. On touch screens use MD or LG (SM is below 44px)."
   },
@@ -1920,6 +1921,7 @@
    "tailwind": "h-control-md w-control-md rounded-control",
    "kendo": "kendo-button with an icon",
    "a11y": "Must have an accessible name (aria-label) and a tooltip where the meaning is not obvious.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -1978,6 +1980,7 @@
    "tailwind": "underline decoration-1 hover:decoration-2 active:decoration-1 text-link",
    "kendo": "native anchor",
    "a11y": "Always underlined (1px), so colour is never the only cue (WCAG 1.4.1). Hover thickens to 2px; pressed returns to 1px and darkens. For an external link turn Trailing icon on (glyph external-link) and make the link text or an accessible label say it opens in a new tab.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -2093,6 +2096,7 @@
    "tailwind": "h-control-md data-[size=sm]:h-control-sm rounded-control border-interactive",
    "kendo": "kendo-textbox",
    "a11y": "Error shown in text and with an icon, not only a red border. Label programmatically associated.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -2177,6 +2181,7 @@
    "tailwind": "rounded-control border-interactive",
    "kendo": "kendo-textarea",
    "a11y": "As Text input.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -2256,6 +2261,7 @@
    "tailwind": "h-control-md w-22 rounded-control border-interactive text-center",
    "kendo": "kendo-textbox with inputmode=numeric (whole numbers only)",
    "a11y": "The label names the question and the help text or label says the maximum, so the limit is announced. Error is shown in text and with an icon, not only a red border. Use inputmode=numeric and validate the range on blur and on save.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -2355,6 +2361,7 @@
    "tailwind": "h-control-md rounded-control border-interactive",
    "kendo": "kendo-dropdownlist (open list sits at z-popover; see kendo-bridge-layers.css)",
    "a11y": "As Text input; the open list is Option list (below). Role combobox with aria-expanded and aria-controls; Value=Filled shows the chosen option's text.",
+   "maturity": "Stable",
    "text_layers": [
     "Value"
    ],
@@ -2418,6 +2425,7 @@
    "tailwind": "rounded-control",
    "kendo": "kendo-checkbox",
    "a11y": "Label to the right; the whole row is the target.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -2449,6 +2457,7 @@
    "tailwind": "flex flex-col gap-stack-sm",
    "kendo": "kendo-checkbox in a fieldset",
    "a11y": "A fieldset with a legend, never a heading. The error message is linked with aria-describedby.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -2483,6 +2492,7 @@
    "tailwind": "bg-feedback-error border border-feedback-error text-default rounded-surface p-inset-md gap-stack-sm",
    "kendo": "none; plain markup",
    "a11y": "Focus moves to the summary on load (role=alert or tabindex -1). Links are underlined, text/default, and go to the field with the problem.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -2514,6 +2524,7 @@
    "tailwind": "bg-default border border-default rounded-surface p-inset-lg flex flex-col gap-stack-lg",
    "kendo": "a form in a bordered container",
    "a11y": "One form per panel, with its own heading and its own Save.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -2573,6 +2584,7 @@
    "tailwind": "max-w-article flex flex-col gap-stack-md",
    "kendo": "none; plain markup",
    "a11y": "The only h1 on the page. The action, when present, is the page's Primary Button.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -2619,6 +2631,7 @@
    "tailwind": "flex flex-col gap-stack-md; title row: flex items-end gap-stack-md (mobile: flex-col items-start gap-stack-xs); rule: h-px bg-default",
    "kendo": "kendo-button (Tertiary, MD) for the action",
    "a11y": "The h1 of the page. Use it instead of a Page header on a page with side columns, never both. Save as PDF is a real button or link to the file, named by its label.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -2679,6 +2692,7 @@
    "tailwind": "rounded-surface border border-soft bg-default p-inset-lg flex gap-stack-xl (mobile: flex-col)",
    "kendo": "none; plain markup",
    "a11y": "The code is the card's heading (an h2 or h3 at the right level). See also is a list of links; each link text is the code, and the group is labelled See also.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -2736,6 +2750,7 @@
    "tailwind": "rounded-pill",
    "kendo": "kendo-radiobutton",
    "a11y": "Group with a fieldset and legend.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -2794,6 +2809,7 @@
    "tailwind": "rounded-pill",
    "kendo": "kendo-switch",
    "a11y": "Label states what is controlled, not the action. State is not conveyed by colour alone (On/Off text or position).",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -2854,6 +2870,7 @@
    "tailwind": "min-h-target-comfortable px-inset-md type-label border-b-4 text-default hover:bg-hover",
    "kendo": "kendo-tabstrip",
    "a11y": "Arrow keys move between tabs. The selected tab has a 4px bar in action/primary/bg plus text/default, not colour alone; unselected tabs have a 1px bottom border (border/subtle). The selected tab's bottom padding is 5px (not 8px) so the label does not move between states.",
+   "maturity": "Stable",
    "text_layers": [],
    "notes": "Tabs sit in a Tabs row (Figma node 139:798): a row of Tab instances with a shared bottom border, exactly one Selected. Duplicate a Tab to add one. Tabs are 37px high, below the 44px touch target (above the 24px WCAG 2.2 AA minimum); add vertical padding on touch screens."
   },
@@ -2935,6 +2952,7 @@
    "tailwind": "rounded-pill",
    "kendo": "kendo-chip or badge, themed",
    "a11y": "Always includes text; colour reinforces meaning and is never the only cue.",
+   "maturity": "Stable",
    "text_layers": [
     "Label"
    ],
@@ -3034,6 +3052,7 @@
    "tailwind": "underline rounded-pill",
    "kendo": "kendo-chip as an anchor",
    "a11y": "Label underlined (WCAG 1.4.1). Height 26px meets the 24px target (WCAG 2.5.8). Hover 2px border; pressed border in the text colour; focus ring. External links also say so in text or aria-label.",
+   "maturity": "Stable",
    "text_layers": [
     "Label"
    ],
@@ -3090,6 +3109,7 @@
    "tailwind": "rounded-surface p-inset-lg shadow-1",
    "kendo": "kendo-card",
    "a11y": "Raised has a 1px edge (shadow/edge) so it stays visible in Dark.",
+   "maturity": "Stable",
    "text_layers": [],
    "notes": "The eyebrow uses the Overline style, which uppercases itself: write the text in sentence case. No figure or progress slot yet: place Display text beside it."
   },
@@ -3129,6 +3149,7 @@
    "tailwind": "w-full border-collapse",
    "kendo": "kendo-grid",
    "a11y": "A real table: header cells are th with scope=col, and a sorted column carries aria-sort. Every row action has an accessible name that includes the row, such as View Fractions and ratios. Empty is announced as a status.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -3168,6 +3189,7 @@
    "tailwind": "px-inset-md py-inset-md border-b border-soft hover:bg-hover",
    "kendo": "kendo-grid",
    "a11y": "Header cells are th with scope; selection is not conveyed by colour alone.",
+   "maturity": "Stable",
    "text_layers": [
     "Cell 1",
     "Cell 2",
@@ -3239,6 +3261,7 @@
    "tailwind": "rounded-surface p-inset-md",
    "kendo": "kendo-notification inline",
    "a11y": "role=status for Info and Success, role=alert for Warning and Error. Dismiss is an Icon button with an accessible name. The Action is a Link (use a Button if it triggers something on the page); keep it to one action.",
+   "maturity": "Stable",
    "text_layers": [
     "Title",
     "Message",
@@ -3288,6 +3311,7 @@
    "tailwind": "rounded-overlay p-inset-lg shadow-4 bg-default",
    "kendo": "kendo-dialog (z-index via kendo-bridge-layers.css)",
    "a11y": "role=dialog or alertdialog with aria-labelledby on the title. Focus moves in and returns on close; Escape closes. Scrim is bg/overlay.",
+   "maturity": "Stable",
    "text_layers": [
     "Title",
     "Body"
@@ -3319,6 +3343,7 @@
    "tailwind": "bg-inverse text-inverse rounded-control",
    "kendo": "kendo-tooltip",
    "a11y": "Shown on focus as well as hover; dismissible with Escape; inverted surface passes 4.5:1 in both modes.",
+   "maturity": "Stable",
    "text_layers": [
     "Text"
    ]
@@ -3369,6 +3394,7 @@
    "tailwind": "h-control-md px-inset-md",
    "kendo": "kendo-dropdownlist list item",
    "a11y": "role=option with aria-selected. Selected shows a check as well as the tint, so colour is never the only cue.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -3394,6 +3420,7 @@
    "tailwind": "rounded-overlay shadow-2 bg-default",
    "kendo": "kendo-dropdownlist popup",
    "a11y": "role=listbox. Arrow keys move, Enter selects, Escape closes and returns focus to the Select. Sits on the popover layer (z-popover). Build it with the custom listbox in docs/examples/menu-select.html; do not use the browser's native dropdown, which cannot take the system's styling.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -3461,6 +3488,7 @@
    "tailwind": "rounded-surface border border-soft bg-default p-inset-md gap-stack-sm",
    "kendo": "kendo-listview with an item template, or kendo-grid in its adaptive mode",
    "a11y": "A real list (ul) of cards, with each label and value in a description list so they read as pairs. If the card opens the record, the title is the link. Selected adds a tick and a heavier border, never colour alone.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -3526,6 +3554,7 @@
    "tailwind": "flex items-center gap-stack-sm",
    "kendo": "kendo-pager",
    "a11y": "A nav named Pagination. Arrows are named Previous page and Next page, each number is named Page n, and the current page has aria-current=page. A disabled arrow is not focusable. Announce the new range politely when it changes. Widen targets to 44px at 360px. Document: each block is one link named by direction and page title, with rel=prev and rel=next; at 360px stack the blocks, Next first. Document is a plain nav of links, not kendo-pager.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -3578,6 +3607,7 @@
    "tailwind": "size-control-sm rounded-control border aria-[current=page]:border-2",
    "kendo": "kendo-pager numeric button",
    "a11y": "A link or button named Page n. The current page carries aria-current=page and a heavier border plus bold number.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -3630,6 +3660,7 @@
    "tailwind": "flex flex-col gap-stack-xs rounded-control border p-inset-md hover:bg-hover",
    "kendo": "none (plain link)",
    "a11y": "One link whose accessible name is the direction plus the page title, with rel=prev or rel=next. The focus ring is always visible and never clipped by the container.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -3659,6 +3690,7 @@
    "tailwind": "w-70 rounded-overlay border bg-default shadow-2 py-inset-sm",
    "kendo": "kendo-menu or kendo-popup with a list",
    "a11y": "The trigger is a button with aria-expanded and aria-haspopup=menu. The panel is role=menu with menuitem rows; arrows move, Home and End jump, Escape closes and returns focus to the trigger. The signed-in name is text, not an item.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -3700,6 +3732,7 @@
    "tailwind": "bg-subtle border-t border-soft px-(--layout-margin-lg) py-inset-xl gap-stack-xl",
    "kendo": "none (plain markup)",
    "a11y": "A footer landmark (contentinfo) holding one nav per link group, each named by its heading; the legal links are their own nav named Legal. Check text/subtle on bg/subtle at 4.5:1.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -3747,6 +3780,7 @@
    "tailwind": "flex flex-col gap-stack-sm",
    "kendo": "kendo-expansionpanel for the Inline toggle; the list is plain markup",
    "a11y": "A nav named by its heading (aria-labelledby). Items are links to heading ids. The Inline toggle is a button with aria-expanded and aria-controls, at least 44px tall; the list is hidden from assistive technology while closed.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -3802,6 +3836,7 @@
    "tailwind": "rounded-control aria-[current]:bg-action-subtle aria-[current]:text-link aria-[current]:font-semibold",
    "kendo": "none",
    "a11y": "A link to a heading id. The current entry has aria-current=location on a single page or aria-current=page across pages; update on scroll without moving focus. Targets are 40px, 44px on touch.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -3854,6 +3889,7 @@
    "tailwind": "border-l-4 rounded-r-control py-inset-md pr-inset-md pl-inset-lg",
    "kendo": "none (plain markup)",
    "a11y": "Use role=note with the title as its label, or an aside only when the content is tangential. Never role=alert. The title is real text, so the type is announced. Check text/default on each tint at 4.5:1 in Light and Dark. Each type keeps its own title and icon; edit the Title text or swap the Icon on the instance.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -3905,6 +3941,7 @@
    "tailwind": "flex flex-col gap-stack-sm",
    "kendo": "none (plain markup)",
    "a11y": "The heading is a real heading at the level the page needs (h2 in a footer). The links are a ul inside a nav or region named by it, so a screen reader announces the group and the number of links.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -3945,6 +3982,7 @@
    "tailwind": "rounded-surface border border-soft bg-subtle p-inset-md",
    "kendo": "none (plain markup)",
    "a11y": "The title is a heading and the links are a ul in a region named by it. The icon is decorative.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -4001,6 +4039,7 @@
    "tailwind": "text-default hover:text-link hover:bg-action-faint rounded-control; sub-item: border-l border-soft pl-inset-md py-inset-xs",
    "kendo": "none (plain markup)",
    "a11y": "A real a element with a descriptive name. When levels are mixed, mirror them in the markup: a Strong item is an li and the Standard items under it are a nested ul inside it. Hover and focus must be visible because there is no underline at rest.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -4044,6 +4083,7 @@
    "tailwind": "flex flex-col",
    "kendo": "none (plain markup)",
    "a11y": "A ul of links inside the nav or region it belongs to. A Strong row followed by Standard rows is an li containing a nested ul. Each link is a normal a element with the standard focus ring.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -4091,6 +4131,7 @@
    "tailwind": "flex flex-col gap-stack-xs",
    "kendo": "none (plain markup)",
    "a11y": "A ul of buttons inside the panel nav. The current row is marked aria-current and has aria-expanded where it opens a second step. Tab moves between rows; the standard focus ring applies.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -4166,6 +4207,7 @@
    "tailwind": "bg-default rounded-overlay shadow-2 p-inset-xl",
    "kendo": "none (plain markup; kendo-popup for positioning if needed)",
    "a11y": "A disclosure navigation, not role=menu. The programme name is a button with aria-expanded and aria-controls; the panel is a nav named by it. Opens on click, Enter or Space, never on hover alone. Escape closes and returns focus to the name button. The tabs beside the name are plain links to catalogue pages. Category rows are buttons, the current one aria-current. At Narrow, opening a category moves focus to its title and Back returns focus to that row; touch targets are 44px; the panel scrolls inside itself and locks the page behind it.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -4217,6 +4259,7 @@
    "tailwind": "text-start data-[align=end]:text-end",
    "kendo": "kendo-grid sortable column header",
    "a11y": "A sortable header is a button inside th with aria-sort (ascending, descending or none). The direction is announced as text, not only shown by the arrow.",
+   "maturity": "Stable",
    "text_layers": [],
    "notes": "Combine with Table row: build the header row from these instances and set Align to match each column of the body rows below."
   },
@@ -4261,6 +4304,7 @@
    "tailwind": "text-center py-section-sm",
    "kendo": "kendo-grid noRecords template",
    "a11y": "Announce the empty result politely (role=status) when a search or filter produces it.",
+   "maturity": "Stable",
    "text_layers": [],
    "notes": "Action is an exposed Button instance: turn the Action property on and set its label on the instance, for example Clear filters."
   },
@@ -4314,6 +4358,7 @@
    "tailwind": "rounded-surface bg-subtle border border-default p-inset-lg flex flex-col gap-stack-xs",
    "kendo": "none; compose with kendo-card or plain markup",
    "a11y": "Read as label then value then change, in that order. Never convey direction by colour alone.",
+   "maturity": "Stable",
    "text_layers": [
     "Change text"
    ],
@@ -4375,6 +4420,7 @@
    "tailwind": "rounded-pill bg-muted",
    "kendo": "kendo-progressbar",
    "a11y": "role=progressbar with aria-valuenow, aria-valuemin, aria-valuemax and an accessible name. The track border keeps the empty part at 3:1 (WCAG 1.4.11).",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -4420,6 +4466,7 @@
    "tailwind": "h-control-md bg-brand-strong text-brand-on-strong focus-visible:outline-brand-focus px-(--layout-margin-lg) gap-stack-xl",
    "kendo": "kendo-appbar (themeColor inverse)",
    "a11y": "A nav named Related sites, after the skip link. Links underline on hover and focus. The focus ring is brand/border-focus (white), not border/focus, which is only 1.1:1 against the brand colour in Light. Contrast of brand/text-on-strong on brand/bg-strong passes AAA.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -4508,6 +4555,7 @@
    "tailwind": "h-(--layout-header-height) px-(--layout-margin-lg) gap-stack-lg",
    "kendo": "kendo-appbar",
    "a11y": "A header landmark. Section links sit in a nav with an aria-label; the current link has aria-current=page and is semibold, not only a different colour.",
+   "maturity": "Stable",
    "text_layers": [
     "Product name",
     "User name"
@@ -4549,6 +4597,7 @@
    "tailwind": "inline-flex h-control-md w-12 items-center justify-center rounded-control hover:bg-action-faint active:bg-action-subtle",
    "kendo": "none (plain anchor)",
    "a11y": "Render as an anchor to the home page with an accessible name such as \"Educator network home\" (the mark is an image or has no text); keep the same name on every page.",
+   "maturity": "Experimental",
    "text_layers": []
   },
   {
@@ -4590,6 +4639,7 @@
    "tailwind": "flex flex-col gap-stack-xs w-(--layout-sidebar-width)",
    "kendo": "kendo-panelbar or plain nested lists",
    "a11y": "A nav named by the eyebrow or an aria-label. Each tier is a nested list; the current row has aria-current=page and only the current path is expanded. Rows are links, so a category row that opens a tier is a link with aria-expanded.",
+   "maturity": "Experimental",
    "text_layers": []
   },
   {
@@ -4628,6 +4678,7 @@
    "tailwind": "h-(--layout-toolbar-height) px-inset-md gap-stack-sm bg-subtle",
    "kendo": "kendo-toolbar",
    "a11y": "A toolbar of buttons only: role=toolbar with an aria-label, one tab stop, arrow keys move between buttons (roving tabindex). A toolbar that also holds a search field, Select or other input is a plain group (role=group with an aria-label) and every control is its own tab stop. The selection count is announced (aria-live=polite).",
+   "maturity": "Stable",
    "text_layers": [
     "Count"
    ],
@@ -4727,6 +4778,7 @@
    "tailwind": "h-control-md rounded-control px-inset-sm",
    "kendo": "kendo-drawer item",
    "a11y": "The current item carries aria-current=page. A disabled item is not focusable and says why where it matters.",
+   "maturity": "Stable",
    "text_layers": [],
    "notes": "Nav items are 40px high, below the 44px touch target; on mobile add padding."
   },
@@ -4776,6 +4828,7 @@
    "tailwind": "w-(--layout-sidebar-width) bg-subtle",
    "kendo": "kendo-drawer",
    "a11y": "A nav landmark with an aria-label. Below 1024px it becomes a drawer opened from the menu button, with focus trapped while open and Escape to close.",
+   "maturity": "Stable",
    "text_layers": [
     "Group heading"
    ]
@@ -4818,6 +4871,7 @@
    "tailwind": "flex flex-col gap-stack-sm (fieldset)",
    "kendo": "kendo-radiobutton in a fieldset",
    "a11y": "A fieldset with a legend, radios sharing one name; the error message is linked with aria-describedby and the Error summary links to the first radio.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -4854,6 +4908,7 @@
    "tailwind": "flex gap-stack-md (fieldset)",
    "kendo": "three kendo-textbox in a fieldset",
    "a11y": "A fieldset with a legend; each box has a visible label, inputmode=numeric and autocomplete (bday-day, bday-month, bday-year for a birth date). Errors name which part is wrong.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -4889,6 +4944,7 @@
    "tailwind": "divide-y divide-soft; row: flex gap-stack-lg py-inset-md",
    "kendo": "none; plain dl markup",
    "a11y": "A dl with one div per row. Each Change link has visually hidden text naming the question (Change arrangement).",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -4929,6 +4985,7 @@
    "tailwind": "flex items-center gap-stack-md bg-default border border-default rounded-surface p-inset-md",
    "kendo": "kendo-upload file list",
    "a11y": "A list item. The Remove button's name includes the file name. Errors are text and are announced politely (role=status).",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -4962,6 +5019,7 @@
    "tailwind": "same as Progress with the label Step n of 3",
    "kendo": "kendo-stepper is heavier; prefer a Progress",
    "a11y": "The text Step n of 3 is the accessible name; the bar is role=progressbar with aria-valuenow and aria-valuemax=3 or is hidden from assistive technology as decoration.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -5022,6 +5080,7 @@
    "tailwind": "figure: w-full; image: aspect-video | aspect-4/3 | aspect-square, object-cover, rounded-surface, bg-muted; figcaption: type-caption text-subtle",
    "kendo": "none; figure markup",
    "a11y": "img with alt text that carries the meaning (empty alt if decorative); figure with figcaption. Video: a real video element with controls, captions (track kind=captions), a transcript link, no autoplay, and reduced motion respected. Do not put text inside images. Provide width and height or aspect-ratio so the page does not jump while the media loads.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -5062,6 +5121,7 @@
    "tailwind": "rounded-surface border border-default bg-default; header bg-subtle p-inset-md",
    "kendo": "none; plain markup",
    "a11y": "The link opens in a new tab: target=_blank rel=noopener, and the text says so. An iframe has a title that names the activity and a visible link to open it in a new tab. Say that the person needs to sign in there if they do.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -5120,6 +5180,7 @@
    "tailwind": "dialog: rounded-overlay bg-default shadow-4 w-full max-w-[400|560|720] ; ::backdrop bg-overlay",
    "kendo": "kendo-dialog",
    "a11y": "Use the dialog element and showModal(), or role=dialog with aria-modal=true and aria-labelledby on the title. Focus moves into the modal (the first field or the title) and returns to the button that opened it on close. Tab stays inside. Escape and the close button close it. Lock page scrolling with overflow hidden on html; the scrollbar gutter keeps the page from shifting. Never open one on page load. Sheet: full width from the bottom at 375px.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -5184,6 +5245,7 @@
    "tailwind": "flex items-center gap-stack-sm h-control-md px-inset-md type-body text-default hover:bg-hover focus:bg-hover focus:outline-2 focus:-outline-offset-2 focus:outline-focus; destructive: text-error; disabled: text-disabled",
    "kendo": "kendo-menu item",
    "a11y": "role=menuitem (menuitemradio with aria-checked when it is a choice). Focus draws the standard 2px ring inside the row so the panel never clips it. A disabled item uses aria-disabled and stays in the list. Destructive is never the only cue: the label says what it does.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -5223,6 +5285,7 @@
    "tailwind": "absolute z-popover mt-stack-xs w-60 rounded-overlay border border-default bg-default shadow-2 py-inset-xs; divider: my-stack-xs border-t border-soft",
    "kendo": "kendo-menu or kendo-popup",
    "a11y": "Trigger: a button with aria-haspopup=menu, aria-expanded and aria-controls. Panel: role=menu with menuitem children and role=separator dividers. Opening moves focus to the first item. Arrows move (skipping disabled), Home and End jump, a letter jumps to a matching item, Enter or Space activates, Escape closes and returns focus to the trigger, Tab closes. Sits on the popover layer (z-popover). Working reference: docs/examples/menu-select.html.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -5267,6 +5330,7 @@
    "tailwind": "figure: flex flex-col gap-stack-md; surface: bg-subtle border border-default rounded-surface p-inset-lg grid place-items-center; page image: max-h-80 w-auto bg-default border border-subtle shadow-1; meta: flex items-center gap-stack-sm type-body-sm text-subtle",
    "kendo": "none; a figure inside kendo-dialog",
    "a11y": "The page image has alt text that says what it shows (for example, First page of Marking with confidence) and width and height set so the layout does not jump. A text excerpt is real text, not an image. A preview is never the only way to read the resource: Open resource is always offered. Generate page images on the server; do not render a PDF in the browser for a preview.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -5350,6 +5414,7 @@
    "tailwind": "dialog (as Modal); results: flex flex-col gap-stack-xs; group heading type-overline text-subtle; Split: grid grid-cols-[400px_1fr] with a border-r on the list; scope band bg-action-faint px-inset-lg py-inset-sm",
    "kendo": "kendo-dialog with a kendo-autocomplete or plain list",
    "a11y": "A modal (see Modal). The field has role=searchbox or type=search with a visible label (the placeholder is not a label). Results are links in a list; arrow keys may move through them, Enter opens the highlighted one, Shift+Enter opens it in a new tab. Announce the result count politely (role=status). Change scope is a radio group (fieldset and legend) and Esc cancels it. An Ask AI answer is announced politely (role=status), says that it can be wrong and always lists its sources as links; the error uses role=alert and offers Try again. Open it from the search button and the shortcut, and return focus there on close.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -5398,6 +5463,7 @@
    "tailwind": "mx-auto max-w-article text-center py-section-md flex flex-col items-center gap-stack-md",
    "kendo": "none; plain markup",
    "a11y": "role=status so the empty result is announced politely. The action is a real button or link. The icon is decorative (aria-hidden).",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -5443,6 +5509,7 @@
    "tailwind": "mx-auto w-full px-(--layout-margin-sm) lg:px-(--layout-margin-lg) py-section-md; Reading adds max-w-article",
    "kendo": "none; plain markup",
    "a11y": "The main landmark. One per page, after the header and before the footer.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -5504,6 +5571,7 @@
    "tailwind": "grid grid-cols-4 md:grid-cols-8 lg:grid-cols-12 gap-x-(--layout-gutter-sm) lg:gap-x-(--layout-gutter-lg) px-(--layout-margin-sm) max-w-(--layout-content-max-width)",
    "kendo": "kendo-drawer layout with a plain CSS grid for the content",
    "a11y": "Landmarks: header, nav, main. A skip link is the first focusable element. At 320px wide the content reflows with no sideways scrolling (WCAG 1.4.10).",
+   "maturity": "Stable",
    "text_layers": [
     "Product name",
     "Page title"
@@ -5592,6 +5660,7 @@
    "tailwind": "rounded-surface border border-soft p-inset-lg",
    "kendo": "kendo-expansionpanel",
    "a11y": "Use native details and summary (the markup in docs/MARKUP.md): the summary is the toggle, announced with its expanded state, and Enter and Space work with no script. If you build it from a button instead, use aria-expanded and aria-controls. The chevron is decoration; the state is announced.",
+   "maturity": "Stable",
    "text_layers": [],
    "notes": "Show action is an exposed Link instance: set its label, for example Download all. Body is text; for richer content use a Criteria table or build the panel contents on the instance."
   },
@@ -5646,6 +5715,7 @@
    "tailwind": "rounded-surface border border-soft p-inset-md hover:shadow-1 hover:bg-action-faint hover:border-action-soft",
    "kendo": "none; plain anchor",
    "a11y": "One link wraps the card, with the title as its accessible name. The chevron is decoration.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -5708,6 +5778,7 @@
    "tailwind": "flex items-center gap-stack-lg rounded-surface border border-soft p-inset-md",
    "kendo": "none; compose with kendo-progressbar and a Button",
    "a11y": "Write the progress as text beside the bar. The action's accessible name includes the course title.",
+   "maturity": "Stable",
    "text_layers": [],
    "notes": "Progress and Action are exposed instances: set the Progress Value and label, and the Button label, on the Course card instance."
   },
@@ -5779,6 +5850,7 @@
    "tailwind": "rounded-surface border border-soft p-inset-md hover:shadow-1 hover:bg-action-faint hover:border-action-soft",
    "kendo": "none; plain anchor",
    "a11y": "One link wraps the card; external links say they open in a new tab.",
+   "maturity": "Stable",
    "text_layers": [],
    "notes": "Type and New are exposed Badge link and Badge instances: set their Label text on the instance; keep the external-link icon when it opens in a new tab."
   },
@@ -5847,6 +5919,7 @@
    "tailwind": "rounded-surface border border-soft p-inset-md",
    "kendo": "Kendo PanelBar or Expansion panel",
    "a11y": "The header is a button with aria-expanded; the list is a region it controls. Do not use a link for the header. Focus stays on the header when it opens or closes.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -5890,6 +5963,7 @@
    "tailwind": "inline-flex items-center gap-stack-sm",
    "kendo": "none; plain span",
    "a11y": "The label is text, so never remove it and leave only the dot.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -5955,6 +6029,7 @@
    "tailwind": "px-inset-md py-inset-md border-b border-soft",
    "kendo": "Kendo Grid column template",
    "a11y": "Use th scope=row for Row header. Give an Empty cell the text No data for assistive technology. The Action icon button needs an accessible name such as View task.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -5992,6 +6067,7 @@
    "tailwind": "col-span-* text-center bg-muted border",
    "kendo": "Kendo Grid column group",
    "a11y": "Use th with colspan and scope=colgroup.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -6029,6 +6105,7 @@
    "tailwind": "bg-muted border-y border-soft px-inset-md py-inset-sm",
    "kendo": "none; plain row",
    "a11y": "Place it in the table as a row with one cell that spans every column, or as a caption.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -6075,6 +6152,7 @@
    "tailwind": "flex items-center gap-stack-xs",
    "kendo": "Kendo NumericTextBox with spinners",
    "a11y": "Buttons need names such as Decrease boundary and Increase boundary. Announce the limits with aria-valuemin and aria-valuemax.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -6148,6 +6226,7 @@
    "tailwind": "h-control-sm rounded-pill border px-inset-md",
    "kendo": "kendo-chip (selectable, removable)",
    "a11y": "Filter is a toggle button with aria-pressed; the selected state shows a check and a tint, not colour alone. Removable: the Remove button is a real button named Remove plus the label, with a 24 x 24px target; after removing, move focus to the next tag or to the control that owns the list. Focus ring is border/focus, 2px. Selected is Off for Removable.",
+   "maturity": "Experimental",
    "text_layers": []
   },
   {
@@ -6249,6 +6328,7 @@
    "tailwind": "h-control-md rounded-control border-interactive",
    "kendo": "kendo-combobox (open list sits at z-popover; see kendo-bridge-layers.css)",
    "a11y": "Role combobox with aria-autocomplete list, aria-expanded and aria-controls pointing at the Option list; arrow keys move through options, Enter chooses, Escape closes. Typing is shown with a caret and the focus ring. Otherwise as Text input.",
+   "maturity": "Experimental",
    "text_layers": []
   },
   {
@@ -6343,6 +6423,7 @@
    "tailwind": "min-h-control-md rounded-control border-interactive",
    "kendo": "kendo-multiselect (tags are kendo-chip; open list sits at z-popover)",
    "a11y": "Role combobox on the field with the Option list as a listbox with aria-multiselectable. Each tag has a Remove button named Remove plus its label; after removing, move focus to the next tag or the field. Read-only tags have no Remove button.",
+   "maturity": "Experimental",
    "text_layers": []
   },
   {
@@ -6409,6 +6490,7 @@
    "tailwind": "size-control-md rounded-pill border",
    "kendo": "kendo-avatar",
    "a11y": "Decorative. Give it an aria-label with the person's name when it stands alone; hide it from assistive technology (aria-hidden) when the name is written beside it. The initials are never the only way to tell people apart.",
+   "maturity": "Experimental",
    "text_layers": []
   },
   {
@@ -6446,6 +6528,7 @@
    "tailwind": "border-t border-soft",
    "kendo": "none",
    "a11y": "Decorative: hide it from assistive technology (aria-hidden, or role=presentation). A divider in a menu uses role=separator. It carries no meaning of its own: where the break matters to a screen reader, use a heading.",
+   "maturity": "Experimental",
    "text_layers": []
   },
   {
@@ -6513,6 +6596,7 @@
    "tailwind": "w-90 rounded-overlay border p-inset-md shadow-3",
    "kendo": "kendo-notification (floating)",
    "a11y": "role=status for Info and Success, role=alert for Warning and Error. Keep it up for at least 8 seconds, pause the timer on hover and focus, and keep the Dismiss button reachable with an accessible name. Never the only place a decision or an error appears.",
+   "maturity": "Experimental",
    "text_layers": []
   },
   {
@@ -6580,6 +6664,7 @@
    "tailwind": "fixed inset-y-0 end-0 w-[360|480] rounded-s-overlay bg-default shadow-4",
    "kendo": "kendo-drawer (overlay mode) or kendo-dialog docked to the edge",
    "a11y": "role=dialog with aria-modal=true and aria-labelledby on the title when it blocks the page. Focus moves in and returns to the opener on close; Tab stays inside; Escape and Close dismiss it. Lock page scrolling while it is open. Left or Right follows the reading direction in right-to-left layouts.",
+   "maturity": "Experimental",
    "text_layers": []
   },
   {
@@ -6637,6 +6722,7 @@
    "tailwind": "absolute z-popover w-[280|360] rounded-overlay border border-default bg-default shadow-2",
    "kendo": "kendo-popup (or kendo-popover)",
    "a11y": "The trigger is a button with aria-expanded and aria-controls; the panel is a non-modal role=dialog with aria-labelledby on the title. Focus moves in on open; Escape closes and returns focus to the trigger; clicking elsewhere closes it. Sits on the popover layer (z-popover).",
+   "maturity": "Experimental",
    "text_layers": []
   },
   {
@@ -6687,6 +6773,7 @@
    "tailwind": "px-inset-md",
    "kendo": "none",
    "a11y": "Each segment is a radio in a radiogroup.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -6717,6 +6804,7 @@
    "tailwind": "inline-flex rounded-control border border-interactive overflow-hidden",
    "kendo": "Kendo ButtonGroup (selection single)",
    "a11y": "Use role=radiogroup with an accessible name; arrow keys move between segments.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -6752,6 +6840,7 @@
    "tailwind": "flex items-center justify-between gap-stack-md",
    "kendo": "none",
    "a11y": "Render the title as a real heading at the right level. The link text must make sense out of context.",
+   "maturity": "Stable",
    "text_layers": [],
    "notes": "Link On shows an exposed Link as Action: set its label to name the group. The Overline style uppercases itself: write the title in sentence case."
   },
@@ -6797,6 +6886,7 @@
    "tailwind": "max-w-article flex flex-col gap-stack-md",
    "kendo": "none",
    "a11y": "Render the heading as a real heading at the level the page needs, under the page h1, and never skip a level. The column keeps about 70 characters a line.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -6832,6 +6922,7 @@
    "tailwind": "flex flex-wrap items-center gap-stack-sm",
    "kendo": "kendo-breadcrumb",
    "a11y": "A nav named Breadcrumb with an ordered list; aria-current=page on the last item. Separators are decorative; the house icon needs the name Home.",
+   "maturity": "Stable",
    "text_layers": [],
    "notes": "Each Link is an exposed instance: set its Label on the instance."
   },
@@ -6903,6 +6994,7 @@
    "tailwind": "h-control-md data-[size=sm]:h-control-sm rounded-control border-interactive",
    "kendo": "kendo-textbox with a prefix icon",
    "a11y": "input type=search inside a form role=search with a visible or aria label (a placeholder is not a label). The clear button is named Clear search. Announce the result count politely.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -6935,6 +7027,7 @@
    "tailwind": "bg-muted rounded-control",
    "kendo": "kendo-skeleton",
    "a11y": "Mark the region aria-busy=true and announce Loading with role=status. Skeletons are hidden from assistive tech. Stop any shimmer under prefers-reduced-motion.",
+   "maturity": "Stable",
    "text_layers": [],
    "notes": "Shape Card matches Resource card width; place several in a grid while content loads."
   },
@@ -7015,6 +7108,7 @@
    "tailwind": "rounded-control border border-brand",
    "kendo": "kendo-grid or a plain table",
    "a11y": "Wide is table markup with scope on headers. Stacked keeps a visible label before each descriptor so the pairing survives reflow (WCAG 1.4.10). The level is written as text, not only shown by the chip border.",
+   "maturity": "Stable",
    "text_layers": [
     "Descriptor 1",
     "Descriptor 2",
@@ -7112,6 +7206,7 @@
    "tailwind": "rounded-control border border-brand",
    "kendo": "kendo-expansionpanel or plain sections",
    "a11y": "Each heading is a real heading element at the level below the criterion; the body is paragraphs, so the structure reads in a screen reader. Bold lead-in words are emphasis, not the only cue.",
+   "maturity": "Stable",
    "text_layers": []
   },
   {
@@ -7158,6 +7253,7 @@
    "tailwind": "rounded-control border border-soft bg-muted p-inset-md",
    "kendo": "kendo-expansionpanel (collapsible) or a plain section (Note)",
    "a11y": "Collapsed and Expanded are one button with aria-expanded and aria-controls, named by the title; the chevron and close icon are decorative. Note is an aside or region named by its heading, not a button. Open or closed is shown by the icon and the border, never colour alone.",
+   "maturity": "Stable",
    "text_layers": []
   }
  ]

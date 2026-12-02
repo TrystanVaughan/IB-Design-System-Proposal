@@ -9,7 +9,7 @@ const meta: Meta<DsPageLink> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=191-1121' },
-    docs: { description: { component: "The wide Previous or Next link in Pagination (Document), with the title of the page it leads to beneath the direction. Hover tints with bg/hover and moves the title to text/link-hover; Focus draws the standard 2px focus ring, 4px outside. Titles are underlined in every state, like all links. Accessibility: One link whose accessible name is the direction plus the page title, with rel=prev or rel=next. The focus ring is always visible and never clipped by the container. Tailwind: flex flex-col gap-stack-xs rounded-control border p-inset-md hover:bg-hover. Kendo: none (plain link)." } },
+    docs: { description: { component: "Status: Stable. The wide Previous or Next link in Pagination (Document), with the title of the page it leads to beneath the direction. Hover tints with bg/hover and moves the title to text/link-hover; Focus draws the standard 2px focus ring, 4px outside. Titles are underlined in every state, like all links. Accessibility: One link whose accessible name is the direction plus the page title, with rel=prev or rel=next. The focus ring is always visible and never clipped by the container. Tailwind: flex flex-col gap-stack-xs rounded-control border p-inset-md hover:bg-hover. Kendo: none (plain link)." } },
   },
   argTypes: { direction: { control: 'inline-radio', options: ["Previous", "Next"] }, state: { control: 'inline-radio', options: ["Default"] }, title: { control: 'text' } },
   args: { direction: "Previous", state: "Default", title: "Section 4: Checking your work" },

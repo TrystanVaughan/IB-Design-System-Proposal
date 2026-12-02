@@ -9,7 +9,7 @@ const meta: Meta<DsTableNote> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=241-3417' },
-    docs: { description: { component: "A full-width band inside a table that explains how to read or edit what is above it, for example which cells are calculated. One or two sentences. Accessibility: Place it in the table as a row with one cell that spans every column, or as a caption. Tailwind: bg-muted border-y border-soft px-inset-md py-inset-sm. Kendo: none; plain row." } },
+    docs: { description: { component: "Status: Stable. A full-width band inside a table that explains how to read or edit what is above it, for example which cells are calculated. One or two sentences. Accessibility: Place it in the table as a row with one cell that spans every column, or as a caption. Tailwind: bg-muted border-y border-soft px-inset-md py-inset-sm. Kendo: none; plain row." } },
   },
   argTypes: { text: { control: 'text' } },
   args: { text: "Explain how to read or edit the table above." },

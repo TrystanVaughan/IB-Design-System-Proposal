@@ -9,7 +9,7 @@ const meta: Meta<DsSegmentedControl> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=242-3493' },
-    docs: { description: { component: "Switches between two to four ways of viewing or doing the same thing, for example automatic or manual. One option is always selected and the change is immediate. Use Tabs for pages of content and Switch for a single on or off setting. Accessibility: Use role=radiogroup with an accessible name; arrow keys move between segments. Tailwind: inline-flex rounded-control border border-interactive overflow-hidden. Kendo: Kendo ButtonGroup (selection single)." } },
+    docs: { description: { component: "Status: Stable. Switches between two to four ways of viewing or doing the same thing, for example automatic or manual. One option is always selected and the change is immediate. Use Tabs for pages of content and Switch for a single on or off setting. Accessibility: Use role=radiogroup with an accessible name; arrow keys move between segments. Tailwind: inline-flex rounded-control border border-interactive overflow-hidden. Kendo: Kendo ButtonGroup (selection single)." } },
   },
   argTypes: { options: { control: 'inline-radio', options: ["2", "3", "4"] } },
   args: { options: "2" },

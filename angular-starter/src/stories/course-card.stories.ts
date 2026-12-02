@@ -9,7 +9,7 @@ const meta: Meta<DsCourseCard> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=160-757' },
-    docs: { description: { component: "A wide card for one course or learning path: title, a line of facts, progress and the next action. The Selected state marks the open or current course. Accessibility: Write the progress as text beside the bar. The action's accessible name includes the course title. Tailwind: flex items-center gap-stack-lg rounded-surface border border-soft p-inset-md. Kendo: none; compose with kendo-progressbar and a Button." } },
+    docs: { description: { component: "Status: Stable. A wide card for one course or learning path: title, a line of facts, progress and the next action. The Selected state marks the open or current course. Accessibility: Write the progress as text beside the bar. The action's accessible name includes the course title. Tailwind: flex items-center gap-stack-lg rounded-surface border border-soft p-inset-md. Kendo: none; compose with kendo-progressbar and a Button." } },
   },
   argTypes: { state: { control: 'inline-radio', options: ["Default", "Selected"] }, title: { control: 'text' }, meta: { control: 'text' }, showProgress: { control: 'boolean' }, showAction: { control: 'boolean' } },
   args: { state: "Default", title: "Getting started for coordinators", meta: "8 lessons \u00b7 2h \u00b7 Self-paced", showProgress: true, showAction: true },

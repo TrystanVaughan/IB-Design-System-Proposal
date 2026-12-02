@@ -156,9 +156,9 @@ def main():
     comps = components_manifest(system)
     system["components"] = comps
     md += ["# Component manifest", "", "GENERATED from scripts/components_manifest.py and checked against the token data. One entry per Figma component set; the same data is in dist/system.json under components.", "",
-           "| Component | Group | Properties | Kendo | Tailwind |", "|---|---|---|---|---|"]
+           "| Component | Group | Status | Properties | Kendo | Tailwind |", "|---|---|---|---|---|---|"]
     for c in comps:
-        md.append(f"| {c['name']} | {c['group']} | " + "; ".join(f"{k} ({v['type'].lower().replace('instance_swap','swap')}" + (": " + ", ".join(v['options']) if v.get('options') else "") + ")" for k, v in c["props"].items()) + f" | {c['kendo']} | {c['tailwind'] or '-'} |")
+        md.append(f"| {c['name']} | {c['group']} | {c['maturity']} | " + "; ".join(f"{k} ({v['type'].lower().replace('instance_swap','swap')}" + (": " + ", ".join(v['options']) if v.get('options') else "") + ")" for k, v in c["props"].items()) + f" | {c['kendo']} | {c['tailwind'] or '-'} |")
     (ROOT / "docs/REFERENCE.md").write_text("\n".join(md) + "\n")
     (ROOT / "dist/system.json").write_text(json.dumps(system, indent=1).replace('"class_"', '"class"') + "\n")
     print(f"{len(pages)} pages, {len(system['colour'])} colour tokens, REFERENCE.md {len(chr(10).join(md))} chars")

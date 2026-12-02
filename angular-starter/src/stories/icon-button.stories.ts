@@ -9,7 +9,7 @@ const meta: Meta<DsIconButton> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=78-595' },
-    docs: { description: { component: "A button with only an icon, for universal actions such as close, more and search. Accessibility: Must have an accessible name (aria-label) and a tooltip where the meaning is not obvious. Tailwind: h-control-md w-control-md rounded-control. Kendo: kendo-button with an icon." } },
+    docs: { description: { component: "Status: Stable. A button with only an icon, for universal actions such as close, more and search. Accessibility: Must have an accessible name (aria-label) and a tooltip where the meaning is not obvious. Tailwind: h-control-md w-control-md rounded-control. Kendo: kendo-button with an icon." } },
   },
   argTypes: { variant: { control: 'inline-radio', options: ["Primary", "Secondary", "Tertiary"] }, size: { control: 'inline-radio', options: ["SM", "MD", "LG"] }, state: { control: 'inline-radio', options: ["Default", "Disabled"] } },
   args: { variant: "Primary", size: "MD", state: "Default" },

@@ -9,7 +9,7 @@ const meta: Meta<DsFooter> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=188-4593' },
-    docs: { description: { component: "The page footer, shared by every page. Three Link groups above a divider, then the organisation mark and copyright with the legal links. Privacy, the Accessibility statement and Cookies are always present. Keep it to a handful of links per group. Narrow stacks everything, mark and copyright first. Accessibility: A footer landmark (contentinfo) holding one nav per link group, each named by its heading; the legal links are their own nav named Legal. Check text/subtle on bg/subtle at 4.5:1. Tailwind: bg-subtle border-t border-soft px-(--layout-margin-lg) py-inset-xl gap-stack-xl. Kendo: none (plain markup)." } },
+    docs: { description: { component: "Status: Stable. The page footer, shared by every page. Three Link groups above a divider, then the organisation mark and copyright with the legal links. Privacy, the Accessibility statement and Cookies are always present. Keep it to a handful of links per group. Narrow stacks everything, mark and copyright first. Accessibility: A footer landmark (contentinfo) holding one nav per link group, each named by its heading; the legal links are their own nav named Legal. Check text/subtle on bg/subtle at 4.5:1. Tailwind: bg-subtle border-t border-soft px-(--layout-margin-lg) py-inset-xl gap-stack-xl. Kendo: none (plain markup)." } },
   },
   argTypes: { layout: { control: 'inline-radio', options: ["Wide", "Narrow"] } },
   args: { layout: "Wide" },

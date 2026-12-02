@@ -9,7 +9,7 @@ const meta: Meta<DsCard> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=81-250' },
-    docs: { description: { component: "A container that groups one subject: a resource, a class, a report. Outlined by default; Raised for content above the page; Selected for a chosen card. If the whole card is a link, make the title the link. Accessibility: Raised has a 1px edge (shadow/edge) so it stays visible in Dark. Tailwind: rounded-surface p-inset-lg shadow-1. Kendo: kendo-card." } },
+    docs: { description: { component: "Status: Stable. A container that groups one subject: a resource, a class, a report. Outlined by default; Raised for content above the page; Selected for a chosen card. If the whole card is a link, make the title the link. Accessibility: Raised has a 1px edge (shadow/edge) so it stays visible in Dark. Tailwind: rounded-surface p-inset-lg shadow-1. Kendo: kendo-card." } },
   },
   argTypes: { variant: { control: 'inline-radio', options: ["Outlined", "Raised", "Selected"] }, eyebrow: { control: 'text' }, title: { control: 'text' }, body: { control: 'text' } },
   args: { variant: "Outlined", eyebrow: "PROFESSIONAL LEARNING", title: "Planning for inquiry", body: "A self-paced workshop on designing units of inquiry that connect subjects and build student agency." },
