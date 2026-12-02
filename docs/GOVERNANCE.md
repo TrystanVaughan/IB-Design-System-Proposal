@@ -42,7 +42,17 @@ Every component carries one of three statuses, shown by the Status tag next to i
 - **Stable:** changes follow semantic versioning. Anything that would break existing screens waits for a major version.
 - **Deprecated:** still works. Its description names the replacement and the version that removes it.
 
-A new component starts Experimental. The maintainers promote it to Stable when they judge it ready. A deprecation is announced in the changelog and `UPGRADING.md`.
+A new component starts Experimental at the moment it is released. A component under design, build or review is not in the library and has no status; its stage is on its request card.
+
+### Experimental to Stable
+
+Promotion is a pull request that removes the component from `EXPERIMENTAL` in `scripts/components_manifest.py`, opened with the **promote-to-stable** template (`?template=promote-to-stable.md`). Three things must be true.
+
+1. **The measurable gates pass.** The `promotion` check (`scripts/check_promotion.py`) fails the pull request unless the component: has shipped in a numbered release; has no breaking change recorded since; has an audited story for every Figma State; has a Code Connect template, a Storybook story, a purpose and an accessibility note; and has no open bug naming it. The `figma-fidelity` and `quality` checks (fidelity to Figma, axe, zoom, right-to-left, forced colours) must pass as for any change.
+2. **The feedback window closes with no blocker.** Product teams work independently, so the system does not try to count who uses a component. Instead the promotion is announced where teams see release notes and stays open for at least five working days. Any team can block it by opening a change request or bug that names the component and says what would break for them. A promotion with an unresolved blocker stays Experimental.
+3. **The code owner signs off** after reading the component in Figma and Storybook.
+
+A new component cannot be added as Stable, and a Deprecated component must name `replaced_by` and `removal_version` in the manifest; the same check enforces both. A deprecation is announced in the changelog and `UPGRADING.md`.
 
 ## Contributing the work yourself
 
