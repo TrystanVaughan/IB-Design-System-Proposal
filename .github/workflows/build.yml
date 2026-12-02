@@ -1,8 +1,14 @@
 name: build
 on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,10 +23,18 @@ jobs:
           python3 scripts/build_kendo.py
       - name: Lint hand-written CSS for raw values
         run: python3 scripts/lint_css.py
+      - name: Lint Python for defects
+        run: pip install ruff==0.16.* && ruff check
       - name: Check the docs match the code (version, counts, links)
         run: python3 scripts/check_docs.py
+      - name: Check that generated files are up to date
+        run: |
+          python3 scripts/build_foundation_stories.py && python3 scripts/build_stories.py
+          python3 scripts/build_components.py && python3 scripts/build_code_connect.py
+          git diff --exit-code || { echo "::error::A generated file is out of date. Run the build scripts and commit the result. Never edit a generated file by hand."; exit 1; }
   angular:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

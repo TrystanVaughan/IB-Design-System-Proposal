@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate docs/KENDO.md: how the system maps onto Kendo UI for Angular. Reads components_manifest.py."""
-import re, sys, os
+import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 import components_manifest as m
 

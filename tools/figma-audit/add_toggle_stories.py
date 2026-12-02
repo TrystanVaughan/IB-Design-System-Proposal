@@ -1,5 +1,5 @@
 """Adds the TOGGLE_STORIES (scripts/stories_icons.py) to manifest.json, with every property spelled out, and writes chunks_toggles.json for extract.js."""
-import json, os, sys, re
+import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', '..', 'scripts'))
 from stories_icons import TOGGLE_STORIES
 m = json.load(open(HERE + '/manifest.json')); have = {e['id'] for e in m}; chunks = {}

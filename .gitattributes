@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+# Generated files. Do not edit by hand: change the generator in scripts/ and build again.
+# GitHub folds these in pull request diffs and leaves them out of the language statistics.
+dist/** linguist-generated=true
+docs/REFERENCE.md linguist-generated=true
+docs/KENDO.md linguist-generated=true
+FOUNDATIONS.md linguist-generated=true
+CONTRAST.md linguist-generated=true
+code-connect/** linguist-generated=true
+angular-starter/src/app/ds/** linguist-generated=true
+angular-starter/src/stories/** linguist-generated=true
+angular-starter/src/locale/** linguist-generated=true
+angular-starter/package-lock.json linguist-generated=true
+*.png binary

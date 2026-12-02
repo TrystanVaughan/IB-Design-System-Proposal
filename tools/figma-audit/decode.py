@@ -10,7 +10,7 @@ def load():
         for comp,o in json.load(open(f'{HERE}/{fn}.json')).items():
             base=o['L']; F[f"{comp}|{o['b']}"]=base
             for sid,d in o['d'].items():
-                xs=list(d['x']); L=[]
+                L=[]
                 rm=list(d['x'])
                 for l in base:
                     if l in rm: rm.remove(l)

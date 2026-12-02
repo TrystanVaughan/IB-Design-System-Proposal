@@ -4,7 +4,7 @@
 Reduced motion: no element may transition or animate for longer than 0.01 ms.
 Forced colours: no page errors or horizontal overflow, and raised or selected things keep a border or outline.
 Print: each document page prints to PDF with the app chrome hidden and no clipped content (page count is sane)."""
-import os, sys, json, re, glob
+import os, sys, re, glob
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get('BASE', 'http://127.0.0.1:8770')
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -56,7 +56,6 @@ with sync_playwright() as p:
     ctx.close()
     # ---- print
     DOC_PAGES = ['site-article-1', 'site-article-2', 'mark-response', 'resource-library']
-    import subprocess, tempfile, shutil
     ctx = b.new_context(viewport={'width': 1280, 'height': 900}); pg = ctx.new_page()
     for path in DOC_PAGES:
         if path not in IDS: continue

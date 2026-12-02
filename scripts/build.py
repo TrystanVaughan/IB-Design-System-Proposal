@@ -210,7 +210,7 @@ for k, label in PROG.items():
     sem(f"programme.{k}.bg",     f"{k}.light", f"{k}.dark", f"{label} surface: tags, badges, section bands.")
     sem(f"programme.{k}.text",   "gray.100",   "base.white", f"Text on programme.{k}.bg.")
     sem(f"programme.{k}.border", f"{k}.base",  f"{k}.base", f"Outline of programme.{k} surfaces (decorative).")
-    sem(f"programme.{k}.accent", f"{k}.base",  f"{k}.base", f"Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons.")
+    sem(f"programme.{k}.accent", f"{k}.base",  f"{k}.base", "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons.")
 
 # ---------------------------------------------------------------------------
 # Contrast contract: (fg, bg, kind) — kind 'text' needs 7:1, 'ui' needs 3:1
@@ -419,7 +419,7 @@ def report():
 def cvd_report():
     import itertools
     sys.path.insert(0, str(ROOT / "scripts"))
-    from cvd import dE, M
+    from cvd import dE
     names = ["data.status.positive", "data.status.negative", "data.status.warning", "data.status.neutral"]
     L = ["", "## Status colours under colour-vision deficiency", "",
          "Smallest OKLab difference between any two status colours, simulated (Machado et al. 2009, full severity). Target 0.10 or more.", "",

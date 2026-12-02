@@ -102,11 +102,12 @@ Never put two borders together. Where two surfaces meet, only one of them draws 
 
 1. Both build scripts run with 0 failures.
 2. Figma matches the code: variables, styles, components and documentation text.
-3. Run `python3 scripts/build_reference.py`. It makes `REFERENCE.md` and `dist/system.json` again, so AI agents read the current system.
-4. Run `python3 scripts/build_kendo.py`. It makes `docs/KENDO.md` again from the component manifest.
-5. You added a line to the changelog. The counts in the documents (tokens, roles, components) are still correct.
-6. You checked the change in Light and Dark. If the change touches Kendo, you also checked it in the Kendo test page (`docs/spike`).
-7. One other person reviewed the change against this list.
+3. Run `ruff check` if you changed Python. It must report no errors.
+4. Run `python3 scripts/build_reference.py`. It makes `REFERENCE.md` and `dist/system.json` again, so AI agents read the current system.
+5. Run `python3 scripts/build_kendo.py`. It makes `docs/KENDO.md` again from the component manifest.
+6. You added a line to the changelog. The counts in the documents (tokens, roles, components) are still correct.
+7. You checked the change in Light and Dark. If the change touches Kendo, you also checked it in the Kendo test page (`docs/spike`).
+8. One other person reviewed the change against this list.
 
 ## Pull request template
 

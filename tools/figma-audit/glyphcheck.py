@@ -1,6 +1,6 @@
 import os as _os
 HERE=_os.path.dirname(_os.path.abspath(__file__)); REPO=_os.path.abspath(_os.path.join(HERE,'..','..'))
-import json,sys
+import json
 G=json.load(open(HERE+'/glyphs.json'))
 man=json.load(open(HERE+'/manifest.json'))
 comp={e['id']:e['component'] for e in man}

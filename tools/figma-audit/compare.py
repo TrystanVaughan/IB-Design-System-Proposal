@@ -95,7 +95,6 @@ def run(theme):
                 head=l[:mm.start()].split(' ')
                 colour=head[-2] if len(head)>1 else ''
                 # case/decoration sit between ls and colour
-                mid=head[9:-2] if len(head)>11 else []
                 case=''; deco=''
                 for z in head[9:]:
                     if z in('UPPER','LOWER','TITLE'): case=z
@@ -117,7 +116,7 @@ def run(theme):
                     lhv=float(lh); 
                     if tx['lh']!=lhv and not isinstance(tx['lh'],str) and abs(tx['lh']-lhv)>0.6: diffs.append(f"line-height figma {lh} dom {tx['lh']}")
                     if isinstance(tx['lh'],str): diffs.append(f"line-height figma {lh} dom {tx['lh']}")
-                except: pass
+                except Exception: pass
                 lsv=float(ls.replace('PIXELS','')) if ls.startswith('PIXELS') else 0
                 if abs(tx['ls']-lsv)>0.08: diffs.append(f"letter-spacing figma {lsv} dom {tx['ls']}")
                 if (case=='UPPER')!=(tx['tt']=='uppercase'): diffs.append(f"case figma {case or '-'} dom {tx['tt']}")
@@ -128,7 +127,7 @@ def run(theme):
             elif t=='I':
                 p=l.split(' ')
                 x,y,w,h=map(float,p[1:5]); name=p[5]; rest=' '.join(p[6:])
-                sm=re.search(r'S:(\S+)',rest); fm=re.search(r'F:(\S+)',rest)
+                sm=re.search(r'S:(\S+)',rest)
                 cands=[ic for ic in d['icons'] if near(ic['x'],x,2.5) and near(ic['y'],y,2.5) and near(ic['w'],w,2.5)]
                 if not cands: out[sid].append(f"NOICON {name} @{x},{y} {w}x{h}"); continue
                 ic=cands[0]

@@ -1,6 +1,6 @@
-import sys, json, re
+import json, os
 from playwright.sync_api import sync_playwright
-D='/home/claude/colour-tokens/dist/'
+D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','dist')+os.sep   # repo dist/
 K='file:///home/claude/work/kendo-spike/node_modules/@progress/kendo-theme-default/dist/default-main.css'
 tpl=open('harness.html').read()
 def make(name,bridge,found):

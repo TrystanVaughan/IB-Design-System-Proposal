@@ -1,0 +1,13 @@
+# Python lint for scripts/, tests/ and tools/. Run: ruff check
+# The rule set is small on purpose. It finds real defects (unused names, undefined names, bare except),
+# not layout. The compact one-line style in the generators is deliberate.
+target-version = "py312"
+extend-exclude = ["angular-starter", "dist", "node_modules"]
+
+[lint]
+select = ["F", "E722", "B"]
+ignore = [
+  "B023",  # closures here run at once, inside the loop that makes them
+  "B905",  # zip() without strict=: the inputs are built together
+  "B007",  # unused loop variables in report loops
+]

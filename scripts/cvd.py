@@ -1,4 +1,4 @@
-from ok import *
+from ok import s2l, hex2rgb
 import math, itertools
 M={'normal':[[1,0,0],[0,1,0],[0,0,1]],
 'protan':[[0.152286,1.052583,-0.204868],[0.114503,0.786281,0.099216],[-0.003882,-0.048116,1.051998]],

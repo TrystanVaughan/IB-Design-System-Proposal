@@ -1,4 +1,4 @@
-import json,sys
+import json
 from playwright.sync_api import sync_playwright
 AXE=open('node_modules/axe-core/axe.min.js').read()
 NL='http://127.0.0.1:8765/index.html'

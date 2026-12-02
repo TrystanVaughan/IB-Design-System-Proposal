@@ -1,5 +1,5 @@
 """Smoke test: load every route at 1280 and 375, report console errors, horizontal overflow and h1 count."""
-import sys, json
+import sys
 from playwright.sync_api import sync_playwright
 BASE = 'http://127.0.0.1:8765/index.html'
 ROUTES = ['#/welcome', '#/dashboard', '#/catalogue', '#/course/c1', '#/course/c2', '#/course/nope', '#/course/c1/lesson/c1-l5', '#/course/c1/quiz', '#/course/c8/quiz/results', '#/progress', '#/certificate/c8', '#/certificate/c1',
