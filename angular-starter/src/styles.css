@@ -592,7 +592,8 @@ ia-page > .ia-stack > .ia-stack[role="main"] { flex: 1 0 auto; align-self: stret
 .ds-sb__footer { margin-top: auto; }
 
 /* Nav item */
-.ds-nav-item { box-sizing: border-box; height: 40px; padding: 0 8px; gap: 8px; font: 400 16px/24px var(--font-sans); }
+.ds-nav-item { box-sizing: border-box; height: var(--nav-item-height); padding: 0 var(--nav-item-padding-x); gap: var(--nav-item-gap); font: 400 16px/24px var(--font-sans); }
+.ds-nav-item > ds-icon:first-child:not(:last-child) svg { width: var(--nav-item-icon-size); height: var(--nav-item-icon-size); }
 .ds-nav-item ds-icon { color: var(--color-icon-default); }
 .ds-nav-item--menu { width: 100%; color: var(--color-text-brand); font-weight: 600; }
 .ds-nav-item--menu .ds-nav-item__label { flex: 1 1 auto; }
@@ -1431,7 +1432,7 @@ button.ds-acc__action { width: 100%; box-sizing: border-box; }
 /* Nav item Compact and Category (Figma: Nav item, Style Compact and Category; rows of Catalogue nav). */
 .ds-nav-item--compact, .ds-nav-item--category { box-sizing: border-box; width: 100%; border-bottom: 0; border-radius: var(--radius-control); }
 .ds-nav-item--compact { height: 32px; font: 400 14px/20px var(--font-sans); }
-.ds-nav-item--category { height: 40px; font: 600 16px/24px var(--font-sans); }
+.ds-nav-item--category { height: var(--nav-item-height); font: 600 16px/24px var(--font-sans); }
 .ds-nav-item--compact .ds-nav-item__label, .ds-nav-item--category .ds-nav-item__label { flex: 1 1 auto; }
 .ds-nav-item--compact:hover, .ds-nav-item--category:hover { background: var(--color-bg-hover); }
 .ds-nav-item--compact .ds-nav-item__count { min-width: 0; height: auto; padding: 0; border-radius: 0; background: none; font: 400 12px/20px var(--font-sans); letter-spacing: 0.24px; color: var(--color-text-subtle); }

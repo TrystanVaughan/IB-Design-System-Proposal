@@ -360,6 +360,56 @@
       "$value": "240px"
     }
   },
+  "nav": {
+    "item-height": {
+      "$type": "dimension",
+      "$value": "{size.control.md}",
+      "$extensions": {
+        "org.modes": {
+          "S": "{size.control.sm}",
+          "L": "{size.control.lg}",
+          "XL": "56px"
+        },
+        "org.default-mode": "M"
+      }
+    },
+    "item-padding-x": {
+      "$type": "dimension",
+      "$value": "{size.inset.sm}",
+      "$extensions": {
+        "org.modes": {
+          "S": "{size.inset.sm}",
+          "L": "{size.stack.md}",
+          "XL": "{size.inset.md}"
+        },
+        "org.default-mode": "M"
+      }
+    },
+    "item-gap": {
+      "$type": "dimension",
+      "$value": "{size.stack.sm}",
+      "$extensions": {
+        "org.modes": {
+          "S": "{size.stack.sm}",
+          "L": "{size.stack.md}",
+          "XL": "{size.stack.md}"
+        },
+        "org.default-mode": "M"
+      }
+    },
+    "item-icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.md}",
+      "$extensions": {
+        "org.modes": {
+          "S": "{size.icon.sm}",
+          "L": "{size.icon.lg}",
+          "XL": "{size.icon.lg}"
+        },
+        "org.default-mode": "M"
+      }
+    }
+  },
   "radius": {
     "none": {
       "$type": "dimension",

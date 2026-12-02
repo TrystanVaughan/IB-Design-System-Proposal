@@ -114,6 +114,10 @@ export const foundations = {
   layoutTocWidth: "200px",
   layoutArticleWidth: "640px",
   layoutRelatedWidth: "240px",
+  navItemHeight: "var(--spacing-control-md)",
+  navItemPaddingX: "var(--spacing-inset-sm)",
+  navItemGap: "var(--spacing-stack-sm)",
+  navItemIconSize: "var(--spacing-icon-md)",
 } as const;
 
 export const typeRoles = {

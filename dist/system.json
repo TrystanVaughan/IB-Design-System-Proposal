@@ -1525,6 +1525,42 @@
    "related-width": 240
   }
  },
+ "nav_size": {
+  "modes": [
+   "M",
+   "S",
+   "L",
+   "XL"
+  ],
+  "default": "M",
+  "attribute": "data-nav-size",
+  "tokens": {
+   "item-height": {
+    "M": 40,
+    "S": 32,
+    "L": 48,
+    "XL": 56
+   },
+   "item-padding-x": {
+    "M": 8,
+    "S": 8,
+    "L": 12,
+    "XL": 16
+   },
+   "item-gap": {
+    "M": 8,
+    "S": 8,
+    "L": 12,
+    "XL": 12
+   },
+   "item-icon-size": {
+    "M": 20,
+    "S": 16,
+    "L": 24,
+    "XL": 24
+   }
+  }
+ },
  "radius": {
   "control": 4,
   "surface": 8,
@@ -4602,7 +4638,7 @@
    "group": "Layout",
    "figma_node": "108:603",
    "variants": 25,
-   "purpose": "One link in the sidebar. The current page is never marked by colour alone: Style Bar uses a tint, a leading bar and a semibold label; Style Pill (for areas with item counts) uses a tinted pill with a soft outline and a semibold label; Style Menu has the same pill but a brand-coloured label and icon, for Mega menu categories. Focus draws the standard 2px focus ring: inside the edge for Bar (full-width rows), 4px outside for Pill; it sits on top of any state. Show chevron adds a trailing chevron-right for a row that opens a second level, as the category rows in a Mega menu do. Show count adds a count chip. Show icon turns the leading icon off; Pill filter lists in content areas use no icon and a count. Style Category and Style Compact are the rows of Catalogue nav: Category is a 40px semibold row with the count in a chip at the right; Compact is a 32px regular row with a plain muted count, for the items and sub-items under an open category. Both mark the current row with a bg/action-subtle tint and bold text/link text, not colour alone.",
+   "purpose": "One link in the sidebar. The current page is never marked by colour alone: Style Bar uses a tint, a leading bar and a semibold label; Style Pill (for areas with item counts) uses a tinted pill with a soft outline and a semibold label; Style Menu has the same pill but a brand-coloured label and icon, for Mega menu categories. Focus draws the standard 2px focus ring: inside the edge for Bar (full-width rows), 4px outside for Pill; it sits on top of any state. Show chevron adds a trailing chevron-right for a row that opens a second level, as the category rows in a Mega menu do. Show count adds a count chip. Show icon turns the leading icon off; Pill filter lists in content areas use no icon and a count. Style Category and Style Compact are the rows of Catalogue nav: Category is a 40px semibold row with the count in a chip at the right; Compact is a 32px regular row with a plain muted count, for the items and sub-items under an open category. Both mark the current row with a bg/action-subtle tint and bold text/link text, not colour alone. Item height, padding, gap and icon size follow the Navigation Size modes (M default, S, L, XL); Compact keeps its own 32px size.",
    "props": {
     "State": {
      "type": "VARIANT",
@@ -4667,6 +4703,10 @@
     "icon/brand",
     "icon/default",
     "radius/control",
+    "nav/item/gap",
+    "nav/item/height",
+    "nav/item/icon-size",
+    "nav/item/padding-x",
     "size/control/md",
     "size/icon/md",
     "space/inset/sm",

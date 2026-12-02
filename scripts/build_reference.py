@@ -103,6 +103,7 @@ def token_exists(name, system):
         grp = {"control": "control_height", "icon": "icon", "target": "target"}.get(parts[1])
         return bool(grp) and parts[2] in system["space"][grp]
     if g == "radius" and len(parts) == 2: return parts[1] in system["radius"]
+    if g == "nav" and len(parts) == 3 and parts[1] == "item": return ("item-" + parts[2]) in system["nav_size"]["tokens"]
     if g == "layout":
         lay = system["layout"]
         if len(parts) == 3: return parts[2] in lay.get(parts[1], {}) and isinstance(lay[parts[1]], dict)
@@ -145,6 +146,7 @@ def main():
                          icon=OD((k, int(F.SPACE_PX[v])) for k, v in F.ICON.items()), target=OD((k, int(F.SPACE_PX[v])) for k, v in F.TARGET.items())),
                 layout=OD(columns=OD(F.LAYOUT_COLUMNS), gutter=OD((k, int(F.SPACE_PX[v])) for k, v in F.LAYOUT_GUTTER.items()),
                           margin=OD((k, int(F.SPACE_PX[v])) for k, v in F.LAYOUT_MARGIN.items()), size=OD(F.LAYOUT_SIZE)),
+                nav_size=OD(modes=F.NAV_MODES, default="M", attribute="data-nav-size", tokens=OD((k, OD((md, int(F.nav_px(m[md]))) for md in F.NAV_MODES)) for k, m in F.NAV_SIZE.items())),
                 radius=OD((k, F.RADIUS[v]) for k, v in F.SEM_RADIUS.items()), border_width=OD((k, F.BORDER_W[v]) for k, v in F.SEM_BORDER.items()),
                 emphasis=[OD(style=f"Emphasis/{k.replace('-', ' ').capitalize()}/{lab}", font_style=fs, based_on=F.role_title(role), note="Inline: same size and line height as the base style; only weight or slant changes.")
                           for k, (fs, _v) in F.EMPHASIS.items() for lab, role in F.EMPHASIS_BASES.items()],

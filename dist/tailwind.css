@@ -450,6 +450,10 @@
   --layout-toc-width: 200px;
   --layout-article-width: 640px;
   --layout-related-width: 240px;
+  --nav-item-height: var(--spacing-control-md);
+  --nav-item-padding-x: var(--spacing-inset-sm);
+  --nav-item-gap: var(--spacing-stack-sm);
+  --nav-item-icon-size: var(--spacing-icon-md);
   --type-display-family: var(--font-sans);
   --type-display-weight: var(--font-weight-bold);
   --type-display-size: var(--text-5xl);
@@ -1081,6 +1085,26 @@
   letter-spacing: var(--type-overline-tracking);
   font-weight: var(--tw-font-weight, var(--type-overline-weight));
   text-transform: uppercase;
+}
+
+/* Navigation size. M is the default; set data-nav-size="s", "l" or "xl" on any container to resize the Nav items inside it. */
+[data-nav-size="s"] {
+  --nav-item-height: var(--spacing-control-sm);
+  --nav-item-padding-x: var(--spacing-inset-sm);
+  --nav-item-gap: var(--spacing-stack-sm);
+  --nav-item-icon-size: var(--spacing-icon-sm);
+}
+[data-nav-size="l"] {
+  --nav-item-height: var(--spacing-control-lg);
+  --nav-item-padding-x: var(--spacing-stack-md);
+  --nav-item-gap: var(--spacing-stack-md);
+  --nav-item-icon-size: var(--spacing-icon-lg);
+}
+[data-nav-size="xl"] {
+  --nav-item-height: 56px;
+  --nav-item-padding-x: var(--spacing-inset-md);
+  --nav-item-gap: var(--spacing-stack-md);
+  --nav-item-icon-size: var(--spacing-icon-lg);
 }
 
 @layer base {

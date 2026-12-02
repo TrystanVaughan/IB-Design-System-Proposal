@@ -80,6 +80,19 @@ LAYOUT_GUTTER = OD(sm="4", lg="6")                        # 16 / 24
 LAYOUT_MARGIN = OD(sm="4", md="6", lg="8")                # 16 / 24 / 32 page margin
 LAYOUT_SIZE = OD([("header-height", 64), ("toolbar-height", 56), ("sidebar-width", 280), ("content-max-width", 1280), ("toc-width", 200), ("article-width", 640), ("related-width", 240)])
 FOCUS = OD(ring_width="medium", ring_offset="medium")     # 2px outline, 2px offset: a stroke measure (border-width/medium), not a layout space
+# Navigation size: one set of Nav item measures, four modes. M is the default and equals the unmodified nav (it is the first mode in Figma, so every
+# existing instance keeps its size); S, L and XL are opt-in through data-nav-size on any container. Each value is a semantic token ("group/key") or a whole-pixel size.
+# Text size and line height stay with the type roles (a text style cannot be overridden by a mode), so the nav label does not change with the mode.
+NAV_MODES = ["M", "S", "L", "XL"]
+NAV_SIZE = OD([
+    ("item-height",    OD(M="control/md", S="control/sm", L="control/lg", XL=56)),
+    ("item-padding-x", OD(M="inset/sm",   S="inset/sm",   L="stack/md",   XL="inset/md")),
+    ("item-gap",       OD(M="stack/sm",   S="stack/sm",   L="stack/md",   XL="stack/md")),
+    ("item-icon-size", OD(M="icon/md",    S="icon/sm",    L="icon/lg",    XL="icon/lg")),
+])
+NAV_GROUPS = dict(inset=INSET, stack=STACK, control=CONTROL, icon=ICON)
+def nav_px(ref): return float(ref) if isinstance(ref, int) else SPACE_PX[NAV_GROUPS[ref.split("/")[0]][ref.split("/")[1]]]
+def nav_css(ref): return pxval(ref) if isinstance(ref, int) else "var(--spacing-%s-%s)" % tuple(ref.split("/"))
 
 # Type roles: (name, size, leading, weight, family, tracking, use)
 ROLES = [
@@ -156,6 +169,7 @@ def theme_vars(tailwind=False):
     for k, s_ in LAYOUT_GUTTER.items(): d[f"--layout-gutter-{k}"] = f"calc(var(--spacing) * {s_})"
     for k, s_ in LAYOUT_MARGIN.items(): d[f"--layout-margin-{k}"] = f"calc(var(--spacing) * {s_})"
     for k, px in LAYOUT_SIZE.items(): d[f"--layout-{k}"] = pxval(px)
+    for k, m in NAV_SIZE.items(): d[f"--nav-{k}"] = nav_css(m["M"])   # M, the default mode
     return d
 
 def role_vars():
@@ -234,12 +248,19 @@ def foundations_css():
     L += ["}", "", ":root {", *[f"  {k}: {val};" for k, val in role_vars().items()], "}", "", REDUCED, "", FORCED, "", lang_css(), "", "/* Type roles. Use these, not raw sizes. */"]
     for r in ROLES:
         L += [f".type-{r[0]} {{", *["  " + x for x in role_decls(r)], "}"]
+    L += ["", nav_mode_css()]
     L += ["", "/* Reserve the scrollbar's space so the page does not shift sideways when a long page gets a scrollbar. */", "html {", "  scrollbar-gutter: stable;", "}",
           "", "/* Focus ring for custom controls (Kendo draws its own). Meets WCAG 2.4.13. */",
           ":focus-visible {", "  outline: var(--focus-ring-width) solid var(--color-border-focus);",
           "  outline-offset: var(--focus-ring-offset);", "}", ""]
     return "\n".join(L)
 
+
+def nav_mode_css():
+    L = ["/* Navigation size. M is the default; set data-nav-size=\"s\", \"l\" or \"xl\" on any container to resize the Nav items inside it. */"]
+    for mode in NAV_MODES[1:]:
+        L += [f'[data-nav-size="{mode.lower()}"] {{', *[f"  --nav-{k}: {nav_css(m[mode])};" for k, m in NAV_SIZE.items()], "}"]
+    return "\n".join(L)
 
 NS_UTIL = OD(bg="bg", fg="text", bd="border")
 def color_utils():
@@ -292,7 +313,7 @@ def tailwind_css():
           "  --inset-shadow-*: initial;", "  --drop-shadow-*: initial;"]
     for ns in NS_UTIL: L.append(f"  --{ns}-*: initial;")
     for k, val in theme_vars().items():
-        if k.startswith("--z-") or k.startswith("--layout-") or k.startswith("--duration-") or k.startswith("--border-width") or k.startswith("--focus-"):
+        if k.startswith("--z-") or k.startswith("--layout-") or k.startswith("--nav-") or k.startswith("--duration-") or k.startswith("--border-width") or k.startswith("--focus-"):
             continue  # plain variables below; Tailwind has no theme namespace for these
         L.append(f"  {k}: {val};")
     L += ["}", "",
@@ -309,7 +330,7 @@ def tailwind_css():
           "/* Variables with no Tailwind theme namespace. Use as z-(--z-modal), duration-(--duration-base), border-(length:--border-width-default). */",
           ":root {"]
     for k, val in theme_vars().items():
-        if k.startswith("--z-") or k.startswith("--layout-") or k.startswith("--duration-") or k.startswith("--border-width") or k.startswith("--focus-"):
+        if k.startswith("--z-") or k.startswith("--layout-") or k.startswith("--nav-") or k.startswith("--duration-") or k.startswith("--border-width") or k.startswith("--focus-"):
             L.append(f"  {k}: {val};")
     L += [f"  {k}: {val};" for k, val in role_vars().items()]
     L += [f"  {B.cssname(n)}: {pr(d['light'])};" for n, d in B.S.items()]
@@ -320,6 +341,7 @@ def tailwind_css():
           REDUCED, "", FORCED, "", lang_css(), "", "/* Type roles as utilities: class=\"type-body-lg\". */"]
     for r in ROLES:
         L += [f"@utility type-{r[0]} {{", *["  " + x for x in role_decls(r, tw=True)], "}"]
+    L += ["", nav_mode_css()]
     L += ["", "@layer base {", "  html {", "    scrollbar-gutter: stable;", "  }", "  :focus-visible {", "    outline: var(--focus-ring-width) solid var(--color-border-focus);",
           "    outline-offset: var(--focus-ring-offset);", "  }", "}", ""]
     return "\n".join(L)
@@ -341,6 +363,9 @@ def dtcg():
                        gutter=OD((k, OD([("$type", "dimension"), ("$value", "{space.%s}" % x)])) for k, x in LAYOUT_GUTTER.items()),
                        margin=OD((k, OD([("$type", "dimension"), ("$value", "{space.%s}" % x)])) for k, x in LAYOUT_MARGIN.items()),
                        **{k: OD([("$type", "dimension"), ("$value", dim(px))]) for k, px in LAYOUT_SIZE.items()})
+    ref = lambda r: pxval(r) if isinstance(r, int) else "{size.%s.%s}" % tuple(r.split("/"))
+    out["nav"] = OD((k, OD([("$type", "dimension"), ("$value", ref(m["M"])),
+        ("$extensions", {"org.modes": OD((md, ref(m[md])) for md in NAV_MODES[1:]), "org.default-mode": "M"})])) for k, m in NAV_SIZE.items())
     out["radius"] = OD(**{k: OD([("$type", "dimension"), ("$value", dim(px))]) for k, px in RADIUS.items()},
                        **{k: OD([("$type", "dimension"), ("$value", "{radius.%s}" % r)]) for k, r in SEM_RADIUS.items()})
     out["border-width"] = OD(**{k: OD([("$type", "dimension"), ("$value", dim(px))]) for k, px in BORDER_W.items()},
@@ -373,7 +398,7 @@ def ts():
 def figma_json():
     """Everything the Figma build needs, in one place."""
     return OD(
-        collection_names=OD(primitives="_Primitives (hidden)", colour="Colour", scale="_Scale (hidden)", foundations="Foundations"),
+        collection_names=OD(primitives="_Primitives (hidden)", colour="Colour", scale="_Scale (hidden)", foundations="Foundations", nav_size="Navigation Size"),
         collections=OD(
             scale=OD(
                 font_family=FIGMA_FAMILY, font_style=FIGMA_STYLE,
@@ -387,6 +412,8 @@ def figma_json():
                           margin=OD((k, "space/" + x) for k, x in LAYOUT_MARGIN.items()), size=OD(LAYOUT_SIZE)),
                 radius=OD((k, "radius/" + r) for k, r in SEM_RADIUS.items()), border_width=OD((k, "border-width/" + r) for k, r in SEM_BORDER.items()),
                 focus=OD([("ring-width", "border-width/medium"), ("ring-offset", "border-width/medium")]))),
+        nav_size=OD(collection="Navigation Size", modes=NAV_MODES, default_mode="M",
+                    variables=OD(("nav/" + k.replace("item-", "item/"), OD((md, ("size/" + m[md]) if isinstance(m[md], str) else m[md]) for md in NAV_MODES)) for k, m in NAV_SIZE.items())),
         text_styles=[OD(name=role_title(r[0]), role=r[0], size=r[1], size_px=FONT_SIZE[r[1]], weight=r[3], family=r[4],
                         leading=r[2], leading_ratio=round(LEADING[r[2]] / FONT_SIZE[r[1]], 3), tracking_em=TRACKING[r[5]], use=r[6],
                         leading_px=LEADING[r[2]], tracking_px=round(FONT_SIZE[r[1]] * TRACKING[r[5]], 3),
@@ -487,6 +514,15 @@ def checks():
     chk("layout sizes are on the 4px grid", all(px % 4 == 0 for px in LAYOUT_SIZE.values()))
     chk("content max width equals the xl breakpoint", LAYOUT_SIZE["content-max-width"] == BREAKPOINT["xl"])
     chk("header and toolbar are at least 44px tall", LAYOUT_SIZE["header-height"] >= 44 and LAYOUT_SIZE["toolbar-height"] >= 44)
+    npx = {md: [nav_px(m[md]) for m in NAV_SIZE.values()] for md in NAV_MODES}
+    heights = {md: nav_px(NAV_SIZE["item-height"][md]) for md in NAV_MODES}
+    chk("nav size: M is the default (first) mode and equals the unmodified nav (40px item, 8px padding, 8px gap, 20px icon)", NAV_MODES[0] == "M" and npx["M"] == [40, 8, 8, 20])
+    chk("nav size: item height ascends S, M, L, XL", asc([heights[m] for m in ("S", "M", "L", "XL")]))
+    chk("nav size: every item is at least 24px tall (WCAG 2.5.8 AA) and the L and XL items reach 44px (2.5.5 AAA)", min(heights.values()) >= 24 and heights["L"] >= 44 and heights["XL"] >= 44)
+    chk("nav size: every value is on the 4px grid", all(x % 4 == 0 for v in npx.values() for x in v))
+    chk("nav size: icon plus 8px fits inside the item height in every mode", all(npx[m][3] + 8 <= heights[m] for m in NAV_MODES))
+    chk("nav size: every mode defines every variable", all(set(m) == set(NAV_MODES) for m in NAV_SIZE.values()))
+    chk("nav size: modes are emitted in both outputs", all('data-nav-size="xl"' in f() for f in (foundations_css, tailwind_css)))
     chk("reduced-motion block is emitted", "prefers-reduced-motion" in foundations_css())
     chk("forced-colours block is emitted in both outputs", "forced-colors: active" in foundations_css() and "forced-colors: active" in tailwind_css())
     chk("links are always underlined (WCAG 1.4.1)", all(EXTRA.get(r[0], {}).get("decoration") == "underline" for r in ROLES if r[0].startswith("link")))
@@ -512,6 +548,9 @@ def doc():
     for k, x in LAYOUT_GUTTER.items(): L.append(f"| `layout-gutter-{k}` | {int(SPACE_PX[x])}px |")
     for k, x in LAYOUT_MARGIN.items(): L.append(f"| `layout-margin-{k}` | {int(SPACE_PX[x])}px |")
     for k, px in LAYOUT_SIZE.items(): L.append(f"| `layout-{k}` | {px}px |")
+    L += ["", "## Navigation size", "", "Four modes for the Nav item (Bar, Pill, Menu and Category styles; Compact keeps its own 32px size). M is the default and matches the nav as built, so nothing changes until a mode is chosen. In Figma the modes live in the Navigation Size collection (M first, so it is the default); in code set `data-nav-size=\"s\"`, `\"l\"` or `\"xl\"` on any container. Label text size and line height stay with the type roles.", "",
+          "| Token | " + " | ".join(NAV_MODES) + " |", "|---|" + "---|" * len(NAV_MODES)]
+    for k, m in NAV_SIZE.items(): L.append(f"| `--nav-{k}` | " + " | ".join(f"{int(nav_px(m[md]))}px" for md in NAV_MODES) + " |")
     L += ["", "## Radius, border, focus", "", "| Token | Value |", "|---|---|"]
     for k, r in SEM_RADIUS.items(): L.append(f"| `radius-{k}` | {RADIUS[r]}px (`radius-{r}`) |")
     for k, r in SEM_BORDER.items(): L.append(f"| `border-width-{k}` | {BORDER_W[r]}px |")

@@ -79,6 +79,17 @@ Base unit 4px (`--spacing: 0.25rem`). Utilities `p-4`, `gap-2` follow Tailwind's
 | `layout-article-width` | 640px |
 | `layout-related-width` | 240px |
 
+## Navigation size
+
+Four modes for the Nav item (Bar, Pill, Menu and Category styles; Compact keeps its own 32px size). M is the default and matches the nav as built, so nothing changes until a mode is chosen. In Figma the modes live in the Navigation Size collection (M first, so it is the default); in code set `data-nav-size="s"`, `"l"` or `"xl"` on any container. Label text size and line height stay with the type roles.
+
+| Token | M | S | L | XL |
+|---|---|---|---|---|
+| `--nav-item-height` | 40px | 32px | 48px | 56px |
+| `--nav-item-padding-x` | 8px | 8px | 12px | 16px |
+| `--nav-item-gap` | 8px | 8px | 12px | 12px |
+| `--nav-item-icon-size` | 20px | 16px | 24px | 24px |
+
 ## Radius, border, focus
 
 | Token | Value |
@@ -146,6 +157,13 @@ Z-index: base 0, sticky 1020, dropdown 1030, overlay 1040, modal 1050, popover 1
 - PASS: layout sizes are on the 4px grid
 - PASS: content max width equals the xl breakpoint
 - PASS: header and toolbar are at least 44px tall
+- PASS: nav size: M is the default (first) mode and equals the unmodified nav (40px item, 8px padding, 8px gap, 20px icon)
+- PASS: nav size: item height ascends S, M, L, XL
+- PASS: nav size: every item is at least 24px tall (WCAG 2.5.8 AA) and the L and XL items reach 44px (2.5.5 AAA)
+- PASS: nav size: every value is on the 4px grid
+- PASS: nav size: icon plus 8px fits inside the item height in every mode
+- PASS: nav size: every mode defines every variable
+- PASS: nav size: modes are emitted in both outputs
 - PASS: reduced-motion block is emitted
 - PASS: forced-colours block is emitted in both outputs
 - PASS: links are always underlined (WCAG 1.4.1)

@@ -3,7 +3,8 @@
     "primitives": "_Primitives (hidden)",
     "colour": "Colour",
     "scale": "_Scale (hidden)",
-    "foundations": "Foundations"
+    "foundations": "Foundations",
+    "nav_size": "Navigation Size"
   },
   "collections": {
     "scale": {
@@ -138,6 +139,42 @@
       "focus": {
         "ring-width": "border-width/medium",
         "ring-offset": "border-width/medium"
+      }
+    }
+  },
+  "nav_size": {
+    "collection": "Navigation Size",
+    "modes": [
+      "M",
+      "S",
+      "L",
+      "XL"
+    ],
+    "default_mode": "M",
+    "variables": {
+      "nav/item/height": {
+        "M": "size/control/md",
+        "S": "size/control/sm",
+        "L": "size/control/lg",
+        "XL": 56
+      },
+      "nav/item/padding-x": {
+        "M": "size/inset/sm",
+        "S": "size/inset/sm",
+        "L": "size/stack/md",
+        "XL": "size/inset/md"
+      },
+      "nav/item/gap": {
+        "M": "size/stack/sm",
+        "S": "size/stack/sm",
+        "L": "size/stack/md",
+        "XL": "size/stack/md"
+      },
+      "nav/item/icon-size": {
+        "M": "size/icon/md",
+        "S": "size/icon/sm",
+        "L": "size/icon/lg",
+        "XL": "size/icon/lg"
       }
     }
   },
