@@ -65,6 +65,8 @@ export { DsFooter } from './footer';
 export { DsSidebar } from './sidebar';
 export { DsAppHeader } from './app-header';
 export { DsTag } from './tag';
+export { DsCombobox } from './combobox';
+export { DsMultiselect } from './multiselect';
 export { DsSegment } from './segment';
 export { DsFormPanel } from './form-panel';
 export { DsTable } from './table';

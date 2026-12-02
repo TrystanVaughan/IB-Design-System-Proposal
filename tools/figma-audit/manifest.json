@@ -3691,5 +3691,204 @@
    "Selected": "Off",
    "State": "Disabled"
   }
+ },
+ {
+  "id": "forms-combobox--empty",
+  "component": "Combobox",
+  "node": "857:4448",
+  "story": "Empty",
+  "props": {
+   "Label": "Label",
+   "Help text": "Help text",
+   "Error message": "Error message",
+   "Show optional": false,
+   "Show label": true,
+   "Show help text": true,
+   "Value": "Empty",
+   "State": "Default",
+   "Size": "Default"
+  }
+ },
+ {
+  "id": "forms-combobox--filled",
+  "component": "Combobox",
+  "node": "857:4448",
+  "story": "Filled",
+  "props": {
+   "Label": "Label",
+   "Help text": "Help text",
+   "Error message": "Error message",
+   "Show optional": false,
+   "Show label": true,
+   "Show help text": true,
+   "Value": "Filled",
+   "State": "Default",
+   "Size": "Default"
+  }
+ },
+ {
+  "id": "forms-combobox--typing",
+  "component": "Combobox",
+  "node": "857:4448",
+  "story": "Typing",
+  "props": {
+   "Label": "Label",
+   "Help text": "Help text",
+   "Error message": "Error message",
+   "Show optional": false,
+   "Show label": true,
+   "Show help text": true,
+   "Value": "Typing",
+   "State": "Focus",
+   "Size": "Default"
+  }
+ },
+ {
+  "id": "forms-combobox--error",
+  "component": "Combobox",
+  "node": "857:4448",
+  "story": "Error",
+  "props": {
+   "Label": "Label",
+   "Help text": "Help text",
+   "Error message": "Error message",
+   "Show optional": false,
+   "Show label": true,
+   "Show help text": true,
+   "Value": "Filled",
+   "State": "Error",
+   "Size": "Default"
+  }
+ },
+ {
+  "id": "forms-combobox--disabled",
+  "component": "Combobox",
+  "node": "857:4448",
+  "story": "Disabled",
+  "props": {
+   "Label": "Label",
+   "Help text": "Help text",
+   "Error message": "Error message",
+   "Show optional": false,
+   "Show label": true,
+   "Show help text": true,
+   "Value": "Filled",
+   "State": "Disabled",
+   "Size": "Default"
+  }
+ },
+ {
+  "id": "forms-combobox--read-only",
+  "component": "Combobox",
+  "node": "857:4448",
+  "story": "Read only",
+  "props": {
+   "Label": "Label",
+   "Help text": "Help text",
+   "Error message": "Error message",
+   "Show optional": false,
+   "Show label": true,
+   "Show help text": true,
+   "Value": "Filled",
+   "State": "Read-only",
+   "Size": "Default"
+  }
+ },
+ {
+  "id": "forms-combobox--small",
+  "component": "Combobox",
+  "node": "857:4448",
+  "story": "Small",
+  "props": {
+   "Label": "Label",
+   "Help text": "Help text",
+   "Error message": "Error message",
+   "Show optional": false,
+   "Show label": true,
+   "Show help text": true,
+   "Value": "Filled",
+   "State": "Default",
+   "Size": "Small"
+  }
+ },
+ {
+  "id": "forms-multiselect--empty",
+  "component": "Multiselect",
+  "node": "857:4804",
+  "story": "Empty",
+  "props": {
+   "Label": "Label",
+   "Help text": "Help text",
+   "Error message": "Error message",
+   "Show optional": false,
+   "Show label": true,
+   "Show help text": true,
+   "Value": "Empty",
+   "State": "Default"
+  }
+ },
+ {
+  "id": "forms-multiselect--filled",
+  "component": "Multiselect",
+  "node": "857:4804",
+  "story": "Filled",
+  "props": {
+   "Label": "Label",
+   "Help text": "Help text",
+   "Error message": "Error message",
+   "Show optional": false,
+   "Show label": true,
+   "Show help text": true,
+   "Value": "Filled",
+   "State": "Default"
+  }
+ },
+ {
+  "id": "forms-multiselect--error",
+  "component": "Multiselect",
+  "node": "857:4804",
+  "story": "Error",
+  "props": {
+   "Label": "Label",
+   "Help text": "Help text",
+   "Error message": "Error message",
+   "Show optional": false,
+   "Show label": true,
+   "Show help text": true,
+   "Value": "Filled",
+   "State": "Error"
+  }
+ },
+ {
+  "id": "forms-multiselect--disabled",
+  "component": "Multiselect",
+  "node": "857:4804",
+  "story": "Disabled",
+  "props": {
+   "Label": "Label",
+   "Help text": "Help text",
+   "Error message": "Error message",
+   "Show optional": false,
+   "Show label": true,
+   "Show help text": true,
+   "Value": "Filled",
+   "State": "Disabled"
+  }
+ },
+ {
+  "id": "forms-multiselect--read-only",
+  "component": "Multiselect",
+  "node": "857:4804",
+  "story": "Read only",
+  "props": {
+   "Label": "Label",
+   "Help text": "Help text",
+   "Error message": "Error message",
+   "Show optional": false,
+   "Show label": true,
+   "Show help text": true,
+   "Value": "Filled",
+   "State": "Read-only"
+  }
  }
 ]

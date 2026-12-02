@@ -6113,6 +6113,201 @@
    "text_layers": []
   },
   {
+   "name": "Combobox",
+   "group": "Forms",
+   "figma_node": "857:4448",
+   "variants": 30,
+   "purpose": "A text field with a list of options. The person can type to narrow the list or open it and pick one, and the field shows the chosen option. Use Select when there are only a few options and typing would not help, and Multiselect when more than one can be chosen.",
+   "props": {
+    "Label": {
+     "type": "TEXT",
+     "default": "Label"
+    },
+    "Help text": {
+     "type": "TEXT",
+     "default": "Help text"
+    },
+    "Error message": {
+     "type": "TEXT",
+     "default": "Error message"
+    },
+    "Show optional": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Value": {
+     "type": "VARIANT",
+     "options": [
+      "Empty",
+      "Filled",
+      "Typing"
+     ],
+     "default": "Empty"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus",
+      "Error",
+      "Disabled",
+      "Read-only",
+      "Open"
+     ],
+     "default": "Default"
+    },
+    "Show label": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show help text": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Size": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Small"
+     ],
+     "default": "Default"
+    }
+   },
+   "sizes_px": {
+    "Default": 40,
+    "Small": 32
+   },
+   "tokens": [
+    "bg/default",
+    "bg/muted",
+    "border/disabled",
+    "border/focus",
+    "border/interactive",
+    "border/strong",
+    "feedback/error/border",
+    "text/error",
+    "bg/subtle",
+    "border/soft",
+    "radius/control",
+    "radius/surface",
+    "space/inset/md",
+    "space/stack/sm",
+    "space/stack/xs",
+    "text/default",
+    "text/disabled",
+    "text/subtle",
+    "border/focus",
+    "icon/default",
+    "icon/disabled",
+    "size/control/md",
+    "size/control/sm"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Caption",
+    "Label/Default"
+   ],
+   "tailwind": "h-control-md rounded-control border-interactive",
+   "kendo": "kendo-combobox (open list sits at z-popover; see kendo-bridge-layers.css)",
+   "a11y": "Role combobox with aria-autocomplete list, aria-expanded and aria-controls pointing at the Option list; arrow keys move through options, Enter chooses, Escape closes. Typing is shown with a caret and the focus ring. Otherwise as Text input.",
+   "text_layers": []
+  },
+  {
+   "name": "Multiselect",
+   "group": "Forms",
+   "figma_node": "857:4804",
+   "variants": 13,
+   "purpose": "A field for choosing more than one option from a list. Each chosen option shows as a removable Tag inside the field, and the tags wrap onto further lines so none are hidden. Use Select for one option, and Checkbox group when there are only a few options and all of them can be shown.",
+   "props": {
+    "Label": {
+     "type": "TEXT",
+     "default": "Label"
+    },
+    "Help text": {
+     "type": "TEXT",
+     "default": "Help text"
+    },
+    "Error message": {
+     "type": "TEXT",
+     "default": "Error message"
+    },
+    "Show optional": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Value": {
+     "type": "VARIANT",
+     "options": [
+      "Empty",
+      "Filled"
+     ],
+     "default": "Empty"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Focus",
+      "Error",
+      "Disabled",
+      "Read-only",
+      "Open"
+     ],
+     "default": "Default"
+    },
+    "Show label": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show help text": {
+     "type": "BOOLEAN",
+     "default": true
+    }
+   },
+   "sizes_px": {
+    "Default": 40
+   },
+   "tokens": [
+    "bg/default",
+    "bg/muted",
+    "border/disabled",
+    "border/focus",
+    "border/interactive",
+    "border/strong",
+    "feedback/error/border",
+    "text/error",
+    "bg/subtle",
+    "border/soft",
+    "radius/control",
+    "radius/surface",
+    "space/inset/md",
+    "space/stack/sm",
+    "space/stack/xs",
+    "text/default",
+    "text/disabled",
+    "text/subtle",
+    "action/disabled/bg",
+    "action/disabled/border",
+    "action/disabled/text",
+    "icon/default",
+    "icon/disabled",
+    "radius/pill",
+    "size/control/md",
+    "space/inset/xs"
+   ],
+   "text_styles": [
+    "Body/Default",
+    "Caption",
+    "Label/Default"
+   ],
+   "tailwind": "min-h-control-md rounded-control border-interactive",
+   "kendo": "kendo-multiselect (tags are kendo-chip; open list sits at z-popover)",
+   "a11y": "Role combobox on the field with the Option list as a listbox with aria-multiselectable. Each tag has a Remove button named Remove plus its label; after removing, move focus to the next tag or the field. Read-only tags have no Remove button.",
+   "text_layers": []
+  },
+  {
    "name": "Segment",
    "group": "Forms",
    "figma_node": "242:3364",

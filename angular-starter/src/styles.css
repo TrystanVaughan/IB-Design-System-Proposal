@@ -1475,4 +1475,27 @@ button.ds-tag:disabled { cursor: not-allowed; background: var(--color-action-dis
 .ds-tag__remove:active { background: var(--color-bg-selected); }
 .ds-tag__remove:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--color-border-focus); }
 .ds-tag__remove:disabled { cursor: not-allowed; background: transparent; color: var(--color-action-disabled-text); }
+/* Combobox and Multiselect (plain-markup visual specs; production uses kendo-combobox and kendo-multiselect) */
+.ds-combo { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: var(--spacing-stack-sm); width: 100%; height: var(--spacing-control-md); padding: 0 var(--spacing-inset-md); border: 1px solid var(--color-border-interactive); border-radius: var(--radius-sm); background: var(--color-bg-default); }
+.ds-combo.is-small { height: var(--spacing-control-sm); }
+.ds-combo.is-error, .ds-ms.is-error { border-width: 2px; border-color: var(--color-feedback-error-border); }
+.ds-combo.is-disabled, .ds-ms.is-disabled { background: var(--color-bg-muted); border-color: var(--color-border-disabled); }
+.ds-combo.is-readonly, .ds-ms.is-readonly { background: var(--color-bg-subtle); border-color: var(--color-border-soft); }
+.ds-combo__input, .ds-ms__input { min-width: 0; height: 24px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--color-text-default); font: 400 16px/24px var(--font-sans); }
+.ds-combo__input { flex: 1 1 auto; }
+.ds-combo__input::placeholder, .ds-ms__input::placeholder { color: var(--color-text-subtle); opacity: 1; }
+.ds-combo__input:disabled, .ds-ms__input:disabled { color: var(--color-text-disabled); }
+.ds-combo__input:disabled::placeholder, .ds-ms__input:disabled::placeholder { color: var(--color-text-disabled); }
+.ds-combo.is-typing .ds-combo__input { flex: 0 0 auto; field-sizing: content; }
+.ds-combo__caret { flex: none; width: 1px; height: 20px; margin-inline-start: -7px; background: var(--color-text-default); }
+.ds-combo__ring { position: absolute; inset: -5px; box-sizing: border-box; border: 2px solid var(--color-border-focus); border-radius: var(--radius-md); pointer-events: none; }
+.ds-combo__chev, .ds-ms__chev { flex: none; margin-inline-start: auto; color: var(--color-icon-default); }
+.ds-combo.is-disabled .ds-combo__chev, .ds-ms.is-disabled .ds-ms__chev { color: var(--color-icon-disabled); }
+.ds-combo:focus-within, .ds-ms:focus-within { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.ds-ms { --bw: 1px; box-sizing: border-box; display: flex; align-items: center; gap: var(--spacing-stack-sm); width: 100%; min-height: var(--spacing-control-md); padding: calc(4px - var(--bw)) calc(16px - var(--bw)) calc(4px - var(--bw)) calc(8px - var(--bw)); border: var(--bw) solid var(--color-border-interactive); border-radius: var(--radius-sm); background: var(--color-bg-default); }
+.ds-ms.is-error { --bw: 2px; }
+.ds-ms.is-empty { padding-inline-start: calc(16px - var(--bw)); }
+.ds-ms__values { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-stack-xs); }
+.ds-ms__input { flex: 1 1 16px; min-width: 16px; }
+.ds-tag--readonly { padding-inline-end: var(--spacing-inset-md); }
 /* ===== end sync-2026-12 ===== */
