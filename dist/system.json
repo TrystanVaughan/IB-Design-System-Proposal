@@ -4427,7 +4427,7 @@
    "group": "Layout",
    "figma_node": "115:656",
    "variants": 6,
-   "purpose": "The bar across the top of every page: the home mark and product name, then navigation and account actions. Educator is for public sites; Assessment is for the working tool; Programme is two tiers, a Utility bar above a main bar with the Home link, the Menu trigger, section tabs and an account button. In Programme the mark is a Home link (a solid circle in the programme accent) and the product name beside it is the Menu trigger: a bordered button with a menu icon that opens the programme Mega menu (Name opens menu; Show chevron adds a chevron; Name state has Default, Hover, Open and Focus. Open turns the menu icon into a close icon, the chevron up, and clears the current tab's underline so the menu does not look as if it sits under a tab). The tabs are plain links to catalogue pages. Menu button is the separate burger that opens the drawer below desktop.",
+   "purpose": "The bar across the top of every page: the home mark and product name, then navigation and account actions. Educator is for public sites; Assessment is for the working tool; Programme is two tiers, a Utility bar above a main bar with the Home link, the Menu trigger, section tabs and an account button. In Programme the mark is a Home link (a solid circle in the programme accent) and the product name beside it is the Menu trigger: a button with no outline and a menu icon that opens the programme Mega menu (Name opens menu; Show chevron adds a chevron; Name state has Default, Hover and Open, which are tinted, and Focus, which draws the focus ring. Open turns the menu icon into a close icon, the chevron up, and clears the current tab's underline so the menu does not look as if it sits under a tab). The tabs are plain links to catalogue pages. Menu button is the separate burger that opens the drawer below desktop. All three variants share one white surface and keep the mark on the 32px page margin, and the tab labels sit on the same baseline as the name.",
    "props": {
     "Variant": {
      "type": "VARIANT",
@@ -6082,7 +6082,7 @@
    "group": "Forms",
    "figma_node": "855:4439",
    "variants": 15,
-   "purpose": "A small control for filtering or for showing a chosen value. Filter switches on and off and shows a check when it is selected, so selection is never shown by colour alone. Removable shows a value the person has chosen, with a Remove button that clears it. Use Badge for a status or label that cannot change, and Checkbox or Switch for a setting in a form.",
+   "purpose": "A small control for filtering or for showing a chosen value. Filter switches on and off and shows a check when it is selected, so selection is never shown by colour alone. Removable shows a value the person has chosen, with a Remove button that clears it. Hover and Pressed step the fill one and two tints down the azure ramp, a selected tag also darkens its outline on Pressed, and Focus is a 2px ring on the whole tag in every form. Use Badge for a status or label that cannot change, and Checkbox or Switch for a setting in a form.",
    "props": {
     "Type": {
      "type": "VARIANT",
@@ -6127,9 +6127,7 @@
     "bg/action-faint",
     "bg/action-subtle",
     "bg/default",
-    "bg/hover",
     "bg/muted",
-    "bg/selected",
     "border/action-soft",
     "border/focus",
     "border/interactive",

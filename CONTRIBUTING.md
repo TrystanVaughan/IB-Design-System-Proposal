@@ -2,6 +2,8 @@
 
 How to add to the system without breaking it. Everything is built from two hand-edited sources, `scripts/build.py` (colour) and `scripts/build_foundations.py` (everything else). Figma follows them; it is never the source of truth for a value.
 
+Requests start as a GitHub issue (see `docs/GOVERNANCE.md`); this page is for building a request that has been accepted, or a fix you are making yourself.
+
 ## Before you start
 
 1. **Look first.** Search the Figma components page, `REFERENCE.md` and `dist/system.json`. If something close exists, extend it (a variant, a property) rather than add a sibling.

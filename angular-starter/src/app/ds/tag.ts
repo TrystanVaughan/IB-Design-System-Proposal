@@ -7,12 +7,12 @@ import { IconComponent } from '../icon';
 
 let uidCount = 0;
 
-/** A small control for filtering or for showing a chosen value. Filter switches on and off and shows a check when it is selected, so selection is never shown by colour alone. Removable shows a value the person has chosen, with a Remove button that clears it. Use Badge for a status or label that cannot change, and Checkbox or Switch for a setting in a form. */
+/** A small control for filtering or for showing a chosen value. Filter switches on and off and shows a check when it is selected, so selection is never shown by colour alone. Removable shows a value the person has chosen, with a Remove button that clears it. Hover and Pressed step the fill one and two tints down the azure ramp, a selected tag also darkens its outline on Pressed, and Focus is a 2px ring on the whole tag in every form. Use Badge for a status or label that cannot change, and Checkbox or Switch for a setting in a form. */
 @Component({
   selector: 'ds-tag',
   imports: [NgIf, IconComponent],
   host: { style: 'display: contents' },
-  template: "<button *ngIf=\"type === 'Filter'\" type=\"button\" class=\"ds-tag\" [class.is-on]=\"on\" [attr.aria-pressed]=\"on\" [disabled]=\"disabled\"><ds-icon *ngIf=\"on\" name=\"check\" size=\"sm\" />{{ label }}</button><span *ngIf=\"type === 'Removable'\" class=\"ds-tag ds-tag--removable\" [class.is-disabled]=\"disabled\">{{ label }}<button type=\"button\" class=\"ds-tag__remove\" [attr.aria-label]=\"'Remove ' + label\" [disabled]=\"disabled\"><ds-icon name=\"x\" size=\"sm\" /></button></span>",
+  template: "<button *ngIf=\"type === 'Filter'\" type=\"button\" class=\"ds-tag\" [class.is-on]=\"on\" [class.is-hover]=\"hover\" [class.is-pressed]=\"pressed\" [class.is-focus]=\"focus\" [attr.aria-pressed]=\"on\" [disabled]=\"disabled\"><ds-icon *ngIf=\"on\" name=\"check\" size=\"sm\" />{{ label }}</button><span *ngIf=\"type === 'Removable'\" class=\"ds-tag ds-tag--removable\" [class.is-disabled]=\"disabled\" [class.is-hover]=\"hover\" [class.is-pressed]=\"pressed\" [class.is-focus]=\"focus\">{{ label }}<button type=\"button\" class=\"ds-tag__remove\" [attr.aria-label]=\"'Remove ' + label\" [disabled]=\"disabled\"><ds-icon name=\"x\" size=\"sm\" /></button></span>",
 })
 export class DsTag {
   /** Figma property "Type". */
@@ -20,7 +20,7 @@ export class DsTag {
   /** Figma property "Selected". */
   @Input() selected: "Off" | "On" = "Off";
   /** Figma property "State". */
-  @Input() state: "Default" | "Disabled" = "Default";
+  @Input() state: "Default" | "Hover" | "Pressed" | "Focus" | "Disabled" = "Default";
   /** Figma property "Label". */
   @Input() label: string = "Label";
   protected readonly uid = 'ds' + ++uidCount;
@@ -30,4 +30,7 @@ export class DsTag {
   }
   protected get on() { const a = this.a; return a.Selected === 'On'; }
   protected get disabled() { const a = this.a; return a.State === 'Disabled'; }
+  protected get hover() { const a = this.a; return a.State === 'Hover'; }
+  protected get pressed() { const a = this.a; return a.State === 'Pressed'; }
+  protected get focus() { const a = this.a; return a.State === 'Focus'; }
 }

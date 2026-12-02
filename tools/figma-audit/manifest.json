@@ -4140,5 +4140,104 @@
    "Show footer": false,
    "Body": "Slot: the popover content"
   }
+ },
+ {
+  "id": "forms-tag--filter-hover",
+  "component": "Tag",
+  "node": "855:4439",
+  "story": "Filter hover",
+  "props": {
+   "Type": "Filter",
+   "Selected": "Off",
+   "State": "Hover"
+  }
+ },
+ {
+  "id": "forms-tag--filter-pressed",
+  "component": "Tag",
+  "node": "855:4439",
+  "story": "Filter pressed",
+  "props": {
+   "Type": "Filter",
+   "Selected": "Off",
+   "State": "Pressed"
+  }
+ },
+ {
+  "id": "forms-tag--filter-focus",
+  "component": "Tag",
+  "node": "855:4439",
+  "story": "Filter focus",
+  "props": {
+   "Type": "Filter",
+   "Selected": "Off",
+   "State": "Focus"
+  }
+ },
+ {
+  "id": "forms-tag--filter-selected-hover",
+  "component": "Tag",
+  "node": "855:4439",
+  "story": "Filter selected hover",
+  "props": {
+   "Type": "Filter",
+   "Selected": "On",
+   "State": "Hover"
+  }
+ },
+ {
+  "id": "forms-tag--filter-selected-pressed",
+  "component": "Tag",
+  "node": "855:4439",
+  "story": "Filter selected pressed",
+  "props": {
+   "Type": "Filter",
+   "Selected": "On",
+   "State": "Pressed"
+  }
+ },
+ {
+  "id": "forms-tag--filter-selected-focus",
+  "component": "Tag",
+  "node": "855:4439",
+  "story": "Filter selected focus",
+  "props": {
+   "Type": "Filter",
+   "Selected": "On",
+   "State": "Focus"
+  }
+ },
+ {
+  "id": "forms-tag--removable-hover",
+  "component": "Tag",
+  "node": "855:4439",
+  "story": "Removable hover",
+  "props": {
+   "Type": "Removable",
+   "Selected": "Off",
+   "State": "Hover"
+  }
+ },
+ {
+  "id": "forms-tag--removable-pressed",
+  "component": "Tag",
+  "node": "855:4439",
+  "story": "Removable pressed",
+  "props": {
+   "Type": "Removable",
+   "Selected": "Off",
+   "State": "Pressed"
+  }
+ },
+ {
+  "id": "forms-tag--removable-focus",
+  "component": "Tag",
+  "node": "855:4439",
+  "story": "Removable focus",
+  "props": {
+   "Type": "Removable",
+   "Selected": "Off",
+   "State": "Focus"
+  }
  }
 ]

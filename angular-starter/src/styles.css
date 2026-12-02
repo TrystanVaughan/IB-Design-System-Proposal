@@ -1073,7 +1073,6 @@ kendo-buttongroup.ds-seg.k-button-group > button.k-button { width: auto; min-wid
 .ds-ah__util nav { display: flex; gap: 24px; }
 .ds-ah__util a { color: inherit; text-decoration: none; font: 400 14px/20px var(--font-sans); }
 .ds-ah { box-sizing: border-box; width: 100%; height: 64px; display: flex; align-items: center; gap: 16px; padding: 0 32px; border-bottom: 1px solid var(--color-border-default); background: var(--color-bg-default); color: var(--color-text-default); }
-.ds-ah.is-assessment { background: var(--color-bg-subtle); }
 .ds-ah.is-programme { gap: 0; padding-inline-end: 22px; }
 .ds-ah.is-programme > .ds-ah__mark { margin-inline-end: 12px; }
 .ds-ah__mark { width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--color-brand-bg-strong); flex: none; }
@@ -1087,7 +1086,8 @@ kendo-buttongroup.ds-seg.k-button-group > button.k-button { width: auto; min-wid
 .ds-ah.is-assessment ds-icon { color: var(--color-icon-default); }
 .ds-ah__tabs { display: flex; align-self: stretch; min-width: 0; overflow: hidden; }
 .ds-ah__name + .ds-ah__tabs { margin-inline-start: 24px; }
-.ds-ah__tab { box-sizing: border-box; display: block; padding: 20px 16px 0; border-bottom: 1px solid var(--color-border-subtle); color: var(--color-text-subtle); text-decoration: none; white-space: nowrap; font: 600 14px/20px var(--font-sans); }
+/* Tab labels sit 1px short of a 24px inset so their baseline matches the 18px product name beside them. */
+.ds-ah__tab { box-sizing: border-box; display: block; padding: calc(var(--spacing-inset-lg) - 1px) 16px 0; border-bottom: 1px solid var(--color-border-subtle); color: var(--color-text-subtle); text-decoration: none; white-space: nowrap; font: 600 14px/20px var(--font-sans); }
 .ds-ah__tab.is-current { border-bottom: 4px solid var(--color-action-primary-bg); color: var(--color-text-default); }
 .ds-ah__acct ds-icon { color: var(--color-icon-default); }
 
@@ -1418,17 +1418,19 @@ button.ds-acc__action { width: 100%; box-sizing: border-box; }
 .ds-ah__home:hover { background: var(--color-bg-action-faint); }
 .ds-ah__home:active { background: var(--color-bg-action-subtle); }
 .ds-ah__home:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }
-.ds-ah.is-programme { gap: 16px; padding-inline: 24px 22px; }
+.ds-ah.is-programme { gap: 0; padding-inline: 22px; }
+@media (min-width: 1195px) { .ds-fluid .ds-ah.is-programme { padding-inline: calc((100% - 1194px) / 2 + 22px); } }
+@media (max-width: 767px) { .ds-fluid .ds-ah.is-programme { padding-inline: 6px; } }
 .ds-ah.is-programme > .ds-ah__home + .ds-ah__name { margin-inline-start: 0; }
 /* Menu trigger: the programme name as a bordered button (Figma: Menu trigger). */
-.ds-ah__trigger { box-sizing: border-box; display: flex; align-items: center; gap: 8px; height: 40px; padding: 4px 16px; border: 1px solid var(--color-border-interactive); border-radius: var(--radius-control); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.ds-ah__trigger { box-sizing: border-box; display: flex; align-items: center; gap: 8px; height: 40px; padding: 4px 8px; border: 0; border-radius: var(--radius-control); background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .ds-ah__trigger ds-icon { color: var(--color-icon-default); }
 .ds-ah__trigger--static { cursor: default; }
 .ds-ah__trigger--static:hover { background: transparent; }
 .ds-ah__trigger:hover { background: var(--color-bg-action-faint); }
-.ds-ah__trigger.is-open { background: var(--color-bg-action-faint); border-color: var(--color-border-selected); }
-.ds-ah__trigger:focus-visible { outline: 0; border-color: var(--color-border-focus); box-shadow: inset 0 0 0 1px var(--color-border-focus); }
-.ds-ah__trigger + .ds-ah__tabs { margin-inline-start: 0; }
+.ds-ah__trigger.is-open { background: var(--color-bg-action-subtle); }
+.ds-ah__trigger:focus-visible { outline: 0; box-shadow: inset 0 0 0 2px var(--color-border-focus); }
+.ds-ah__trigger + .ds-ah__tabs { margin-inline-start: 8px; }
 /* Nav item Compact and Category (Figma: Nav item, Style Compact and Category; rows of Catalogue nav). */
 .ds-nav-item--compact, .ds-nav-item--category { box-sizing: border-box; width: 100%; border-bottom: 0; border-radius: var(--radius-control); }
 .ds-nav-item--compact { height: 32px; font: 400 14px/20px var(--font-sans); }
@@ -1461,20 +1463,26 @@ button.ds-acc__action { width: 100%; box-sizing: border-box; }
 /* Tag: Filter (toggle button) and Removable (value with a Remove button) */
 .ds-tag { box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--spacing-stack-sm); height: var(--spacing-control-sm); padding: 0 var(--spacing-inset-md); border: 1px solid var(--color-border-interactive); border-radius: var(--radius-full); background: var(--color-bg-default); color: var(--color-text-default); font: var(--type-label-weight) var(--type-label-size)/var(--type-label-leading) var(--type-label-family); letter-spacing: var(--type-label-tracking); white-space: nowrap; }
 button.ds-tag { cursor: pointer; }
-button.ds-tag:hover { background: var(--color-bg-action-faint); }
-button.ds-tag:active { background: var(--color-bg-selected); }
-button.ds-tag.is-on { background: var(--color-bg-action-subtle); border-color: var(--color-border-action-soft); color: var(--color-text-link); }
-button.ds-tag.is-on:hover { border-color: var(--color-border-interactive); }
-button.ds-tag.is-on:active { background: var(--color-bg-selected); }
-button.ds-tag:focus-visible { outline: none; border-color: var(--color-border-focus); box-shadow: inset 0 0 0 1px var(--color-border-focus); }
+/* One state model for every tag. Fill steps down the azure ramp (Hover one step, Pressed two); the outline never changes between Default, Hover and Pressed, except that a selected tag darkens its outline on Pressed. Focus is a 2px ring on the whole tag. */
+button.ds-tag:hover, button.ds-tag.is-hover { background: var(--color-bg-action-faint); }
+button.ds-tag:active, button.ds-tag.is-pressed { background: var(--color-bg-action-subtle); }
+button.ds-tag.is-on { background: var(--color-bg-action-faint); border-color: var(--color-border-action-soft); color: var(--color-text-link); }
+button.ds-tag.is-on:hover, button.ds-tag.is-on.is-hover { background: var(--color-bg-action-subtle); }
+button.ds-tag.is-on:active, button.ds-tag.is-on.is-pressed { background: var(--color-bg-action-subtle); border-color: var(--color-border-interactive); }
+/* Focus is a real 2px border; the padding gives back the extra pixel so nothing inside the tag moves. */
+button.ds-tag:focus-visible, button.ds-tag.is-focus { outline: none; border-width: 2px; border-color: var(--color-border-focus); padding-inline: calc(var(--spacing-inset-md) - 1px); }
 button.ds-tag:disabled { cursor: not-allowed; background: var(--color-action-disabled-bg); border-color: var(--color-action-disabled-border); color: var(--color-action-disabled-text); box-shadow: none; }
 .ds-tag ds-icon { color: currentColor; }
 .ds-tag--removable { gap: var(--spacing-stack-xs); padding-inline-end: var(--spacing-inset-xs); border-color: var(--color-border-soft); background: var(--color-bg-muted); }
 .ds-tag--removable.is-disabled { background: var(--color-action-disabled-bg); border-color: var(--color-action-disabled-border); color: var(--color-action-disabled-text); }
 .ds-tag__remove { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--color-icon-default); cursor: pointer; }
-.ds-tag__remove:hover { background: var(--color-bg-hover); }
-.ds-tag__remove:active { background: var(--color-bg-selected); }
-.ds-tag__remove:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--color-border-focus); }
+/* The Remove button's hit area is the whole tag (::after), and Hover and Pressed show on the whole tag, never on the circle alone. */
+.ds-tag--removable { position: relative; }
+.ds-tag__remove::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-full); }
+.ds-tag--removable:has(.ds-tag__remove:hover:not(:disabled)), .ds-tag--removable.is-hover { background: var(--color-bg-action-subtle); }
+.ds-tag--removable:has(.ds-tag__remove:active:not(:disabled)), .ds-tag--removable.is-pressed { background: var(--color-bg-action-subtle); border-color: var(--color-border-interactive); }
+.ds-tag__remove:focus-visible { outline: none; }
+.ds-tag--removable:has(.ds-tag__remove:focus-visible), .ds-tag--removable.is-focus { border-width: 2px; border-color: var(--color-border-focus); padding-inline-start: calc(var(--spacing-inset-md) - 1px); padding-inline-end: calc(var(--spacing-inset-xs) - 1px); }
 .ds-tag__remove:disabled { cursor: not-allowed; background: transparent; color: var(--color-action-disabled-text); }
 /* Combobox and Multiselect (plain-markup visual specs; production uses kendo-combobox and kendo-multiselect) */
 .ds-combo { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: var(--spacing-stack-sm); width: 100%; height: var(--spacing-control-md); padding: 0 var(--spacing-inset-md); border: 1px solid var(--color-border-interactive); border-radius: var(--radius-sm); background: var(--color-bg-default); }

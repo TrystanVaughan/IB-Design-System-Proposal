@@ -9,9 +9,9 @@ const meta: Meta<DsTag> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=855-4439' },
-    docs: { description: { component: "A small control for filtering or for showing a chosen value. Filter switches on and off and shows a check when it is selected, so selection is never shown by colour alone. Removable shows a value the person has chosen, with a Remove button that clears it. Use Badge for a status or label that cannot change, and Checkbox or Switch for a setting in a form. Accessibility: Filter is a toggle button with aria-pressed; the selected state shows a check and a tint, not colour alone. Removable: the Remove button is a real button named Remove plus the label, with a 24 x 24px target; after removing, move focus to the next tag or to the control that owns the list. Focus ring is border/focus, 2px. Selected is Off for Removable. Tailwind: h-control-sm rounded-pill border px-inset-md. Kendo: kendo-chip (selectable, removable)." } },
+    docs: { description: { component: "A small control for filtering or for showing a chosen value. Filter switches on and off and shows a check when it is selected, so selection is never shown by colour alone. Removable shows a value the person has chosen, with a Remove button that clears it. Hover and Pressed step the fill one and two tints down the azure ramp, a selected tag also darkens its outline on Pressed, and Focus is a 2px ring on the whole tag in every form. Use Badge for a status or label that cannot change, and Checkbox or Switch for a setting in a form. Accessibility: Filter is a toggle button with aria-pressed; the selected state shows a check and a tint, not colour alone. Removable: the Remove button is a real button named Remove plus the label, with a 24 x 24px target; after removing, move focus to the next tag or to the control that owns the list. Focus ring is border/focus, 2px. Selected is Off for Removable. Tailwind: h-control-sm rounded-pill border px-inset-md. Kendo: kendo-chip (selectable, removable)." } },
   },
-  argTypes: { type: { control: 'inline-radio', options: ["Filter", "Removable"] }, selected: { control: 'inline-radio', options: ["Off", "On"] }, state: { control: 'inline-radio', options: ["Default", "Disabled"] }, label: { control: 'text' } },
+  argTypes: { type: { control: 'inline-radio', options: ["Filter", "Removable"] }, selected: { control: 'inline-radio', options: ["Off", "On"] }, state: { control: 'inline-radio', options: ["Default", "Hover", "Pressed", "Focus", "Disabled"] }, label: { control: 'text' } },
   args: { type: "Filter", selected: "Off", state: "Default", label: "Label" },
 };
 export default meta;
@@ -23,3 +23,12 @@ export const FilterDisabled: Story = { name: "Filter disabled", args: {"state": 
 export const FilterSelectedDisabled: Story = { name: "Filter selected disabled", args: {"selected": "On", "state": "Disabled"} };
 export const Removable: Story = { name: "Removable", args: {"type": "Removable"} };
 export const RemovableDisabled: Story = { name: "Removable disabled", args: {"type": "Removable", "state": "Disabled"} };
+export const FilterHover: Story = { name: "Filter hover", args: {"state": "Hover"} };
+export const FilterPressed: Story = { name: "Filter pressed", args: {"state": "Pressed"} };
+export const FilterFocus: Story = { name: "Filter focus", args: {"state": "Focus"} };
+export const FilterSelectedHover: Story = { name: "Filter selected hover", args: {"selected": "On", "state": "Hover"} };
+export const FilterSelectedPressed: Story = { name: "Filter selected pressed", args: {"selected": "On", "state": "Pressed"} };
+export const FilterSelectedFocus: Story = { name: "Filter selected focus", args: {"selected": "On", "state": "Focus"} };
+export const RemovableHover: Story = { name: "Removable hover", args: {"type": "Removable", "state": "Hover"} };
+export const RemovablePressed: Story = { name: "Removable pressed", args: {"type": "Removable", "state": "Pressed"} };
+export const RemovableFocus: Story = { name: "Removable focus", args: {"type": "Removable", "state": "Focus"} };

@@ -1,0 +1,22 @@
+name: Bug or mismatch
+description: Figma, code and Storybook disagree, or something fails an accessibility check.
+title: "Bug: "
+labels: ["bug", "status: proposed"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Component and story
+      description: For example Tag, Filter selected.
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected, and where that is specified
+      description: A Figma link, REFERENCE.md section or WCAG criterion.
+    validations: { required: true }
+  - type: textarea
+    id: actual
+    attributes:
+      label: What you see, with steps, browser and theme
+    validations: { required: true }

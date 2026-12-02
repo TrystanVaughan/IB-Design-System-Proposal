@@ -1,0 +1,13 @@
+# Create these labels once (gh label create, or a label-sync action).
+- {name: "request: new", color: "0E8A16", description: "New component, pattern or icon"}
+- {name: "request: change", color: "1D76DB", description: "Change to an existing component or token"}
+- {name: "bug", color: "D93F0B", description: "Figma, code or accessibility mismatch"}
+- {name: "status: proposed", color: "C5DEF5", description: "Submitted, not yet triaged"}
+- {name: "status: needs info", color: "FBCA04", description: "Waiting on the requester"}
+- {name: "status: accepted", color: "BFD4F2", description: "Triaged and wanted, not started"}
+- {name: "status: in design", color: "5319E7", description: "Being designed in Figma"}
+- {name: "status: in build", color: "0052CC", description: "Being built in code"}
+- {name: "status: in review", color: "E99695", description: "Accessibility and fidelity review"}
+- {name: "status: released", color: "0E8A16", description: "Shipped in a tagged version"}
+- {name: "status: declined", color: "EDEDED", description: "Not doing, with the reason recorded"}
+- {name: "breaking", color: "B60205", description: "Needs a major version"}

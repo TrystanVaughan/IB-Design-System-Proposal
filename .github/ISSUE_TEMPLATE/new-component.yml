@@ -1,0 +1,54 @@
+name: New component request
+description: Ask for a component, pattern or icon the system does not have.
+title: "New component: "
+labels: ["request: new", "status: proposed"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the Figma Components page, `docs/REFERENCE.md` and `dist/system.json` first. If something close exists, ask for a change instead.
+  - type: textarea
+    id: need
+    attributes:
+      label: The need, in one sentence
+      description: Who needs this, on which screen, and what the system cannot do today. Describe the need, not the look.
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Where it is used or needed
+      description: Links to screens, designs, user research, or live pages. At least two places makes it a component; one makes it a variant.
+    validations: { required: true }
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried with existing components
+      description: Which components you looked at and why they do not fit.
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of thing is it?
+      options: [Component, Pattern (arrangement of components), Icon, Not sure]
+    validations: { required: true }
+  - type: dropdown
+    id: products
+    attributes:
+      label: Products affected
+      multiple: true
+      options: [Assessment, Educator, Programme sites, Marketplace, Other]
+  - type: input
+    id: needed-by
+    attributes:
+      label: Needed by
+      description: A date or release, and what happens if it is missed. Leave empty if there is no deadline.
+  - type: textarea
+    id: a11y
+    attributes:
+      label: Accessibility or language considerations
+      description: Keyboard use, screen reader behaviour, right-to-left, scripts, long labels, anything you already know.
+  - type: input
+    id: figma
+    attributes:
+      label: Figma link
+      description: Optional sketch or exploration.

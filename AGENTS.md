@@ -1,4 +1,4 @@
-# AGENTS.md: working in the IB Design System Proposal
+# AGENTS.md: working in the IB Design System
 
 For AI agents (and people) changing or using this repo. Figma is the source of truth. Everything else is generated from it or checked against it. A change is finished only when Figma, `dist/system.json`, Storybook and the Angular starter agree 1:1.
 

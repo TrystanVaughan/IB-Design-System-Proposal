@@ -5,11 +5,11 @@ import figma from 'figma'
 const instance = figma.selectedInstance
 const type = instance.getEnum("Type", { "Filter": "Filter", "Removable": "Removable" })
 const selected = instance.getEnum("Selected", { "Off": "Off", "On": "On" })
-const state = instance.getEnum("State", { "Default": "Default", "Hover": "", "Pressed": "", "Focus": "", "Disabled": "Disabled" })
+const state = instance.getEnum("State", { "Default": "Default", "Hover": "Hover", "Pressed": "Pressed", "Focus": "Focus", "Disabled": "Disabled" })
 const label = instance.getString("Label")
 
 export default {
-  example: figma.code`<ds-tag type="${type}" selected="${selected}" ${state ? 'state="' + state + '"' : ''} label="${label}" />`,
+  example: figma.code`<ds-tag type="${type}" selected="${selected}" state="${state}" label="${label}" />`,
   imports: ["import { DsTag } from './ds/tag'"],
   id: "tag",
   metadata: { nestable: true },

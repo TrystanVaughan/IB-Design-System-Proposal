@@ -1,0 +1,37 @@
+name: Change to an existing component or token
+description: A new state, size or option; a different value; or a behaviour that is wrong.
+title: "Change: "
+labels: ["request: change", "status: proposed"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Component, token or page
+      description: For example Tag, `bg/action-subtle`, App header.
+    validations: { required: true }
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type of change
+      options: [New variant or property, Different value or look, Behaviour or accessibility fix, Documentation, Removal or deprecation]
+    validations: { required: true }
+  - type: textarea
+    id: current
+    attributes:
+      label: What happens today
+    validations: { required: true }
+  - type: textarea
+    id: wanted
+    attributes:
+      label: What should happen instead, and why
+    validations: { required: true }
+  - type: dropdown
+    id: breaking
+    attributes:
+      label: Would this change what existing users see?
+      options: ["No, it adds something", "Yes, a value or look changes", "Yes, something is removed or renamed", "Not sure"]
+    validations: { required: true }
+  - type: input
+    id: figma
+    attributes:
+      label: Figma link
