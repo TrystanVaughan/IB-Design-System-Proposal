@@ -3992,5 +3992,153 @@
    "Orientation": "Vertical",
    "Strength": "Soft"
   }
+ },
+ {
+  "id": "feedback-toast--info",
+  "component": "Toast",
+  "node": "867:4548",
+  "story": "Info",
+  "props": {
+   "Variant": "Info",
+   "Message": "Your changes have been recorded and will be visible to your team.",
+   "Dismissible": true,
+   "Action": false
+  }
+ },
+ {
+  "id": "feedback-toast--success",
+  "component": "Toast",
+  "node": "867:4548",
+  "story": "Success",
+  "props": {
+   "Variant": "Success",
+   "Message": "Your changes have been recorded and will be visible to your team.",
+   "Dismissible": true,
+   "Action": false
+  }
+ },
+ {
+  "id": "feedback-toast--warning",
+  "component": "Toast",
+  "node": "867:4548",
+  "story": "Warning",
+  "props": {
+   "Variant": "Warning",
+   "Message": "Your changes have been recorded and will be visible to your team.",
+   "Dismissible": true,
+   "Action": false
+  }
+ },
+ {
+  "id": "feedback-toast--error",
+  "component": "Toast",
+  "node": "867:4548",
+  "story": "Error",
+  "props": {
+   "Variant": "Error",
+   "Message": "Your changes have been recorded and will be visible to your team.",
+   "Dismissible": true,
+   "Action": false
+  }
+ },
+ {
+  "id": "feedback-toast--withaction",
+  "component": "Toast",
+  "node": "867:4548",
+  "story": "WithAction",
+  "props": {
+   "Variant": "Info",
+   "Message": "Your changes have been recorded and will be visible to your team.",
+   "Dismissible": true,
+   "Action": true
+  }
+ },
+ {
+  "id": "overlays-drawer--right",
+  "component": "Drawer",
+  "node": "867:4650",
+  "story": "Right",
+  "props": {
+   "Side": "Right",
+   "Size": "SM",
+   "Title": "Edit your details",
+   "Show footer": true,
+   "Body": "Slot: the drawer content"
+  }
+ },
+ {
+  "id": "overlays-drawer--right-wide",
+  "component": "Drawer",
+  "node": "867:4650",
+  "story": "Right wide",
+  "props": {
+   "Side": "Right",
+   "Size": "MD",
+   "Title": "Edit your details",
+   "Show footer": true,
+   "Body": "Slot: the drawer content"
+  }
+ },
+ {
+  "id": "overlays-drawer--left",
+  "component": "Drawer",
+  "node": "867:4650",
+  "story": "Left",
+  "props": {
+   "Side": "Left",
+   "Size": "SM",
+   "Title": "Edit your details",
+   "Show footer": true,
+   "Body": "Slot: the drawer content"
+  }
+ },
+ {
+  "id": "overlays-drawer--nofooter",
+  "component": "Drawer",
+  "node": "867:4650",
+  "story": "NoFooter",
+  "props": {
+   "Side": "Right",
+   "Size": "SM",
+   "Title": "Edit your details",
+   "Show footer": false,
+   "Body": "Slot: the drawer content"
+  }
+ },
+ {
+  "id": "overlays-popover--sm",
+  "component": "Popover",
+  "node": "867:4814",
+  "story": "SM",
+  "props": {
+   "Size": "SM",
+   "Title": "Edit your details",
+   "Show footer": true,
+   "Body": "Slot: the popover content"
+  }
+ },
+ {
+  "id": "overlays-popover--md",
+  "component": "Popover",
+  "node": "867:4814",
+  "story": "MD",
+  "props": {
+   "Size": "MD",
+   "Title": "Edit your details",
+   "Show footer": true,
+   "Body": "Slot: the popover content"
+  }
+ },
+ {
+  "id": "overlays-popover--nofooter",
+  "component": "Popover",
+  "node": "867:4814",
+  "story": "NoFooter",
+  "props": {
+   "Size": "SM",
+   "Title": "Edit your details",
+   "Show footer": false,
+   "Body": "Slot: the popover content"
+  }
  }
 ]

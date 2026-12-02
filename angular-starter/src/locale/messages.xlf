@@ -44,6 +44,9 @@
       <trans-unit id="ds.dialog.close" datatype="html">
         <source>Close</source>
       </trans-unit>
+      <trans-unit id="ds.drawer.close" datatype="html">
+        <source>Close</source>
+      </trans-unit>
       <trans-unit id="ds.external-content.embedded-activity-placeholder" datatype="html">
         <source>Embedded activity placeholder</source>
       </trans-unit>
@@ -110,6 +113,9 @@
       <trans-unit id="ds.pagination.previous-page" datatype="html">
         <source>Previous page</source>
       </trans-unit>
+      <trans-unit id="ds.popover.close" datatype="html">
+        <source>Close</source>
+      </trans-unit>
       <trans-unit id="ds.search-field.search" datatype="html">
         <source>Search</source>
       </trans-unit>
@@ -133,6 +139,9 @@
       </trans-unit>
       <trans-unit id="ds.table-of-contents.table-of-contents" datatype="html">
         <source>Table of contents</source>
+      </trans-unit>
+      <trans-unit id="ds.toast.close" datatype="html">
+        <source>Close</source>
       </trans-unit>
       <trans-unit id="ds.toolbar.table-actions" datatype="html">
         <source>Table actions</source>

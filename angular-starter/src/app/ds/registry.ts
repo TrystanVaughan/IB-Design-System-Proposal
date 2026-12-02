@@ -70,6 +70,9 @@ import { DsCombobox } from './combobox';
 import { DsMultiselect } from './multiselect';
 import { DsAvatar } from './avatar';
 import { DsDivider } from './divider';
+import { DsToast } from './toast';
+import { DsDrawer } from './drawer';
+import { DsPopover } from './popover';
 import { DsSegment } from './segment';
 import { DsFormPanel } from './form-panel';
 import { DsTable } from './table';
@@ -168,6 +171,9 @@ export const DS_COMPONENTS: Record<string, DsEntry> = {
   "Multiselect": { type: DsMultiselect, inputs: {"Label": "label", "Help text": "helpText", "Error message": "errorMessage", "Show optional": "showOptional", "Value": "value", "State": "state"} },
   "Avatar": { type: DsAvatar, inputs: {"Initials": "initials", "Type": "type", "Size": "size", "Tone": "tone"} },
   "Divider": { type: DsDivider, inputs: {"Orientation": "orientation", "Strength": "strength"} },
+  "Toast": { type: DsToast, inputs: {"Variant": "variant", "Message": "message", "Dismissible": "dismissible", "Action": "action"} },
+  "Drawer": { type: DsDrawer, inputs: {"Body": "body", "Title": "title", "Show footer": "showFooter", "Side": "side", "Size": "size"} },
+  "Popover": { type: DsPopover, inputs: {"Body": "body", "Title": "title", "Show footer": "showFooter", "Size": "size"} },
   "Segment": { type: DsSegment, inputs: {"Selected": "selected", "State": "state", "Label": "label"} },
   "Form panel": { type: DsFormPanel, inputs: {"Title": "title"} },
   "Table": { type: DsTable, inputs: {"State": "state"} },

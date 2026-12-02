@@ -85,7 +85,7 @@ Learn the pattern once. The Figma name uses slashes, the CSS name uses dashes, a
 | 05 Space, size and shape | Space, size, radius, border, focus ring and elevation. |
 | 06 Motion, layers and layout | Durations, easing, z-index, breakpoints and reading measure. |
 | 07 Icons | The curated Lucide icon set, sizes, colour and how to add one. |
-| 08 Components | The 93 components, their states and rules. |
+| 08 Components | The 96 components, their states and rules. |
 | 09 Patterns | Forms, data tables, messages and states, and dialogs built from components. |
 | 10 Examples | Whole screens for both products in Light and Dark. |
 | 11 Using the system | Tailwind, icons, Kendo, Make and AI agents, and how to change the system. |
@@ -506,7 +506,7 @@ Lucide icons on a 24px grid. A curated set of 81 is built as components named Ic
 
 # 08 · Components
 
-A core set of 93 components in eight groups: Actions, Forms, Navigation, Content, Data display, Feedback, Overlays and Layout. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.
+A core set of 96 components in eight groups: Actions, Forms, Navigation, Content, Data display, Feedback, Overlays and Layout. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.
 
 ## The set
 
@@ -627,7 +627,7 @@ import { LucideAngularModule, Search } from 'lucide-angular';
 
 ## Figma Make and AI agents
 
-- docs/REFERENCE.md and dist/system.json describe every token and all 93 components (properties, tokens, Kendo and Tailwind equivalents, accessibility) with its Figma, CSS and Tailwind name, value and usage. Give these to an agent instead of screenshots.
+- docs/REFERENCE.md and dist/system.json describe every token and all 96 components (properties, tokens, Kendo and Tailwind equivalents, accessibility) with its Figma, CSS and Tailwind name, value and usage. Give these to an agent instead of screenshots.
 - Make generates React; production is Angular and Kendo. Treat generated code as a design sketch and bring tokens, not components, across.
 - An agent should obey the ten rules on the first page: semantic tokens only, pairings as listed, no hex values.
 
@@ -728,6 +728,9 @@ GENERATED from scripts/components_manifest.py and checked against the token data
 | Multiselect | Forms | Label (text); Help text (text); Error message (text); Show optional (boolean); Value (variant: Empty, Filled); State (variant: Default, Hover, Focus, Error, Disabled, Read-only, Open); Show label (boolean); Show help text (boolean) | kendo-multiselect (tags are kendo-chip; open list sits at z-popover) | min-h-control-md rounded-control border-interactive |
 | Avatar | Data display | Initials (text); Type (variant: Initials, Icon); Size (variant: SM, MD, LG); Tone (variant: Neutral, Brand) | kendo-avatar | size-control-md rounded-pill border |
 | Divider | Layout | Orientation (variant: Horizontal, Vertical); Strength (variant: Soft, Default) | none | border-t border-soft |
+| Toast | Feedback | Variant (variant: Info, Success, Warning, Error); Message (text); Dismissible (boolean); Action (boolean) | kendo-notification (floating) | w-90 rounded-overlay border p-inset-md shadow-3 |
+| Drawer | Overlays | Body (slot); Title (text); Show footer (boolean); Side (variant: Right, Left); Size (variant: SM, MD) | kendo-drawer (overlay mode) or kendo-dialog docked to the edge | fixed inset-y-0 end-0 w-[360|480] rounded-s-overlay bg-default shadow-4 |
+| Popover | Overlays | Body (slot); Title (text); Show footer (boolean); Size (variant: SM, MD) | kendo-popup (or kendo-popover) | absolute z-popover w-[280|360] rounded-overlay border border-default bg-default shadow-2 |
 | Segment | Forms | Selected (variant: Off, On); State (variant: Default, Hover, Focus); Label (text) | none | px-inset-md |
 | Segmented control | Forms | Options (variant: 2, 3, 4) | Kendo ButtonGroup (selection single) | inline-flex rounded-control border border-interactive overflow-hidden |
 | Section heading | Content | Link (variant: On, Off); Title (text) | none | flex items-center justify-between gap-stack-md |

@@ -6411,6 +6411,197 @@
    "text_layers": []
   },
   {
+   "name": "Toast",
+   "group": "Feedback",
+   "figma_node": "867:4548",
+   "variants": 4,
+   "purpose": "A short message that appears above the page after something has happened, such as a saved change, and goes away by itself. Use it only for confirmations that need no decision. If the person must act, or the message must still be there later, use Alert. It must stay long enough to read, and can be dismissed.",
+   "props": {
+    "Variant": {
+     "type": "VARIANT",
+     "options": [
+      "Info",
+      "Success",
+      "Warning",
+      "Error"
+     ],
+     "default": "Info"
+    },
+    "Message": {
+     "type": "TEXT",
+     "default": "Your changes have been recorded and will be visible to your team."
+    },
+    "Dismissible": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Action": {
+     "type": "BOOLEAN",
+     "default": false
+    }
+   },
+   "sizes_px": {
+    "width": 360
+   },
+   "tokens": [
+    "feedback/error/bg",
+    "feedback/error/border",
+    "feedback/error/text",
+    "feedback/info/bg",
+    "feedback/info/border",
+    "feedback/info/text",
+    "feedback/success/bg",
+    "feedback/success/border",
+    "feedback/success/text",
+    "feedback/warning/bg",
+    "feedback/warning/border",
+    "feedback/warning/text",
+    "radius/overlay",
+    "shadow/key",
+    "shadow/ambient",
+    "shadow/edge",
+    "size/control/sm",
+    "space/inset/md",
+    "space/stack/md",
+    "space/stack/xs",
+    "text/default",
+    "text/link"
+   ],
+   "text_styles": [
+    "Label/Default",
+    "Body/Small",
+    "Link/Small"
+   ],
+   "tailwind": "w-90 rounded-overlay border p-inset-md shadow-3",
+   "kendo": "kendo-notification (floating)",
+   "a11y": "role=status for Info and Success, role=alert for Warning and Error. Keep it up for at least 8 seconds, pause the timer on hover and focus, and keep the Dismiss button reachable with an accessible name. Never the only place a decision or an error appears.",
+   "text_layers": []
+  },
+  {
+   "name": "Drawer",
+   "group": "Overlays",
+   "figma_node": "867:4650",
+   "variants": 4,
+   "purpose": "A panel that slides in from the side of the page and stays attached to it, for a longer task or a set of details that belong beside the page: filters, a record's details, settings. The page stays visible behind it. Use Modal for a short task that needs full attention, and Dialog for a yes or no decision.",
+   "props": {
+    "Body": {
+     "type": "SLOT",
+     "default": "the drawer content"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Edit your details"
+    },
+    "Show footer": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Side": {
+     "type": "VARIANT",
+     "options": [
+      "Right",
+      "Left"
+     ],
+     "default": "Right"
+    },
+    "Size": {
+     "type": "VARIANT",
+     "options": [
+      "SM",
+      "MD"
+     ],
+     "default": "SM"
+    }
+   },
+   "sizes_px": {
+    "SM": 360,
+    "MD": 480,
+    "height": 640
+   },
+   "tokens": [
+    "action/primary/bg",
+    "bg/default",
+    "border/interactive",
+    "border/subtle",
+    "radius/overlay",
+    "shadow/key",
+    "shadow/ambient",
+    "shadow/edge",
+    "space/inset/lg",
+    "space/inset/md",
+    "space/stack/md",
+    "space/stack/sm",
+    "text/default",
+    "text/on-primary"
+   ],
+   "text_styles": [
+    "Heading/4",
+    "Body/Default",
+    "Label/Default"
+   ],
+   "tailwind": "fixed inset-y-0 end-0 w-[360|480] rounded-s-overlay bg-default shadow-4",
+   "kendo": "kendo-drawer (overlay mode) or kendo-dialog docked to the edge",
+   "a11y": "role=dialog with aria-modal=true and aria-labelledby on the title when it blocks the page. Focus moves in and returns to the opener on close; Tab stays inside; Escape and Close dismiss it. Lock page scrolling while it is open. Left or Right follows the reading direction in right-to-left layouts.",
+   "text_layers": []
+  },
+  {
+   "name": "Popover",
+   "group": "Overlays",
+   "figma_node": "867:4814",
+   "variants": 2,
+   "purpose": "A small panel that opens beside the control that triggered it, to show a little more detail or a quick choice without leaving the page. It closes when the person clicks elsewhere, presses Escape or uses the Close button. Use Tooltip for a one-line hint, Menu for a list of actions, and Modal or Drawer when the task needs more room or attention.",
+   "props": {
+    "Body": {
+     "type": "SLOT",
+     "default": "the popover content"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Edit your details"
+    },
+    "Show footer": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Size": {
+     "type": "VARIANT",
+     "options": [
+      "SM",
+      "MD"
+     ],
+     "default": "SM"
+    }
+   },
+   "sizes_px": {
+    "SM": 280,
+    "MD": 360
+   },
+   "tokens": [
+    "action/primary/bg",
+    "bg/default",
+    "border/default",
+    "border/interactive",
+    "border/subtle",
+    "radius/overlay",
+    "shadow/key",
+    "shadow/ambient",
+    "shadow/edge",
+    "space/inset/md",
+    "space/stack/sm",
+    "text/default",
+    "text/on-primary"
+   ],
+   "text_styles": [
+    "Heading/5",
+    "Body/Default",
+    "Label/Default"
+   ],
+   "tailwind": "absolute z-popover w-[280|360] rounded-overlay border border-default bg-default shadow-2",
+   "kendo": "kendo-popup (or kendo-popover)",
+   "a11y": "The trigger is a button with aria-expanded and aria-controls; the panel is a non-modal role=dialog with aria-labelledby on the title. Focus moves in on open; Escape closes and returns focus to the trigger; clicking elsewhere closes it. Sits on the popover layer (z-popover).",
+   "text_layers": []
+  },
+  {
    "name": "Segment",
    "group": "Forms",
    "figma_node": "242:3364",
