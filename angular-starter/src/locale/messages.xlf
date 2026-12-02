@@ -23,6 +23,9 @@
       <trans-unit id="ds.app-header.utility" datatype="html">
         <source>Utility</source>
       </trans-unit>
+      <trans-unit id="ds.avatar.alex-morgan" datatype="html">
+        <source>Alex Morgan</source>
+      </trans-unit>
       <trans-unit id="ds.breadcrumb.breadcrumb" datatype="html">
         <source>Breadcrumb</source>
       </trans-unit>

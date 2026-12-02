@@ -6308,6 +6308,109 @@
    "text_layers": []
   },
   {
+   "name": "Avatar",
+   "group": "Data display",
+   "figma_node": "864:4534",
+   "variants": 12,
+   "purpose": "A small circle that stands for a person. Initials shows one or two letters from their name; Icon shows a generic person when no name is known. It is decorative, so the name is always written beside it, or given to it as its accessible name when it stands alone. Use Badge for a status and Tag for a chosen value.",
+   "props": {
+    "Initials": {
+     "type": "TEXT",
+     "default": "AB"
+    },
+    "Type": {
+     "type": "VARIANT",
+     "options": [
+      "Initials",
+      "Icon"
+     ],
+     "default": "Initials"
+    },
+    "Size": {
+     "type": "VARIANT",
+     "options": [
+      "SM",
+      "MD",
+      "LG"
+     ],
+     "default": "SM"
+    },
+    "Tone": {
+     "type": "VARIANT",
+     "options": [
+      "Neutral",
+      "Brand"
+     ],
+     "default": "Neutral"
+    }
+   },
+   "sizes_px": {
+    "SM": 32,
+    "MD": 40,
+    "LG": 48
+   },
+   "tokens": [
+    "bg/action-subtle",
+    "bg/muted",
+    "border/action-soft",
+    "border/soft",
+    "icon/brand",
+    "icon/default",
+    "radius/pill",
+    "size/control/lg",
+    "size/control/md",
+    "size/control/sm",
+    "text/default",
+    "text/link"
+   ],
+   "text_styles": [
+    "Heading/5",
+    "Label/Default",
+    "Label/Small"
+   ],
+   "tailwind": "size-control-md rounded-pill border",
+   "kendo": "kendo-avatar",
+   "a11y": "Decorative. Give it an aria-label with the person's name when it stands alone; hide it from assistive technology (aria-hidden) when the name is written beside it. The initials are never the only way to tell people apart.",
+   "text_layers": []
+  },
+  {
+   "name": "Divider",
+   "group": "Layout",
+   "figma_node": "864:4600",
+   "variants": 4,
+   "purpose": "A thin line that separates groups of content. Use it only where spacing alone does not make the grouping clear, and never as decoration. Soft is the standard; Default is stronger, for separating regions such as a footer from the page.",
+   "props": {
+    "Orientation": {
+     "type": "VARIANT",
+     "options": [
+      "Horizontal",
+      "Vertical"
+     ],
+     "default": "Horizontal"
+    },
+    "Strength": {
+     "type": "VARIANT",
+     "options": [
+      "Soft",
+      "Default"
+     ],
+     "default": "Soft"
+    }
+   },
+   "sizes_px": {
+    "thickness": 1
+   },
+   "tokens": [
+    "border/default",
+    "border/soft"
+   ],
+   "text_styles": [],
+   "tailwind": "border-t border-soft",
+   "kendo": "none",
+   "a11y": "Decorative: hide it from assistive technology (aria-hidden, or role=presentation). A divider in a menu uses role=separator. It carries no meaning of its own: where the break matters to a screen reader, use a heading.",
+   "text_layers": []
+  },
+  {
    "name": "Segment",
    "group": "Forms",
    "figma_node": "242:3364",

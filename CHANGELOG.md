@@ -4,7 +4,7 @@ The system uses semantic versioning: a major version for a removed or renamed to
 
 ## Unreleased
 
-Header, navigation and page-shell sync with Figma (December 2026). 91 components, 719 component variants.
+Header, navigation and page-shell sync with Figma (December 2026). 93 components, 735 component variants.
 
 - New Home link (a 28px circle in the programme accent inside a 48 by 40px target) and Catalogue nav (Categories, Items, Subitems). Nav item gains the Compact and Category styles those rows use.
 - App header (Programme): the mark is now the Home link and the programme name is a bordered Menu trigger with a menu or close icon; new Show chevron property. The class `.ds-ah__namebtn` is now `.ds-ah__trigger`.
@@ -12,8 +12,9 @@ Header, navigation and page-shell sync with Figma (December 2026). 91 components
 - Page shell gains a Layout property (App, App split, Site, Article). Site and Article use the real header, breadcrumb, content heading and footer. Tablet and Mobile are audited for App only.
 - New Tag component (Forms): Filter, a toggle that shows a check when selected, and Removable, a chosen value with a Remove button. Filter and Removable, Off and On, Default, Hover, Pressed, Focus and Disabled: 15 variants. Maps to `kendo-chip` (selectable, removable).
 - New Combobox and Multiselect (Forms). Combobox is a text field with a list of options, with Empty, Filled and Typing values and the same states and sizes as Select; Multiselect shows each chosen option as a removable Tag inside the field, wrapping onto more lines, with a read-only form that has no Remove buttons. They map to `kendo-combobox` and `kendo-multiselect`; the stories are plain-markup visual specs.
+- New Avatar (Data display) with Initials and Icon, three sizes and two tones, and Divider (Layout) with Horizontal and Vertical, Soft and Default. Both are plain markup; Avatar maps to `kendo-avatar`.
 - Figma component descriptions now cover every component (purpose, properties, accessibility, Kendo), and a Status tag marks each component Ready, Needs fix, In review or Deprecated.
-- Fidelity audit: 314 stories, all matching Figma.
+- Fidelity audit: 323 stories, all matching Figma.
 
 ## 0.6.0
 

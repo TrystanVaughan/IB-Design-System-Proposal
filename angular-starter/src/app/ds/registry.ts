@@ -68,6 +68,8 @@ import { DsAppHeader } from './app-header';
 import { DsTag } from './tag';
 import { DsCombobox } from './combobox';
 import { DsMultiselect } from './multiselect';
+import { DsAvatar } from './avatar';
+import { DsDivider } from './divider';
 import { DsSegment } from './segment';
 import { DsFormPanel } from './form-panel';
 import { DsTable } from './table';
@@ -164,6 +166,8 @@ export const DS_COMPONENTS: Record<string, DsEntry> = {
   "Tag": { type: DsTag, inputs: {"Type": "type", "Selected": "selected", "State": "state", "Label": "label"} },
   "Combobox": { type: DsCombobox, inputs: {"Label": "label", "Help text": "helpText", "Error message": "errorMessage", "Show optional": "showOptional", "Value": "value", "State": "state", "Size": "size"} },
   "Multiselect": { type: DsMultiselect, inputs: {"Label": "label", "Help text": "helpText", "Error message": "errorMessage", "Show optional": "showOptional", "Value": "value", "State": "state"} },
+  "Avatar": { type: DsAvatar, inputs: {"Initials": "initials", "Type": "type", "Size": "size", "Tone": "tone"} },
+  "Divider": { type: DsDivider, inputs: {"Orientation": "orientation", "Strength": "strength"} },
   "Segment": { type: DsSegment, inputs: {"Selected": "selected", "State": "state", "Label": "label"} },
   "Form panel": { type: DsFormPanel, inputs: {"Title": "title"} },
   "Table": { type: DsTable, inputs: {"State": "state"} },
