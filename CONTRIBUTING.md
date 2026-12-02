@@ -2,7 +2,7 @@
 
 How to add to the system without breaking it. Everything is built from two hand-edited sources, `scripts/build.py` (colour) and `scripts/build_foundations.py` (everything else). Figma follows them; it is never the source of truth for a value.
 
-Requests start as a GitHub issue (see `docs/GOVERNANCE.md`); this page is for building a request that has been accepted, or a fix you are making yourself.
+A request starts as a Request card in Figma. `docs/GOVERNANCE.md` explains the steps. Use this page when you build a request that the maintainers accepted, or when you make a fix yourself.
 
 ## Before you start
 

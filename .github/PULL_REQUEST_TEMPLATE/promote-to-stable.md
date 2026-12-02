@@ -1,22 +1,25 @@
 ## Promote to Stable
 
-Component(s):
-Open this PR with `?template=promote-to-stable.md`. It changes the component out of `EXPERIMENTAL` in `scripts/components_manifest.py` and nothing else.
+Component:
 
-## Automatic gates (the `promotion` check runs these)
-- [ ] Shipped in a numbered release and named in its CHANGELOG section
-- [ ] No breaking change to it recorded since, including Unreleased
-- [ ] Every Figma State has an audited story (or the reason is in `exempt_states`)
-- [ ] Code Connect template, Storybook story, purpose and accessibility note exist
-- [ ] No open bug issue names it
+This pull request must change one thing: it removes the component from `EXPERIMENTAL` in `scripts/components_manifest.py`.
 
-## Also required to merge (existing checks)
-- [ ] `figma-fidelity` passes: Storybook matches Figma in Light and Dark
-- [ ] `quality` passes: axe, zoom, right-to-left and forced colours
+## Automatic checks
+The `promotion` check tests these items. The pull request fails if one is false.
+- [ ] The component is in a numbered release.
+- [ ] The changelog records no breaking change to it since then.
+- [ ] Each Figma state has an audited story, or `exempt_states` gives the reason.
+- [ ] The component has a Code Connect template, a Storybook story, a purpose and an accessibility note.
+- [ ] No open bug issue has the component name in its title.
 
-## Human gates
-- [ ] **Feedback window:** announced where product teams see release notes, link: ____. Open for at least 5 working days, ending ____.
-- [ ] **No blockers:** no team has opened a change request or bug against it during the window, or every one is resolved. Link any: ____
-- [ ] **Maintainer sign-off:** the code owner has read the component page in Figma and Storybook and agrees it is ready.
+## Other checks that must pass
+- [ ] `figma-fidelity`: Storybook matches Figma in Light and in Dark.
+- [ ] `quality`: axe, zoom, right-to-left and forced-colours tests pass.
 
-A team blocks a promotion by opening a change request or bug that names the component and says what would break for them. A promotion with an unresolved blocker stays Experimental.
+## Checks by a person
+- [ ] **Feedback window.** You announced the promotion where teams read the release notes. Link: ____
+  The window is open for at least five working days. It ends on: ____
+- [ ] **No blocker.** No team raised a blocker, or you resolved each one. Links: ____
+- [ ] **Approval.** The code owner read the component in Figma and in Storybook and approves.
+
+A team raises a blocker when it opens a change request or a bug that has the component name. The team says what breaks for them. If a blocker is open, the component stays Experimental.

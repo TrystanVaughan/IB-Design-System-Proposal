@@ -1,54 +1,54 @@
 name: New component request
-description: Ask for a component, pattern or icon the system does not have.
+description: Ask for a component, a pattern or an icon that the system does not have.
 title: "New component: "
 labels: ["request: new", "status: proposed"]
 body:
   - type: markdown
     attributes:
       value: |
-        Search the Figma Components page, `docs/REFERENCE.md` and `dist/system.json` first. If something close exists, ask for a change instead.
+        Look in the system first. Search page 08 of the Figma file, `docs/REFERENCE.md` and `dist/system.json`. If a close match exists, use the form "Change to an existing component or token".
   - type: textarea
     id: need
     attributes:
-      label: The need, in one sentence
-      description: Who needs this, on which screen, and what the system cannot do today. Describe the need, not the look.
+      label: Need
+      description: Write one sentence. Say who needs it, on which screen, and what the system cannot do now. Do not say how it must look.
     validations: { required: true }
   - type: textarea
     id: evidence
     attributes:
-      label: Where it is used or needed
-      description: Links to screens, designs, user research, or live pages. At least two places makes it a component; one makes it a variant.
+      label: Evidence
+      description: Add links to the screens that need it. A new component needs two places or more. One place means a variant.
     validations: { required: true }
   - type: textarea
     id: tried
     attributes:
-      label: What you tried with existing components
-      description: Which components you looked at and why they do not fit.
+      label: Already tried
+      description: Name the components that you looked at. Say why each one does not fit.
     validations: { required: true }
   - type: dropdown
     id: kind
     attributes:
-      label: What kind of thing is it?
-      options: [Component, Pattern (arrangement of components), Icon, Not sure]
+      label: Type of thing
+      options: [Component, Pattern (an arrangement of components), Icon, Not sure]
     validations: { required: true }
   - type: dropdown
     id: products
     attributes:
-      label: Products affected
+      label: Products that need it
       multiple: true
       options: [Assessment, Educator, Programme sites, Marketplace, Other]
   - type: input
     id: needed-by
     attributes:
       label: Needed by
-      description: A date or release, and what happens if it is missed. Leave empty if there is no deadline.
+      description: Write a date or a release. Say what happens if it is late. Leave this empty if there is no date.
   - type: textarea
     id: a11y
     attributes:
-      label: Accessibility or language considerations
-      description: Keyboard use, screen reader behaviour, right-to-left, scripts, long labels, anything you already know.
+      label: Accessibility and language
+      description: Write what you know about keyboard use, screen readers, right-to-left text, scripts and long labels.
   - type: input
     id: figma
     attributes:
       label: Figma link
-      description: Optional sketch or exploration.
+      description: Add the link to the Request card or to a sketch.
