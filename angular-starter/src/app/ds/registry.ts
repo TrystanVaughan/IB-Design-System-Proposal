@@ -65,6 +65,7 @@ import { DsPageHeader } from './page-header';
 import { DsFooter } from './footer';
 import { DsSidebar } from './sidebar';
 import { DsAppHeader } from './app-header';
+import { DsTag } from './tag';
 import { DsSegment } from './segment';
 import { DsFormPanel } from './form-panel';
 import { DsTable } from './table';
@@ -158,6 +159,7 @@ export const DS_COMPONENTS: Record<string, DsEntry> = {
   "Footer": { type: DsFooter, inputs: {"Layout": "layout"} },
   "Sidebar": { type: DsSidebar, inputs: {"Show item 3": "showItem3", "Show item 4": "showItem4", "Show item 5": "showItem5", "Show spacer": "showSpacer", "Show footer item": "showFooterItem"} },
   "App header": { type: DsAppHeader, inputs: {"Variant": "variant", "Product name": "productName", "Menu button": "menuButton", "Show user name": "showUserName", "Show utility bar": "showUtilityBar", "Show section tabs": "showSectionTabs", "Name opens menu": "nameOpensMenu", "Show chevron": "showChevron", "Name state": "nameState"} },
+  "Tag": { type: DsTag, inputs: {"Type": "type", "Selected": "selected", "State": "state", "Label": "label"} },
   "Segment": { type: DsSegment, inputs: {"Selected": "selected", "State": "state", "Label": "label"} },
   "Form panel": { type: DsFormPanel, inputs: {"Title": "title"} },
   "Table": { type: DsTable, inputs: {"State": "state"} },

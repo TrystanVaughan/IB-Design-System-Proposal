@@ -3625,5 +3625,71 @@
    "Breakpoint": "Desktop",
    "Layout": "Article"
   }
+ },
+ {
+  "id": "forms-tag--filter",
+  "component": "Tag",
+  "node": "855:4439",
+  "story": "Filter",
+  "props": {
+   "Type": "Filter",
+   "Selected": "Off",
+   "State": "Default"
+  }
+ },
+ {
+  "id": "forms-tag--filter-selected",
+  "component": "Tag",
+  "node": "855:4439",
+  "story": "Filter selected",
+  "props": {
+   "Type": "Filter",
+   "Selected": "On",
+   "State": "Default"
+  }
+ },
+ {
+  "id": "forms-tag--filter-disabled",
+  "component": "Tag",
+  "node": "855:4439",
+  "story": "Filter disabled",
+  "props": {
+   "Type": "Filter",
+   "Selected": "Off",
+   "State": "Disabled"
+  }
+ },
+ {
+  "id": "forms-tag--filter-selected-disabled",
+  "component": "Tag",
+  "node": "855:4439",
+  "story": "Filter selected disabled",
+  "props": {
+   "Type": "Filter",
+   "Selected": "On",
+   "State": "Disabled"
+  }
+ },
+ {
+  "id": "forms-tag--removable",
+  "component": "Tag",
+  "node": "855:4439",
+  "story": "Removable",
+  "props": {
+   "Type": "Removable",
+   "Selected": "Off",
+   "State": "Default"
+  }
+ },
+ {
+  "id": "forms-tag--removable-disabled",
+  "component": "Tag",
+  "node": "855:4439",
+  "story": "Removable disabled",
+  "props": {
+   "Type": "Removable",
+   "Selected": "Off",
+   "State": "Disabled"
+  }
  }
 ]

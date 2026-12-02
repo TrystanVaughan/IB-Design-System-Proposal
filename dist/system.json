@@ -6038,6 +6038,81 @@
    "text_layers": []
   },
   {
+   "name": "Tag",
+   "group": "Forms",
+   "figma_node": "855:4439",
+   "variants": 15,
+   "purpose": "A small control for filtering or for showing a chosen value. Filter switches on and off and shows a check when it is selected, so selection is never shown by colour alone. Removable shows a value the person has chosen, with a Remove button that clears it. Use Badge for a status or label that cannot change, and Checkbox or Switch for a setting in a form.",
+   "props": {
+    "Type": {
+     "type": "VARIANT",
+     "options": [
+      "Filter",
+      "Removable"
+     ],
+     "default": "Filter"
+    },
+    "Selected": {
+     "type": "VARIANT",
+     "options": [
+      "Off",
+      "On"
+     ],
+     "default": "Off"
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Pressed",
+      "Focus",
+      "Disabled"
+     ],
+     "default": "Default"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Label"
+    }
+   },
+   "sizes_px": {
+    "height": 32,
+    "remove": 24
+   },
+   "tokens": [
+    "action/disabled/bg",
+    "action/disabled/border",
+    "action/disabled/text",
+    "bg/action-faint",
+    "bg/action-subtle",
+    "bg/default",
+    "bg/hover",
+    "bg/muted",
+    "bg/selected",
+    "border/action-soft",
+    "border/focus",
+    "border/interactive",
+    "border/soft",
+    "icon/default",
+    "radius/pill",
+    "size/control/sm",
+    "space/inset/md",
+    "space/inset/xs",
+    "space/stack/sm",
+    "space/stack/xs",
+    "text/default",
+    "text/link"
+   ],
+   "text_styles": [
+    "Label/Default"
+   ],
+   "tailwind": "h-control-sm rounded-pill border px-inset-md",
+   "kendo": "kendo-chip (selectable, removable)",
+   "a11y": "Filter is a toggle button with aria-pressed; the selected state shows a check and a tint, not colour alone. Removable: the Remove button is a real button named Remove plus the label, with a 24 x 24px target; after removing, move focus to the next tag or to the control that owns the list. Focus ring is border/focus, 2px. Selected is Off for Removable.",
+   "text_layers": []
+  },
+  {
    "name": "Segment",
    "group": "Forms",
    "figma_node": "242:3364",
