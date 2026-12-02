@@ -6,12 +6,16 @@ All declared pairings pass in both themes: text pairs at **7:1 (WCAG 2.2 AAA)**,
 
 ## Quick start (Tailwind v4)
 
-1. Copy `dist/tailwind.css` into your project and import it after Tailwind: `@import "tailwindcss"; @import "./tailwind.css";` (the path is relative to the CSS file that imports it; with Tailwind v4 and Vite or the CLI, keep both files in the same folder or adjust the path). `dist/tailwind-classes.json` maps every colour class to its token and `dist/tailwind-class-list.txt` lists them one per line. It removes Tailwind's default palette, so only system colours, spacing, radii and type exist.
-2. Use the token classes, never raw values. Colour classes name the token without the property: `bg-default`, `text-subtle`, `border-interactive`, `bg-feedback-error`, `outline-focus`. Spacing is `p-inset-md`, `gap-stack-sm`; radius is `rounded-control` or `rounded-surface`; type is a role class such as `type-heading-1` or `type-body`. Full lists: `dist/tailwind-classes.json` and `dist/system.json`.
-3. Dark mode needs no extra classes. It follows the OS, or set `data-theme="dark"` or `"light"` on `<html>` to force it.
-4. Copy the starting markup for the common components from `docs/MARKUP.md`, then check the component's entry in `docs/REFERENCE.md` for states and rules.
-5. Always: underline in-text links (not navigation menus), give every interactive element a focus ring (`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus`; `outline-brand-focus` on a brand strip), one Primary Button per surface, and keep article text in a 640px column.
-6. Run `python3 scripts/build.py` after any token change; it fails if a contrast pair drops below its target.
+1. Copy `dist/tailwind.css` into your project. Import it after Tailwind: `@import "tailwindcss"; @import "./tailwind.css";`. The path is relative to the CSS file that imports it. With Tailwind v4 and Vite or the CLI, keep both files in the same folder, or change the path. The file removes the default Tailwind palette. Only system colours, spacing, radii and type remain. `dist/tailwind-classes.json` maps each colour class to its token. `dist/tailwind-class-list.txt` lists the classes, one for each line.
+2. Use the token classes. Never use raw values. A colour class names the token without the property: `bg-default`, `text-subtle`, `border-interactive`, `bg-feedback-error`, `outline-focus`. Spacing classes are `p-inset-md` and `gap-stack-sm`. Radius classes are `rounded-control` and `rounded-surface`. A type class names a role, for example `type-heading-1` or `type-body`. The full lists are in `dist/tailwind-classes.json` and `dist/system.json`.
+3. Dark mode needs no extra classes. It follows the operating system. To force a theme, set `data-theme="dark"` or `"light"` on `<html>`.
+4. Copy the starting markup for the common components from `docs/MARKUP.md`. Then read the entry for the component in `docs/REFERENCE.md` for its states and rules.
+5. Always do these things:
+   - Underline each link in text. Do not underline links in navigation menus.
+   - Give each interactive element a focus ring: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus`. On a brand strip, use `outline-brand-focus`.
+   - Use one Primary Button for each surface.
+   - Keep article text in a 640px column.
+6. Run `python3 scripts/build.py` after each token change. The build fails if a contrast pair is below its target.
 
 ## What's in the package
 

@@ -1,129 +1,122 @@
 # Contributing
 
-How to add to the system without breaking it. Everything is built from two hand-edited sources, `scripts/build.py` (colour) and `scripts/build_foundations.py` (everything else). Figma follows them; it is never the source of truth for a value.
+This page tells you how to add to the system without breaking it. Two files are the source of every value: `scripts/build.py` (colour) and `scripts/build_foundations.py` (all other values). Figma follows these files. Figma is never the source of a value.
 
-A request starts as a Request card in Figma. `docs/GOVERNANCE.md` explains the steps. Use this page when you build a request that the maintainers accepted, or when you make a fix yourself.
+A request starts as a Request card in Figma. `docs/GOVERNANCE.md` explains the steps. Use this page when you build a request that the maintainers accepted. Use it also when you make a fix yourself.
 
 ## Before you start
 
-1. **Look first.** Search the Figma components page, `REFERENCE.md` and `dist/system.json`. If something close exists, extend it (a variant, a property) rather than add a sibling.
-2. **Name the need, not the look.** Write one sentence: who needs this, on which screen, and what the existing system cannot do. If you cannot, it is probably a variant.
-3. **Pick the smallest unit that works.**
+1. **Look first.** Search page 08 of the Figma file, `REFERENCE.md` and `dist/system.json`. If a close match exists, extend it with a variant or a property. Do not add a second component that does nearly the same job.
+2. **Write the need, not the look.** Write one sentence. Say who needs it, on which screen, and what the system cannot do now. If you cannot write this sentence, you probably need a variant.
+3. **Choose the smallest unit that does the job.**
 
 | You need | Add a | Section |
 |---|---|---|
 | A different value for an existing job | change to a token | Token |
 | A new job (a surface, a status) | token | Token |
-| New text treatment | text style | Text style |
+| A new text treatment | text style | Text style |
 | A glyph | icon | Icon |
-| A new state, size or option of something that exists | variant or property | Variant |
+| A new state, size or option of a component that exists | variant or property | Variant or property |
 | A new piece of UI | component | Component |
-| An arrangement of components that recurs | pattern | Pattern |
+| An arrangement of components that occurs many times | pattern | Pattern |
 
 ## Token (colour, type, space, radius, elevation, motion)
 
-- [ ] Edited `build.py` or `build_foundations.py`, never a generated file.
-- [ ] Added a **semantic** token that points at a primitive. New primitives only when no existing one fits, and then with a note saying why.
-- [ ] Named by job, not appearance: `feedback/warning/bg`, not `yellow-light`.
-- [ ] Colour: Light and Dark values set, and every text or UI pairing added to `PAIRS` so it is contrast-checked (4.5:1 text, 3:1 UI). The build exits 1 on a failure.
-- [ ] Space, size and line heights are multiples of 4px. Strokes and `radius/xs` are the only exceptions.
-- [ ] Ran both scripts. 0 failures.
-- [ ] In Figma: variable created in the right collection, **scopes set** (never All scopes), **WEB code syntax** `var(--...)`, aliased to a primitive, Light and Dark both filled.
-- [ ] Added to the token list page and the changelog.
+- [ ] You changed `build.py` or `build_foundations.py`. You did not change a generated file.
+- [ ] You added a **semantic** token that points to a primitive. Add a new primitive only if no primitive fits. Write the reason.
+- [ ] You named the token for its job, not its appearance. Write `feedback/warning/bg`, not `yellow-light`.
+- [ ] Colour: you set the Light and Dark values. You added each text pairing and each UI pairing to `PAIRS`, so the build checks the contrast (4.5:1 for text, 3:1 for UI). The build exits with 1 if a pairing fails.
+- [ ] Space, size and line height are multiples of 4px. Strokes and `radius/xs` are the only exceptions.
+- [ ] You ran both scripts. They report 0 failures.
+- [ ] In Figma, you made the variable in the correct collection. You set the **scopes** (never All scopes). You set the **WEB code syntax** to `var(--...)`. You aliased it to a primitive. You filled the Light and Dark modes.
+- [ ] You added the token to the token list page and to the changelog.
 
 ## Text style
 
-- [ ] A role in `ROLES` (size, leading on the 4px grid, weight, tracking). Reading text keeps line height at least 1.4 (1.5 for body, caption, link).
-- [ ] Figma text style bound to `type/<role>/*` variables, including `fontStyle`.
-- [ ] Inline emphasis is not a role: use the `Emphasis/*` styles.
-- [ ] Added to the "Which style?" table.
+- [ ] The role is in `ROLES` with size, leading on the 4px grid, weight and tracking. For reading text, the line height is 1.4 or more (1.5 for body, caption and link).
+- [ ] The Figma text style uses the `type/<role>/*` variables, including `fontStyle`.
+- [ ] Inline emphasis is not a role. Use the `Emphasis/*` styles.
+- [ ] You added the style to the "Which style?" table.
 
 ## Icon
 
-- [ ] From the Lucide set, 24px, 2px stroke, named `Icon/<lucide-name>`.
-- [ ] Stroke bound to an icon colour variable, not a hex.
-- [ ] Placed in a component through an **instance swap**, never one variant per icon.
-- [ ] Added to the icons page and, if used in code, imported individually (never the whole set).
+- [ ] The icon is from the Lucide set. It is 24px with a 2px stroke. Its name is `Icon/<lucide-name>`.
+- [ ] The stroke uses an icon colour variable. It does not use a hex value.
+- [ ] A component uses the icon through an **instance swap**. Do not make one variant for each icon.
+- [ ] You added the icon to the icons page. If code uses it, import only that icon. Do not import the whole set.
 
 ## Variant or property
 
-- [ ] Reuses an existing property name where one exists (`Variant`, `Size`, `State`).
-- [ ] Variant names are `Property=Value, Property=Value`.
-- [ ] Every combination exists. Cap a matrix at 30; beyond that, split it.
-- [ ] Doc text on the component page lists the new property.
+- [ ] You used an existing property name if one exists (`Variant`, `Size`, `State`).
+- [ ] Each variant name has the form `Property=Value, Property=Value`.
+- [ ] Every combination exists. A matrix has 30 combinations or fewer. If it has more, split it.
+- [ ] The documentation text on the component page lists the new property.
 
 ## Component
 
 Design
-- [ ] Built from tokens only: every fill, stroke, space, radius and text style is bound. No hex, no loose pixel values.
-- [ ] Works in **Light and Dark** (check with the mode switched, not by eye in Light).
-- [ ] Interactive components have **Default, Hover, Pressed, Focus, Disabled**. Fields also have **Error**.
-- [ ] Focus is the 2px ring in `border/focus`, offset 2px, and it stretches with the component.
-- [ ] Hover and Pressed differ by more than colour.
-- [ ] Target at least 24px (`size/target/min`); 44px where touch is primary.
-- [ ] Anything raised has an **edge stroke bound to `shadow/edge`** plus its elevation style, or it disappears in Dark.
-- [ ] Links keep an underline. Colour is never the only cue.
-- [ ] Text is a component property (Label, Message), not detached text.
-- [ ] Entry added to `scripts/components_manifest.py` (properties, tokens, text styles, Tailwind, Kendo, accessibility). The build fails if it names a token or text style that does not exist.
-- [ ] Component description written (what it is for, when not to use it).
-- [ ] Doc frame on the Components page: title, purpose, properties, tokens, Kendo and Tailwind equivalents.
+- [ ] Only tokens make the component. You bound each fill, stroke, space, radius and text style. No hex values. No loose pixel values.
+- [ ] The component works in **Light and Dark**. Switch the mode to check. Do not check by eye in Light only.
+- [ ] An interactive component has **Default, Hover, Pressed, Focus and Disabled**. A field has **Error** also.
+- [ ] Focus is a 2px ring in `border/focus`, 2px away from the component. The ring grows with the component.
+- [ ] Hover and Pressed differ in more than colour.
+- [ ] The target is 24px or more (`size/target/min`). It is 44px or more where touch is the main input.
+- [ ] A raised component has an **edge stroke bound to `shadow/edge`** and its elevation style. Without them, the component disappears in Dark.
+- [ ] A link keeps its underline. Colour is never the only sign.
+- [ ] Text is a component property (Label, Message). It is not detached text.
+- [ ] You added an entry to `scripts/components_manifest.py` with properties, tokens, text styles, Tailwind, Kendo and accessibility. The build fails if the entry names a token or a text style that does not exist.
+- [ ] You added the component name to `EXPERIMENTAL` in the manifest. A new component starts as Experimental. The `promotion` check fails a new component that is Stable.
+- [ ] You wrote the component description: what it is for and when not to use it.
+- [ ] You made a documentation frame on the Components page with the title, purpose, properties, tokens, and Kendo and Tailwind equivalents.
 
 Code
-- [ ] Tailwind composition uses semantic classes only (`bg-action-primary`, `px-inset-md`).
-- [ ] Kendo equivalent identified. If one exists, rendered it with the bridge (Light and Dark) and recorded any gap: sizing, z-index, derived states, unmapped variables.
-- [ ] Z-index comes from the `--z-*` scale; Kendo layers go through `kendo-bridge-layers.css`.
+- [ ] The Tailwind composition uses semantic classes only (`bg-action-primary`, `px-inset-md`).
+- [ ] You found the Kendo equivalent. If one exists, you rendered it with the bridge in Light and Dark. You recorded each gap: sizing, z-index, derived states and unmapped variables.
+- [ ] Z-index comes from the `--z-*` scale. Kendo layers go through `kendo-bridge-layers.css`.
 
 Language and access
-- [ ] Tested with long text (a German or Welsh label) and an RTL script. Nothing is fixed width that should hug.
-- [ ] Not conveyed by colour alone; accessible name and focus order described in the doc text.
+- [ ] You tested the component with long text (a German or Welsh label) and with a right-to-left script. No width is fixed if it must hug its content.
+- [ ] Colour is not the only sign. The documentation text gives the accessible name and the focus order.
 
 ## Pattern
 
-- [ ] Built only from existing components and tokens. If it needs a new component, that goes first.
-- [ ] Shown in Light and Dark at 800px, with its states (empty, loading, error where relevant).
-- [ ] Says when to use it and when not to.
+- [ ] The pattern uses only existing components and tokens. If it needs a new component, make that component first.
+- [ ] You showed the pattern in Light and Dark at 800px, with its states (empty, loading and error where they apply).
+- [ ] The documentation says when to use the pattern and when not to.
 
 ## One left edge
 
-Everything on a screen that spans the page (utility bar, header, breadcrumb, body, hero, footer, Mega menu) is inset by the layout margin token (`layout/margin/lg`, `md`, `sm` by breakpoint), never by a section or inset token. Ghost buttons at the edge (the Name button, Menu button, Account) are padded so their icon or mark sits on the margin, not the button box.
+Everything on a screen that spans the page uses the layout margin token as its inset. This includes the utility bar, header, breadcrumb, body, hero, footer and Mega menu. The token is `layout/margin/lg`, `md` or `sm`, chosen by breakpoint. Do not use a section token or an inset token. A ghost button at the edge (the Name button, the Menu button, Account) has padding. The padding puts its icon or mark on the margin. The button box does not sit on the margin.
 
 ## One border between any two surfaces
 
-Never stack two borders. Where two surfaces meet, exactly one of them draws the line.
+Never put two borders together. Where two surfaces meet, only one of them draws the line.
 
-- A container that has an outline (a Table, a panel, a Card) owns its outer edge. Its children draw no border on that edge: the last row of a Table has no bottom border, the first child has no top border.
-- Neighbouring items share one divider: a cell owns its bottom border (and a left border where a column group starts), never also the top border of the cell below or the right border of the cell beside it. A Table note has a bottom border only.
-- App header has a bottom border only and Sidebar a right border only; the screen frame draws the outline. This is how the Page shell and every Example are built.
-- Adjacent Table group headers keep their left border only, so two groups never make a 2px line.
-- Check by looking at the screen at 100%: any line that reads thicker than the others is a double border.
+- A container that has an outline (a Table, a panel, a Card) owns its outer edge. Its children draw no border on that edge. The last row of a Table has no bottom border. The first child has no top border.
+- Neighbouring items share one divider. A cell owns its bottom border. Where a column group starts, it also owns a left border. A cell never owns the top border of the cell below it or the right border of the cell beside it. A Table note has a bottom border only.
+- App header has a bottom border only. Sidebar has a right border only. The screen frame draws the outline. The Page shell and each Example use this rule.
+- Adjacent Table group headers keep their left border only. Two groups then never make a 2px line.
+- To check, look at the screen at 100%. A line that looks thicker than the other lines is a double border.
 
 ## Definition of done (every contribution)
 
 1. Both build scripts run with 0 failures.
-2. Figma matches: variables, styles, components, documentation text.
-3. `python3 scripts/build_reference.py` regenerates `REFERENCE.md` and `dist/system.json` so AI agents read the current system.
-4. `python3 scripts/build_kendo.py` regenerates `docs/KENDO.md` from the component manifest.
-4. README changelog line added. Counts in the docs (tokens, roles, components) still true.
-5. Checked in Light and Dark, and where it touches Kendo, in the Kendo test page (`docs/spike`).
-6. Reviewed by one other person against this list.
+2. Figma matches the code: variables, styles, components and documentation text.
+3. Run `python3 scripts/build_reference.py`. It makes `REFERENCE.md` and `dist/system.json` again, so AI agents read the current system.
+4. Run `python3 scripts/build_kendo.py`. It makes `docs/KENDO.md` again from the component manifest.
+5. You added a line to the changelog. The counts in the documents (tokens, roles, components) are still correct.
+6. You checked the change in Light and Dark. If the change touches Kendo, you also checked it in the Kendo test page (`docs/spike`).
+7. One other person reviewed the change against this list.
 
 ## Pull request template
 
-```
-What and why (one sentence):
-Type: token / text style / icon / variant / component / pattern
-Replaces or extends:
-Light and Dark checked: yes / no
-Contrast pairs added: n
-Kendo checked: yes / not applicable
-Docs and changelog updated: yes
-```
+Use `.github/pull_request_template.md`. To change the status of a component, use `.github/PULL_REQUEST_TEMPLATE/promote-to-stable.md`.
 
 ## Known gaps in this process
 
-- The component manifest is a hand-kept snapshot of the Figma components page. The build checks its tokens and text styles exist, but not that Figma still matches it, so update both together.
-- Figma and code are synced by script and by hand, not by a plugin. Re-check bindings after bulk edits.
-- The Kendo foundations bridge covers fonts, spacing base and radii; other non-colour variables use Kendo defaults.
+- The component manifest is a hand-kept copy of the Components page in Figma. The build checks that its tokens and text styles exist. It does not check that Figma still matches the manifest. Update both together.
+- A script and a person sync Figma and code. A plugin does not. Check the bindings again after a bulk edit.
+- The Kendo foundations bridge covers fonts, the spacing base and radii. Other non-colour variables use the Kendo defaults.
 
 ## Known gaps (cold-agent test, after the gap-filling release)
 Closed (content release): Accordion, Nav card, Course card, Resource card, Section heading, Criteria table, Breadcrumb, Search field, Skeleton. Still open from the new reference page: Mega menu (5 categories x 5 breakpoints) and its Top resources and category lists, a collapsed Criteria table preset, Table of contents and Callout for long-form articles, and Footer.
@@ -149,16 +142,15 @@ Closed (programme menus release): name opens the Mega menu; tabs are plain links
 
 ## Space-between frames carry no gap token
 
-A frame set to Auto spacing (space-between) must not have its gap bound to a variable. Figma shows Auto until the frame is edited, then applies the token and packs the children to the left, so the layout appears to shrink and shift. Leave the gap unbound on any space-between frame (the Article Columns and the Section heading header row are examples); use a token only where the gap is a fixed value.
+Do not bind the gap of a space-between frame (Auto spacing) to a variable. Figma shows Auto until a person edits the frame. Then Figma applies the token and packs the children to the left. The layout then looks smaller and moves left. Leave the gap unbound on each space-between frame. The Article Columns and the header row of the Section heading are examples. Use a token only where the gap has a fixed value.
 
 ## Maintainers and releases
 
-The **Design system team** owns the system (`.github/CODEOWNERS`). A change to tokens, generators, the component manifest or the audit needs their review. Generated files are never edited by hand: change the generator in `scripts/`, rebuild, commit both.
+The **Design system team** owns the system (`.github/CODEOWNERS`). The team must review a change to tokens, generators, the component manifest or the audit. Never edit a generated file by hand. Change the generator in `scripts/`, build again, and commit both files.
 
-To release:
-1. Decide the version (major for a removed or renamed token, component or input; minor for additions; patch for fixes).
-2. Update `VERSION`, the README title and a new top `## X.Y.Z` entry in `CHANGELOG.md`. Add an `UPGRADING.md` entry if anyone has to change anything.
-3. Run `python3 scripts/check_docs.py` and the full build and tests (`AGENTS.md`).
-4. Merge to main, then tag: `git tag vX.Y.Z && git push origin vX.Y.Z`. The `release` workflow checks the tag against `VERSION`, rebuilds and publishes the GitHub release with the zip and the changelog entry.
-5. Update `KNOWN-LIMITS.md` for anything closed or newly found.
-
+To make a release:
+1. Choose the version. Use a major version for a removed or renamed token, component or input. Use a minor version for an addition. Use a patch version for a fix.
+2. Update `VERSION` and the README title. Add a new `## X.Y.Z` entry at the top of `CHANGELOG.md`. If anyone must change something, add an `UPGRADING.md` entry.
+3. Run `python3 scripts/check_docs.py` and the full build and tests (see `AGENTS.md`).
+4. Merge to main. Then make the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`. The `release` workflow checks the tag against `VERSION`, builds again, and publishes the GitHub release with the zip file and the changelog entry.
+5. Update `KNOWN-LIMITS.md` for each gap that you closed or found.

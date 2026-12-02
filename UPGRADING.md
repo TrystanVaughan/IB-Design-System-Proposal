@@ -1,12 +1,12 @@
 # Upgrading
 
-Releases are tagged `vX.Y.Z` on GitHub, each with a zip of tokens, built CSS, docs and the Angular layer. Read `CHANGELOG.md` for what changed, then the entry here for what you must do.
+Each release has a tag `vX.Y.Z` on GitHub. Each release has a zip file of tokens, built CSS, documents and the Angular layer. Read `CHANGELOG.md` to see what changed. Then read the entry on this page to see what you must do.
 
 **Every upgrade**
-1. Replace `dist/` (or `dist/tailwind.css`), then in the Angular starter run `npm run sync-ds` and rebuild.
-2. If you own hand-written CSS that sits on the system, run `python3 scripts/lint_css.py` against it: raw colours and off-grid values are the usual cause of drift.
-3. Re-extract your own screenshots or visual tests; geometry can change in a minor version when it was aligning to the Figma tokens.
-4. A **major** version removes or renames something. The changelog lists each rename with its replacement.
+1. Replace `dist/` (or `dist/tailwind.css`). In the Angular starter, run `npm run sync-ds` and build again.
+2. If you own hand-written CSS that uses the system, run `python3 scripts/lint_css.py` on it. Raw colours and values that are not on the grid are the usual cause of drift.
+3. Make your own screenshots and visual tests again. In a minor version, the size and position of parts can change when they move to the Figma tokens.
+4. A **major** version removes or renames something. The changelog gives each new name for each renamed item.
 
 ## To 0.6.0 (from earlier drafts)
 
