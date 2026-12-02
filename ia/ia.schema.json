@@ -24,7 +24,7 @@
         "note": { "type": "string", "description": "Why this component is here (not rendered)." },
         "to": { "type": "string", "description": "Id of the page this component navigates to (hash route). Only on components that are links or buttons: Button, Link, Nav card, Page link, Resource card; or App header and Mega menu together with \"on\"." },
         "content": { "type": "object", "description": "Content that is not a Figma property: Table of contents and Resource list take entries; App header takes navItems and sectionTabs." },
-        "on": { "type": "string", "description": "CSS selector for the inner element that navigates, for a composite such as App header (.ds-ah__namebtn) or Mega menu (a)." }
+        "on": { "type": "string", "description": "CSS selector for the inner element that navigates, for a composite such as App header (.ds-ah__trigger) or Mega menu (a)." }
       }
     },
     "layout": {

@@ -1,0 +1,13 @@
+// url=https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/IB-Design-System-Proposal?node-id=811-12211
+// source=https://github.com/TrystanVaughan/IB-Design-System-Proposal/blob/main/angular-starter/src/app/ds/home-link.ts
+// component=DsHomeLink
+import figma from 'figma'
+const instance = figma.selectedInstance
+
+
+export default {
+  example: figma.code`<ds-home-link  />`,
+  imports: ["import { DsHomeLink } from './ds/home-link'"],
+  id: "home-link",
+  metadata: { nestable: true },
+}

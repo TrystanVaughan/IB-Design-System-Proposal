@@ -18,7 +18,7 @@
           "Name state": "Default"
         },
         "to": "site-menu",
-        "on": ".ds-ah__namebtn"
+        "on": ".ds-ah__trigger"
       },
       {
         "layout": "stack",

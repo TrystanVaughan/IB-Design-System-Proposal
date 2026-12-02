@@ -3722,7 +3722,7 @@
    "group": "Navigation",
    "figma_node": "189:1065",
    "variants": 8,
-   "purpose": "One entry in a table of contents, built like the Mega menu link lists. Level 1 is a bold 16px heading; Level 2 is regular 16px, indented 16px further behind a 1px left rule (border/soft), so the hierarchy reads without the rule. Current is shown by a tinted background (bg/selected) and an outline (border/selected): a full 1px outline at Level 1, a 2px left rule at Level 2, with bold text, so it is not colour alone. Default is text/default, like the Mega menu links; Hover adds the bg/action-faint tint and moves the text to text/link; Focus draws the standard 2px focus ring, 2px inside the row so the list never clips it, and can sit on any entry including the current one; Current does not change on hover. Strokes sit outside the layout, so no state moves the text.",
+   "purpose": "One entry in a table of contents, built like the Mega menu link lists. Level 1 is a semibold 16px heading; Level 2 is regular 16px, indented further behind a 1px left rule (border/soft) that is inset to line up with the left edge of the Level 1 text, so a selected Level 1 item and the Level 2 items under it never read as one level. Current is the same selected look as Catalogue nav: a bg/action-subtle tint with semibold text/link text, so it is not colour alone. Rows are rounded (radius/control): all four corners at Level 1, the right corners only at Level 2 so the rail stays straight. Default is text/default, like the Mega menu links; Hover adds the bg/action-faint tint and moves the text to text/link; Focus draws the standard 2px focus ring, 2px inside the row so the list never clips it, and can sit on any entry including the current one; Current does not change on hover. Strokes sit outside the layout, so no state moves the text.",
    "props": {
     "Level": {
      "type": "VARIANT",
@@ -3751,26 +3751,23 @@
     "width": 280
    },
    "tokens": [
-    "bg/hover",
-    "bg/selected",
+    "bg/action-faint",
+    "bg/action-subtle",
     "border/soft",
-    "border/selected",
     "border/focus",
+    "radius/control",
     "space/inset/xs",
     "space/inset/sm",
     "space/inset/md",
     "space/inset/lg",
-    "space/inset/xl",
     "text/default",
-    "text/link",
-    "text/link-hover"
+    "text/link"
    ],
    "text_styles": [
-    "Body/Small",
-    "Emphasis/Strong/Default",
-    "Emphasis/Strong/Small"
+    "Body/Default",
+    "Emphasis/Strong/Default"
    ],
-   "tailwind": "border-l-2 border-soft aria-[current]:border-l-4 aria-[current]:border-selected aria-[current]:bg-selected",
+   "tailwind": "rounded-control aria-[current]:bg-action-subtle aria-[current]:text-link aria-[current]:font-semibold",
    "kendo": "none",
    "a11y": "A link to a heading id. The current entry has aria-current=location on a single page or aria-current=page across pages; update on scroll without moving focus. Targets are 40px, 44px on touch.",
    "text_layers": []
@@ -4398,7 +4395,7 @@
    "group": "Layout",
    "figma_node": "115:656",
    "variants": 6,
-   "purpose": "The bar across the top of every page: the product mark and name, then navigation and account actions. Educator is for public sites; Assessment is for the working tool; Programme is two tiers, a Utility bar above a main bar with the mark, name, section tabs and an account button. The name can open a Mega menu for that programme (Name opens menu; Name state has Default, Hover, Open and Focus for Programme. Open turns the chevron up and clears the current tab's underline so the menu does not look as if it sits under a tab); the tabs are plain links to catalogue pages.",
+   "purpose": "The bar across the top of every page: the home mark and product name, then navigation and account actions. Educator is for public sites; Assessment is for the working tool; Programme is two tiers, a Utility bar above a main bar with the Home link, the Menu trigger, section tabs and an account button. In Programme the mark is a Home link (a solid circle in the programme accent) and the product name beside it is the Menu trigger: a bordered button with a menu icon that opens the programme Mega menu (Name opens menu; Show chevron adds a chevron; Name state has Default, Hover, Open and Focus. Open turns the menu icon into a close icon, the chevron up, and clears the current tab's underline so the menu does not look as if it sits under a tab). The tabs are plain links to catalogue pages. Menu button is the separate burger that opens the drawer below desktop.",
    "props": {
     "Variant": {
      "type": "VARIANT",
@@ -4433,6 +4430,10 @@
      "type": "BOOLEAN",
      "default": false
     },
+    "Show chevron": {
+     "type": "BOOLEAN",
+     "default": false
+    },
     "Name state": {
      "type": "VARIANT",
      "options": [
@@ -4459,7 +4460,12 @@
     "text/default",
     "text/subtle",
     "action/primary/bg",
-    "border/subtle"
+    "border/subtle",
+    "border/interactive",
+    "border/selected",
+    "bg/action-faint",
+    "programme/myp/accent",
+    "radius/pill"
    ],
    "text_styles": [
     "Heading/5",
@@ -4475,6 +4481,84 @@
     "User name"
    ],
    "notes": "Menu button (off by default) shows an Icon button that opens the sidebar; turn it on for Tablet and Mobile. Show user name hides the name on narrow screens, keeping the account icon."
+  },
+  {
+   "name": "Home link",
+   "group": "Layout",
+   "figma_node": "811:12211",
+   "variants": 4,
+   "purpose": "A solid circle, as a link to the home page. The circle takes the programme accent (programme/pyp, myp, dp or cp /accent): set the Mark fill on the instance, for example myp for the Middle Years Programme. It is the only part of the header that goes home: the programme name beside it is the Menu trigger. Use it for the mark in any header; it is one square target (48 by 40px) so it is easy to hit, and the 28px mark inside never changes size. States: Default, Hover (bg/action-faint), Pressed (bg/action-subtle) and Focus (2px border/focus ring).",
+   "props": {
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "Default",
+      "Hover",
+      "Pressed",
+      "Focus"
+     ],
+     "default": "Default"
+    }
+   },
+   "sizes_px": {
+    "width": 48,
+    "height": 40,
+    "mark": 28
+   },
+   "tokens": [
+    "bg/action-faint",
+    "bg/action-subtle",
+    "border/focus",
+    "programme/myp/accent",
+    "radius/control",
+    "radius/pill"
+   ],
+   "text_styles": [],
+   "tailwind": "inline-flex h-control-md w-12 items-center justify-center rounded-control hover:bg-action-faint active:bg-action-subtle",
+   "kendo": "none (plain anchor)",
+   "a11y": "Render as an anchor to the home page with an accessible name such as \"Educator network home\" (the mark is an image or has no text); keep the same name on every page.",
+   "text_layers": []
+  },
+  {
+   "name": "Catalogue nav",
+   "group": "Navigation",
+   "figma_node": "774:3662",
+   "variants": 3,
+   "purpose": "The left-hand navigation of a catalogue page, under an Overline eyebrow. Top-level categories are semibold Category rows with the count in a chip at the right edge. The open category's items and sub-items use the smaller, regular Compact row (32px) with a plain count at the right, each tier set in from the one above. Only the current row is Selected: a tinted row with bold link-coloured text, not colour alone. Only the current path is open. The first row, All resources, can carry an icon and is set apart by a divider.",
+   "props": {
+    "Depth": {
+     "type": "VARIANT",
+     "options": [
+      "Categories",
+      "Items",
+      "Subitems"
+     ],
+     "default": "Categories"
+    },
+    "Eyebrow": {
+     "type": "TEXT",
+     "default": "Eyebrow"
+    },
+    "Show eyebrow": {
+     "type": "BOOLEAN",
+     "default": false
+    }
+   },
+   "sizes_px": {
+    "width": 280
+   },
+   "tokens": [
+    "border/soft",
+    "space/stack/xs",
+    "text/subtle"
+   ],
+   "text_styles": [
+    "Overline"
+   ],
+   "tailwind": "flex flex-col gap-stack-xs w-(--layout-sidebar-width)",
+   "kendo": "kendo-panelbar or plain nested lists",
+   "a11y": "A nav named by the eyebrow or an aria-label. Each tier is a nested list; the current row has aria-current=page and only the current path is expanded. Rows are links, so a category row that opens a tier is a link with aria-expanded.",
+   "text_layers": []
   },
   {
    "name": "Toolbar",
@@ -4521,8 +4605,8 @@
    "name": "Nav item",
    "group": "Layout",
    "figma_node": "108:603",
-   "variants": 15,
-   "purpose": "One link in the sidebar. The current page is never marked by colour alone: Style Bar uses a tint, a leading bar and a semibold label; Style Pill (for areas with item counts) uses a tinted pill with a soft outline and a semibold label; Style Menu has the same pill but a brand-coloured label and icon, for Mega menu categories. Focus draws the standard 2px focus ring: inside the edge for Bar (full-width rows), 4px outside for Pill; it sits on top of any state. Show chevron adds a trailing chevron-right for a row that opens a second level, as the category rows in a Mega menu do. Show count adds a count chip. Show icon turns the leading icon off; Pill filter lists in content areas use no icon and a count.",
+   "variants": 25,
+   "purpose": "One link in the sidebar. The current page is never marked by colour alone: Style Bar uses a tint, a leading bar and a semibold label; Style Pill (for areas with item counts) uses a tinted pill with a soft outline and a semibold label; Style Menu has the same pill but a brand-coloured label and icon, for Mega menu categories. Focus draws the standard 2px focus ring: inside the edge for Bar (full-width rows), 4px outside for Pill; it sits on top of any state. Show chevron adds a trailing chevron-right for a row that opens a second level, as the category rows in a Mega menu do. Show count adds a count chip. Show icon turns the leading icon off; Pill filter lists in content areas use no icon and a count. Style Category and Style Compact are the rows of Catalogue nav: Category is a 40px semibold row with the count in a chip at the right; Compact is a 32px regular row with a plain muted count, for the items and sub-items under an open category. Both mark the current row with a bg/action-subtle tint and bold text/link text, not colour alone.",
    "props": {
     "State": {
      "type": "VARIANT",
@@ -4540,7 +4624,9 @@
      "options": [
       "Bar",
       "Pill",
-      "Menu"
+      "Menu",
+      "Compact",
+      "Category"
      ],
      "default": "Bar"
     },
@@ -4574,6 +4660,7 @@
    },
    "tokens": [
     "bg/action-faint",
+    "bg/action-subtle",
     "bg/default",
     "bg/hover",
     "bg/muted",
@@ -4590,12 +4677,16 @@
     "space/stack/sm",
     "text/default",
     "text/disabled",
+    "text/link",
+    "text/subtle",
     "icon/disabled"
    ],
    "text_styles": [
     "Body/Default",
+    "Body/Small",
     "Caption",
-    "Emphasis/Strong/Default"
+    "Emphasis/Strong/Default",
+    "Emphasis/Strong/Small"
    ],
    "tailwind": "h-control-md rounded-control px-inset-sm",
    "kendo": "kendo-drawer item",
@@ -5322,9 +5413,19 @@
    "name": "Page shell",
    "group": "Layout",
    "figma_node": "109:740",
-   "variants": 3,
-   "purpose": "The frame every page sits in: header, optional sidebar and a content area on the column grid. Desktop shows the sidebar and 12 columns; tablet and mobile move it behind a menu button and use 8 and 4.",
+   "variants": 12,
+   "purpose": "The frame a page sits in. Pages do not all share one structure, so there are four layouts. App is for the Assessment system: an app header, a sidebar and a main area that holds a title row and working content. App split is the same layout with Main divided into a primary panel and a side panel (for example a response beside its marking panel); below desktop the panels stack. Site is for Educator network pages: a utility bar, the Programme header with section tabs, an optional full-width hero band, one centred content column and a footer. Article is Site with a contents list on the left and a related-resources column on the right. Each layout has Desktop (1024px and up), Tablet (768 to 1023px) and Mobile (below that) variants, on a 12, 8 or 4 column grid. Below desktop the sidebar becomes a drawer, the header collapses to the Menu button, and Article's contents list becomes a closed inline disclosure above the text. Content never exceeds 1280px. The grid is for alignment: place content on columns, gutters and margins, and use stack and section spacing for everything vertical.",
    "props": {
+    "Layout": {
+     "type": "VARIANT",
+     "options": [
+      "App",
+      "App split",
+      "Site",
+      "Article"
+     ],
+     "default": "App"
+    },
     "Breakpoint": {
      "type": "VARIANT",
      "options": [

@@ -30,6 +30,8 @@ import { DsProse } from './prose';
 import { DsSectionHeading } from './section-heading';
 import { DsSearchField } from './search-field';
 import { DsNavItem } from './nav-item';
+import { DsHomeLink } from './home-link';
+import { DsCatalogueNav } from './catalogue-nav';
 import { DsNumberStepper } from './number-stepper';
 import { DsStepIndicator } from './step-indicator';
 import { DsSegmentedControl } from './segmented-control';
@@ -121,6 +123,8 @@ export const DS_COMPONENTS: Record<string, DsEntry> = {
   "Section heading": { type: DsSectionHeading, inputs: {"Link": "link", "Title": "title"} },
   "Search field": { type: DsSearchField, inputs: {"Size": "size", "Text": "text", "Shortcut": "shortcut", "Show shortcut": "showShortcut"} },
   "Nav item": { type: DsNavItem, inputs: {"Style": "style", "Label": "label", "Show count": "showCount", "Count": "count", "Show chevron": "showChevron", "Show icon": "showIcon"} },
+  "Home link": { type: DsHomeLink, inputs: {"State": "state"} },
+  "Catalogue nav": { type: DsCatalogueNav, inputs: {"Depth": "depth", "Eyebrow": "eyebrow", "Show eyebrow": "showEyebrow"} },
   "Number stepper": { type: DsNumberStepper, inputs: {"State": "state", "Value": "value"} },
   "Step indicator": { type: DsStepIndicator, inputs: {"Step": "step"} },
   "Segmented control": { type: DsSegmentedControl, inputs: {"Options": "options"} },
@@ -153,7 +157,7 @@ export const DS_COMPONENTS: Record<string, DsEntry> = {
   "Page header": { type: DsPageHeader, inputs: {"Show breadcrumb": "showBreadcrumb", "Show status tag": "showStatusTag", "Show last reviewed": "showLastReviewed", "Show intro": "showIntro", "Show secondary action": "showSecondaryAction", "Show action": "showAction", "Show actions": "showActions", "Title": "title", "Intro": "intro"} },
   "Footer": { type: DsFooter, inputs: {"Layout": "layout"} },
   "Sidebar": { type: DsSidebar, inputs: {"Show item 3": "showItem3", "Show item 4": "showItem4", "Show item 5": "showItem5", "Show spacer": "showSpacer", "Show footer item": "showFooterItem"} },
-  "App header": { type: DsAppHeader, inputs: {"Variant": "variant", "Product name": "productName", "Menu button": "menuButton", "Show user name": "showUserName", "Show utility bar": "showUtilityBar", "Show section tabs": "showSectionTabs", "Name opens menu": "nameOpensMenu", "Name state": "nameState"} },
+  "App header": { type: DsAppHeader, inputs: {"Variant": "variant", "Product name": "productName", "Menu button": "menuButton", "Show user name": "showUserName", "Show utility bar": "showUtilityBar", "Show section tabs": "showSectionTabs", "Name opens menu": "nameOpensMenu", "Show chevron": "showChevron", "Name state": "nameState"} },
   "Segment": { type: DsSegment, inputs: {"Selected": "selected", "State": "state", "Label": "label"} },
   "Form panel": { type: DsFormPanel, inputs: {"Title": "title"} },
   "Table": { type: DsTable, inputs: {"State": "state"} },
@@ -175,6 +179,6 @@ export const DS_COMPONENTS: Record<string, DsEntry> = {
   "Criteria table": { type: DsCriteriaTable, inputs: {"Columns": "columns", "Layout": "layout", "Expanded": "expanded", "Question": "question", "Criterion": "criterion", "Show clarifications": "showClarifications"} },
   "Criterion sections": { type: DsCriterionSections, inputs: {"Layout": "layout", "Expanded": "expanded", "Question": "question", "Criterion": "criterion", "Heading 1": "heading1", "Body 1": "body1", "Heading 2": "heading2", "Body 2": "body2", "Heading 3": "heading3", "Body 3": "body3", "Heading 4": "heading4", "Body 4": "body4"} },
   "Page content": { type: DsPageContent, inputs: {"Width": "width", "Breakpoint": "breakpoint"} },
-  "Page shell": { type: DsPageShell, inputs: {"Breakpoint": "breakpoint"} },
+  "Page shell": { type: DsPageShell, inputs: {"Layout": "layout", "Breakpoint": "breakpoint"} },
   "Mega menu": { type: DsMegaMenu, inputs: {"Layout": "layout", "Show list 1": "showList1", "Show list 2": "showList2", "Show list 3": "showList3", "Show top resources": "showTopResources", "Show programme switcher": "showProgrammeSwitcher", "Menu title": "menuTitle", "Category title": "categoryTitle"} }
 };

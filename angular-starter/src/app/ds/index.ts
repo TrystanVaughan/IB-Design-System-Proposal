@@ -29,6 +29,8 @@ export { DsProse } from './prose';
 export { DsSectionHeading } from './section-heading';
 export { DsSearchField } from './search-field';
 export { DsNavItem } from './nav-item';
+export { DsHomeLink } from './home-link';
+export { DsCatalogueNav } from './catalogue-nav';
 export { DsNumberStepper } from './number-stepper';
 export { DsStepIndicator } from './step-indicator';
 export { DsSegmentedControl } from './segmented-control';

@@ -10,10 +10,11 @@ const showUserName = instance.getBoolean("Show user name")
 const showUtilityBar = instance.getBoolean("Show utility bar")
 const showSectionTabs = instance.getBoolean("Show section tabs")
 const nameOpensMenu = instance.getBoolean("Name opens menu")
+const showChevron = instance.getBoolean("Show chevron")
 const nameState = instance.getEnum("Name state", { "Default": "Default", "Hover": "", "Open": "Open", "Focus": "" })
 
 export default {
-  example: figma.code`<ds-app-header variant="${variant}" productName="${productName}" [menuButton]="${menuButton}" [showUserName]="${showUserName}" [showUtilityBar]="${showUtilityBar}" [showSectionTabs]="${showSectionTabs}" [nameOpensMenu]="${nameOpensMenu}" ${nameState ? 'nameState="' + nameState + '"' : ''} />`,
+  example: figma.code`<ds-app-header variant="${variant}" productName="${productName}" [menuButton]="${menuButton}" [showUserName]="${showUserName}" [showUtilityBar]="${showUtilityBar}" [showSectionTabs]="${showSectionTabs}" [nameOpensMenu]="${nameOpensMenu}" [showChevron]="${showChevron}" ${nameState ? 'nameState="' + nameState + '"' : ''} />`,
   imports: ["import { DsAppHeader } from './ds/app-header'"],
   id: "app-header",
   metadata: { nestable: true },

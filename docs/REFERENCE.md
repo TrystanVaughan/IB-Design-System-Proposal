@@ -85,7 +85,7 @@ Learn the pattern once. The Figma name uses slashes, the CSS name uses dashes, a
 | 05 Space, size and shape | Space, size, radius, border, focus ring and elevation. |
 | 06 Motion, layers and layout | Durations, easing, z-index, breakpoints and reading measure. |
 | 07 Icons | The curated Lucide icon set, sizes, colour and how to add one. |
-| 08 Components | The 86 components, their states and rules. |
+| 08 Components | The 88 components, their states and rules. |
 | 09 Patterns | Forms, data tables, messages and states, and dialogs built from components. |
 | 10 Examples | Whole screens for both products in Light and Dark. |
 | 11 Using the system | Tailwind, icons, Kendo, Make and AI agents, and how to change the system. |
@@ -506,7 +506,7 @@ Lucide icons on a 24px grid. A curated set of 81 is built as components named Ic
 
 # 08 · Components
 
-A core set of 86 components in eight groups: Actions, Forms, Navigation, Content, Data display, Feedback, Overlays and Layout. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.
+A core set of 88 components in eight groups: Actions, Forms, Navigation, Content, Data display, Feedback, Overlays and Layout. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.
 
 ## The set
 
@@ -627,7 +627,7 @@ import { LucideAngularModule, Search } from 'lucide-angular';
 
 ## Figma Make and AI agents
 
-- docs/REFERENCE.md and dist/system.json describe every token and all 86 components (properties, tokens, Kendo and Tailwind equivalents, accessibility) with its Figma, CSS and Tailwind name, value and usage. Give these to an agent instead of screenshots.
+- docs/REFERENCE.md and dist/system.json describe every token and all 88 components (properties, tokens, Kendo and Tailwind equivalents, accessibility) with its Figma, CSS and Tailwind name, value and usage. Give these to an agent instead of screenshots.
 - Make generates React; production is Angular and Kendo. Treat generated code as a design sketch and bring tokens, not components, across.
 - An agent should obey the ten rules on the first page: semantic tokens only, pairings as listed, no hex values.
 
@@ -679,7 +679,7 @@ GENERATED from scripts/components_manifest.py and checked against the token data
 | Account menu | Overlays |  | kendo-menu or kendo-popup with a list | w-70 rounded-overlay border bg-default shadow-2 py-inset-sm |
 | Footer | Navigation | Layout (variant: Wide, Narrow) | none (plain markup) | bg-subtle border-t border-soft px-(--layout-margin-lg) py-inset-xl gap-stack-xl |
 | Table of contents | Navigation | Layout (variant: Sidebar, Inline); Expanded (variant: Yes, No); Heading (text) | kendo-expansionpanel for the Inline toggle; the list is plain markup | flex flex-col gap-stack-sm |
-| Toc item | Navigation | Level (variant: 1, 2); State (variant: Default, Hover, Focus, Current); Label (text) | none | border-l-2 border-soft aria-[current]:border-l-4 aria-[current]:border-selected aria-[current]:bg-selected |
+| Toc item | Navigation | Level (variant: 1, 2); State (variant: Default, Hover, Focus, Current); Label (text) | none | rounded-control aria-[current]:bg-action-subtle aria-[current]:text-link aria-[current]:font-semibold |
 | Callout | Content | Variant (variant: Key point, Example, Definition, Caution); Body (text); Show icon (boolean) | none (plain markup) | border-l-4 rounded-r-control py-inset-md pr-inset-md pl-inset-lg |
 | Link group | Navigation | Links (variant: 3, 4, 5, 6, 7, 8, 9, 10); Heading (variant: Yes, No); Heading text (text) | none (plain markup) | flex flex-col gap-stack-sm |
 | Resource list | Navigation | Layout (variant: Panel); Title (text) | none (plain markup) | rounded-surface border border-soft bg-subtle p-inset-md |
@@ -692,9 +692,11 @@ GENERATED from scripts/components_manifest.py and checked against the token data
 | Stat | Data display | Trend (variant: None, Up, Down); Label (text); Value (text) | none; compose with kendo-card or plain markup | rounded-surface bg-subtle border border-default p-inset-lg flex flex-col gap-stack-xs |
 | Progress | Feedback | Value (variant: 0, 25, 33, 50, 67, 75, 100); Status (variant: Default, Success); Label (text); Show value (boolean) | kendo-progressbar | rounded-pill bg-muted |
 | Utility bar | Navigation | Link 1 (text); Link 2 (text); Link 3 (text); Link 4 (text); Link 5 (text) | kendo-appbar (themeColor inverse) | h-control-md bg-brand-strong text-brand-on-strong focus-visible:outline-brand-focus px-(--layout-margin-lg) gap-stack-xl |
-| App header | Layout | Variant (variant: Educator, Assessment, Programme); Product name (text); Menu button (boolean); Show user name (boolean); Show utility bar (boolean); Show section tabs (boolean); Name opens menu (boolean); Name state (variant: Default, Hover, Open, Focus) | kendo-appbar | h-(--layout-header-height) px-(--layout-margin-lg) gap-stack-lg |
+| App header | Layout | Variant (variant: Educator, Assessment, Programme); Product name (text); Menu button (boolean); Show user name (boolean); Show utility bar (boolean); Show section tabs (boolean); Name opens menu (boolean); Show chevron (boolean); Name state (variant: Default, Hover, Open, Focus) | kendo-appbar | h-(--layout-header-height) px-(--layout-margin-lg) gap-stack-lg |
+| Home link | Layout | State (variant: Default, Hover, Pressed, Focus) | none (plain anchor) | inline-flex h-control-md w-12 items-center justify-center rounded-control hover:bg-action-faint active:bg-action-subtle |
+| Catalogue nav | Navigation | Depth (variant: Categories, Items, Subitems); Eyebrow (text); Show eyebrow (boolean) | kendo-panelbar or plain nested lists | flex flex-col gap-stack-xs w-(--layout-sidebar-width) |
 | Toolbar | Layout | Variant (variant: Default, Selection) | kendo-toolbar | h-(--layout-toolbar-height) px-inset-md gap-stack-sm bg-subtle |
-| Nav item | Layout | State (variant: Default, Hover, Selected, Focus, Disabled); Style (variant: Bar, Pill, Menu); Label (text); Icon (swap); Show count (boolean); Count (text); Show chevron (boolean); Show icon (boolean) | kendo-drawer item | h-control-md rounded-control px-inset-sm |
+| Nav item | Layout | State (variant: Default, Hover, Selected, Focus, Disabled); Style (variant: Bar, Pill, Menu, Compact, Category); Label (text); Icon (swap); Show count (boolean); Count (text); Show chevron (boolean); Show icon (boolean) | kendo-drawer item | h-control-md rounded-control px-inset-sm |
 | Sidebar | Layout | Show item 3 (boolean); Show item 4 (boolean); Show item 5 (boolean); Show spacer (boolean); Show footer item (boolean) | kendo-drawer | w-(--layout-sidebar-width) bg-subtle |
 | Radio group | Forms | State (variant: Default, Error); Legend (text); Hint (text) | kendo-radiobutton in a fieldset | flex flex-col gap-stack-sm (fieldset) |
 | Date input | Forms | Legend (text); Hint (text) | three kendo-textbox in a fieldset | flex gap-stack-md (fieldset) |
@@ -710,7 +712,7 @@ GENERATED from scripts/components_manifest.py and checked against the token data
 | Search modal | Overlays | Layout (variant: Default, Split); State (variant: Recent, Results, No results, Change scope, Ask AI, Ask AI loading, Ask AI error); Breakpoint (variant: Desktop, Mobile) | kendo-dialog with a kendo-autocomplete or plain list | dialog (as Modal); results: flex flex-col gap-stack-xs; group heading type-overline text-subtle; Split: grid grid-cols-[400px_1fr] with a border-r on the list; scope band bg-action-faint px-inset-lg py-inset-sm |
 | Empty state | Feedback | Title (text); Body (text); Show icon (boolean); Show action (boolean); Action label (text) | none; plain markup | mx-auto max-w-article text-center py-section-md flex flex-col items-center gap-stack-md |
 | Page content | Layout | Width (variant: Reading, Wide); Breakpoint (variant: Desktop, Mobile); Content (text) | none; plain markup | mx-auto w-full px-(--layout-margin-sm) lg:px-(--layout-margin-lg) py-section-md; Reading adds max-w-article |
-| Page shell | Layout | Breakpoint (variant: Desktop, Tablet, Mobile) | kendo-drawer layout with a plain CSS grid for the content | grid grid-cols-4 md:grid-cols-8 lg:grid-cols-12 gap-x-(--layout-gutter-sm) lg:gap-x-(--layout-gutter-lg) px-(--layout-margin-sm) max-w-(--layout-content-max-width) |
+| Page shell | Layout | Layout (variant: App, App split, Site, Article); Breakpoint (variant: Desktop, Tablet, Mobile) | kendo-drawer layout with a plain CSS grid for the content | grid grid-cols-4 md:grid-cols-8 lg:grid-cols-12 gap-x-(--layout-gutter-sm) lg:gap-x-(--layout-gutter-lg) px-(--layout-margin-sm) max-w-(--layout-content-max-width) |
 | Accordion | Content | Open (variant: Off, On); State (variant: Default, Hover, Focus); Tone (variant: Default, Muted, Warm); Title (text); Subtitle (text); Show subtitle (boolean); Body (text); Show action (boolean) | kendo-expansionpanel | rounded-surface border border-soft p-inset-lg |
 | Nav card | Content | State (variant: Default, Hover, Pressed, Focus); Title (text); Description (text) | none; plain anchor | rounded-surface border border-soft p-inset-md hover:shadow-1 hover:bg-action-faint hover:border-action-soft |
 | Course card | Content | State (variant: Default, Hover, Selected, Focus); Title (text); Meta (text); Show progress (boolean); Show action (boolean) | none; compose with kendo-progressbar and a Button | flex items-center gap-stack-lg rounded-surface border border-soft p-inset-md |

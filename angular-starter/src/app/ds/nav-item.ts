@@ -7,16 +7,16 @@ import { IconComponent } from '../icon';
 
 let uidCount = 0;
 
-/** One link in the sidebar. The current page is never marked by colour alone: Style Bar uses a tint, a leading bar and a semibold label; Style Pill (for areas with item counts) uses a tinted pill with a soft outline and a semibold label; Style Menu has the same pill but a brand-coloured label and icon, for Mega menu categories. Focus draws the standard 2px focus ring: inside the edge for Bar (full-width rows), 4px outside for Pill; it sits on top of any state. Show chevron adds a trailing chevron-right for a row that opens a second level, as the category rows in a Mega menu do. Show count adds a count chip. Show icon turns the leading icon off; Pill filter lists in content areas use no icon and a count. */
+/** One link in the sidebar. The current page is never marked by colour alone: Style Bar uses a tint, a leading bar and a semibold label; Style Pill (for areas with item counts) uses a tinted pill with a soft outline and a semibold label; Style Menu has the same pill but a brand-coloured label and icon, for Mega menu categories. Focus draws the standard 2px focus ring: inside the edge for Bar (full-width rows), 4px outside for Pill; it sits on top of any state. Show chevron adds a trailing chevron-right for a row that opens a second level, as the category rows in a Mega menu do. Show count adds a count chip. Show icon turns the leading icon off; Pill filter lists in content areas use no icon and a count. Style Category and Style Compact are the rows of Catalogue nav: Category is a 40px semibold row with the count in a chip at the right; Compact is a 32px regular row with a plain muted count, for the items and sub-items under an open category. Both mark the current row with a bg/action-subtle tint and bold text/link text, not colour alone. */
 @Component({
   selector: 'ds-nav-item',
   imports: [NgIf, IconComponent],
   host: { style: 'display: contents' },
-  template: "<a class=\"ds-nav-item\" [class.ds-nav-item--pill]=\"style === 'Pill'\" [class.ds-nav-item--menu]=\"style === 'Menu'\" [attr.href]=\"hrefs[0] || '#'\" (click)=\"followLink($event, hrefs[0])\"><ds-icon *ngIf=\"icon\" [name]=\"iconName\" /><span class=\"ds-nav-item__label\">{{ label }}</span><span *ngIf=\"countView\" class=\"ds-nav-item__count\">{{ countView }}</span><ds-icon *ngIf=\"chevron\" name=\"chevron-right\" size=\"md\" /></a>",
+  template: "<a class=\"ds-nav-item\" [class.ds-nav-item--pill]=\"style === 'Pill'\" [class.ds-nav-item--menu]=\"style === 'Menu'\" [class.ds-nav-item--compact]=\"style === 'Compact'\" [class.ds-nav-item--category]=\"style === 'Category'\" [attr.href]=\"hrefs[0] || '#'\" (click)=\"followLink($event, hrefs[0])\"><ds-icon *ngIf=\"icon\" [name]=\"iconName\" /><span class=\"ds-nav-item__label\">{{ label }}</span><span *ngIf=\"countView\" class=\"ds-nav-item__count\">{{ countView }}</span><ds-icon *ngIf=\"chevron\" name=\"chevron-right\" size=\"md\" /></a>",
 })
 export class DsNavItem {
   /** Figma property "Style". */
-  @Input() style: "Bar" | "Pill" | "Menu" = "Bar";
+  @Input() style: "Bar" | "Pill" | "Menu" | "Compact" | "Category" = "Bar";
   /** Figma property "Label". */
   @Input() label: string = "Scripts";
   /** Figma property "Show count". */

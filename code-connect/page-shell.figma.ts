@@ -3,10 +3,11 @@
 // component=DsPageShell
 import figma from 'figma'
 const instance = figma.selectedInstance
+const layout = instance.getEnum("Layout", { "App": "App", "App split": "App split", "Site": "Site", "Article": "Article" })
 const breakpoint = instance.getEnum("Breakpoint", { "Desktop": "Desktop", "Tablet": "Tablet", "Mobile": "Mobile" })
 
 export default {
-  example: figma.code`<ds-page-shell breakpoint="${breakpoint}" />`,
+  example: figma.code`<ds-page-shell layout="${layout}" breakpoint="${breakpoint}" />`,
   imports: ["import { DsPageShell } from './ds/page-shell'"],
   id: "page-shell",
   metadata: { nestable: true },

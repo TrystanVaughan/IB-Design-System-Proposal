@@ -147,7 +147,9 @@ if __name__=='__main__':
     res={t:run(t) for t in ('light','dark')}
     ALLOW={'forms-number-stepper--disabled':'ICON Icon @122.0,10.0','navigation-category-list--seven':'ICON Icon @8.0,230.0'}
     # App header: Figma draws the Name button chevron as a bare 8x4 vector, not an Icon instance; the DOM uses the 20px chevron glyph.
-    for _s in ('programme-menu','programme-menu-open'): ALLOW['layout-app-header--'+_s]=('NOICON Vector @231.0,69.5','NOBOX F Tab_3 ')
+    for _s in ('programme-menu','programme-menu-open','programme-menu-chevron'): ALLOW['layout-app-header--'+_s]=('NOBOX F Tab_3 ',)
+    # Same accumulated text-width difference in the Site and Article page shells, which hold the Programme header.
+    for _s in ('site','article'): ALLOW['layout-page-shell--'+_s]=('NOBOX F Tab_3 ',)
     # Figma measures a semibold run about 0.5px wider than the browser does for the same font (Source Sans 3), so the third tab sits 2.5px early. Same 2px tolerance, accumulated over four runs.
     for _s in ('programme','programme-without-utility-bar'): ALLOW['layout-app-header--'+_s]=('NOBOX F Tab_3 ',)
     # Mark entry: Figma keeps "out of" and the maximum as two text layers (so the maximum can be a property); the DOM renders one text run "out of N" at the same position and size.

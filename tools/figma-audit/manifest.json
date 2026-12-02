@@ -2500,7 +2500,8 @@
    "Show utility bar": false,
    "Show section tabs": true,
    "Name opens menu": false,
-   "Name state": "Default"
+   "Name state": "Default",
+   "Show chevron": false
   }
  },
  {
@@ -2516,7 +2517,8 @@
    "Show utility bar": true,
    "Show section tabs": true,
    "Name opens menu": false,
-   "Name state": "Default"
+   "Name state": "Default",
+   "Show chevron": false
   }
  },
  {
@@ -2532,7 +2534,8 @@
    "Show utility bar": true,
    "Show section tabs": true,
    "Name opens menu": false,
-   "Name state": "Default"
+   "Name state": "Default",
+   "Show chevron": false
   }
  },
  {
@@ -2548,7 +2551,8 @@
    "Show utility bar": true,
    "Show section tabs": true,
    "Name opens menu": true,
-   "Name state": "Default"
+   "Name state": "Default",
+   "Show chevron": false
   }
  },
  {
@@ -2564,7 +2568,8 @@
    "Show utility bar": true,
    "Show section tabs": true,
    "Name opens menu": true,
-   "Name state": "Open"
+   "Name state": "Open",
+   "Show chevron": false
   }
  },
  {
@@ -2580,7 +2585,8 @@
    "Show utility bar": true,
    "Show section tabs": false,
    "Name opens menu": false,
-   "Name state": "Default"
+   "Name state": "Default",
+   "Show chevron": false
   }
  },
  {
@@ -2596,7 +2602,8 @@
    "Show utility bar": false,
    "Show section tabs": true,
    "Name opens menu": false,
-   "Name state": "Default"
+   "Name state": "Default",
+   "Show chevron": false
   }
  },
  {
@@ -2612,7 +2619,8 @@
    "Show utility bar": false,
    "Show section tabs": false,
    "Name opens menu": false,
-   "Name state": "Default"
+   "Name state": "Default",
+   "Show chevron": false
   }
  },
  {
@@ -3394,7 +3402,8 @@
   "node": "109:740",
   "story": "Desktop",
   "props": {
-   "Breakpoint": "Desktop"
+   "Breakpoint": "Desktop",
+   "Layout": "App"
   }
  },
  {
@@ -3403,7 +3412,8 @@
   "node": "109:740",
   "story": "Tablet",
   "props": {
-   "Breakpoint": "Tablet"
+   "Breakpoint": "Tablet",
+   "Layout": "App"
   }
  },
  {
@@ -3412,7 +3422,8 @@
   "node": "109:740",
   "story": "Mobile",
   "props": {
-   "Breakpoint": "Mobile"
+   "Breakpoint": "Mobile",
+   "Layout": "App"
   }
  },
  {
@@ -3494,6 +3505,125 @@
    "Show label": false,
    "Show help text": true,
    "Size": "Default"
+  }
+ },
+ {
+  "id": "layout-nav-item--compact",
+  "component": "Nav item",
+  "node": "108:603",
+  "story": "Compact",
+  "props": {
+   "State": "Default",
+   "Style": "Compact",
+   "Label": "Scripts",
+   "Show count": true,
+   "Count": "40",
+   "Show chevron": false,
+   "Show icon": true
+  }
+ },
+ {
+  "id": "layout-nav-item--category",
+  "component": "Nav item",
+  "node": "108:603",
+  "story": "Category",
+  "props": {
+   "State": "Default",
+   "Style": "Category",
+   "Label": "Scripts",
+   "Show count": true,
+   "Count": "40",
+   "Show chevron": false,
+   "Show icon": true
+  }
+ },
+ {
+  "id": "layout-app-header--programme-menu-chevron",
+  "component": "App header",
+  "node": "115:656",
+  "story": "Programme menu chevron",
+  "props": {
+   "Variant": "Programme",
+   "Product name": "Educator network",
+   "Menu button": false,
+   "Show user name": true,
+   "Show utility bar": true,
+   "Show section tabs": true,
+   "Name opens menu": true,
+   "Name state": "Default",
+   "Show chevron": true
+  }
+ },
+ {
+  "id": "layout-home-link--default",
+  "component": "Home link",
+  "node": "811:12211",
+  "story": "Default",
+  "props": {
+   "State": "Default"
+  }
+ },
+ {
+  "id": "navigation-catalogue-nav--categories",
+  "component": "Catalogue nav",
+  "node": "774:3662",
+  "story": "Categories",
+  "props": {
+   "Depth": "Categories",
+   "Eyebrow": "Eyebrow",
+   "Show eyebrow": false
+  }
+ },
+ {
+  "id": "navigation-catalogue-nav--items",
+  "component": "Catalogue nav",
+  "node": "774:3662",
+  "story": "Items",
+  "props": {
+   "Depth": "Items",
+   "Eyebrow": "Eyebrow",
+   "Show eyebrow": false
+  }
+ },
+ {
+  "id": "navigation-catalogue-nav--subitems",
+  "component": "Catalogue nav",
+  "node": "774:3662",
+  "story": "Subitems",
+  "props": {
+   "Depth": "Subitems",
+   "Eyebrow": "Eyebrow",
+   "Show eyebrow": false
+  }
+ },
+ {
+  "id": "layout-page-shell--app-split",
+  "component": "Page shell",
+  "node": "109:740",
+  "story": "App split",
+  "props": {
+   "Breakpoint": "Desktop",
+   "Layout": "App split"
+  }
+ },
+ {
+  "id": "layout-page-shell--site",
+  "component": "Page shell",
+  "node": "109:740",
+  "story": "Site",
+  "props": {
+   "Breakpoint": "Desktop",
+   "Layout": "Site"
+  }
+ },
+ {
+  "id": "layout-page-shell--article",
+  "component": "Page shell",
+  "node": "109:740",
+  "story": "Article",
+  "props": {
+   "Breakpoint": "Desktop",
+   "Layout": "Article"
   }
  }
 ]

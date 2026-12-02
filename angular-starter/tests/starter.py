@@ -79,7 +79,7 @@ with sync_playwright() as p:
     check('Edit page fields carry the IA text: placeholder and entered text', (pg.goto(B + '#editorial-edit') or True) and (pg.wait_for_selector('ia-page') or True) and pg.locator('ia-page textarea[placeholder="1 mark for factorising correctly"]').count() == 1 and pg.locator('ia-page input').first.input_value() == 'Quadratic equations')
     def site(h): return pg.evaluate('location.hash') == '#site-' + h and pg.locator('ia-page h1').count() <= 1
     pg.goto(B + '#site-home'); pg.reload(); pg.wait_for_selector('ia-page'); pg.wait_for_timeout(400)
-    pg.locator('ia-page .ds-ah__namebtn').click(); pg.wait_for_timeout(300)
+    pg.locator('ia-page .ds-ah__trigger').click(); pg.wait_for_timeout(300)
     check('Site 1: the header name button opens the mega menu page', site('menu') and pg.locator('ia-page .ds-mg').count() == 1)
     pg.locator('ia-page .ds-mg__links a.ds-mg__h').first.click(); pg.wait_for_timeout(300)
     check('Site 2: a mega menu link opens the catalogue', site('catalogue') and pg.locator('ia-page h1').inner_text().strip() == 'Teaching resources')
@@ -88,7 +88,7 @@ with sync_playwright() as p:
     check('Site 1b: the menu is an overlay over the home page (scrim and a layer above the page)', pg.locator('ia-page .ia-overlay__scrim').count() == 1 and pg.locator('ia-page .ia-overlay__layer .ds-mg').count() == 1 and pg.locator('ia-page .ia-overlay__base h1').count() == 1)
     pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     check('Site 1c: Escape closes the menu back to home', site('home'))
-    pg.locator('ia-page .ds-ah__namebtn').click(); pg.wait_for_timeout(300); pg.locator('ia-page .ia-overlay__scrim').click(position={'x': 5, 'y': 600}, force=True); pg.wait_for_timeout(300)
+    pg.locator('ia-page .ds-ah__trigger').click(); pg.wait_for_timeout(300); pg.locator('ia-page .ia-overlay__scrim').click(position={'x': 5, 'y': 600}, force=True); pg.wait_for_timeout(300)
     check('Site 1d: clicking the scrim closes the menu', site('home'))
     pg.goto(B + '#site-article-1'); pg.reload(); pg.wait_for_selector('ia-page'); pg.wait_for_timeout(500)
     box = lambda sel: pg.locator('ia-page ' + sel).first.bounding_box()

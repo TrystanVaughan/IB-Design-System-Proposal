@@ -2,6 +2,16 @@
 
 The system uses semantic versioning: a major version for a removed or renamed token, component or input; a minor version for anything added; a patch for a fix that changes no API. Releases are tagged `vX.Y.Z` on GitHub. See `UPGRADING.md` for what to do when you move between versions.
 
+## Unreleased
+
+Header, navigation and page-shell sync with Figma (December 2026). 88 components, 661 component variants.
+
+- New Home link (a 28px circle in the programme accent inside a 48 by 40px target) and Catalogue nav (Categories, Items, Subitems). Nav item gains the Compact and Category styles those rows use.
+- App header (Programme): the mark is now the Home link and the programme name is a bordered Menu trigger with a menu or close icon; new Show chevron property. The class `.ds-ah__namebtn` is now `.ds-ah__trigger`.
+- Table of contents and Toc item: the selected entry uses the bg/action-subtle tint with link-coloured semibold text, rows are rounded, and the Level 2 rail is inset to line up with the Level 1 text.
+- Page shell gains a Layout property (App, App split, Site, Article). Site and Article use the real header, breadcrumb, content heading and footer. Tablet and Mobile are audited for App only.
+- Fidelity audit: 296 stories, all matching Figma.
+
 ## 0.6.0
 
 Accessibility depth, token alignment and a generated, audited Angular layer. Components now follow the Figma tokens exactly; where code and Figma disagreed, the code was changed.

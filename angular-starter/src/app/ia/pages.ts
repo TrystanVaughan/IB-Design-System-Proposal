@@ -1482,7 +1482,7 @@ export const IA_PAGES: Record<string, IaPageDef> = {
             "Name state": "Default"
           },
           "to": "site-menu",
-          "on": ".ds-ah__namebtn"
+          "on": ".ds-ah__trigger"
         },
         {
           "layout": "stack",
@@ -1696,7 +1696,7 @@ export const IA_PAGES: Record<string, IaPageDef> = {
             "Name state": "Default"
           },
           "to": "site-menu",
-          "on": ".ds-ah__namebtn"
+          "on": ".ds-ah__trigger"
         },
         {
           "layout": "stack",
@@ -1909,7 +1909,7 @@ export const IA_PAGES: Record<string, IaPageDef> = {
             "Name state": "Default"
           },
           "to": "site-menu",
-          "on": ".ds-ah__namebtn"
+          "on": ".ds-ah__trigger"
         },
         {
           "layout": "stack",
@@ -2043,7 +2043,7 @@ export const IA_PAGES: Record<string, IaPageDef> = {
             "Name state": "Default"
           },
           "to": "site-menu",
-          "on": ".ds-ah__namebtn"
+          "on": ".ds-ah__trigger"
         },
         {
           "layout": "stack",
@@ -2194,7 +2194,7 @@ export const IA_PAGES: Record<string, IaPageDef> = {
             "Name state": "Open"
           },
           "to": "site-home",
-          "on": ".ds-ah__namebtn"
+          "on": ".ds-ah__trigger"
         },
         {
           "layout": "overlay",

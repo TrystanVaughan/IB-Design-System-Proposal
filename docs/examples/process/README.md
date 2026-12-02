@@ -24,7 +24,7 @@ Four pages in one flow: Items to edit, Edit an item, Review an item, Signed off.
 ## The site example
 
 Home, mega menu, catalogue and a two-page article. Four things are new in the IA format:
-- **Navigation from inside a composite.** A node can carry `"on": "<css selector>"` next to `"to"`, so an App header navigates only from its name button (`.ds-ah__namebtn`) and a Mega menu only from its heading links (`a.ds-mg__h`). In Figma the same links are reactions on the nested Name button and the Mega menu rows. Resource card can carry `to` too.
+- **Navigation from inside a composite.** A node can carry `"on": "<css selector>"` next to `"to"`, so an App header navigates only from its menu trigger (`.ds-ah__trigger`) and a Mega menu only from its heading links (`a.ds-mg__h`). In Figma the same links are reactions on the nested Name button and the Mega menu rows. Resource card can carry `to` too.
 - **`overlay` layout.** The mega menu is a panel over the dimmed home page, not a page of its own. Escape or a click on the scrim goes to `dismiss`.
 - **`columns` layout** with `widths`. The article page is the system's content pattern: contents on the left (200), article in the centre (640), related cards on the right (240); the breadcrumb sits above all three, full width. `row` also takes `justify` (Next sits at the right, Previous and Back are split apart).
 - **`content`.** Inputs that are text lists, not Figma properties, are set from the IA: Table of contents `entries`, Resource list `entries`, Resource group card `links`, App header `navItems`. Defaults show the sample list.

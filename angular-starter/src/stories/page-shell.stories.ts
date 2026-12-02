@@ -9,10 +9,10 @@ const meta: Meta<DsPageShell> = {
   tags: ['autodocs'],
   parameters: {
     design: { type: 'figma', url: 'https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am/Colour-Tokens-v0.2--Proposal?node-id=109-740' },
-    docs: { description: { component: "The frame every page sits in: header, optional sidebar and a content area on the column grid. Desktop shows the sidebar and 12 columns; tablet and mobile move it behind a menu button and use 8 and 4. Accessibility: Landmarks: header, nav, main. A skip link is the first focusable element. At 320px wide the content reflows with no sideways scrolling (WCAG 1.4.10). Tailwind: grid grid-cols-4 md:grid-cols-8 lg:grid-cols-12 gap-x-(--layout-gutter-sm) lg:gap-x-(--layout-gutter-lg) px-(--layout-margin-sm) max-w-(--layout-content-max-width). Kendo: kendo-drawer layout with a plain CSS grid for the content." } },
+    docs: { description: { component: "The frame a page sits in. Pages do not all share one structure, so there are four layouts. App is for the Assessment system: an app header, a sidebar and a main area that holds a title row and working content. App split is the same layout with Main divided into a primary panel and a side panel (for example a response beside its marking panel); below desktop the panels stack. Site is for Educator network pages: a utility bar, the Programme header with section tabs, an optional full-width hero band, one centred content column and a footer. Article is Site with a contents list on the left and a related-resources column on the right. Each layout has Desktop (1024px and up), Tablet (768 to 1023px) and Mobile (below that) variants, on a 12, 8 or 4 column grid. Below desktop the sidebar becomes a drawer, the header collapses to the Menu button, and Article's contents list becomes a closed inline disclosure above the text. Content never exceeds 1280px. The grid is for alignment: place content on columns, gutters and margins, and use stack and section spacing for everything vertical. Accessibility: Landmarks: header, nav, main. A skip link is the first focusable element. At 320px wide the content reflows with no sideways scrolling (WCAG 1.4.10). Tailwind: grid grid-cols-4 md:grid-cols-8 lg:grid-cols-12 gap-x-(--layout-gutter-sm) lg:gap-x-(--layout-gutter-lg) px-(--layout-margin-sm) max-w-(--layout-content-max-width). Kendo: kendo-drawer layout with a plain CSS grid for the content." } },
   },
-  argTypes: { breakpoint: { control: 'inline-radio', options: ["Desktop", "Tablet", "Mobile"] } },
-  args: { breakpoint: "Desktop" },
+  argTypes: { layout: { control: 'inline-radio', options: ["App", "App split", "Site", "Article"] }, breakpoint: { control: 'inline-radio', options: ["Desktop", "Tablet", "Mobile"] } },
+  args: { layout: "App", breakpoint: "Desktop" },
 };
 export default meta;
 type Story = StoryObj<DsPageShell>;
@@ -20,3 +20,6 @@ type Story = StoryObj<DsPageShell>;
 export const Desktop: Story = { name: "Desktop", args: {} };
 export const Tablet: Story = { name: "Tablet", args: {"breakpoint": "Tablet"} };
 export const Mobile: Story = { name: "Mobile", args: {"breakpoint": "Mobile"} };
+export const AppSplit: Story = { name: "App split", args: {"layout": "App split"} };
+export const Site: Story = { name: "Site", args: {"layout": "Site"} };
+export const Article: Story = { name: "Article", args: {"layout": "Article"} };
