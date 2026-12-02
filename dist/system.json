@@ -3459,10 +3459,6 @@
     "Show page size": {
      "type": "BOOLEAN",
      "default": false
-    },
-    "Page link titles": {
-     "type": "TEXT",
-     "default": "Edit on the Page link instance in Document"
     }
    },
    "sizes_px": {
@@ -5054,8 +5050,8 @@
      "default": true
     },
     "Body": {
-     "type": "TEXT",
-     "default": "Slot: the modal content"
+     "type": "SLOT",
+     "default": "the modal content"
     }
    },
    "sizes_px": {
@@ -5785,10 +5781,6 @@
     "Description": {
      "type": "TEXT",
      "default": "Short description of what the group holds"
-    },
-    "List": {
-     "type": "INSTANCE_SWAP",
-     "default": "Link list"
     }
    },
    "sizes_px": {
@@ -5935,6 +5927,13 @@
     "Label": {
      "type": "TEXT",
      "default": "Group"
+    },
+    "Align": {
+     "type": "VARIANT",
+     "options": [
+      "Centre"
+     ],
+     "default": "Centre"
     }
    },
    "sizes_px": {
@@ -5965,6 +5964,13 @@
     "Text": {
      "type": "TEXT",
      "default": "Explain how to read or edit the table above."
+    },
+    "Style": {
+     "type": "VARIANT",
+     "options": [
+      "Default"
+     ],
+     "default": "Default"
     }
    },
    "sizes_px": {
