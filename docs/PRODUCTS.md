@@ -9,10 +9,11 @@ The text follows the rules of Simplified Technical English (ASD-STE100): short s
 | Term | Meaning |
 |---|---|
 | Core | The design system that all products share. The design system team owns it. |
-| Product space | The folder `products/<name>/` and the Figma file of one product. The product team owns it. |
+| Product space | The folder `products/<name>/` and the Figma page of one product. The product team owns it. |
 | Brand slot | A core token that a product can change. There are nine. See the list below. |
 | Product token | A token that only one product uses. Its name starts with `product-<name>-`. |
 | Product component | A component that only one product uses. |
+| Product page | The Figma page of one product, in the Products group after the component pages. It holds the product components. The tokens are in a variable collection with the product name. In Figma, a product token name starts with `<name>/`, for example `marketplace/accent/bg`. |
 | Promotion | The move of a product token or component into the core system. |
 
 ## What a product can do

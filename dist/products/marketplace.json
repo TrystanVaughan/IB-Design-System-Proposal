@@ -111,9 +111,9 @@
       "usage": "Other parts of the Relationship illustration."
     },
     "open-piece.ground": {
-      "light": "#000000",
+      "light": "{surface.warm}",
       "dark": "{illustration.ink}",
-      "usage": "Background of the Open piece."
+      "usage": "Background of the Open piece. It is the warm surface, so the line and plus sign stay visible."
     },
     "open-piece.line": {
       "light": "{illustration.ink}",
@@ -140,7 +140,7 @@
     {
       "name": "Directory row",
       "status": "In design",
-      "purpose": "A one-line row for one vendor in the directory list."
+      "purpose": "A one-line row for one partner in the directory list."
     },
     {
       "name": "Filter group header",
@@ -155,7 +155,7 @@
     {
       "name": "Join band thread",
       "status": "In design",
-      "purpose": "A coloured band that invites a vendor to join."
+      "purpose": "A decorative thread through the five blocks of the join band."
     },
     {
       "name": "Relationship illustration",
@@ -185,12 +185,27 @@
     {
       "name": "School comments",
       "status": "In design",
-      "purpose": "A list of comments from schools, with a form to write one."
+      "purpose": "A list of comments from schools about a partner."
     },
     {
-      "name": "Partner card with logo",
+      "name": "School comment",
       "status": "In design",
-      "purpose": "A card that shows a partner logo."
+      "purpose": "One comment from a school."
+    },
+    {
+      "name": "Comment list footer",
+      "status": "In design",
+      "purpose": "Shows more comments, three at a time, under the school comments."
+    },
+    {
+      "name": "Heading score",
+      "status": "In design",
+      "purpose": "Space for a school satisfaction score in the comments header, with its source line."
+    },
+    {
+      "name": "Open piece",
+      "status": "In design",
+      "purpose": "The open slot in the thread mosaic. It stands for a place for a new partner to join."
     }
   ],
   "contrast": [
@@ -253,7 +268,7 @@
       "bg": "open-piece.ground",
       "kind": "decorative",
       "mode": "light",
-      "ratio": 1.42,
+      "ratio": 13.98,
       "target": null,
       "passes": true
     },

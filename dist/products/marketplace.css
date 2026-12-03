@@ -22,7 +22,7 @@
   --product-marketplace-relationship-lens: var(--product-marketplace-illustration-sky);
   --product-marketplace-relationship-lens-overlap: var(--product-marketplace-illustration-paper);
   --product-marketplace-relationship-other: var(--product-marketplace-thread-stone);
-  --product-marketplace-open-piece-ground: #000000;
+  --product-marketplace-open-piece-ground: var(--product-marketplace-surface-warm);
   --product-marketplace-open-piece-line: var(--product-marketplace-illustration-ink);
   --product-marketplace-open-piece-button: var(--product-marketplace-illustration-ink);
   --product-marketplace-open-piece-plus: var(--product-marketplace-accent-bg);
@@ -48,7 +48,7 @@
   --product-marketplace-relationship-lens: var(--product-marketplace-illustration-sky);
   --product-marketplace-relationship-lens-overlap: var(--product-marketplace-illustration-paper);
   --product-marketplace-relationship-other: var(--product-marketplace-thread-stone);
-  --product-marketplace-open-piece-ground: #000000;
+  --product-marketplace-open-piece-ground: var(--product-marketplace-surface-warm);
   --product-marketplace-open-piece-line: var(--product-marketplace-illustration-ink);
   --product-marketplace-open-piece-button: var(--product-marketplace-illustration-ink);
   --product-marketplace-open-piece-plus: var(--product-marketplace-accent-bg);
