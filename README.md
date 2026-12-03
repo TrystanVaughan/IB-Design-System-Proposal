@@ -32,6 +32,7 @@ WCAG AAA is a safety margin. The system aims for 7:1 for text, because text must
 
 | File | What it tells you |
 |---|---|
+| `docs/DESIGNERS.md` | The guide for designers: how to add tokens, change a component, add a component, or bring work from a product, all from Figma. |
 | `docs/GOVERNANCE.md` | How to ask for a new component or a change (a Request card on page 12 of the Figma file), how the maintainers decide, what each component status means, and how a component becomes Stable. |
 | `docs/PRODUCTS.md` | How a product keeps its own tokens and components next to the core system, what a product can change, and how its work moves into core. `products/marketplace/` is the first example. |
 | `AGENTS.md` | How AI agents (and people) use and change the system: the Figma to code chain, the build and verify loop, the tests and the known problems. |

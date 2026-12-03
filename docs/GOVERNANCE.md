@@ -1,6 +1,6 @@
 # How the system changes
 
-This page tells you how to ask for a change to the design system. It tells you who decides and what each word means. A request lives in Figma only. There is no GitHub issue.
+This page is for maintainers. It tells you who decides and what each word means. A request lives in Figma only. There is no GitHub issue. Designers: read `DESIGNERS.md` first. It has one short path for each task.
 
 The text follows the rules of Simplified Technical English (ASD-STE100): short sentences, one word for one meaning, and "must" for a rule.
 
@@ -21,11 +21,12 @@ Use one Request card for everything: a new component, a change, a bug or a promo
 
 1. Look in the system first. Search page 08 of the Figma file. If a close match exists, ask for a change to it.
 2. Go to page 12. Copy a Request card to your own frame.
-3. Fill in What, Where and Why.
+3. Set the Type. Fill in What, Where and Why.
 4. Add a proposed design to the card, now or later. Send the link to a maintainer.
 
 | Field | What to write |
 |---|---|
+| Type | The kind of request: New tokens, Change (and the component), New component, or From (and the product). |
 | What | One sentence. Say what the system cannot do now. For a bug, say what is wrong. Do not say how it must look. |
 | Where | Links to the screens that need it. A new component needs two places or more. One place means a variant. |
 | Why | Say who needs it and why. Name the components that you looked at. Say why each one does not fit. |
