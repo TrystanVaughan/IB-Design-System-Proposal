@@ -3896,7 +3896,7 @@
    "group": "Navigation",
    "figma_node": "195:1318",
    "variants": 16,
-   "purpose": "A heading with a short list of links beneath it, for the Footer: a plain-text heading above a list of Links that are never underlined (footer navigation follows the menu rule). Choose 3 to 10 links; past 10, split into two groups. Every link is an exposed instance. The heading can be hidden when the group sits under something that already names it. For the lists inside a Mega menu use Link list.",
+   "purpose": "A heading with a short list of links beneath it, for the Footer: a plain-text heading above a list of ordinary underlined Links. Choose 3 to 10 links; past 10, split into two groups. Every link is an exposed instance. The heading can be hidden when the group sits under something that already names it. For the lists inside a Mega menu use Link list.",
    "props": {
     "Links": {
      "type": "VARIANT",

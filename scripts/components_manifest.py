@@ -235,7 +235,7 @@ COMPONENTS = [
   text_styles=["Body/Default", "Emphasis/Strong/Default"], tailwind="border-l-4 rounded-r-control py-inset-md pr-inset-md pl-inset-lg", kendo="none (plain markup)",
   a11y="Use role=note with the title as its label, or an aside only when the content is tangential. Never role=alert. The title is real text, so the type is announced. Check text/default on each tint at 4.5:1 in Light and Dark. Each type keeps its own title and icon; edit the Title text or swap the Icon on the instance."),
  dict(name="Link group", group="Navigation", figma_node="195:1318", variants=16,
-  purpose="A heading with a short list of links beneath it, for the Footer: a plain-text heading above a list of Links that are never underlined (footer navigation follows the menu rule). Choose 3 to 10 links; past 10, split into two groups. Every link is an exposed instance. The heading can be hidden when the group sits under something that already names it. For the lists inside a Mega menu use Link list.",
+  purpose="A heading with a short list of links beneath it, for the Footer: a plain-text heading above a list of ordinary underlined Links. Choose 3 to 10 links; past 10, split into two groups. Every link is an exposed instance. The heading can be hidden when the group sits under something that already names it. For the lists inside a Mega menu use Link list.",
   props={"Links": var("3", "4", "5", "6", "7", "8", "9", "10"), "Heading": var("Yes", "No"), "Heading text": txt("Group heading")}, sizes_px=dict(width=240),
   tokens=["space/stack/sm", "text/default", "text/link"],
   text_styles=["Emphasis/Strong/Default", "Link/Default"], tailwind="flex flex-col gap-stack-sm", kendo="none (plain markup)",
