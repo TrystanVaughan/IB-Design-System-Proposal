@@ -30,7 +30,7 @@ Use one Request card for everything: a new component, a change, new tokens or a 
 
 | Field | What to write |
 |---|---|
-| Type | The kind of request: New tokens, Change (and the component), New component, or From (and the product). |
+| Type | The kind of request. Use one of: New tokens, Change, New component, From product. For Change, put the component name in the Title. For From product, put the product name in the Title. |
 | What | One sentence. Say what the system cannot do now. For a bug, say what is wrong. Do not say how it must look. |
 | Where | Links to the screens that need it. A new component needs two places or more. One place means a variant. |
 | Why | Say who needs it and why. Name the components that you looked at. Say why each one does not fit. |
