@@ -13,7 +13,7 @@ import { DsMarketplaceCommentListFooter } from './comment-list-footer';
   imports: [DsButton, DsAlert, DsTextarea, DsMarketplaceHeadingScore, DsMarketplaceSchoolComment, DsMarketplaceCommentListFooter],
   host: { style: 'display: contents' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: "<section class=\"ds-mk-scs\" [class.is-medium]=\"width === 'Medium'\" [class.is-narrow]=\"width === 'Narrow'\"> <header class=\"ds-mk-scs__header\"><div class=\"ds-mk-scs__title\"><div class=\"ds-mk-scs__head\"><h3 class=\"ds-mk-scs__heading\">{{ state === 'None yet' ? 'School comments' : heading }}</h3><p class=\"ds-mk-scs__note\">{{ note }}</p></div> @if (rating && state !== 'None yet') {<ds-marketplace-heading-score [score]=\"score\" [label]=\"scoreLabel\" [sourceLine]=\"scoreSource\" [layout]=\"width === 'Wide' ? 'Beside heading' : 'Under heading'\" />}</div> @if (state !== 'Writing' && state !== 'Sent') {<ds-button variant=\"Secondary\" size=\"MD\" [label]=\"writeLabel\" (click)=\"write.emit()\" />}</header> @switch (state) { @case ('None yet') {<p class=\"ds-mk-scs__empty\">{{ emptyText }}</p>} @case ('Writing') {<div class=\"ds-mk-scs__form\"><ds-textarea [label]=\"formLabel\" /><div class=\"ds-mk-scs__actions\"><ds-button variant=\"Secondary\" size=\"MD\" [label]=\"sendLabel\" (click)=\"send.emit()\" /><ds-button variant=\"Tertiary\" size=\"MD\" [label]=\"cancelLabel\" (click)=\"cancel.emit()\" /></div></div>} @default {@if (state === 'Sent') {<ds-alert variant=\"Success\" [message]=\"sentText\" [dismissible]=\"false\" />} <div class=\"ds-mk-scs__list\">@for (c of comments; track $index) {<ds-marketplace-school-comment [school]=\"c.school\" [role]=\"c.role\" [comment]=\"c.comment\" [programme]=\"c.programme\" />}</div> <ds-marketplace-comment-list-footer [count]=\"footerCount\" [width]=\"width === 'Wide' ? 'Wide' : 'Narrow'\" (more)=\"more.emit()\" />} }</section>",
+  template: "<section class=\"ds-mk-scs\" [class.is-medium]=\"width === 'Medium'\" [class.is-narrow]=\"width === 'Narrow'\"> <header class=\"ds-mk-scs__header\"><div class=\"ds-mk-scs__title\"><div class=\"ds-mk-scs__head\"><h3 class=\"ds-mk-scs__heading\">{{ state === 'None yet' ? 'School comments' : heading }}</h3><p class=\"ds-mk-scs__note\">{{ note }}</p></div> @if (rating && state !== 'None yet') {<ds-marketplace-heading-score [score]=\"score\" [label]=\"scoreLabel\" [sourceLine]=\"scoreSource\" [layout]=\"width === 'Wide' ? 'Beside heading' : 'Under heading'\" />}</div> @if (state !== 'Writing' && state !== 'Sent') {<ds-button variant=\"Secondary\" size=\"MD\" [label]=\"writeLabel\" (click)=\"write.emit()\" />}</header> @switch (state) { @case ('None yet') {<p class=\"ds-mk-scs__empty\">{{ emptyText }}</p>} @case ('Writing') {<div class=\"ds-mk-scs__form\"><ds-textarea [label]=\"formLabel\" [helpText]=\"formHelp\" [placeholder]=\"formPlaceholder\" /><div class=\"ds-mk-scs__actions\"><ds-button variant=\"Secondary\" size=\"MD\" [label]=\"sendLabel\" (click)=\"send.emit()\" /><ds-button variant=\"Tertiary\" size=\"MD\" [label]=\"cancelLabel\" (click)=\"cancel.emit()\" /></div></div>} @default {@if (state === 'Sent') {<ds-alert variant=\"Success\" [heading]=\"sentTitle\" [message]=\"sentText\" [dismissible]=\"false\" />} <div class=\"ds-mk-scs__list\">@for (c of comments; track $index) {<ds-marketplace-school-comment [school]=\"c.school\" [role]=\"c.role\" [comment]=\"c.comment\" [programme]=\"c.programme\" />}</div> <ds-marketplace-comment-list-footer [count]=\"footerCount\" [moreLabel]=\"moreLabel\" [width]=\"width === 'Wide' ? 'Wide' : 'Narrow'\" (more)=\"more.emit()\" />} }</section>",
 })
 export class DsMarketplaceSchoolComments {
   /** Figma property "Rating". */
@@ -23,7 +23,7 @@ export class DsMarketplaceSchoolComments {
   /** Figma property "Width". */
   @Input() width: "Wide" | "Medium" | "Narrow" = "Wide";
   /** The comments to show. Give three, or six when expanded. */
-  @Input() comments: { school: string; role: string; comment: string; programme: string }[] = [{ school: "[School name]", role: "[Role]", comment: "[Comment from the school, in its own words.]", programme: "DP" }, { school: "[School name]", role: "[Role]", comment: "[Comment from the school, in its own words.]", programme: "DP" }, { school: "[School name]", role: "[Role]", comment: "[Comment from the school, in its own words.]", programme: "DP" }];
+  @Input() comments: { school: string; role: string; comment: string; programme: string }[] = [{ school: "Northfield School (example)", role: "DP coordinator", comment: "DP", programme: "Setting up classes took our team an afternoon, and sharing unit plans between departments is now much easier. We would like more control over how reports are exported." }, { school: "Harbour Academy (example)", role: "MYP coordinator", comment: "MYP", programme: "Teachers picked it up quickly after a short training session. Support replied promptly when we had trouble importing class lists." }, { school: "Hillside College (example)", role: "PYP coordinator", comment: "PYP", programme: "Useful for planning, although some resources we wanted were not yet available in our teaching language." }];
   /** The heading. It holds the number of comments. */
   @Input() heading: string = "School comments (8)";
   /** The note under the heading. */
@@ -41,11 +41,19 @@ export class DsMarketplaceSchoolComments {
   /** The label of the comment box. */
   @Input() formLabel: string = "Your comment";
   /** The words on the send button. */
-  @Input() sendLabel: string = "Send comment";
+  @Input() sendLabel: string = "Send for review";
   /** The words on the cancel button. */
   @Input() cancelLabel: string = "Cancel";
+  /** The title of the message after a comment is sent. */
+  @Input() sentTitle: string = "Your comment is with the IB";
   /** The message after a comment is sent. */
-  @Input() sentText: string = "Thank you. The IB will check your comment before it appears.";
+  @Input() sentText: string = "It will appear here once it has been checked.";
+  /** The help text under the comment box. */
+  @Input() formHelp: string = "Shown with your school name and role. Don’t include student names. Up to 300 characters.";
+  /** The placeholder in the comment box. */
+  @Input() formPlaceholder: string = "What has your school found useful, or difficult?";
+  /** The words on the button that shows more comments. */
+  @Input() moreLabel: string = "Show 3 more comments";
   /** The count text in the footer. */
   @Input() footerCount: string = "Showing 3 of 8 comments, newest first";
   /** The person pressed the button to write a comment. */

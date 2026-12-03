@@ -19,7 +19,7 @@ export class DsMarketplaceSchoolComment {
   /** The IB programme the comment is about: PYP, MYP, DP or CP. */
   @Input() programme: string = "DP";
   /** The words of the link under the comment. */
-  @Input() actionLabel: string = "Read more";
+  @Input() actionLabel: string = "Report this comment";
   /** Where the link goes. */
   @Input() href: string = "";
 }

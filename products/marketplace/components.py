@@ -171,7 +171,7 @@ COMPONENTS = [
          ("Role", "role", "text", "[Role]", None),
          ("Comment", "comment", "text", "[Comment from the school, in its own words.]", None)],
   content=[("programme", "string", '"DP"', "The IB programme the comment is about: PYP, MYP, DP or CP."),
-           ("actionLabel", "string", '"Read more"', "The words of the link under the comment."),
+           ("actionLabel", "string", '"Report this comment"', "The words of the link under the comment."),
            ("href", "string", '""', "Where the link goes.")],
   template="""<article class="ds-mk-sc"><h3 class="ds-mk-sc__school">{{ school }}</h3><div class="ds-mk-sc__meta"><span class="ds-mk-sc__role">{{ role }}</span><span class="ds-badge" [attr.data-tone]="programme.toLowerCase()">{{ programme }}</span></div><p class="ds-mk-sc__comment">{{ comment }}</p>""" + LINK_SM + """</article>""",
   css="""
@@ -272,7 +272,7 @@ COMPONENTS = [
   props=[("Rating", "rating", "boolean", True, None),
          ("State", "state", "variant", "With comments", ["With comments", "None yet", "Writing", "Sent", "Expanded"]),
          ("Width", "width", "variant", "Wide", ["Wide", "Medium", "Narrow"])],
-  content=[("comments", "{ school: string; role: string; comment: string; programme: string }[]", '[{ school: "[School name]", role: "[Role]", comment: "[Comment from the school, in its own words.]", programme: "DP" }, { school: "[School name]", role: "[Role]", comment: "[Comment from the school, in its own words.]", programme: "DP" }, { school: "[School name]", role: "[Role]", comment: "[Comment from the school, in its own words.]", programme: "DP" }]', "The comments to show. Give three, or six when expanded."),
+  content=[("comments", "{ school: string; role: string; comment: string; programme: string }[]", '[{ school: "Northfield School (example)", role: "DP coordinator", comment: "DP", programme: "Setting up classes took our team an afternoon, and sharing unit plans between departments is now much easier. We would like more control over how reports are exported." }, { school: "Harbour Academy (example)", role: "MYP coordinator", comment: "MYP", programme: "Teachers picked it up quickly after a short training session. Support replied promptly when we had trouble importing class lists." }, { school: "Hillside College (example)", role: "PYP coordinator", comment: "PYP", programme: "Useful for planning, although some resources we wanted were not yet available in our teaching language." }]', "The comments to show. Give three, or six when expanded."),
            ("heading", "string", '"School comments (8)"', "The heading. It holds the number of comments."),
            ("note", "string", '"From signed-in school staff. The IB checks each comment before it appears here."', "The note under the heading."),
            ("score", "string", '"86%"', "The school satisfaction score."),
@@ -281,9 +281,13 @@ COMPONENTS = [
            ("writeLabel", "string", '"Add a comment"', "The words on the button that opens the comment form."),
            ("emptyText", "string", '"No comments yet. If your school uses this partner, yours could be the first."', "The text when there are no comments."),
            ("formLabel", "string", '"Your comment"', "The label of the comment box."),
-           ("sendLabel", "string", '"Send comment"', "The words on the send button."),
+           ("sendLabel", "string", '"Send for review"', "The words on the send button."),
            ("cancelLabel", "string", '"Cancel"', "The words on the cancel button."),
-           ("sentText", "string", '"Thank you. The IB will check your comment before it appears."', "The message after a comment is sent."),
+           ("sentTitle", "string", '"Your comment is with the IB"', "The title of the message after a comment is sent."),
+           ("sentText", "string", '"It will appear here once it has been checked."', "The message after a comment is sent."),
+           ("formHelp", "string", '"Shown with your school name and role. Don’t include student names. Up to 300 characters."', "The help text under the comment box."),
+           ("formPlaceholder", "string", '"What has your school found useful, or difficult?"', "The placeholder in the comment box."),
+           ("moreLabel", "string", '"Show 3 more comments"', "The words on the button that shows more comments."),
            ("footerCount", "string", '"Showing 3 of 8 comments, newest first"', "The count text in the footer.")],
   outputs=[("write", "void", "The person pressed the button to write a comment."),
            ("send", "void", "The person pressed the send button."),
@@ -295,10 +299,10 @@ COMPONENTS = [
 @if (state !== 'Writing' && state !== 'Sent') {<ds-button variant="Secondary" size="MD" [label]="writeLabel" (click)="write.emit()" />}</header>
 @switch (state) {
 @case ('None yet') {<p class="ds-mk-scs__empty">{{ emptyText }}</p>}
-@case ('Writing') {<div class="ds-mk-scs__form"><ds-textarea [label]="formLabel" /><div class="ds-mk-scs__actions"><ds-button variant="Secondary" size="MD" [label]="sendLabel" (click)="send.emit()" /><ds-button variant="Tertiary" size="MD" [label]="cancelLabel" (click)="cancel.emit()" /></div></div>}
-@default {@if (state === 'Sent') {<ds-alert variant="Success" [message]="sentText" [dismissible]="false" />}
+@case ('Writing') {<div class="ds-mk-scs__form"><ds-textarea [label]="formLabel" [helpText]="formHelp" [placeholder]="formPlaceholder" /><div class="ds-mk-scs__actions"><ds-button variant="Secondary" size="MD" [label]="sendLabel" (click)="send.emit()" /><ds-button variant="Tertiary" size="MD" [label]="cancelLabel" (click)="cancel.emit()" /></div></div>}
+@default {@if (state === 'Sent') {<ds-alert variant="Success" [heading]="sentTitle" [message]="sentText" [dismissible]="false" />}
 <div class="ds-mk-scs__list">@for (c of comments; track $index) {<ds-marketplace-school-comment [school]="c.school" [role]="c.role" [comment]="c.comment" [programme]="c.programme" />}</div>
-<ds-marketplace-comment-list-footer [count]="footerCount" [width]="width === 'Wide' ? 'Wide' : 'Narrow'" (more)="more.emit()" />}
+<ds-marketplace-comment-list-footer [count]="footerCount" [moreLabel]="moreLabel" [width]="width === 'Wide' ? 'Wide' : 'Narrow'" (more)="more.emit()" />}
 }</section>""".replace("__NOTE__", ""),
   imports=[("DsButton", "../../ds/button"), ("DsAlert", "../../ds/alert"), ("DsTextarea", "../../ds/textarea"),
            ("DsMarketplaceHeadingScore", "./heading-score"), ("DsMarketplaceSchoolComment", "./school-comment"),
@@ -325,5 +329,5 @@ COMPONENTS = [
 .ds-mk-scs__form { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid var(--color-border-soft); border-radius: var(--radius-md); background: var(--color-bg-default); }
 .ds-mk-scs__actions { display: flex; gap: 12px; }
 """,
-  stories=[("With comments", {}), ("None yet", {"state": "None yet"}), ("Writing", {"state": "Writing"}), ("Sent", {"state": "Sent"}), ("Expanded", {"state": "Expanded", "comments": [{"school": "[School name]", "role": "[Role]", "comment": "[Comment from the school, in its own words.]", "programme": "DP"}, {"school": "[School name]", "role": "[Role]", "comment": "[Comment from the school, in its own words.]", "programme": "DP"}, {"school": "[School name]", "role": "[Role]", "comment": "[Comment from the school, in its own words.]", "programme": "DP"}, {"school": "[School name]", "role": "[Role]", "comment": "[Comment from the school, in its own words.]", "programme": "DP"}, {"school": "[School name]", "role": "[Role]", "comment": "[Comment from the school, in its own words.]", "programme": "DP"}, {"school": "[School name]", "role": "[Role]", "comment": "[Comment from the school, in its own words.]", "programme": "DP"}], "footerCount": "Showing 6 of 8 comments, newest first"}), ("Medium", {"width": "Medium"}), ("Narrow", {"width": "Narrow"})]),
+  stories=[("With comments", {}), ("None yet", {"state": "None yet"}), ("Writing", {"state": "Writing"}), ("Sent", {"state": "Sent"}), ("Expanded", {"state": "Expanded", "comments": [{"school": "Northfield School (example)", "role": "DP coordinator", "comment": "Setting up classes took our team an afternoon, and sharing unit plans between departments is now much easier. We would like more control over how reports are exported.", "programme": "DP"}, {"school": "Harbour Academy (example)", "role": "MYP coordinator", "comment": "Teachers picked it up quickly after a short training session. Support replied promptly when we had trouble importing class lists.", "programme": "MYP"}, {"school": "Hillside College (example)", "role": "PYP coordinator", "comment": "Useful for planning, although some resources we wanted were not yet available in our teaching language.", "programme": "PYP"}, {"school": "Riverside International School (example)", "role": "CP coordinator", "comment": "The reporting tools save us time at the end of term. Setting up accounts for new staff could be simpler.", "programme": "CP"}, {"school": "Meadowbank School (example)", "role": "DP coordinator", "comment": "Students found it straightforward. We would welcome more training material for teachers who join partway through the year.", "programme": "DP"}, {"school": "Lakeside Academy (example)", "role": "MYP coordinator", "comment": "It fits well with how we already plan. The phone view is harder to use than the desktop one.", "programme": "MYP"}], "moreLabel": "Show 2 more comments", "footerCount": "Showing 6 of 8 comments, newest first"}), ("Medium", {"width": "Medium"}), ("Narrow", {"width": "Narrow"})]),
 ]
