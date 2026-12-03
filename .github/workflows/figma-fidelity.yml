@@ -33,5 +33,5 @@ jobs:
         run: bash tools/figma-audit/runall.sh
       - name: Keep the report
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with: { name: figma-fidelity-report, path: tools/figma-audit/report.json }

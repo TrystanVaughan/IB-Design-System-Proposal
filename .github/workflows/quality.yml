@@ -30,7 +30,7 @@ jobs:
           mkdir -p _built/dist
           cp -r angular-starter/dist/angular-starter angular-starter/dist/storybook _built/dist/
           cp angular-starter/node_modules/axe-core/axe.min.js _built/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: built, path: _built }
   stories-axe:
     needs: build
