@@ -4,6 +4,27 @@ This package holds the colour tokens, foundations, components and rules of the I
 
 The colour tokens come from the agreed foundations: gray, blue, red, green, amber, the four programme sub-brands and the alpha overlays. Each token pairing is checked in Light and Dark.
 
+## For engineers: start here
+
+You use Angular and Kendo? Read this section first. Designers own the design in Figma. This repository holds the code that is built from it. Do not edit a generated file. Change the source, then run the build.
+
+| You need | Go to |
+|---|---|
+| The design | The Figma file: https://www.figma.com/design/UGZuKne5bQ3y78xC8TP6am |
+| A list of all tokens and components | `dist/system.json`. Each entry has its Figma name, CSS variable, Light and Dark values, and use. |
+| Colour, spacing and type tokens | `dist/tokens.css` (CSS variables), `dist/tokens.ts` (typed), `dist/_tokens.scss` (SCSS). |
+| Angular components | `angular-starter/src/app/ds/`. There is one file for each component. The selector starts with `ds-`. |
+| Components of a product | `angular-starter/src/app/products/<product>/`. The Marketplace is the first. The selector starts with `ds-<product>-`. |
+| Live examples of each state | Storybook. Run `cd angular-starter && npm install && npm run storybook`. |
+| How a component maps to Kendo | `docs/KENDO.md`. |
+| Starting markup and classes | `docs/MARKUP.md` and `docs/REFERENCE.md`. |
+| Figma to code links | `code-connect/`. There is one file for each component. |
+| The rules for a change | `CONTRIBUTING.md` and `docs/GOVERNANCE.md`. |
+
+How the code is made: Figma, then `scripts/components_manifest.py`, then `dist/system.json`, then the Angular components and stories. `AGENTS.md` shows the full chain and the build commands. `KNOWN-LIMITS.md` lists what is not done yet.
+
+The repository has no licence file yet. The starter uses Kendo UI, which needs its own licence. Ask the design system owner before you copy code into another project.
+
 ## Accessibility standard
 
 WCAG 2.2 AA is the requirement. The build fails if a pairing is below it:
@@ -70,7 +91,6 @@ WCAG AAA is a safety margin. The system aims for 7:1 for text, because text must
 | `dist/figma-foundations.json` | Everything the Figma build used: the scale, semantic aliases, text styles and effect styles. | Generated |
 | `scripts/components_manifest.py` | The component manifest. The build checks it against the tokens. | Hand-written |
 | `products/<name>/product.json` | The tokens and components of one product. `scripts/build_products.py` builds `dist/products/`. | **Yes**, here only |
-| `examples/kendo-angular-poc/` | An Angular 22 and Kendo 26 proof of concept. It has source only. Run `npm i` to use it. | Hand-written |
 | `style-dictionary.config.mjs` | Optional Style Dictionary v4 build from the DTCG files. Tested on 4.2.0. | Optional |
 | `CONTRAST.md`, `FOUNDATIONS.md` | The reference tables and check results. | Generated |
 
