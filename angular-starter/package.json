@@ -42,7 +42,7 @@
     "@progress/kendo-licensing": "^1.13.0",
     "@progress/kendo-theme-default": "^14.10.0",
     "@tailwindcss/postcss": "^4.3.5",
-    "lucide-static": "^1.73.0",
+    "lucide-static": "^1.84.0",
     "postcss": "^8.5.33",
     "rxjs": "~7.8.0",
     "tailwindcss": "^4.3.5",
