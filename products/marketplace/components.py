@@ -266,4 +266,64 @@ COMPONENTS = [
 .ds-mk-pf__notice { margin: 0; color: var(--color-text-default); """ + TYPE("body") + """ }
 """,
   stories=[("Before load", {}), ("Did not load", {"state": "Did not load"}), ("Narrow", {"width": "Narrow"})]),
+
+ dict(
+  name="School comments", figma_node="935:3938", group="Comments",
+  props=[("Rating", "rating", "boolean", True, None),
+         ("State", "state", "variant", "With comments", ["With comments", "None yet", "Writing", "Sent", "Expanded"]),
+         ("Width", "width", "variant", "Wide", ["Wide", "Medium", "Narrow"])],
+  content=[("comments", "{ school: string; role: string; comment: string; programme: string }[]", '[{ school: "[School name]", role: "[Role]", comment: "[Comment from the school, in its own words.]", programme: "DP" }, { school: "[School name]", role: "[Role]", comment: "[Comment from the school, in its own words.]", programme: "DP" }, { school: "[School name]", role: "[Role]", comment: "[Comment from the school, in its own words.]", programme: "DP" }]', "The comments to show. Give three, or six when expanded."),
+           ("heading", "string", '"School comments (8)"', "The heading. It holds the number of comments."),
+           ("note", "string", '"From signed-in school staff. The IB checks each comment before it appears here."', "The note under the heading."),
+           ("score", "string", '"86%"', "The school satisfaction score."),
+           ("scoreLabel", "string", '"satisfied"', "The word after the score."),
+           ("scoreSource", "string", '"[Where the score comes from and how it is measured]"', "Where the score comes from."),
+           ("writeLabel", "string", '"Add a comment"', "The words on the button that opens the comment form."),
+           ("emptyText", "string", '"No comments yet. If your school uses this partner, yours could be the first."', "The text when there are no comments."),
+           ("formLabel", "string", '"Your comment"', "The label of the comment box."),
+           ("sendLabel", "string", '"Send comment"', "The words on the send button."),
+           ("cancelLabel", "string", '"Cancel"', "The words on the cancel button."),
+           ("sentText", "string", '"Thank you. The IB will check your comment before it appears."', "The message after a comment is sent."),
+           ("footerCount", "string", '"Showing 3 of 8 comments, newest first"', "The count text in the footer.")],
+  outputs=[("write", "void", "The person pressed the button to write a comment."),
+           ("send", "void", "The person pressed the send button."),
+           ("cancel", "void", "The person pressed the cancel button."),
+           ("more", "void", "The person asked for more comments.")],
+  template="""<section class="ds-mk-scs" [class.is-medium]="width === 'Medium'" [class.is-narrow]="width === 'Narrow'">
+<header class="ds-mk-scs__header"><div class="ds-mk-scs__title"><div class="ds-mk-scs__head"><h3 class="ds-mk-scs__heading">{{ state === 'None yet' ? 'School comments' : heading }}</h3><p class="ds-mk-scs__note">{{ note }}</p></div>
+@if (rating && state !== 'None yet') {<ds-marketplace-heading-score [score]="score" [label]="scoreLabel" [sourceLine]="scoreSource" [layout]="width === 'Wide' ? 'Beside heading' : 'Under heading'" />}</div>
+@if (state !== 'Writing' && state !== 'Sent') {<ds-button variant="Secondary" size="MD" [label]="writeLabel" (click)="write.emit()" />}</header>
+@switch (state) {
+@case ('None yet') {<p class="ds-mk-scs__empty">{{ emptyText }}</p>}
+@case ('Writing') {<div class="ds-mk-scs__form"><ds-textarea [label]="formLabel" /><div class="ds-mk-scs__actions"><ds-button variant="Secondary" size="MD" [label]="sendLabel" (click)="send.emit()" /><ds-button variant="Tertiary" size="MD" [label]="cancelLabel" (click)="cancel.emit()" /></div></div>}
+@default {@if (state === 'Sent') {<ds-alert variant="Success" [message]="sentText" [dismissible]="false" />}
+<div class="ds-mk-scs__list">@for (c of comments; track $index) {<ds-marketplace-school-comment [school]="c.school" [role]="c.role" [comment]="c.comment" [programme]="c.programme" />}</div>
+<ds-marketplace-comment-list-footer [count]="footerCount" [width]="width === 'Wide' ? 'Wide' : 'Narrow'" (more)="more.emit()" />}
+}</section>""".replace("__NOTE__", ""),
+  imports=[("DsButton", "../../ds/button"), ("DsAlert", "../../ds/alert"), ("DsTextarea", "../../ds/textarea"),
+           ("DsMarketplaceHeadingScore", "./heading-score"), ("DsMarketplaceSchoolComment", "./school-comment"),
+           ("DsMarketplaceCommentListFooter", "./comment-list-footer")],
+  css="""
+.ds-mk-scs { box-sizing: border-box; width: 1216px; display: flex; flex-direction: column; gap: 24px; padding: 32px; border: 1px solid var(--color-border-soft); border-radius: var(--radius-md); background: var(--color-bg-subtle); }
+.ds-mk-scs.is-medium { width: 720px; }
+.ds-mk-scs.is-narrow { width: 358px; padding: 16px; gap: 16px; }
+.ds-mk-scs__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.ds-mk-scs__title { display: flex; align-items: flex-start; gap: 24px; flex: 1; min-width: 0; }
+.ds-mk-scs__head { display: flex; flex-direction: column; gap: 4px; flex: 0 1 466px; min-width: 0; }
+.ds-mk-scs__heading { margin: 0; color: var(--color-text-default); font: 600 24px/32px var(--type-body-family); }
+.ds-mk-scs__note { margin: 0; color: var(--color-text-subtle); """ + TYPE("body-sm") + """ }
+.ds-mk-scs.is-medium .ds-mk-scs__header, .ds-mk-scs.is-narrow .ds-mk-scs__header { flex-direction: column; gap: 16px; }
+.ds-mk-scs.is-narrow .ds-mk-scs__header { gap: 12px; }
+.ds-mk-scs.is-medium .ds-mk-scs__title, .ds-mk-scs.is-narrow .ds-mk-scs__title { flex-direction: column; align-self: stretch; gap: 12px; }
+.ds-mk-scs.is-medium .ds-mk-scs__head, .ds-mk-scs.is-narrow .ds-mk-scs__head { flex: none; align-self: stretch; }
+.ds-mk-scs .ds-mk-hs.is-under { width: auto; align-self: stretch; }
+.ds-mk-scs__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.ds-mk-scs.is-medium .ds-mk-scs__list { grid-template-columns: 1fr; gap: 16px; }
+.ds-mk-scs.is-narrow .ds-mk-scs__list { grid-template-columns: 1fr; gap: 12px; }
+.ds-mk-scs__list .ds-mk-sc { width: auto; }
+.ds-mk-scs__empty { margin: 0; padding: 24px; border: 1px solid var(--color-border-soft); border-radius: var(--radius-md); background: var(--color-bg-default); color: var(--color-text-default); """ + TYPE("body") + """ }
+.ds-mk-scs__form { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid var(--color-border-soft); border-radius: var(--radius-md); background: var(--color-bg-default); }
+.ds-mk-scs__actions { display: flex; gap: 12px; }
+""",
+  stories=[("With comments", {}), ("None yet", {"state": "None yet"}), ("Writing", {"state": "Writing"}), ("Sent", {"state": "Sent"}), ("Expanded", {"state": "Expanded", "comments": [{"school": "[School name]", "role": "[Role]", "comment": "[Comment from the school, in its own words.]", "programme": "DP"}, {"school": "[School name]", "role": "[Role]", "comment": "[Comment from the school, in its own words.]", "programme": "DP"}, {"school": "[School name]", "role": "[Role]", "comment": "[Comment from the school, in its own words.]", "programme": "DP"}, {"school": "[School name]", "role": "[Role]", "comment": "[Comment from the school, in its own words.]", "programme": "DP"}, {"school": "[School name]", "role": "[Role]", "comment": "[Comment from the school, in its own words.]", "programme": "DP"}, {"school": "[School name]", "role": "[Role]", "comment": "[Comment from the school, in its own words.]", "programme": "DP"}], "footerCount": "Showing 6 of 8 comments, newest first"}), ("Medium", {"width": "Medium"}), ("Narrow", {"width": "Narrow"})]),
 ]

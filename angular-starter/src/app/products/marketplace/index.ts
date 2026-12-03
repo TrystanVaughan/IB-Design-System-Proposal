@@ -10,3 +10,4 @@ export { DsMarketplaceSchoolComment } from './school-comment';
 export { DsMarketplaceCommentListFooter } from './comment-list-footer';
 export { DsMarketplaceVideoEmbed } from './video-embed';
 export { DsMarketplacePartnerFormEmbed } from './partner-form-embed';
+export { DsMarketplaceSchoolComments } from './school-comments';

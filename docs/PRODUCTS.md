@@ -49,7 +49,7 @@ A product can have code for its components. The code is in `products/<name>/comp
 3. Load `<name>-components.css` in the app. Do not load `dist/products/<name>.css` next to core. That file changes the font and the brand colours.
 4. A component in `product.json` with no code is listed as "without code". The script reports the count.
 
-The script fails when a component is not in `product.json`. It also fails when the CSS has a raw colour. Marketplace has code for eleven components. Four have none yet: School comments, Join band thread, Relationship illustration and Open piece.
+The script fails when a component is not in `product.json`. It also fails when the CSS has a raw colour. Marketplace has code for twelve components. Three have none yet: Join band thread, Relationship illustration and Open piece.
 
 The product loads `dist/products/<name>.css` after the core CSS.
 
