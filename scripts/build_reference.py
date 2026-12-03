@@ -135,7 +135,7 @@ def main():
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs/REFERENCE.md").write_text("\n".join(md) + "\n")
     (ROOT / "docs/figma-pages.json").write_text(json.dumps(pages, indent=1) + "\n")
-    system = OD(version="0.5-draft", products=[OD(name=n, about=a) for n, a in C.PRODUCTS],
+    system = OD(products=[OD(name=n, about=a) for n, a in C.PRODUCTS],
                 naming="Figma names use slashes, CSS uses dashes, Tailwind classes name the token without repeating the property.",
                 rules=[b for b in C.PAGES[0]["blocks"] if b[0] == "ol"][0][1],
                 colour=colour_tokens(),

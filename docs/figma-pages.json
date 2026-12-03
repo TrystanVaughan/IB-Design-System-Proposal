@@ -299,7 +299,7 @@
    ],
    [
     "p",
-    "Version 0.5, draft. Text contrast meets 7:1 (WCAG 2.2 AAA) in Light and Dark for every declared pairing; non-text contrast meets 3:1."
+    "WCAG 2.2 AA is the requirement: text contrast of 4.5:1 and non-text contrast of 3:1 in Light and Dark for every declared pairing. 7:1 (AAA) for text is a safety margin, and every declared text pairing meets it."
    ],
    [
     "ul",
@@ -335,9 +335,9 @@
     ],
     [
      [
-      "Text contrast 4.5:1, aim 7:1",
-      "1.4.3 AA, 1.4.6 AAA",
-      "Every declared text pairing is computed in Light and Dark; all meet 7:1.",
+      "Text contrast 4.5:1, safety margin 7:1",
+      "1.4.3 AA required, 1.4.6 AAA margin",
+      "Every declared text pairing is computed in Light and Dark. The build fails below 4.5:1. All pairings also meet 7:1.",
       "02, CONTRAST.md"
      ],
      [

@@ -14,7 +14,7 @@ Never hand-edit generated files (`dist/*`, `src/app/ds/*`, `src/stories/*`, `doc
 2. Use token classes, never raw values: `bg-default`, `text-subtle`, `border-interactive`, `rounded-control`, `px-inset-md`. The full list is in `dist/system.json`; component rules and states are in `docs/REFERENCE.md`.
 3. Overlays (dialogs, menus, popups) stay Kendo: use `kendo-dialog` and `kendo-contextmenu`. `ds-dialog` and `ds-search-modal` are visual specs, not behaviour. The starter shows the anatomy to copy: class `ds-dlg-confirm` for a Dialog, the default for a Modal, `ds-sm__*` markup inside a Kendo dialog for Search.
 4. Component widths in Figma are fixed. In a real page wrap them in an element with class `ds-fluid` so they fill their container.
-5. Always: underline in-text links, give every interactive element a focus ring, never rely on colour alone. WCAG 2.2 AAA text contrast is a build contract.
+5. Always: underline in-text links, give every interactive element a focus ring, never rely on colour alone. WCAG 2.2 AA contrast is a build contract (4.5:1 text, 3:1 non-text). 7:1 (AAA) is a safety margin: the build reports a pair that misses it and does not fail.
 
 ## Changing the system (the loop)
 
@@ -46,7 +46,7 @@ bash tools/figma-audit/runall.sh          # must print FIDELITY PASS (0 diffs vs
    - Tabs keyboard and ARIA (Left, Right, Home, End, roving tabindex, aria-controls, axe) against the built Storybook: `python3 tests/a11y/tabs.py`. `ds-tabs` (`src/app/tabs.ts`) is hand-written on the Kendo TabStrip; generated `ds-tab` is the visual spec of one tab.
    - Storybook static build is served on port 8771 for the audit and axe.
    - CI (`.github/workflows/quality.yml`) runs the story axe pass in 4 shards (`SHARD=i/4`), the starter behaviour tests, the pages test in three browsers, and the modes and tabs tests on every push and pull request.
-   - Docs: `python3 scripts/check_docs.py` (version, story count, links). Run it before committing; CI runs it too.
+   - Docs: `python3 scripts/check_docs.py` (story count, links). Run it before committing; CI runs it too.
 6. **Commit** only when the user confirms. Commit messages end with the Co-Authored-By and Claude-Session lines.
 
 ## Fidelity audit (how 1:1 is enforced)

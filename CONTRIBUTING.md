@@ -119,27 +119,16 @@ Use `.github/pull_request_template.md`. To change the status of a component, use
 - A script and a person sync Figma and code. A plugin does not. Check the bindings again after a bulk edit.
 - The Kendo foundations bridge covers fonts, the spacing base and radii. Other non-colour variables use the Kendo defaults.
 
-## Known gaps (cold-agent test, after the gap-filling release)
-Closed (content release): Accordion, Nav card, Course card, Resource card, Section heading, Criteria table, Breadcrumb, Search field, Skeleton. Still open from the new reference page: Mega menu (5 categories x 5 breakpoints) and its Top resources and category lists, a collapsed Criteria table preset, Table of contents and Callout for long-form articles, and Footer.
-Closed (earlier): Tabs row, Select Open state, App header menu button and user-name toggle, table composition and touch-size notes.
-Closed: page shell and grid, toolbar, sidebar, stat, progress, Select option list, table header (sort and alignment) and empty state, Alert action, Link trailing icon.
+## Not in the system yet
 
-Still not in the system, so specs must say "not available" rather than invent them: collapsed (icon-only) sidebar, a toolbar search field, an Alert with more than one action, a mobile drawer variant of the sidebar. The Examples page (Figma page 10) is Figma-only, but is now assembled from component instances. Standard button size is MD; SM is for dense UI.
+The system does not have these parts. A specification must say "not available". Do not invent them:
 
+- A collapsed (icon-only) sidebar.
+- A toolbar search field.
+- An Alert with more than one action.
+- A mobile drawer variant of the sidebar.
 
-Closed (header and navigation release): Utility bar, App header Programme variant, Nav item Pill style with count. Decided against, from the reference site: compact density for cards and tags, an outlined link tag, a success tag and a grey page surface. Our system's values take precedence.
-
-Closed (forms and criteria release): input Size and Show optional, Text input icons, Criterion sections. Closed (pagination and account menu release): Pagination, Account menu. Closed (footer release): Footer. Closed (table of contents release): Table of contents. Still open: Callout, Mega menu and Top resources.
-
-Closed (clarifications release): Clarifications Note and collapsible.
-
-Closed (small-screen tables release): Record card and the Tables on small screens pattern.
-
-Closed (focus release): Link, Nav item and Option now have a Focus state. Rule: compact controls draw the 2px focus ring 4px outside; rows that fill their container (Nav item Bar, Option, Toc item) draw it 2px inside so it is never clipped.
-
-Closed (callout release): Callout. Closed (mega menu release): Mega menu, Top resources (as Resource list). Navigating a large site pattern added. Mega menu revised to use link headings, stacks without sub-items and a closer visual match. Mega menu made editable (exposed instances, region toggles, Category list). Menu link levels moved onto the link; Link stack and Link group (Menu) merged into Link list. Item 3 (reference components) is complete.
-
-Closed (programme menus release): name opens the Mega menu; tabs are plain links; Programme switcher inside the menu. Name button states (Hover, Focus, Open) closed in the follow-up release, as Name state.
+The Examples page (Figma page 10) is only in Figma. It is built from component instances. The standard Button size is MD. SM is for dense UI.
 
 ## Space-between frames carry no gap token
 
@@ -151,7 +140,7 @@ The **Design system team** owns the system (`.github/CODEOWNERS`). The team must
 
 To make a release:
 1. Choose the version. Use a major version for a removed or renamed token, component or input. Use a minor version for an addition. Use a patch version for a fix.
-2. Update `VERSION` and the README title. Add a new `## X.Y.Z` entry at the top of `CHANGELOG.md`. If anyone must change something, add an `UPGRADING.md` entry.
+2. Update `VERSION`. Add a new `## X.Y.Z` entry at the top of `CHANGELOG.md`. Move the lines from `## Unreleased` into it. If anyone must change something, add an `UPGRADING.md` entry.
 3. Run `python3 scripts/check_docs.py` and the full build and tests (see `AGENTS.md`).
 4. Merge to main. Then make the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`. The `release` workflow checks the tag against `VERSION`, builds again, and publishes the GitHub release with the zip file and the changelog entry.
 5. Update `KNOWN-LIMITS.md` for each gap that you closed or found.

@@ -200,7 +200,7 @@
       "kind": "text",
       "mode": "light",
       "ratio": 13.98,
-      "target": 7.0,
+      "target": 4.5,
       "passes": true
     },
     {
@@ -209,7 +209,7 @@
       "kind": "text",
       "mode": "dark",
       "ratio": 14.54,
-      "target": 7.0,
+      "target": 4.5,
       "passes": true
     },
     {
@@ -218,7 +218,7 @@
       "kind": "text",
       "mode": "light",
       "ratio": 11.81,
-      "target": 7.0,
+      "target": 4.5,
       "passes": true
     },
     {
@@ -227,7 +227,7 @@
       "kind": "text",
       "mode": "dark",
       "ratio": 11.81,
-      "target": 7.0,
+      "target": 4.5,
       "passes": true
     },
     {

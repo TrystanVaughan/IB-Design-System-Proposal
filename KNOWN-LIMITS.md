@@ -1,6 +1,6 @@
 # Known limits
 
-What the system does not do, or has not been checked for, as of v0.6.0. Anything here is a decision or a piece of work for someone, not something to work around in CSS. When one is closed, delete it and say so in `CHANGELOG.md`.
+What the system does not do, or has not been checked for, today. Anything here is a decision or a piece of work for someone, not something to work around in CSS. When one is closed, delete it and say so in `CHANGELOG.md`.
 
 ## Not decided
 

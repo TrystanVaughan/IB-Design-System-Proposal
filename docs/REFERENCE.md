@@ -92,7 +92,7 @@ Learn the pattern once. The Figma name uses slashes, the CSS name uses dashes, a
 
 ## Status
 
-Version 0.5, draft. Text contrast meets 7:1 (WCAG 2.2 AAA) in Light and Dark for every declared pairing; non-text contrast meets 3:1.
+WCAG 2.2 AA is the requirement: text contrast of 4.5:1 and non-text contrast of 3:1 in Light and Dark for every declared pairing. 7:1 (AAA) for text is a safety margin, and every declared text pairing meets it.
 
 - Typeface is Myriad Pro. Source Sans 3 stands in inside Figma until it is installed: change font/family/sans in _Scale (hidden) and every text style follows.
 - Myriad Pro is a licensed font and stays first in the stack. The system never ships its files: the organisation loads it from its own licence (an @font-face from licensed files or its font service) before dist/tokens.css. Where it is not loaded, the stack falls back to Noto Sans, which is wider, so check layouts with both. Do not substitute another first choice in product code.
@@ -108,7 +108,7 @@ Accessibility is a property of the tokens, not a review stage. The build fails i
 
 | Requirement | WCAG 2.2 | How the system meets it | Where |
 |---|---|---|---|
-| Text contrast 4.5:1, aim 7:1 | 1.4.3 AA, 1.4.6 AAA | Every declared text pairing is computed in Light and Dark; all meet 7:1. | 02, CONTRAST.md |
+| Text contrast 4.5:1, safety margin 7:1 | 1.4.3 AA required, 1.4.6 AAA margin | Every declared text pairing is computed in Light and Dark. The build fails below 4.5:1. All pairings also meet 7:1. | 02, CONTRAST.md |
 | Non-text contrast 3:1 | 1.4.11 AA | Input borders use border/interactive; focus uses border/focus; chart marks are checked against all three surfaces. | 02 |
 | Not colour alone | 1.4.1 A | In-text links are always underlined (navigation menus are the exception). Status tokens come with text or an icon. Chart marks carry labels. | 04, 02 |
 | Target size 24px, comfortable 44px | 2.5.8 AA, 2.5.5 AAA | size/target/min and size/target/comfortable; control heights 32, 40, 48. | 05 |

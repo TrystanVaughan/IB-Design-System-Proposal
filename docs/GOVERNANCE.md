@@ -10,9 +10,9 @@ The text follows the rules of Simplified Technical English (ASD-STE100): short s
 |---|---|
 | Maintainer | A person who owns the design system and decides what changes. The names are in `.github/CODEOWNERS`. |
 | Request card | The Figma component that holds one request. It is on page 12 of the Figma file. |
-| Stage | The point that a request has reached: Requested, Accepted, Building, Done or Declined. |
+| Stage | The point that a request has reached: Requested, Proposed, Changes required, Accepted, Declined, Building, Testing, Experimental or Stable. |
+| Review | A maintainer reads the proposed design. The outcome is Accepted, Declined or Changes required. The maintainer writes the reason. |
 | Status | How far you can trust a released component: Experimental, Stable or Deprecated. |
-| Release | A numbered version of the system, for example 0.6.0. |
 | Blocker | A reason to stop a change. A team writes it as a comment on the Request card. |
 
 ## Make a request
@@ -21,35 +21,40 @@ Use one Request card for everything: a new component, a change, a bug or a promo
 
 1. Look in the system first. Search page 08 of the Figma file. If a close match exists, ask for a change to it.
 2. Go to page 12. Copy a Request card to your own frame.
-3. Fill in the four fields.
-4. Tell a maintainer. Send the link to your card.
+3. Fill in What, Where and Why.
+4. Add a proposed design to the card, now or later. Send the link to a maintainer.
 
 | Field | What to write |
 |---|---|
-| Need | One sentence. Say who needs it, on which screen, and what the system cannot do now. For a bug, say what is wrong. Do not say how it must look. |
+| What | One sentence. Say what the system cannot do now. For a bug, say what is wrong. Do not say how it must look. |
 | Where | Links to the screens that need it. A new component needs two places or more. One place means a variant. |
-| Tried | The components that you looked at. Say why each one does not fit. |
-| Needed by | A date or a release. Write "none" if there is no date. |
+| Why | Say who needs it and why. Name the components that you looked at. Say why each one does not fit. |
+| Proposed design | Your design frame. Drop it into the design area of the card. |
+| Justification | A maintainer writes this. It gives the reason for the review outcome. |
 
 If a maintainer has a question, the maintainer writes a comment on the card. The stage does not change.
 
 ## Stages
 
-Each request is in one stage. The Stage property of the card shows it.
+Each request is in one stage. The Stage property of the card shows it. The Figma file shows the path as a diagram on page 12.
 
 | Stage | What it means | Next |
 |---|---|---|
-| Requested | You sent the card. It waits for a maintainer. | A maintainer accepts or declines it. |
-| Accepted | The system needs it. Nobody started the work. | A person starts the work. |
-| Building | A person designs it in Figma, writes the code, and a reviewer checks it. | The change is in a numbered release. |
-| Done | The change is in a numbered release and in the changelog. | None. |
-| Declined | The maintainers do not do the work. They write the reason on the card. | None. |
+| Requested | A person sent the card. | The person adds a proposed design. |
+| Proposed | The card has a proposed design. | A maintainer reviews it. |
+| Changes required | The maintainer wrote what to change in Justification. | The person updates the design. The card goes back to Proposed. |
+| Accepted | The maintainer accepted the design and wrote why. | The agent starts the build. |
+| Declined | The maintainers do not do the work. Justification gives the reason. | None. |
+| Building | The agent builds the component from the accepted design. A reviewer checks the pull request. | Testing. |
+| Testing | The automatic checks and the fidelity audit run. | If a check fails, the card goes back to Building. If all checks pass, the agent pushes the change. |
+| Experimental | The agent pushed the change. The component has the status Experimental. | A promotion pull request starts. |
+| Stable | The promotion pull request merged. | None. |
 
-A component in the stage Building is not in the library. It has no status. Keep the work in a Figma branch or on a work-in-progress page.
+A component in the stages Requested to Testing is not in the library. It has no status. Keep the work in a Figma branch or on a work-in-progress page.
 
 ## How maintainers decide
 
-The maintainers set a fixed time to read new cards. They answer each card in one of three ways: accept, ask, or decline with a reason.
+The maintainers set a fixed time to read new cards. They review each proposed design and choose one of three outcomes: Accepted, Changes required, or Declined. They always write the reason in Justification.
 
 A maintainer chooses the smallest change that does the job:
 
@@ -57,7 +62,7 @@ A maintainer chooses the smallest change that does the job:
 - A variant before a component.
 - A component before a pattern.
 
-A requester can appeal one time. To appeal, add new evidence to the card.
+A requester can appeal one time. To appeal, add new evidence to the card and set the proposed design again.
 
 A breaking change needs a major version. Write it in `UPGRADING.md`.
 
@@ -98,12 +103,12 @@ Set the status to Deprecated in the manifest. You must also set `replaced_by` an
 
 Some work is for one product only. Do not ask for it in core. Put it in the product space. `docs/PRODUCTS.md` tells you how.
 
-When a second product needs the same token or component, make a Request card. Start the Need with "Move from <product>".
+When a second product needs the same token or component, make a Request card. Start the What with "Move from <product>".
 
 ## Do the work yourself
 
-Anyone can do the work for an accepted card. Write a comment on the card. Follow `CONTRIBUTING.md`. Open a pull request. Put the link to the card in it. The pull request template lists the checks.
+The agent builds an accepted card. A person can build it instead. Write a comment on the card to say so. Follow `CONTRIBUTING.md`. Open a pull request. Put the link to the card in it. The pull request template lists the checks.
 
 ## Releases and versions
 
-The system uses semantic versioning. The files are `VERSION` and `CHANGELOG.md`. Each release lists what is added, changed and deprecated. Page 00 of the Figma file shows the current version.
+The system uses semantic versioning. The files are `VERSION` and `CHANGELOG.md`. Each release lists what is added, changed and deprecated.

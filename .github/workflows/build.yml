@@ -26,7 +26,7 @@ jobs:
         run: python3 scripts/lint_css.py
       - name: Lint Python for defects
         run: pip install ruff==0.16.* && ruff check
-      - name: Check the docs match the code (version, counts, links)
+      - name: Check the docs match the code (counts and links)
         run: python3 scripts/check_docs.py
       - name: Check that generated files are up to date
         run: |

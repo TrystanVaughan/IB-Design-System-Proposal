@@ -159,7 +159,8 @@ Z-index: base 0, sticky 1020, dropdown 1030, overlay 1040, modal 1050, popover 1
 - PASS: header and toolbar are at least 44px tall
 - PASS: nav size: M is the default (first) mode and equals the unmodified nav (40px item, 8px padding, 8px gap, 20px icon)
 - PASS: nav size: item height ascends S, M, L, XL
-- PASS: nav size: every item is at least 24px tall (WCAG 2.5.8 AA) and the L and XL items reach 44px (2.5.5 AAA)
+- PASS: nav size: every item is at least 24px tall (WCAG 2.5.8 AA)
+- PASS: nav size (AAA margin, not required): the L and XL items reach 44px (2.5.5)
 - PASS: nav size: every value is on the 4px grid
 - PASS: nav size: icon plus 8px fits inside the item height in every mode
 - PASS: nav size: every mode defines every variable

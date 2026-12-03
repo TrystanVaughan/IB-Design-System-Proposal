@@ -49,7 +49,7 @@ The product keeps its designs in its own Figma file. That file uses the core lib
 2. Give a Light value and a Dark value.
 3. Write what the token is for in `usage`.
 4. Use an alias, for example `{thread.warm}`, when a token has the same value as another product token.
-5. Add each pair of tokens that sit on each other to `pairs`. The build checks the contrast. A `text` pair needs 7:1. A `ui` pair needs 3:1. A `decorative` pair has no target. Use it only for illustration colours that carry no meaning.
+5. Add each pair of tokens that sit on each other to `pairs`. The build checks the contrast. A `text` pair must reach 4.5:1 (WCAG AA). A `ui` pair must reach 3:1. The build also reports a `text` pair under 7:1 (AAA). This is a safety margin. It does not fail the build. A `decorative` pair has no target. Use it only for illustration colours that carry no meaning.
 6. A product that changes the brand must give all nine brand slots. The build then checks each text pair of the slots.
 
 ## Rules for components
@@ -69,7 +69,7 @@ The product keeps its designs in its own Figma file. That file uses the core lib
 
 Move a product token or component into core when a second product needs it.
 
-1. Make a Request card in Figma. Start the Need with "Move from <product>". Say which other product needs it.
+1. Make a Request card in Figma. Start the What with "Move from <product>". Say which other product needs it.
 2. A maintainer checks the request. The maintainer can ask the two products to agree on one design.
 3. After acceptance, the work follows the normal stages in `docs/GOVERNANCE.md`. The component starts in core as Experimental.
 4. The product removes its own copy and uses the core one. A product token gets a core name. Its old name stays for one release, then the product removes it.

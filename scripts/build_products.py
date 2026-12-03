@@ -4,7 +4,8 @@
 A product space adds tokens and components to the core system. It never changes a core token, with two
 exceptions that are named here: the brand slots and the font family.
 Run after build.py:  python3 scripts/build_products.py
-Exit code 1 if a product file breaks a rule or a contrast pair fails.
+Exit code 1 if a product file breaks a rule or a contrast pair is below WCAG AA (4.5:1 text, 3:1 UI).
+A text pair under 7:1 (AAA) is reported but does not fail the build.
 """
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -17,7 +18,8 @@ OUT = os.path.join(ROOT, 'dist', 'products')
 # The only core tokens a product may change.
 BRAND_SLOTS = ['bg-strong', 'bg', 'bg-subtle', 'bg-faint', 'border', 'accent', 'text-on-strong', 'text-on-subtle', 'border-focus']
 SLOT_PAIRS = [('text-on-strong', 'bg-strong'), ('text-on-strong', 'bg'), ('text-on-subtle', 'bg-subtle'), ('text-on-subtle', 'bg-faint')]
-TARGET = {'text': 7.0, 'ui': 3.0}   # same targets as the core system. 'decorative' is reported only.
+TARGET = {'text': 4.5, 'ui': 3.0}   # required: WCAG AA, as in the core system. 'decorative' is reported only.
+AIM = 7.0                           # text safety margin: WCAG AAA. A pair below it is reported, not failed.
 STATUS = {'Experimental', 'Stable', 'Deprecated', 'In design'}
 NAME = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 TOKEN = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)+$')
@@ -123,8 +125,11 @@ def main():
         with open(os.path.join(OUT, d + '.json'), 'w') as fh: json.dump(out, fh, indent=2); fh.write('\n')
         index.append(d)
         low = [r for r in rows if r[5] is None and r[4] < 3.0]
+        margin = [r for r in rows if r[2] == 'text' and r[4] < AIM]
         print(f'{d}: {len(p["tokens"])} tokens, {len(p.get("components", []))} components, {len(rows)} contrast checks'
-              + (f' ({len(low)} decorative pairs under 3:1)' if low else ''))
+              + (f' ({len(low)} decorative pairs under 3:1)' if low else '')
+              + (f' ({len(margin)} text pairs under the 7:1 AAA margin)' if margin else ''))
+        for r in margin: print(f'  note: {r[0]} on {r[1]} ({r[3]}) is {r[4]:.2f}:1, under 7:1. It passes AA.')
     with open(os.path.join(OUT, 'index.json'), 'w') as fh: json.dump(index, fh, indent=2); fh.write('\n')
     for e in errs: print('FAIL', e)
     sys.exit(1 if errs else 0)

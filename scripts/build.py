@@ -6,7 +6,8 @@ Single source of truth for the colour system. Run:
     python3 scripts/build.py
 It writes the DTCG source files in tokens/ and every platform output in dist/,
 then checks each declared pairing against WCAG 2.2 and fails (exit 1) if any
-text pairing drops below 7:1 (AAA) or any non-text pairing below 3:1.
+text pairing drops below 4.5:1 (AA) or any non-text pairing below 3:1.
+7:1 (AAA) for text is a safety margin: CONTRAST.md and the build output list each pairing under it, but they do not fail the build.
 """
 import json, sys, pathlib
 from collections import OrderedDict as OD
@@ -213,7 +214,7 @@ for k, label in PROG.items():
     sem(f"programme.{k}.accent", f"{k}.base",  f"{k}.base", "Identity colour for decorative use only (stripes, rules). Not for text or meaningful icons.")
 
 # ---------------------------------------------------------------------------
-# Contrast contract: (fg, bg, kind) — kind 'text' needs 7:1, 'ui' needs 3:1
+# Contrast contract: (fg, bg, kind) — kind 'text' needs 4.5:1 (AA; 7:1 AAA is the aim), 'ui' needs 3:1
 # ---------------------------------------------------------------------------
 BGS = ["bg.default", "bg.subtle", "bg.muted"]
 PAIRS = []
@@ -253,7 +254,7 @@ PAIRS += [("brand.border-focus","brand.bg-strong","ui"),("brand.text-on-strong",
 for k in PROG: PAIRS.append((f"programme.{k}.text", f"programme.{k}.bg", "text"))
 # Known exceptions: reported in CONTRAST.md but do not fail the build.
 EXCEPTIONS = set()
-TARGET = {"text": 7.0, "ui": 3.0, "icon": 7.0, "disabled": 3.0, "outlined": 3.0}   # aim
+TARGET = {"text": 7.0, "ui": 3.0, "icon": 7.0, "disabled": 3.0, "outlined": 3.0}   # aim (7:1 is the AAA safety margin; missing it does not fail the build)
 FLOOR  = {"text": 4.5, "ui": 3.0, "icon": 3.0, "disabled": 3.0, "outlined": 1.0}   # required (outlined marks rely on data.outline)
 
 def lum(hexv):
