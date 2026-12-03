@@ -6,3 +6,7 @@ export { DsMarketplaceHeadingScore } from './heading-score';
 export { DsMarketplaceSectionLinks } from './section-links';
 export { DsMarketplaceLicenceList } from './licence-list';
 export { DsMarketplacePolicyLinks } from './policy-links';
+export { DsMarketplaceSchoolComment } from './school-comment';
+export { DsMarketplaceCommentListFooter } from './comment-list-footer';
+export { DsMarketplaceVideoEmbed } from './video-embed';
+export { DsMarketplacePartnerFormEmbed } from './partner-form-embed';

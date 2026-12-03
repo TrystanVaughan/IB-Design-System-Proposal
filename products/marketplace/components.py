@@ -14,6 +14,7 @@ CARD_STATES = """
 .__C__:focus-within, .__C__.is-focus { border: 2px solid var(--color-border-focus); box-shadow: none; }
 """
 LOGO = """<div class="__LOGO__">@if (logoSrc) {<img [src]="logoSrc" alt="" />} @else {<span class="ds-mk-logo" aria-hidden="true"></span>}</div>"""
+LINK_SM = """<a class="ds-link ds-link--sm" [attr.href]="href || '#'" (click)="href || $event.preventDefault()">{{ actionLabel }}</a>"""
 LINK = """<a class="ds-link" [attr.href]="href || '#'" (click)="href || $event.preventDefault()">{{ actionLabel }}</a>"""
 
 COMPONENTS = [
@@ -163,4 +164,106 @@ COMPONENTS = [
 .ds-mk-pol__note { margin: 0; padding-top: 12px; color: var(--color-text-subtle); """ + TYPE("body-sm") + """ }
 """,
   stories=[("Default", {}), ("No note", {"note": ""})]),
+
+ dict(
+  name="School comment", figma_node="935:5436", group="Comments",
+  props=[("School", "school", "text", "[School name]", None),
+         ("Role", "role", "text", "[Role]", None),
+         ("Comment", "comment", "text", "[Comment from the school, in its own words.]", None)],
+  content=[("programme", "string", '"DP"', "The IB programme the comment is about: PYP, MYP, DP or CP."),
+           ("actionLabel", "string", '"Read more"', "The words of the link under the comment."),
+           ("href", "string", '""', "Where the link goes.")],
+  template="""<article class="ds-mk-sc"><h3 class="ds-mk-sc__school">{{ school }}</h3><div class="ds-mk-sc__meta"><span class="ds-mk-sc__role">{{ role }}</span><span class="ds-badge" [attr.data-tone]="programme.toLowerCase()">{{ programme }}</span></div><p class="ds-mk-sc__comment">{{ comment }}</p>""" + LINK_SM + """</article>""",
+  css="""
+.ds-mk-sc { box-sizing: border-box; width: 374px; display: flex; flex-direction: column; gap: 12px; padding: 20px; border: 1px solid var(--color-border-soft); border-radius: var(--radius-md); background: var(--color-bg-default); }
+.ds-mk-sc__school { margin: 0; color: var(--color-text-default); font: 600 var(--type-body-sm-size)/var(--type-body-sm-leading) var(--type-body-sm-family); }
+.ds-mk-sc__meta { display: flex; align-items: center; gap: 8px; }
+.ds-mk-sc__role { color: var(--color-text-subtle); """ + TYPE("body-sm") + """ }
+.ds-mk-sc__comment { margin: 0; color: var(--color-text-default); """ + TYPE("body") + """ }
+""",
+  stories=[("Default", {}), ("Primary years", {"programme": "PYP"})]),
+
+ dict(
+  name="Comment list footer", figma_node="935:4605", group="Comments",
+  props=[("Count", "count", "text", "Showing 3 of 8 comments, newest first", None),
+         ("State", "state", "variant", "More to show", ["More to show", "Loading", "All shown", "Did not load"]),
+         ("Width", "width", "variant", "Wide", ["Wide", "Narrow"])],
+  content=[("moreLabel", "string", '"Show 3 more comments"', "The words on the button when there is more to show."),
+           ("loadingLabel", "string", '"Loading comments"', "The words on the button while it loads."),
+           ("errorText", "string", '"More comments did not load."', "The message when loading failed."),
+           ("retryLabel", "string", '"Try again"', "The words on the button after a failure.")],
+  outputs=[("more", "void", "The person pressed the button to show more comments, or to try again.")],
+  template="""<div class="ds-mk-clf" [class.is-narrow]="width === 'Narrow'">
+@switch (state) {
+@case ('More to show') {<ds-button variant="Secondary" size="MD" [label]="moreLabel" (click)="more.emit()" />}
+@case ('Loading') {<ds-button variant="Secondary" size="MD" state="Disabled" [label]="loadingLabel" />}
+@case ('Did not load') {<span class="ds-mk-clf__text" role="alert">{{ errorText }}</span><ds-button variant="Secondary" size="MD" [label]="retryLabel" (click)="more.emit()" />}
+}
+<span class="ds-mk-clf__text" [attr.aria-live]="'polite'">{{ count }}</span></div>""",
+  imports=[("DsButton", "../../ds/button")],
+  css="""
+.ds-mk-clf { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.ds-mk-clf.is-narrow { flex-direction: column; align-items: flex-start; gap: 12px; }
+.ds-mk-clf__text { color: var(--color-text-subtle); """ + TYPE("body-sm") + """ }
+""",
+  stories=[("More to show", {}), ("Loading", {"state": "Loading"}), ("All shown", {"state": "All shown", "count": "Showing all 8 comments, newest first"}), ("Did not load", {"state": "Did not load"}), ("Narrow", {"width": "Narrow"})]),
+
+ dict(
+  name="Video embed", figma_node="935:1121", group="Partner page",
+  props=[("State", "state", "variant", "Before play", ["Before play", "Player loaded"]),
+         ("Width", "width", "variant", "Wide", ["Wide", "Narrow"])],
+  content=[("heading", "string", '"Product demo"', "The heading above the video."),
+           ("playLabel", "string", '"Play video"', "The words on the play button."),
+           ("notice", "string", '"Playing loads content from [video service], which may set cookies."', "The notice about the video service."),
+           ("caption", "string", '"[Video title] · [length] minutes"', "The video title and length."),
+           ("transcriptLabel", "string", '"Read the transcript"', "The words of the transcript link."),
+           ("transcriptHref", "string", '""', "Where the transcript link goes.")],
+  outputs=[("play", "void", "The person pressed the play button. Load the third-party player now, not before.")],
+  template="""<section class="ds-mk-ve" [class.is-narrow]="width === 'Narrow'"><h3 class="ds-mk-ve__heading">{{ heading }}</h3>
+<div class="ds-mk-ve__poster">@if (state === 'Before play') {<ds-button variant="Secondary" size="MD" [leadingIcon]="true" icon="play" [label]="playLabel" (click)="play.emit()" /><p class="ds-mk-ve__notice">{{ notice }}</p>} @else {<ng-content />}</div>
+<p class="ds-mk-ve__caption">{{ caption }}</p><a class="ds-link ds-link--sm" [attr.href]="transcriptHref || '#'" (click)="transcriptHref || $event.preventDefault()">{{ transcriptLabel }}</a></section>""",
+  imports=[("DsButton", "../../ds/button")],
+  css="""
+.ds-mk-ve { box-sizing: border-box; width: 776px; display: flex; flex-direction: column; gap: 12px; }
+.ds-mk-ve.is-narrow { width: 342px; }
+.ds-mk-ve__heading { margin: 0; color: var(--color-text-default); font: 600 24px/32px var(--type-body-family); }
+.ds-mk-ve__poster { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; height: 437px; padding: 0 24px; border: 1px solid var(--color-border-soft); border-radius: var(--radius-md); background: var(--color-bg-subtle); }
+.ds-mk-ve.is-narrow .ds-mk-ve__poster { height: 192px; }
+.ds-mk-ve__notice { margin: 0; text-align: center; color: var(--color-text-subtle); """ + TYPE("body-sm") + """ }
+.ds-mk-ve__caption { margin: 0; color: var(--color-text-default); """ + TYPE("body-sm") + """ }
+""",
+  stories=[("Before play", {}), ("Narrow", {"width": "Narrow"})]),
+
+ dict(
+  name="Partner form embed", figma_node="935:2043", group="Partner page",
+  props=[("State", "state", "variant", "Before load", ["Before load", "Loaded", "Did not load"]),
+         ("Width", "width", "variant", "Wide", ["Wide", "Narrow"])],
+  content=[("heading", "string", '"Book a demo"', "The heading above the form."),
+           ("provider", "string", '"Provided by Aspen (example). What you send goes to the partner, not to the IB."', "Who provides the form and who gets the answers."),
+           ("notice", "string", '"Showing the form contacts [form service], which may set cookies."', "The notice about the form service."),
+           ("showLabel", "string", '"Show the form"', "The words on the button that loads the form."),
+           ("errorTitle", "string", '"The form didn’t load"', "The title of the message when loading failed."),
+           ("errorText", "string", '"Try again, or contact the partner through its website."', "The message when loading failed."),
+           ("retryLabel", "string", '"Try again"', "The words on the retry button."),
+           ("siteLabel", "string", '"Visit the partner’s website instead"', "The words of the link to the partner site."),
+           ("siteHref", "string", '""', "Where the link to the partner site goes.")],
+  outputs=[("load", "void", "The person pressed the button to show the form or to try again. Load the third-party form now, not before.")],
+  template="""<section class="ds-mk-pf" [class.is-narrow]="width === 'Narrow'"><h3 class="ds-mk-pf__heading">{{ heading }}</h3><p class="ds-mk-pf__provider">{{ provider }}</p>
+<div class="ds-mk-pf__embed">
+@switch (state) {
+@case ('Before load') {<p class="ds-mk-pf__notice">{{ notice }}</p><ds-button variant="Secondary" size="MD" [label]="showLabel" (click)="load.emit()" />}
+@case ('Loaded') {<ng-content />}
+@case ('Did not load') {<ds-alert variant="Error" [heading]="errorTitle" [message]="errorText" [dismissible]="false" /><ds-button variant="Secondary" size="MD" [label]="retryLabel" (click)="load.emit()" />}
+}
+<a class="ds-link ds-link--sm" [attr.href]="siteHref || '#'" (click)="siteHref || $event.preventDefault()">{{ siteLabel }}</a></div></section>""",
+  imports=[("DsButton", "../../ds/button"), ("DsAlert", "../../ds/alert")],
+  css="""
+.ds-mk-pf { box-sizing: border-box; width: 776px; display: flex; flex-direction: column; gap: 12px; }
+.ds-mk-pf.is-narrow { width: 342px; }
+.ds-mk-pf__heading { margin: 0; color: var(--color-text-default); font: 600 24px/32px var(--type-body-family); }
+.ds-mk-pf__provider { margin: 0; color: var(--color-text-subtle); """ + TYPE("body-sm") + """ }
+.ds-mk-pf__embed { box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; border: 1px solid var(--color-border-soft); border-radius: var(--radius-md); }
+.ds-mk-pf__notice { margin: 0; color: var(--color-text-default); """ + TYPE("body") + """ }
+""",
+  stories=[("Before load", {}), ("Did not load", {"state": "Did not load"}), ("Narrow", {"width": "Narrow"})]),
 ]
