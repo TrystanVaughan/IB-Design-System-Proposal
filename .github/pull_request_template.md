@@ -1,6 +1,6 @@
 ## What changed, and why
 
-Closes #
+Request card (Figma link):
 
 ## Type of change
 - [ ] Token

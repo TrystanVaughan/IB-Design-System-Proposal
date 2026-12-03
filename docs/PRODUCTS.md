@@ -69,7 +69,7 @@ The product keeps its designs in its own Figma file. That file uses the core lib
 
 Move a product token or component into core when a second product needs it.
 
-1. Open a request with the form "New component request". Set "Where is it needed" to "Move from a product space".
+1. Make a Request card in Figma. Start the Need with "Move from <product>". Say which other product needs it.
 2. A maintainer checks the request. The maintainer can ask the two products to agree on one design.
 3. After acceptance, the work follows the normal stages in `docs/GOVERNANCE.md`. The component starts in core as Experimental.
 4. The product removes its own copy and uses the core one. A product token gets a core name. Its old name stays for one release, then the product removes it.

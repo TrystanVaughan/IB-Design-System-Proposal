@@ -1,12 +1,27 @@
+# Dependency updates. One pull request for each area, every three months.
+# A major version of Angular, Kendo or Storybook changes the generated components. Update those by hand.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
-    schedule: { interval: monthly }
+    schedule: { interval: quarterly }
+    groups:
+      actions: { patterns: ["*"] }
   - package-ecosystem: npm
     directory: /angular-starter
-    schedule: { interval: monthly }
+    schedule: { interval: quarterly }
+    open-pull-requests-limit: 3
     groups:
-      angular: { patterns: ["@angular/*"] }
+      angular: { patterns: ["@angular/*", "@angular-devkit/*", "zone.js", "rxjs", "typescript"] }
       kendo: { patterns: ["@progress/*"] }
       storybook: { patterns: ["storybook", "@storybook/*"] }
+      other: { patterns: ["*"] }
+    ignore:
+      - dependency-name: "@angular/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@progress/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "storybook"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@storybook/*"
+        update-types: ["version-update:semver-major"]

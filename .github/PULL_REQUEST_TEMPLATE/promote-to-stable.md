@@ -10,7 +10,6 @@ The `promotion` check tests these items. The pull request fails if one is false.
 - [ ] The changelog records no breaking change to it since then.
 - [ ] Each Figma state has an audited story, or `exempt_states` gives the reason.
 - [ ] The component has a Code Connect template, a Storybook story, a purpose and an accessibility note.
-- [ ] No open bug issue has the component name in its title.
 
 ## Other checks that must pass
 - [ ] `figma-fidelity`: Storybook matches Figma in Light and in Dark.
@@ -19,7 +18,7 @@ The `promotion` check tests these items. The pull request fails if one is false.
 ## Checks by a person
 - [ ] **Feedback window.** You announced the promotion where teams read the release notes. Link: ____
   The window is open for at least five working days. It ends on: ____
-- [ ] **No blocker.** No team raised a blocker, or you resolved each one. Links: ____
+- [ ] **No blocker.** No team wrote a blocker on the Request card, or you resolved each one. Request card: ____
 - [ ] **Approval.** The code owner read the component in Figma and in Storybook and approves.
 
-A team raises a blocker when it opens a change request or a bug that has the component name. The team says what breaks for them. If a blocker is open, the component stays Experimental.
+A team raises a blocker when it writes a comment on the Request card for the promotion. The team says what breaks for them. If a blocker is open, the component stays Experimental.

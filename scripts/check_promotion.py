@@ -5,11 +5,11 @@ Compares scripts/components_manifest.py (via dist/system.json) with a base ref a
 Run by .github/workflows/promotion.yml on pull requests. Exit 1 on a failed gate.
 
   Experimental -> Stable   shipped in a released version (CHANGELOG), no breaking change to it since, every Figma State has an audited story,
-                           a Code Connect template, a purpose and accessibility note, and no open bug naming it (when `gh` is available).
+                           a Code Connect template, and a purpose and accessibility note.
   new component            must start Experimental.
   -> Deprecated            needs `replaced_by` and `removal_version` in the manifest.
 
-The measurable gates are here; the human gates (feedback window, maintainer sign-off) are in the promotion pull request template."""
+The measurable gates are here; the human gates (feedback window, no blocker on the Request card, maintainer sign-off) are in the promotion pull request template."""
 import json, os, re, subprocess, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 def kebab(n): return re.sub(r'[^a-z0-9]+', '-', n.lower()).strip('-')
@@ -44,12 +44,6 @@ def check_stable(c, secs, audit):
     if not os.path.exists(os.path.join(ROOT, 'code-connect', kebab(n) + '.figma.ts')): errs.append('no Code Connect template')
     if not os.path.exists(os.path.join(ROOT, 'angular-starter/src/stories', kebab(n) + '.stories.ts')): errs.append('no Storybook story file')
     if not c.get('purpose') or not c.get('a11y'): errs.append('purpose or accessibility note is empty')
-    try:
-        out = subprocess.run(['gh', 'issue', 'list', '--label', 'bug', '--state', 'open', '--search', f'"{n}" in:title', '--json', 'number,title'], cwd=ROOT, capture_output=True, text=True, timeout=30)
-        if out.returncode == 0:
-            bugs = [i for i in json.loads(out.stdout or '[]') if name_re.search(i['title'])]
-            if bugs: errs.append('open bug(s): ' + ', '.join('#%d' % i['number'] for i in bugs))
-    except (FileNotFoundError, subprocess.TimeoutExpired, ValueError): print(f'  note: could not check open bugs for {n} (gh unavailable)')
     return errs
 
 def main():

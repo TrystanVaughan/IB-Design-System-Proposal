@@ -1,5 +1,0 @@
-blank_issues_enabled: false
-contact_links:
-  - name: How requests work
-    url: https://github.com/TrystanVaughan/IB-Design-System-Proposal/blob/main/docs/GOVERNANCE.md
-    about: Designers, start with a Request card on page 12 of the Figma file. A maintainer makes the issue. Read this page to learn the stages and the rules.
