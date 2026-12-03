@@ -1,9 +1,0 @@
-@import "@progress/kendo-theme-default/dist/default-main.css";
-@import "./tokens.css";
-@import "./foundations.css";
-@import "./kendo-bridge.css";
-@import "./kendo-bridge-foundations.css";
-@import "./kendo-bridge-sizing.css";
-@import "./kendo-bridge-layers.css";
-body{margin:0;padding:24px;background:var(--color-bg-default);color:var(--color-text-default);font-family:var(--font-sans)}
-.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
