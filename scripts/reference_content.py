@@ -243,9 +243,9 @@ PAGES = [
    ]),
   ]),
 
- dict(id="components", num="08", figma="Components · Overview", title="Components",
+ dict(id="components", num="08", figma="Component index", title="Components",
   eyebrow="Components",
-  lede="A core set of " + str(N_COMPONENTS) + " components in eight groups: Actions, Forms, Navigation, Layout, Data display, Feedback, Overlays and Content. The page Components · Overview is the index. Each group has its own Figma page, for example Components · Actions. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.",
+  lede="A core set of " + str(N_COMPONENTS) + " components in eight groups: Actions, Forms, Navigation, Layout, Data display, Feedback, Overlays and Content. The Component index page lists them all. Each group has its own Figma page, for example Actions. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.",
   blocks=[
    ("h", "The set"),
    ("ul", [

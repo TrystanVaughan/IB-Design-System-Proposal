@@ -10,6 +10,9 @@ The text follows the rules of Simplified Technical English (ASD-STE100): short s
 |---|---|
 | Maintainer | A person who owns the design system and decides what changes. The names are in `.github/CODEOWNERS`. |
 | Request card | The Figma component that holds one request. It is on the Requests and changes page of the Figma file. |
+| Request line | A one-line form of a request, for the Board and the Archive. It shows the title, the type and the stage. |
+| Board | The columns on the Requests and changes page, one for each stage. A maintainer keeps one Request line there for each current request. |
+| Archive | A frame for each year on the same page. At the end of the year, a maintainer moves the Accepted and Declined lines there. |
 | Stage | The point that a request has reached: Requested, Proposed, Changes required, Accepted or Declined. |
 | Review | A maintainer reads the proposed design. The outcome is Accepted, Declined or Changes required. The maintainer writes the reason. |
 | Status | How far you can trust a released component: Experimental, Stable or Deprecated. |
@@ -19,10 +22,11 @@ The text follows the rules of Simplified Technical English (ASD-STE100): short s
 
 Use one Request card for everything: a new component, a change, new tokens or a bug.
 
-1. Look in the system first. Search the Components pages of the Figma file. If a close match exists, ask for a change to it.
+1. Look in the system first. Search the component pages of the Figma file. If a close match exists, ask for a change to it.
 2. Go to the Requests and changes page. Copy a Request card to your own frame.
 3. Set the Type. Fill in What, Where and Why.
 4. Add a proposed design to the card, now or later. Send the link to a maintainer.
+5. A maintainer adds a Request line for the card to the Board and moves it when the stage changes.
 
 | Field | What to write |
 |---|---|

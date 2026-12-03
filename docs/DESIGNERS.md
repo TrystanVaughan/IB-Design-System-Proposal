@@ -28,7 +28,7 @@ If your change breaks screens that exist, the maintainer tells you in **Justific
 
 ### Add a new component
 
-1. Search the Components pages first. If a close match exists, ask for a change to it.
+1. Search the component pages first. If a close match exists, ask for a change to it.
 2. Drop your design in the design area. Show it in two places or more.
 3. In **Why**, say who needs it and why.
 

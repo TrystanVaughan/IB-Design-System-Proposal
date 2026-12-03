@@ -85,7 +85,7 @@ Learn the pattern once. The Figma name uses slashes, the CSS name uses dashes, a
 | Space, size and shape | Space, size, radius, border, focus ring and elevation. |
 | Motion, layers and layout | Durations, easing, z-index, breakpoints and reading measure. |
 | Icons | The curated Lucide icon set, sizes, colour and how to add one. |
-| Components · Overview | The 96 components, their states and rules. |
+| Component index | The 96 components, their states and rules. |
 | Patterns | Forms, data tables, messages and states, and dialogs built from components. |
 | Examples | Whole screens for both products in Light and Dark. |
 | Using the system | Tailwind, icons, Kendo, Make and AI agents, and how to change the system. |
@@ -506,7 +506,7 @@ Lucide icons on a 24px grid. A curated set of 81 is built as components named Ic
 
 # 08 · Components
 
-A core set of 96 components in eight groups: Actions, Forms, Navigation, Layout, Data display, Feedback, Overlays and Content. The page Components · Overview is the index. Each group has its own Figma page, for example Components · Actions. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.
+A core set of 96 components in eight groups: Actions, Forms, Navigation, Layout, Data display, Feedback, Overlays and Content. The Component index page lists them all. Each group has its own Figma page, for example Actions. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.
 
 ## The set
 
