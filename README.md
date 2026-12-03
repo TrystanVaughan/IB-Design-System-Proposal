@@ -6,7 +6,7 @@ The colour tokens come from the agreed foundations: gray, blue, red, green, ambe
 
 ## For engineers: start here
 
-You use Angular and Kendo? Read this section first. Designers own the design in Figma. This repository holds the code that is built from it. Do not edit a generated file. Change the source, then run the build.
+Designers own the design in Figma. This repository holds the code that is built from it. Do not edit a generated file. Change the source, then run the build.
 
 | You need | Go to |
 |---|---|
