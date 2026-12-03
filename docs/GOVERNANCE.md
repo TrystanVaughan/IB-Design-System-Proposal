@@ -116,6 +116,14 @@ The checks `figma-fidelity` and `quality` must also pass. They check that Storyb
 
 Set the status to Deprecated in the manifest. You must also set `replaced_by` and `removal_version`. The `promotion` check fails if you do not. Write the change in `CHANGELOG.md` and `UPGRADING.md`.
 
+## Product-specific work
+
+Some work is for one product only. Do not ask for it in core. Put it in the product space. `docs/PRODUCTS.md` tells you how.
+
+A product team owns its product space. The design system team reviews only the checks that protect core: a product must not change a core token (except the brand slots and the font family), and the contrast checks must pass.
+
+When a second product needs the same token or component, ask to move it into core. Use the form "New component request" and set "Where is it needed" to "Move from a product space".
+
 ## Do the work yourself
 
 Anyone can do the work for an accepted request. Write a comment on the issue. Follow `CONTRIBUTING.md`. Open a pull request that closes the issue. The pull request template lists the checks.

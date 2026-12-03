@@ -29,6 +29,7 @@ python3 scripts/build_reference.py        # dist/system.json + docs/REFERENCE.md
 python3 scripts/build_stories.py          # NEVER hide its errors: a silent failure empties src/stories
 python3 scripts/build_components.py
 python3 scripts/build_code_connect.py
+python3 scripts/build_products.py         # dist/products/*; fails on a broken product file or a contrast pair
 cd angular-starter && npx ng run angular-starter:build-storybook && cd ..
 bash tools/figma-audit/runall.sh          # must print FIDELITY PASS (0 diffs vs Figma)
 ```
@@ -69,6 +70,8 @@ To publish after a change: rebuild (`python3 scripts/build_code_connect.py`), th
 Figma values that are real CSS states (Hover, Focus, Pressed) are not inputs, so the template maps them to nothing and leaves the attribute out of the snippet.
 
 ## Where to read more
+
+Product-only tokens and components go in `products/<name>/product.json`, never in core (`docs/PRODUCTS.md`). A product may change only the nine brand slots and the font family.
 
 `README.md` (package map), `CONTRIBUTING.md` (checklists and definition of done), `docs/FIDELITY.md` (what the audit covers), `docs/KENDO.md` (component to Kendo mapping), `docs/MARKUP.md` (reference markup), `docs/VERIFICATION.md` (what was tested), `FOUNDATIONS.md`, `CONTRAST.md`.
 - Published artifacts run in a sandboxed frame. The live site must use relative asset URLs (`<base href="./">`, not `/`), plain `#page-id` hashes (the frame drops `#/path`), and must never assume a click moves focus: anchor popups to the clicked element, not `document.activeElement`.

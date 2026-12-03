@@ -2,3 +2,6 @@
 # (for example @your-org/design-system-team) when the repository moves into the organisation.
 # Changes to tokens, the Figma manifest, generators or the audit need the owner's review: generated files must not be edited by hand.
 *                       @TrystanVaughan
+
+# Each product space is owned by its product team. Replace the handle with the product team.
+/products/marketplace/   @TrystanVaughan

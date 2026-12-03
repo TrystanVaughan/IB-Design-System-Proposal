@@ -11,3 +11,5 @@
 - {name: "status: released", color: "0E8A16", description: "In a numbered release"}
 - {name: "status: declined", color: "EDEDED", description: "Not done. The reason is on the request."}
 - {name: "breaking", color: "B60205", description: "Needs a major version"}
+- {name: "scope: product", color: "BFDADC", description: "Work for one product space. See docs/PRODUCTS.md"}
+- {name: "scope: core", color: "C2E0C6", description: "Work for the core system"}

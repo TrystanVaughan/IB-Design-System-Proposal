@@ -32,6 +32,13 @@ body:
       options: [Component, Pattern (an arrangement of components), Icon, Not sure]
     validations: { required: true }
   - type: dropdown
+    id: scope
+    attributes:
+      label: Where is it needed
+      description: Choose "One product only" if no other product needs it. That work goes in the product space. See docs/PRODUCTS.md.
+      options: [Many products (core system), One product only (product space), Move from a product space]
+    validations: { required: true }
+  - type: dropdown
     id: products
     attributes:
       label: Products that need it

@@ -1,0 +1,59 @@
+{
+  "name": "marketplace",
+  "title": "Marketplace",
+  "owner": "@TrystanVaughan",
+  "figma": "Tu697TgJrTG8tI7mU4iYPf",
+  "purpose": "The customer-facing site where vendors list their products and services for IB schools.",
+  "font": {
+    "family": "\"Source Sans 3\", \"Noto Sans\", ui-sans-serif, system-ui, sans-serif",
+    "reason": "The Marketplace uses Source Sans 3 in place of the core font."
+  },
+  "brand": {},
+  "tokens": {
+    "accent.bg":               {"light": "#CCF46E", "dark": "#CCF46E", "usage": "Lime accent. A fill for highlights and the Open piece plus sign. Not for text."},
+    "illustration.ink":        {"light": "#00284F", "dark": "#00284F", "usage": "Dark line and fill colour in illustrations."},
+    "illustration.sky":        {"light": "#7FD4F5", "dark": "#7FD4F5", "usage": "Light blue in illustrations."},
+    "illustration.paper":      {"light": "#FFFFFF", "dark": "#FFFFFF", "usage": "White in illustrations."},
+    "thread.warm":             {"light": "#FBF8F1", "dark": "#FBF8F1", "usage": "Warm paper colour for thread bands."},
+    "thread.stone":            {"light": "#E9E3D8", "dark": "#E9E3D8", "usage": "Stone colour for thread bands."},
+    "thread.sun":              {"light": "#FFD84D", "dark": "#FFD84D", "usage": "Yellow thread colour."},
+    "thread.tangerine":        {"light": "#FF8A1F", "dark": "#FF8A1F", "usage": "Orange thread colour."},
+    "thread.teal":             {"light": "#0F7C6C", "dark": "#0F7C6C", "usage": "Teal thread colour."},
+    "thread.lilac":            {"light": "#C3B5FF", "dark": "#C3B5FF", "usage": "Light purple thread colour."},
+    "thread.violet":           {"light": "#5A3FC0", "dark": "#5A3FC0", "usage": "Dark purple thread colour."},
+    "surface.warm":            {"light": "#FBF8F1", "dark": "#1F1C17", "usage": "Warm page surface."},
+    "ink.on-surface":          {"light": "#00284F", "dark": "#E6EEFB", "usage": "Text and icons on surface.warm."},
+    "relationship.ground":     {"light": "{thread.warm}", "dark": "{illustration.ink}", "usage": "Background of the Relationship illustration."},
+    "relationship.ib":         {"light": "{illustration.ink}", "dark": "{illustration.sky}", "usage": "The IB part of the Relationship illustration."},
+    "relationship.partner":    {"light": "{thread.sun}", "dark": "{thread.sun}", "usage": "The partner part of the Relationship illustration."},
+    "relationship.shared":     {"light": "{thread.tangerine}", "dark": "{illustration.paper}", "usage": "The shared part of the Relationship illustration."},
+    "relationship.lens":       {"light": "{illustration.sky}", "dark": "{illustration.paper}", "usage": "The lens in the Relationship illustration."},
+    "relationship.lens-overlap": {"light": "{illustration.paper}", "dark": "{accent.bg}", "usage": "Where the lens overlaps another part."},
+    "relationship.other":      {"light": "{thread.stone}", "dark": "{illustration.paper}", "usage": "Other parts of the Relationship illustration."},
+    "open-piece.ground":       {"light": "#000000", "dark": "{illustration.ink}", "usage": "Background of the Open piece."},
+    "open-piece.line":         {"light": "{illustration.ink}", "dark": "{accent.bg}", "usage": "Line of the Open piece."},
+    "open-piece.button":       {"light": "{illustration.ink}", "dark": "{accent.bg}", "usage": "Button of the Open piece."},
+    "open-piece.plus":         {"light": "{accent.bg}", "dark": "{illustration.ink}", "usage": "Plus sign on the Open piece button."}
+  },
+  "pairs": [
+    ["ink.on-surface", "surface.warm", "text"],
+    ["illustration.ink", "accent.bg", "text"],
+    ["open-piece.plus", "open-piece.button", "ui"],
+    ["open-piece.line", "open-piece.ground", "decorative"],
+    ["relationship.ib", "relationship.ground", "decorative"]
+  ],
+  "components": [
+    {"name": "Directory card",           "status": "In design", "purpose": "A card for one vendor in the directory, with logo, name and tags."},
+    {"name": "Directory row",            "status": "In design", "purpose": "A one-line row for one vendor in the directory list."},
+    {"name": "Filter group header",      "status": "In design", "purpose": "The header of a group of filters. It opens and closes the group."},
+    {"name": "Section links",            "status": "In design", "purpose": "Links to the sections of a long page."},
+    {"name": "Join band thread",         "status": "In design", "purpose": "A coloured band that invites a vendor to join."},
+    {"name": "Relationship illustration", "status": "In design", "purpose": "An illustration of how a vendor relates to the IB."},
+    {"name": "Licence list",             "status": "In design", "purpose": "A list of the licences a vendor holds."},
+    {"name": "Policy links",             "status": "In design", "purpose": "Links to the policy pages."},
+    {"name": "Video embed",              "status": "In design", "purpose": "A video player that loads only when the person presses play."},
+    {"name": "Partner form embed",       "status": "In design", "purpose": "An embedded partner form, with a state for when it does not load."},
+    {"name": "School comments",          "status": "In design", "purpose": "A list of comments from schools, with a form to write one."},
+    {"name": "Partner card with logo",   "status": "In design", "purpose": "A card that shows a partner logo."}
+  ]
+}
