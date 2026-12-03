@@ -9,7 +9,7 @@ Run by .github/workflows/promotion.yml on pull requests. Exit 1 on a failed gate
   new component            must start Experimental.
   -> Deprecated            needs `replaced_by` and `removal_version` in the manifest.
 
-The measurable gates are here; the human gates (feedback window, no blocker on the Request card, maintainer sign-off) are in the promotion pull request template."""
+The measurable gates are here; the human gates (feedback window, no blocker on the pull request, maintainer sign-off) are in the promotion pull request template."""
 import json, os, re, subprocess, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 def kebab(n): return re.sub(r'[^a-z0-9]+', '-', n.lower()).strip('-')

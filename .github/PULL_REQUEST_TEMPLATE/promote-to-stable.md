@@ -18,7 +18,7 @@ The `promotion` check tests these items. The pull request fails if one is false.
 ## Checks by a person
 - [ ] **Feedback window.** You announced the promotion where teams read the release notes. Link: ____
   The window is open for at least five working days. It ends on: ____
-- [ ] **No blocker.** No team wrote a blocker on the Request card, or you resolved each one. Request card: ____
+- [ ] **No blocker.** No team wrote a blocker on this pull request, or you resolved each one.
 - [ ] **Approval.** The code owner read the component in Figma and in Storybook and approves.
 
-A team raises a blocker when it writes a comment on the Request card for the promotion. The team says what breaks for them. If a blocker is open, the component stays Experimental.
+A team raises a blocker when it writes a comment on this pull request. The team says what breaks for them. If a blocker is open, the component stays Experimental.

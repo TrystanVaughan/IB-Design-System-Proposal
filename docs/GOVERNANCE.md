@@ -10,14 +10,14 @@ The text follows the rules of Simplified Technical English (ASD-STE100): short s
 |---|---|
 | Maintainer | A person who owns the design system and decides what changes. The names are in `.github/CODEOWNERS`. |
 | Request card | The Figma component that holds one request. It is on page 12 of the Figma file. |
-| Stage | The point that a request has reached: Requested, Proposed, Changes required, Accepted, Declined, Building, Testing, Experimental or Stable. |
+| Stage | The point that a request has reached: Requested, Proposed, Changes required, Accepted or Declined. |
 | Review | A maintainer reads the proposed design. The outcome is Accepted, Declined or Changes required. The maintainer writes the reason. |
 | Status | How far you can trust a released component: Experimental, Stable or Deprecated. |
-| Blocker | A reason to stop a change. A team writes it as a comment on the Request card. |
+| Blocker | A reason to stop a promotion. A team writes it as a comment on the promotion pull request. |
 
 ## Make a request
 
-Use one Request card for everything: a new component, a change, a bug or a promotion.
+Use one Request card for everything: a new component, a change, new tokens or a bug.
 
 1. Look in the system first. Search page 08 of the Figma file. If a close match exists, ask for a change to it.
 2. Go to page 12. Copy a Request card to your own frame.
@@ -37,21 +37,17 @@ If a maintainer has a question, the maintainer writes a comment on the card. The
 
 ## Stages
 
-Each request is in one stage. The Stage property of the card shows it. The Figma file shows the path as a diagram on page 12.
+Each request is in one stage. The Stage property of the card shows it. The Figma file shows the path as a diagram on page 12. The card covers design approval only.
 
 | Stage | What it means | Next |
 |---|---|---|
 | Requested | A person sent the card. | The person adds a proposed design. |
 | Proposed | The card has a proposed design. | A maintainer reviews it. |
 | Changes required | The maintainer wrote what to change in Justification. | The person updates the design. The card goes back to Proposed. |
-| Accepted | The maintainer accepted the design and wrote why. | The agent starts the build. |
+| Accepted | The maintainer accepted the design and wrote why. | A maintainer builds, tests and releases it. The card is finished. |
 | Declined | The maintainers do not do the work. Justification gives the reason. | None. |
-| Building | The agent builds the component from the accepted design. A reviewer checks the pull request. | Testing. |
-| Testing | The automatic checks and the fidelity audit run. | If a check fails, the card goes back to Building. If all checks pass, the agent pushes the change. |
-| Experimental | The agent pushed the change. The component has the status Experimental. | A promotion pull request starts. |
-| Stable | The promotion pull request merged. | None. |
 
-A component in the stages Requested to Testing is not in the library. It has no status. Keep the work in a Figma branch or on a work-in-progress page.
+After a card is Accepted, the maintainer does the work. The agent can build it. The checks in `CONTRIBUTING.md` apply. The card does not track the build, the tests or the release.
 
 ## How maintainers decide
 
@@ -81,7 +77,7 @@ A new component starts as Experimental when it is released. You cannot add a new
 
 ## Promote a component from Experimental to Stable
 
-Make a Request card with the title "Promote <component> to Stable". Then open a pull request that removes the component from `EXPERIMENTAL` in `scripts/components_manifest.py`. Use the template `promote-to-stable.md`. Three conditions must be true.
+Open a pull request that removes the component from `EXPERIMENTAL` in `scripts/components_manifest.py`. Use the template `promote-to-stable.md`. Three conditions must be true.
 
 **1. The automatic checks pass.** The `promotion` check runs `scripts/check_promotion.py`. The pull request fails if one of these is false:
 
@@ -92,7 +88,7 @@ Make a Request card with the title "Promote <component> to Stable". Then open a 
 
 The checks `figma-fidelity` and `quality` must also pass. They check that Storybook matches Figma and that the component passes axe, zoom, right-to-left and forced-colours tests.
 
-**2. The feedback window ends with no blocker.** The teams work alone, so the system does not count who uses a component. Instead, announce the promotion where teams read the release notes. Keep the window open for at least five working days. A team can raise a blocker. To do this, the team writes a comment on the Request card and says what breaks for them. If a blocker is open, the component stays Experimental.
+**2. The feedback window ends with no blocker.** The teams work alone, so the system does not count who uses a component. Instead, announce the promotion where teams read the release notes. Keep the window open for at least five working days. A team can raise a blocker. To do this, the team writes a comment on the pull request and says what breaks for them. If a blocker is open, the component stays Experimental.
 
 **3. The code owner approves.** The code owner reads the component in Figma and in Storybook first.
 
@@ -106,9 +102,9 @@ Some work is for one product only. Do not ask for it in core. Put it in the prod
 
 When a second product needs the same token or component, make a Request card. Start the What with "Move from <product>".
 
-## Do the work yourself
+## Build an accepted card
 
-The agent builds an accepted card. A person can build it instead. Write a comment on the card to say so. Follow `CONTRIBUTING.md`. Open a pull request. Put the link to the card in it. The pull request template lists the checks.
+A maintainer builds each accepted card. The agent can do the work. A person can do it instead. Follow `CONTRIBUTING.md`. Open a pull request. Put the link to the card in it. The pull request template lists the checks.
 
 ## Releases and versions
 
