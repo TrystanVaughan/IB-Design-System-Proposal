@@ -14,8 +14,9 @@ FILE = 'UGZuKne5bQ3y78xC8TP6am'
 DS = os.path.join(ROOT, 'angular-starter', 'src', 'app', 'ds')
 OUT = os.path.join(ROOT, 'code-connect')
 os.makedirs(OUT, exist_ok=True)
+PRODUCTS = [d for d in os.listdir(os.path.join(ROOT, 'products'))] if os.path.isdir(os.path.join(ROOT, 'products')) else []
 for f in os.listdir(OUT):
-    if f.endswith('.figma.ts'): os.remove(os.path.join(OUT, f))
+    if f.endswith('.figma.ts') and not any(f.startswith(d + '-') for d in PRODUCTS): os.remove(os.path.join(OUT, f))   # product templates come from build_product_components.py
 def slug(n): return re.sub(r'[^a-z0-9]+', '-', n.lower()).strip('-')
 INPUT = re.compile(r'/\*\* Figma property "(.+?)"\. \*/\s*@Input\(\) (\w+): (.+?) = ', re.S)
 count = 0

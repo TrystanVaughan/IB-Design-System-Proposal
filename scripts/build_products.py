@@ -130,7 +130,7 @@ def main():
     errs, index = [], []
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):
-        os.remove(os.path.join(OUT, f))
+        if not f.endswith('-components.css'): os.remove(os.path.join(OUT, f))   # build_product_components.py writes those
     names = sorted(d for d in os.listdir(SRC) if os.path.isfile(os.path.join(SRC, d, 'product.json'))) if os.path.isdir(SRC) else []
     for d in names:
         with open(os.path.join(SRC, d, 'product.json')) as fh:

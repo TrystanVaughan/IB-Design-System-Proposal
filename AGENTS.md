@@ -30,6 +30,7 @@ python3 scripts/build_stories.py          # NEVER hide its errors: a silent fail
 python3 scripts/build_components.py
 python3 scripts/build_code_connect.py
 python3 scripts/build_products.py         # dist/products/*; fails on a broken product file or a contrast pair
+python3 scripts/build_product_components.py  # product components in code, stories, Code Connect; run after build_products
 cd angular-starter && npx ng run angular-starter:build-storybook && cd ..
 bash tools/figma-audit/runall.sh          # must print FIDELITY PASS (0 diffs vs Figma)
 ```

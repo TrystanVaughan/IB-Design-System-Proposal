@@ -8,6 +8,7 @@
 @import "./design-system/kendo-bridge-foundations.css";
 @import "./design-system/kendo-bridge-sizing.css";
 @import "./design-system/kendo-bridge-layers.css";
+@import "./design-system/marketplace-components.css";
 /* Scan only the app source: the default also scans tests and docs and generates junk classes from them. */
 @import "tailwindcss" source(none);
 @source "./app";

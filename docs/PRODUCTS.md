@@ -40,6 +40,17 @@ dist/products/<name>.json     generated
 
 `product.json` holds the name, the owner, the Figma file, the font, the brand slots, the product tokens, the contrast pairs and the list of product components. A contrast pair can use a core token. Write it as `core.<name>`, for example `core.text-default`. A product component may not have the name of a core component. Never edit a file in `dist/products/` by hand. Run `python3 scripts/build_products.py`.
 
+## Product components in code
+
+A product can have code for its components. The code is in `products/<name>/components.py`. It is not in core.
+
+1. Run `python3 scripts/build_products.py`. Then run `python3 scripts/build_product_components.py`.
+2. The second script writes Angular components to `angular-starter/src/app/products/<name>/`. It writes stories to `angular-starter/src/stories/<name>/`, Code Connect files to `code-connect/<name>-*.figma.ts`, and `dist/products/<name>-components.css`.
+3. Load `<name>-components.css` in the app. Do not load `dist/products/<name>.css` next to core. That file changes the font and the brand colours.
+4. A component in `product.json` with no code is listed as "without code". The script reports the count.
+
+The script fails when a component is not in `product.json`. It also fails when the CSS has a raw colour. Marketplace has code for seven components. Eight have none yet.
+
 The product loads `dist/products/<name>.css` after the core CSS.
 
 The product keeps its designs in its own Figma file. That file uses the core library. It has its own variable collection. A collection that extends a core collection shows the brand slots and the font.
