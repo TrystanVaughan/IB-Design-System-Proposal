@@ -5,7 +5,7 @@
 1. `/tmp/cold/briefs/RULES_COMMON.md`, `CODE_RULES.md`, `E.md`.
 2. `README.md` (quick start, package table, rules for consumers, the whole changelog, notes).
 3. `docs/MARKUP.md` in full.
-4. `docs/REFERENCE.md` in full (pages 00 to 11 and the component manifest).
+4. `docs/REFERENCE.md` in full (the Figma pages from Start here to Using the system, and the component manifest).
 5. `dist/tailwind.css`: header comment, `@theme` block, `@utility` rules, the no-namespace variables (border width, focus ring, duration, z, layout), reduced motion block, type utilities, base focus rule.
 6. `dist/tailwind-class-list.txt`.
 7. `dist/system.json`: `components` entries (purpose, a11y, notes, tokens, tailwind) for about 45 components, plus `icons` and `rules`.

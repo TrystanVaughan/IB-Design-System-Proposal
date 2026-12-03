@@ -33,11 +33,11 @@ WCAG AAA is a safety margin. The system aims for 7:1 for text, because text must
 | File | What it tells you |
 |---|---|
 | `docs/DESIGNERS.md` | The guide for designers: how to add tokens, change a component, add a component, or bring work from a product, all from Figma. |
-| `docs/GOVERNANCE.md` | How to ask for a new component or a change (a Request card on page 12 of the Figma file), how the maintainers decide, what each component status means, and how a component becomes Stable. |
+| `docs/GOVERNANCE.md` | How to ask for a new component or a change (a Request card on the Requests and changes page of the Figma file), how the maintainers decide, what each component status means, and how a component becomes Stable. |
 | `docs/PRODUCTS.md` | How a product keeps its own tokens and components next to the core system, what a product can change, and how its work moves into core. `products/marketplace/` is the first example. |
 | `AGENTS.md` | How AI agents (and people) use and change the system: the Figma to code chain, the build and verify loop, the tests and the known problems. |
 | `CONTRIBUTING.md` | The checklists to add a token, text style, icon, variant, component or pattern, and the definition of done. |
-| `docs/REFERENCE.md` | The whole system as one numbered reference. It mirrors Figma pages 00 to 11. `scripts/build_reference.py` generates it from `scripts/reference_content.py`. |
+| `docs/REFERENCE.md` | The whole system as one numbered reference. It mirrors the Figma pages from Start here to Using the system. `scripts/build_reference.py` generates it from `scripts/reference_content.py`. |
 | `docs/MARKUP.md` | Reference HTML and Tailwind classes for the most-used components: button, link, input, checkbox group, error summary, form panel, alert, card, tabs, table and page header. |
 | `docs/KENDO.md` | How each component maps onto Kendo UI for Angular: set-up order, packages, fit and known gaps. `scripts/build_kendo.py` generates it from the component manifest. |
 | `docs/VERIFICATION.md` | What was tested (axe, zoom, right-to-left, forced colours, text spacing), what was fixed, what is open, and a manual screen-reader script. `tests/a11y/` holds the audit script. |

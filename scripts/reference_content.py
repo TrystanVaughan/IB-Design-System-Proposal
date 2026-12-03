@@ -14,7 +14,7 @@ PRODUCTS = [
 
 # Page order is the reading order. 'figma' is the Figma page name.
 PAGES = [
- dict(id="start", num="00", figma="00 Start here", title="Design system reference",
+ dict(id="start", num="00", figma="Start here", title="Design system reference",
   eyebrow="Start here",
   lede="One set of tokens for design and code: colour, type, space, shape, elevation, motion and layering. Defined once as Figma variables and styles, mirrored as CSS custom properties and Tailwind v4 classes, and checked against WCAG 2.2 in the build.",
   blocks=[
@@ -45,23 +45,23 @@ PAGES = [
    ]),
    ("h", "Which token do I use?"),
    ("table", ["I am styling", "Use", "Page"], [
-     ["A page, card, panel or well", "bg/default, bg/subtle, bg/muted", "02 Colour · usage"],
-     ["Text, links, icons", "text/*, icon/*", "02 Colour · usage"],
-     ["A border, divider or focus ring", "border/*", "02 Colour · usage"],
-     ["A button or control state", "action/*", "02 Colour · usage"],
-     ["An error, success, warning or info message", "feedback/*", "02 Colour · usage"],
-     ["A programme (PYP, MYP, DP, CP) area", "programme/*", "02 Colour · usage"],
-     ["A chart, axis or table highlight", "data/*, bg/highlight", "02 Colour · usage"],
-     ["Any text", "A text style (Heading/*, Body/*, Label/*, Link/*, Caption, Code, Overline)", "04 Type"],
-     ["Padding, gaps, control height, icon size", "space/*, size/*", "05 Space, size and shape"],
-     ["Corners, borders, shadows", "radius/*, border-width/*, Elevation/*", "05 Space, size and shape"],
-     ["Motion, stacking, breakpoints, line length", "--duration-*, --ease-*, --z-*, --breakpoint-*", "06 Motion, layers and layout"],
+     ["A page, card, panel or well", "bg/default, bg/subtle, bg/muted", "Colour · usage"],
+     ["Text, links, icons", "text/*, icon/*", "Colour · usage"],
+     ["A border, divider or focus ring", "border/*", "Colour · usage"],
+     ["A button or control state", "action/*", "Colour · usage"],
+     ["An error, success, warning or info message", "feedback/*", "Colour · usage"],
+     ["A programme (PYP, MYP, DP, CP) area", "programme/*", "Colour · usage"],
+     ["A chart, axis or table highlight", "data/*, bg/highlight", "Colour · usage"],
+     ["Any text", "A text style (Heading/*, Body/*, Label/*, Link/*, Caption, Code, Overline)", "Type"],
+     ["Padding, gaps, control height, icon size", "space/*, size/*", "Space, size and shape"],
+     ["Corners, borders, shadows", "radius/*, border-width/*, Elevation/*", "Space, size and shape"],
+     ["Motion, stacking, breakpoints, line length", "--duration-*, --ease-*, --z-*, --breakpoint-*", "Motion, layers and layout"],
    ]),
    ("h", "Ten rules"),
    ("ol", [
      "Use semantic tokens only. Never a hex value, never a primitive.",
      "Choose by role (what it is for), not by how it looks.",
-     "Use the pairings on page 02. A text token is verified only against the surfaces listed for it.",
+     "Use the pairings on the Colour · usage page. A text token is verified only against the surfaces listed for it.",
      "Never rely on colour alone. Status needs words or an icon; in-text links are always underlined (navigation menus are the exception).",
      "Use a text style, not a raw size. Uppercase is the Overline style only.",
      "Space sits on a 4px grid: inset inside a container, stack between related items, section between page sections.",
@@ -83,7 +83,7 @@ PAGES = [
    ]),
   ]),
 
- dict(id="access", num="01", figma="01 Accessibility and language", title="Accessibility and language",
+ dict(id="access", num="01", figma="Accessibility and language", title="Accessibility and language",
   eyebrow="Principles",
   lede="Accessibility is a property of the tokens, not a review stage. The build fails if a declared colour pairing, target size or type rule drops below the bar. Language support is treated the same way.",
   blocks=[
@@ -120,7 +120,7 @@ PAGES = [
    ]),
   ]),
 
- dict(id="colour", num="02", figma="02 Colour · usage", title="Colour: how to use it",
+ dict(id="colour", num="02", figma="Colour · usage", title="Colour: how to use it",
   eyebrow="Colour",
   lede="Colour is chosen by role. Pick the group for what you are styling, then the token inside it. Each board below shows every verified pairing with its contrast ratio, in Light and in Dark.",
   blocks=[
@@ -142,9 +142,9 @@ PAGES = [
    ]),
   ]),
 
- dict(id="tokens", num="03", figma="03 Colour · token list", title="Colour: token list",
+ dict(id="tokens", num="03", figma="Colour · token list", title="Colour: token list",
   eyebrow="Colour",
-  lede="Every colour token and primitive with its resolved value, as a static reference. Use it to look a value up or copy a table; use page 02 to decide which token to use.",
+  lede="Every colour token and primitive with its resolved value, as a static reference. Use it to look a value up or copy a table; use the Colour · usage page to decide which token to use.",
   blocks=[
    ("ul", [
      "Primitives (79): raw values, hidden from pickers. Do not design with them.",
@@ -153,7 +153,7 @@ PAGES = [
    ]),
   ]),
 
- dict(id="type", num="04", figma="04 Type", title="Type",
+ dict(id="type", num="04", figma="Type", title="Type",
   eyebrow="Foundations",
   lede="Eighteen roles on one scale. Choose a role by what the text is, not by size. Each role is a Figma text style, a set of type/<role>/* variables, and a .type-* class in code.",
   blocks=[
@@ -194,7 +194,7 @@ PAGES = [
    ("h", "The roles"),
   ]),
 
- dict(id="space", num="05", figma="05 Space, size and shape", title="Space, size and shape",
+ dict(id="space", num="05", figma="Space, size and shape", title="Space, size and shape",
   eyebrow="Foundations",
   lede="Space is a 4px grid with three jobs: inset inside a container, stack between related items, section between page sections. Size, radius, border and elevation use named steps too.",
   blocks=[
@@ -216,7 +216,7 @@ PAGES = [
    ]),
   ]),
 
- dict(id="motion", num="06", figma="06 Motion, layers and layout", title="Motion, layers and layout",
+ dict(id="motion", num="06", figma="Motion, layers and layout", title="Motion, layers and layout",
   eyebrow="Foundations",
   lede="Mostly code-only tokens: durations and easing, stacking order, breakpoints and reading measure have no Figma variable and live in code, listed here so design and code agree. The layout tokens (grid columns, gutters, margins, header, toolbar and sidebar sizes) are Figma variables, listed under Layout tokens on the Space page.",
   blocks=[
@@ -229,7 +229,7 @@ PAGES = [
    ]),
   ]),
 
- dict(id="icons", num="07", figma="07 Icons", title="Icons",
+ dict(id="icons", num="07", figma="Icons", title="Icons",
   eyebrow="Foundations",
   lede="Lucide icons on a 24px grid. A curated set of 81 is built as components named Icon/<name>, drawn with a 2px stroke bound to the icon colour tokens.",
   blocks=[
@@ -243,9 +243,9 @@ PAGES = [
    ]),
   ]),
 
- dict(id="components", num="08", figma="08 Components", title="Components",
+ dict(id="components", num="08", figma="Components · Overview", title="Components",
   eyebrow="Components",
-  lede="A core set of " + str(N_COMPONENTS) + " components in eight groups: Actions, Forms, Navigation, Layout, Data display, Feedback, Overlays and Content. Page 08 is the index. Each group has its own Figma page, 08.1 to 08.8. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.",
+  lede="A core set of " + str(N_COMPONENTS) + " components in eight groups: Actions, Forms, Navigation, Layout, Data display, Feedback, Overlays and Content. The page Components · Overview is the index. Each group has its own Figma page, for example Components · Actions. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.",
   blocks=[
    ("h", "The set"),
    ("ul", [
@@ -271,7 +271,7 @@ PAGES = [
    ]),
   ]),
 
- dict(id="patterns", num="09", figma="09 Patterns", title="Patterns",
+ dict(id="patterns", num="09", figma="Patterns", title="Patterns",
   eyebrow="Patterns",
   lede="Common arrangements of components that solve one job: page structure, forms, data tables, navigation, messages and states, and dialogs. Shown in Light and Dark; the page structure and wide-menu patterns are shown at full page width (1194px to 1440px), the small-screen table and navigation patterns at 360px.",
   blocks=[
@@ -294,7 +294,7 @@ PAGES = [
    ]),
   ]),
 
- dict(id="examples", num="10", figma="10 Examples", title="Examples",
+ dict(id="examples", num="10", figma="Examples", title="Examples",
   eyebrow="Examples",
   lede="Whole screens for the two products, assembled from component instances and tokens, in Light and Dark. Use them to test a change to the system and as models for new screens.",
   blocks=[
@@ -313,7 +313,7 @@ PAGES = [
    ("note", "Light and Dark are the same frame with a different Colour mode. Compare both after any token change."),
   ]),
 
- dict(id="using", num="11", figma="11 Using the system", title="Using the system",
+ dict(id="using", num="11", figma="Using the system", title="Using the system",
   eyebrow="In practice",
   lede="How the tokens reach code and tools: Tailwind v4, icons, components and Kendo, Figma Make and AI agents, and how to change the system.",
   blocks=[
@@ -331,14 +331,14 @@ PAGES = [
    ("code", "import { LucideAngularModule, Search } from 'lucide-angular';\n\n<lucide-icon [img]=\"Search\" class=\"size-icon-md text-icon-default\" [strokeWidth]=\"2\"></lucide-icon>"),
    ("h", "Components and Kendo"),
    ("ul", [
-     "Figma components on page 08 map to Kendo components in production and to small Tailwind compositions in the educator sites.",
+     "Figma components map to Kendo components in production and to small Tailwind compositions in the educator sites.",
      "dist/kendo-bridge.css maps Kendo's --kendo-color-* variables to the semantic colour tokens; dist/kendo-bridge-foundations.css does the same for font, spacing, radius and elevation.",
      "Spike result (Kendo theme-default 14.10.0): buttons, inputs, dropdown, checkbox, radio, switch, chips, notifications, tooltip, popup, dialog, tabs and grid follow the tokens in Light and Dark. The bridge maps the roots (primary, error, success, warning, info, secondary, tertiary, inverse); Kendo derives hover, active, subtle and on-* states from them by CSS relative colour, so those states are computed, not our tokens. Chart series-a to series-f map to data/category/1 to 6, so Kendo charts use the data palette in both themes. Not mapped: the remaining non-colour variables, which are Kendo-internal defaults. An Angular 22 proof of concept with Kendo for Angular 26 (examples/kendo-angular-poc) confirms button, textbox, dropdown, grid, dialog and chart follow the tokens in both themes, and the focus ring uses border/focus. Kendo hard-codes z-index (popups 601, overlays 10000, dialogs 11500), so the optional dist/kendo-bridge-layers.css maps overlay, window, popup and notification onto the --z-* scale. Without it a sticky header at 1020 covers Kendo popups. An unlicensed Kendo install shows a banner and watermark; this does not affect the token findings. Selected-row and hover tints are derived and should be checked for contrast per component.",
      "Components are styled through variables only. Do not override Kendo class names with hex values.",
    ]),
    ("h", "Building in Figma"),
    ("ul", [
-     "Build only from instances of the page 08 components, bound to the variables and text styles. Show Dark by setting the Colour mode on a clone of the Light frame, never by restyling.",
+     "Build only from instances of the library components, bound to the variables and text styles. Show Dark by setting the Colour mode on a clone of the Light frame, never by restyling.",
      "A frame set to Space between (Auto gap) must not have a gap variable bound to it: the gap shows as Auto until edited, then applies the token and packs the children left. Leave the gap unbound on space-between frames.",
      "Use a component property to hide parts (Show breadcrumb, Show status tag, Show type tag, Show sort icon) before hiding layers by hand; instance children cannot be deleted.",
      "Some text has no property because it follows the variant: edit it on the instance's nested text layer. This covers the Badge label, the Callout title and the App header Product name (use \"Assessment\" for the Assessment header and the programme name for Programme). Tabs and the Page shell are fixed widths: set the instance to Fill to span a page.",

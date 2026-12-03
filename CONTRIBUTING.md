@@ -6,7 +6,7 @@ A request starts as a Request card in Figma. `docs/GOVERNANCE.md` explains the s
 
 ## Before you start
 
-1. **Look first.** Search page 08 of the Figma file, `REFERENCE.md` and `dist/system.json`. If a close match exists, extend it with a variant or a property. Do not add a second component that does nearly the same job.
+1. **Look first.** Search the Components pages of the Figma file, `REFERENCE.md` and `dist/system.json`. If a close match exists, extend it with a variant or a property. Do not add a second component that does nearly the same job.
 2. **Write the need, not the look.** Write one sentence. Say who needs it, on which screen, and what the system cannot do now. If you cannot write this sentence, you probably need a variant.
 3. **Choose the smallest unit that does the job.**
 
@@ -128,7 +128,7 @@ The system does not have these parts. A specification must say "not available". 
 - An Alert with more than one action.
 - A mobile drawer variant of the sidebar.
 
-The Examples page (Figma page 10) is only in Figma. It is built from component instances. The standard Button size is MD. SM is for dense UI.
+The Examples page of the Figma file is only in Figma. It is built from component instances. The standard Button size is MD. SM is for dense UI.
 
 ## Space-between frames carry no gap token
 

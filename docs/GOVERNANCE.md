@@ -9,7 +9,7 @@ The text follows the rules of Simplified Technical English (ASD-STE100): short s
 | Term | Meaning |
 |---|---|
 | Maintainer | A person who owns the design system and decides what changes. The names are in `.github/CODEOWNERS`. |
-| Request card | The Figma component that holds one request. It is on page 12 of the Figma file. |
+| Request card | The Figma component that holds one request. It is on the Requests and changes page of the Figma file. |
 | Stage | The point that a request has reached: Requested, Proposed, Changes required, Accepted or Declined. |
 | Review | A maintainer reads the proposed design. The outcome is Accepted, Declined or Changes required. The maintainer writes the reason. |
 | Status | How far you can trust a released component: Experimental, Stable or Deprecated. |
@@ -19,8 +19,8 @@ The text follows the rules of Simplified Technical English (ASD-STE100): short s
 
 Use one Request card for everything: a new component, a change, new tokens or a bug.
 
-1. Look in the system first. Search page 08 of the Figma file. If a close match exists, ask for a change to it.
-2. Go to page 12. Copy a Request card to your own frame.
+1. Look in the system first. Search the Components pages of the Figma file. If a close match exists, ask for a change to it.
+2. Go to the Requests and changes page. Copy a Request card to your own frame.
 3. Set the Type. Fill in What, Where and Why.
 4. Add a proposed design to the card, now or later. Send the link to a maintainer.
 
@@ -37,7 +37,7 @@ If a maintainer has a question, the maintainer writes a comment on the card. The
 
 ## Stages
 
-Each request is in one stage. The Stage property of the card shows it. The Figma file shows the path as a diagram on page 12. The card covers design approval only.
+Each request is in one stage. The Stage property of the card shows it. The Figma file shows the path as a diagram on the Requests and changes page. The card covers design approval only.
 
 | Stage | What it means | Next |
 |---|---|---|

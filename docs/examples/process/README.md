@@ -7,7 +7,7 @@ Four builds that show the intended process. In each, a page is one JSON file in 
 | Brief | `saved-resources-plan.json` | `mark-response-brief.md`, `mark-response-plan.json` | `journey-brief.md`, `journey-plan.json` | `site-brief.md`, `site-plan.json` |
 | IA pages | `saved-resources.json` | `mark-response.json` | `editorial-queue`, `-edit`, `-review`, `-signoff` (four files) | `site-home`, `-menu`, `-catalogue`, `-article-1`, `-article-2` |
 | New component | none | **Mark entry** (Forms), designed in Figma mid-process | none: 15 existing components. Text input and Textarea gained properties | **Prose** (Content): article text in a 640px column, added mid-process |
-| Figma | page 13, `saved-resources/` | page 13, `mark-response/` | page 13, `journey/`: four linked frames with a prototype flow, dark, tablet | page 13, `site/`: five linked frames with a prototype flow, plus dark |
+| Figma | Worked examples page, `saved-resources/` | Worked examples page, `mark-response/` | Worked examples page, `journey/`: four linked frames with a prototype flow, dark, tablet | Worked examples page, `site/`: five linked frames with a prototype flow, plus dark |
 | App routes | `#saved-resources` | `#mark-response` | `#editorial-queue` to `#editorial-signoff`, linked | `#site-home` to `#site-article-2`, linked |
 
 1. **Brief and plan.** Claude turns the brief into an IA map and a journey map (`scripts/planmaps.py`; outputs sit in `*-plan/`).
@@ -15,7 +15,7 @@ Four builds that show the intended process. In each, a page is one JSON file in 
 3. **System changes.** Where the design needs something the system lacks, the designer changes it in Figma (Mark entry; the Placeholder and Entered text properties), then the manifest entry and story spec follow and `build_*` regenerates the Angular component, stories and Code Connect template.
 4. **Live app.** The same IA JSON renders in the Angular starter. Figma and app captures sit side by side (`figma-*.png`, `app-*.png`); they differ only by text antialiasing (under 2% of pixels).
 
-Each example also has, in Figma page 13 and the repo: the brief, an IA map, the journey, states, a tablet frame, and a table of components used and what changed in the system. State pages are IA variants (`mark-response-error.json`, `saved-resources-empty.json`) so the app routes match the Figma frames.
+Each example also has, on the Worked examples page of the Figma file and in the repo: the brief, an IA map, the journey, states, a tablet frame, and a table of components used and what changed in the system. State pages are IA variants (`mark-response-error.json`, `saved-resources-empty.json`) so the app routes match the Figma frames.
 
 ## The journey example
 

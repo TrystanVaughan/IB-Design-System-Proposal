@@ -1,6 +1,6 @@
 # Designer guide
 
-This page is for designers. You do not need to know the code. Everything starts in Figma, on page 12 of the design system file.
+This page is for designers. You do not need to know the code. Everything starts in Figma, on the Requests and changes page of the design system file.
 
 ## The idea
 
@@ -28,7 +28,7 @@ If your change breaks screens that exist, the maintainer tells you in **Justific
 
 ### Add a new component
 
-1. Search page 08 first. If a close match exists, ask for a change to it.
+1. Search the Components pages first. If a close match exists, ask for a change to it.
 2. Drop your design in the design area. Show it in two places or more.
 3. In **Why**, say who needs it and why.
 
@@ -54,7 +54,7 @@ The maintainers decide what moves into core. Then your product file uses the cor
 
 ## Example: Marketplace relationship tags
 
-Page 12 shows one real request. A designer asks for tag colours for IB, Partner, Shared and Other.
+The Requests and changes page shows one real request. A designer asks for tag colours for IB, Partner, Shared and Other.
 
 1. **Proposed.** The designer drops the tags into the design area. All tags have white text.
 2. **Changes required.** The maintainer measures the contrast. White text on Partner, Shared and Other is below 4.5:1. The maintainer writes this in **Justification**.

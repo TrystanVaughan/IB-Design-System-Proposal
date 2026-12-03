@@ -13,7 +13,7 @@
  "rules": [
   "Use semantic tokens only. Never a hex value, never a primitive.",
   "Choose by role (what it is for), not by how it looks.",
-  "Use the pairings on page 02. A text token is verified only against the surfaces listed for it.",
+  "Use the pairings on the Colour \u00b7 usage page. A text token is verified only against the surfaces listed for it.",
   "Never rely on colour alone. Status needs words or an icon; in-text links are always underlined (navigation menus are the exception).",
   "Use a text style, not a raw size. Uppercase is the Overline style only.",
   "Space sits on a 4px grid: inset inside a container, stack between related items, section between page sections.",

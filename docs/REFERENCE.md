@@ -48,23 +48,23 @@ Learn the pattern once. The Figma name uses slashes, the CSS name uses dashes, a
 
 | I am styling | Use | Page |
 |---|---|---|
-| A page, card, panel or well | bg/default, bg/subtle, bg/muted | 02 Colour · usage |
-| Text, links, icons | text/*, icon/* | 02 Colour · usage |
-| A border, divider or focus ring | border/* | 02 Colour · usage |
-| A button or control state | action/* | 02 Colour · usage |
-| An error, success, warning or info message | feedback/* | 02 Colour · usage |
-| A programme (PYP, MYP, DP, CP) area | programme/* | 02 Colour · usage |
-| A chart, axis or table highlight | data/*, bg/highlight | 02 Colour · usage |
-| Any text | A text style (Heading/*, Body/*, Label/*, Link/*, Caption, Code, Overline) | 04 Type |
-| Padding, gaps, control height, icon size | space/*, size/* | 05 Space, size and shape |
-| Corners, borders, shadows | radius/*, border-width/*, Elevation/* | 05 Space, size and shape |
-| Motion, stacking, breakpoints, line length | --duration-*, --ease-*, --z-*, --breakpoint-* | 06 Motion, layers and layout |
+| A page, card, panel or well | bg/default, bg/subtle, bg/muted | Colour · usage |
+| Text, links, icons | text/*, icon/* | Colour · usage |
+| A border, divider or focus ring | border/* | Colour · usage |
+| A button or control state | action/* | Colour · usage |
+| An error, success, warning or info message | feedback/* | Colour · usage |
+| A programme (PYP, MYP, DP, CP) area | programme/* | Colour · usage |
+| A chart, axis or table highlight | data/*, bg/highlight | Colour · usage |
+| Any text | A text style (Heading/*, Body/*, Label/*, Link/*, Caption, Code, Overline) | Type |
+| Padding, gaps, control height, icon size | space/*, size/* | Space, size and shape |
+| Corners, borders, shadows | radius/*, border-width/*, Elevation/* | Space, size and shape |
+| Motion, stacking, breakpoints, line length | --duration-*, --ease-*, --z-*, --breakpoint-* | Motion, layers and layout |
 
 ## Ten rules
 
 1. Use semantic tokens only. Never a hex value, never a primitive.
 2. Choose by role (what it is for), not by how it looks.
-3. Use the pairings on page 02. A text token is verified only against the surfaces listed for it.
+3. Use the pairings on the Colour · usage page. A text token is verified only against the surfaces listed for it.
 4. Never rely on colour alone. Status needs words or an icon; in-text links are always underlined (navigation menus are the exception).
 5. Use a text style, not a raw size. Uppercase is the Overline style only.
 6. Space sits on a 4px grid: inset inside a container, stack between related items, section between page sections.
@@ -77,18 +77,18 @@ Learn the pattern once. The Figma name uses slashes, the CSS name uses dashes, a
 
 | Page | What it is for |
 |---|---|
-| 00 Start here | The system in one page: what it is, how it is built, naming and the ten rules. |
-| 01 Accessibility and language | What the tokens guarantee for accessibility and language, and how to check. |
-| 02 Colour · usage | Which colour token to use, with every verified pairing in Light and Dark. |
-| 03 Colour · token list | Every colour token and primitive with its resolved value. |
-| 04 Type | The eighteen type roles and which to use. |
-| 05 Space, size and shape | Space, size, radius, border, focus ring and elevation. |
-| 06 Motion, layers and layout | Durations, easing, z-index, breakpoints and reading measure. |
-| 07 Icons | The curated Lucide icon set, sizes, colour and how to add one. |
-| 08 Components | The 96 components, their states and rules. |
-| 09 Patterns | Forms, data tables, messages and states, and dialogs built from components. |
-| 10 Examples | Whole screens for both products in Light and Dark. |
-| 11 Using the system | Tailwind, icons, Kendo, Make and AI agents, and how to change the system. |
+| Start here | The system in one page: what it is, how it is built, naming and the ten rules. |
+| Accessibility and language | What the tokens guarantee for accessibility and language, and how to check. |
+| Colour · usage | Which colour token to use, with every verified pairing in Light and Dark. |
+| Colour · token list | Every colour token and primitive with its resolved value. |
+| Type | The eighteen type roles and which to use. |
+| Space, size and shape | Space, size, radius, border, focus ring and elevation. |
+| Motion, layers and layout | Durations, easing, z-index, breakpoints and reading measure. |
+| Icons | The curated Lucide icon set, sizes, colour and how to add one. |
+| Components · Overview | The 96 components, their states and rules. |
+| Patterns | Forms, data tables, messages and states, and dialogs built from components. |
+| Examples | Whole screens for both products in Light and Dark. |
+| Using the system | Tailwind, icons, Kendo, Make and AI agents, and how to change the system. |
 
 ## Status
 
@@ -175,7 +175,7 @@ Colour is chosen by role. Pick the group for what you are styling, then the toke
 
 # 03 · Colour: token list
 
-Every colour token and primitive with its resolved value, as a static reference. Use it to look a value up or copy a table; use page 02 to decide which token to use.
+Every colour token and primitive with its resolved value, as a static reference. Use it to look a value up or copy a table; use the Colour · usage page to decide which token to use.
 
 - Primitives (79): raw values, hidden from pickers. Do not design with them.
 - Colour tokens (102): semantic names with Light and Dark values. Each row also gives the Tailwind class, and the same class is written in the variable's description in Figma.
@@ -506,7 +506,7 @@ Lucide icons on a 24px grid. A curated set of 81 is built as components named Ic
 
 # 08 · Components
 
-A core set of 96 components in eight groups: Actions, Forms, Navigation, Layout, Data display, Feedback, Overlays and Content. Page 08 is the index. Each group has its own Figma page, 08.1 to 08.8. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.
+A core set of 96 components in eight groups: Actions, Forms, Navigation, Layout, Data display, Feedback, Overlays and Content. The page Components · Overview is the index. Each group has its own Figma page, for example Components · Actions. Every fill, stroke, space, radius and text style is bound to a token, so they switch between Light and Dark with the Colour mode.
 
 ## The set
 
@@ -598,14 +598,14 @@ import { LucideAngularModule, Search } from 'lucide-angular';
 
 ## Components and Kendo
 
-- Figma components on page 08 map to Kendo components in production and to small Tailwind compositions in the educator sites.
+- Figma components map to Kendo components in production and to small Tailwind compositions in the educator sites.
 - dist/kendo-bridge.css maps Kendo's --kendo-color-* variables to the semantic colour tokens; dist/kendo-bridge-foundations.css does the same for font, spacing, radius and elevation.
 - Spike result (Kendo theme-default 14.10.0): buttons, inputs, dropdown, checkbox, radio, switch, chips, notifications, tooltip, popup, dialog, tabs and grid follow the tokens in Light and Dark. The bridge maps the roots (primary, error, success, warning, info, secondary, tertiary, inverse); Kendo derives hover, active, subtle and on-* states from them by CSS relative colour, so those states are computed, not our tokens. Chart series-a to series-f map to data/category/1 to 6, so Kendo charts use the data palette in both themes. Not mapped: the remaining non-colour variables, which are Kendo-internal defaults. An Angular 22 proof of concept with Kendo for Angular 26 (examples/kendo-angular-poc) confirms button, textbox, dropdown, grid, dialog and chart follow the tokens in both themes, and the focus ring uses border/focus. Kendo hard-codes z-index (popups 601, overlays 10000, dialogs 11500), so the optional dist/kendo-bridge-layers.css maps overlay, window, popup and notification onto the --z-* scale. Without it a sticky header at 1020 covers Kendo popups. An unlicensed Kendo install shows a banner and watermark; this does not affect the token findings. Selected-row and hover tints are derived and should be checked for contrast per component.
 - Components are styled through variables only. Do not override Kendo class names with hex values.
 
 ## Building in Figma
 
-- Build only from instances of the page 08 components, bound to the variables and text styles. Show Dark by setting the Colour mode on a clone of the Light frame, never by restyling.
+- Build only from instances of the library components, bound to the variables and text styles. Show Dark by setting the Colour mode on a clone of the Light frame, never by restyling.
 - A frame set to Space between (Auto gap) must not have a gap variable bound to it: the gap shows as Auto until edited, then applies the token and packs the children left. Leave the gap unbound on space-between frames.
 - Use a component property to hide parts (Show breadcrumb, Show status tag, Show type tag, Show sort icon) before hiding layers by hand; instance children cannot be deleted.
 - Some text has no property because it follows the variant: edit it on the instance's nested text layer. This covers the Badge label, the Callout title and the App header Product name (use "Assessment" for the Assessment header and the programme name for Programme). Tabs and the Page shell are fixed widths: set the instance to Fill to span a page.
