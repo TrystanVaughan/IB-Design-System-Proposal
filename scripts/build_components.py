@@ -7,6 +7,7 @@ property (camelCased). Storybook stories (build_stories.py) and the IA renderer 
 code a story shows is the code an app uses. Run after build.py:  python3 scripts/build_components.py
 """
 import json, os, re
+from control_flow import to_control_flow
 from build_stories import REGISTRY, INTERACTION, ROOT, js
 
 OUT = os.path.join(ROOT, 'angular-starter', 'src', 'app', 'ds')
@@ -145,6 +146,7 @@ def emit(c, spec):
     tpl, lflags, nstatic = link_up(uid_fix(template))
     if 'uid' in tpl: members.append("  protected readonly uid = 'ds' + ++uidCount;")   # only components that give an element an id need one
     tpl, lmembers, lmsgs = label_up(tpl, c['name']); members.extend(lmembers); MESSAGES.extend(lmsgs)
+    tpl = to_control_flow(tpl)   # @if, @for and @switch, not *ngIf, *ngFor and [ngSwitch]
     if nstatic: members.append("  /** Link targets in template order (the first link on the component first). A link left empty does nothing until you give it one. */\n  @Input() hrefs: string[] = [];")
     if lflags & {'static', 'item', 'click'}: members.append("  /** A link was followed; the value is its href, or undefined for a link with no target. */\n  @Output() linkClick = new EventEmitter<string | undefined>();\n  protected linkHref(item: any): string { return (item && item.href) || '#'; }\n  protected followLink(e: Event, href?: string) { const real = !!href && href !== '#'; if (!real) e.preventDefault(); this.linkClick.emit(real ? href : undefined); }")
     if 'action' in lflags: members.append("  /** The action beside the text was pressed. */\n  @Output() actionClick = new EventEmitter<void>();")
