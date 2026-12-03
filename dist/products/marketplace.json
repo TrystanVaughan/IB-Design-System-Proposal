@@ -228,6 +228,24 @@
       "passes": true
     },
     {
+      "fg": "core.text-default",
+      "bg": "surface.warm",
+      "kind": "text",
+      "mode": "light",
+      "ratio": 16.9,
+      "target": 4.5,
+      "passes": true
+    },
+    {
+      "fg": "core.text-default",
+      "bg": "surface.warm",
+      "kind": "text",
+      "mode": "dark",
+      "ratio": 16.98,
+      "target": 4.5,
+      "passes": true
+    },
+    {
       "fg": "illustration.ink",
       "bg": "accent.bg",
       "kind": "text",

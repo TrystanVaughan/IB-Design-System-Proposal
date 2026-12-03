@@ -37,6 +37,7 @@
   },
   "pairs": [
     ["ink.on-surface", "surface.warm", "text"],
+    ["core.text-default", "surface.warm", "text"],
     ["illustration.ink", "accent.bg", "text"],
     ["open-piece.plus", "open-piece.button", "ui"],
     ["open-piece.line", "open-piece.ground", "decorative"],

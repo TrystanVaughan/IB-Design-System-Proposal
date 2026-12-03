@@ -40,6 +40,21 @@ def resolve(tokens, token, mode, seen=()):
     return resolve(tokens, m.group(1), mode, seen + (token,)) if m else v
 
 
+def core_tokens():
+    """The core tokens from dist/design-system-tokens.json, by name (for example text-default)."""
+    path = os.path.join(ROOT, 'dist', 'design-system-tokens.json')
+    return {t['name']: t['value'] for t in json.load(open(path))} if os.path.exists(path) else {}
+
+
+def core_value(core, name, mode, seen=()):
+    """The hex value of a core token in one mode. Aliases like {gray-100} end at a primitive."""
+    if name in seen: raise ValueError(f'alias loop at {name}')
+    v = core[name]
+    if isinstance(v, dict): v = v[mode]
+    m = REF.match(v)
+    return core_value(core, m.group(1), mode, seen + (name,)) if m else v
+
+
 def check(p, errs):
     n = p.get('name', '?')
     if not NAME.match(n): errs.append(f'{n}: name must be lower-case words joined by hyphens')
@@ -63,17 +78,23 @@ def check(p, errs):
         if not c.get('purpose'): errs.append(f'{n}: component "{c.get("name")}" has no purpose')
     names = [c['name'] for c in p.get('components', [])]
     if len(names) != len(set(names)): errs.append(f'{n}: two components have the same name')
+    try: core_names = {c['name'].lower() for c in json.load(open(os.path.join(ROOT, 'dist', 'system.json')))['components']}
+    except OSError: core_names = set()
+    for c in names:
+        if c.lower() in core_names: errs.append(f'{n}: component "{c}" has the name of a core component. A product may not copy a core component. To change one, send a request')
 
 
 def contrast(p, errs):
     """Returns report lines. A pair below its target adds an error, except a decorative pair."""
-    toks, rows = p['tokens'], []
+    toks, rows, core = p['tokens'], [], core_tokens()
+    def known(t): return t[5:] in core if t.startswith('core.') else t in toks
+    def value(t, mode): return core_value(core, t[5:], mode) if t.startswith('core.') else resolve(toks, t, mode)
     for fg, bg, kind in p.get('pairs', []):
         for t in (fg, bg):
-            if t not in toks: errs.append(f'{p["name"]}: pair uses "{t}", which does not exist')
-        if fg not in toks or bg not in toks: continue
+            if not known(t): errs.append(f'{p["name"]}: pair uses "{t}", which does not exist. A core token is written core.<name>, for example core.text-default')
+        if not known(fg) or not known(bg): continue
         for mode in ('light', 'dark'):
-            r = cr(resolve(toks, fg, mode), resolve(toks, bg, mode))
+            r = cr(value(fg, mode), value(bg, mode))
             need = TARGET.get(kind)
             ok = need is None or r >= need
             rows.append((fg, bg, kind, mode, r, need, ok))

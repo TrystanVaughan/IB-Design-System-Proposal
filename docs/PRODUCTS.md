@@ -38,7 +38,7 @@ dist/products/<name>.css      generated
 dist/products/<name>.json     generated
 ```
 
-`product.json` holds the name, the owner, the Figma file, the font, the brand slots, the product tokens, the contrast pairs and the list of product components. Never edit a file in `dist/products/` by hand. Run `python3 scripts/build_products.py`.
+`product.json` holds the name, the owner, the Figma file, the font, the brand slots, the product tokens, the contrast pairs and the list of product components. A contrast pair can use a core token. Write it as `core.<name>`, for example `core.text-default`. A product component may not have the name of a core component. Never edit a file in `dist/products/` by hand. Run `python3 scripts/build_products.py`.
 
 The product loads `dist/products/<name>.css` after the core CSS.
 
